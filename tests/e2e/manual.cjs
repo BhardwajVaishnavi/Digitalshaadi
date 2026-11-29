@@ -84,7 +84,15 @@ const orderBody = (over) => ({
     started.delete(r);
     if (rscLog.length > 30) rscLog.shift();
   };
-  page.on('requestfinished', async (r) => settle(r, String((await r.response())?.status())));
+  page.on('requestfinished', async (r) => {
+    const response = await r.response();
+    let note = String(response?.status());
+    if (r.url().includes('/order/') && started.has(r)) {
+      const body = await response.text().catch(() => '');
+      note += ` (${body.length} bytes, preparing=${body.includes('Preparing your high-quality')}, download=${body.includes('"Download"') || body.includes('>Download<')})`;
+    }
+    settle(r, note);
+  });
   page.on('requestfailed', (r) => settle(r, 'failed: ' + r.failure()?.errorText));
   // Record which page an error happened on; a bare message is hard to trace.
   page.on('pageerror', (e) => pageErrors.push(page.url().replace(APP, '') + ' :: ' + e.message.slice(0, 700)));
