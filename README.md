@@ -81,7 +81,10 @@ Two modes, chosen by `NEXT_PUBLIC_AUTO_VIDEO`:
   on `/admin` until someone pastes a link to the finished video.
 - **Automatic (`1`):** every design gets a video. After the images are ready, the app captures each
   function's card with its text appearing in three steps, and ffmpeg fades them together
-  (5 seconds per function, 720×1280, under 1 MB per function). It runs as its own function
+  (5 seconds per function, 720×1280, under 1 MB per function). The video ends on a 2.5-second
+  closing card, "Invitation created on digitalshaadicards.com", in the design's own colours
+  (wording in `src/components/CardPages.tsx`, name in `src/lib/brand.ts`, length in `src/lib/video.ts`).
+  It runs as its own function
   (`/api/internal/video`), retries once, and hands the order to the team queue if it still fails.
   The express-delivery add-on is no longer offered, and the site says "ready in minutes".
 

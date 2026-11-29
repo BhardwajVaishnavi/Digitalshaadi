@@ -57,30 +57,45 @@ export const REVEAL_STEPS = 4;
 /**
  * Capture the stills a video is built from: for every function, the card with
  * 0, 1, 2 and 3 text groups showing (see REVEAL_CSS in CardPages).
+ * Also captures the closing card (the last function's design with only the credit line).
  * @param outputWidth pixel width of the stills (the layout itself is always 1080 wide)
- * @returns one array of REVEAL_STEPS JPEGs per function.
+ * @returns `functions`: one array of REVEAL_STEPS JPEGs per function; `credit`: the closing card.
  */
-export async function captureRevealFrames(pageUrl: (eventIndex: number) => string, eventCount: number, outputWidth: number = CARD_WIDTH): Promise<Buffer[][]> {
+export async function captureRevealFrames(
+  pageUrl: (eventIndex: number) => string,
+  eventCount: number,
+  outputWidth: number = CARD_WIDTH,
+): Promise<{ functions: Buffer[][]; credit: Buffer }> {
   const browser = await launch();
   try {
     const page = await browser.newPage();
     // Same 1080-wide layout as the images, captured directly at the video's pixel size.
     await page.setViewport({ width: CARD_WIDTH, height: CARD_HEIGHT, deviceScaleFactor: outputWidth / CARD_WIDTH });
+    const shoot = async () => Buffer.from(await page.screenshot({ type: 'jpeg', quality: 93, clip: { x: 0, y: 0, width: CARD_WIDTH, height: CARD_HEIGHT } }));
+    const setReveal = (value: string) =>
+      page.evaluate((v) => {
+        document.documentElement.dataset.reveal = v;
+      }, value);
+
     const frames: Buffer[][] = [];
+    let credit: Buffer | undefined;
     for (let i = 0; i < eventCount; i++) {
       const res = await page.goto(pageUrl(i), { waitUntil: 'networkidle0', timeout: 30_000 });
       if (!res || !res.ok()) throw new Error(`Render page returned ${res?.status() ?? 'no response'}`);
       await page.evaluate(() => document.fonts.ready.then(() => undefined));
       const steps: Buffer[] = [];
       for (let step = 0; step < REVEAL_STEPS; step++) {
-        await page.evaluate((s) => {
-          document.documentElement.dataset.reveal = String(s);
-        }, step);
-        steps.push(Buffer.from(await page.screenshot({ type: 'jpeg', quality: 93, clip: { x: 0, y: 0, width: CARD_WIDTH, height: CARD_HEIGHT } })));
+        await setReveal(String(step));
+        steps.push(await shoot());
       }
       frames.push(steps);
+      if (i === eventCount - 1) {
+        await setReveal('credit');
+        credit = await shoot();
+      }
     }
-    return frames;
+    if (!credit) throw new Error('No functions to capture');
+    return { functions: frames, credit };
   } finally {
     await browser.close();
   }
