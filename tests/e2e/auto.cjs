@@ -54,7 +54,12 @@ const orderBody = (over) => ({ templateSlug: 'minimal-cream', wedding, tier: 'BU
   const ctx = await browser.newContext({ httpCredentials: { username: process.env.ADMIN_USER, password: process.env.ADMIN_PASSWORD } });
   const page = await ctx.newPage();
   const pageErrors = [];
-  page.on('pageerror', (e) => pageErrors.push(e.message));
+  // Record which page an error happened on; a bare message is hard to trace.
+  page.on('pageerror', (e) => pageErrors.push(page.url().replace(APP, '') + ' :: ' + e.message.slice(0, 700)));
+  // A development build reports hydration problems on the console, with the full explanation.
+  page.on('console', (m) => {
+    if (m.type() === 'error' && /hydrat/i.test(m.text())) pageErrors.push(page.url().replace(APP, '') + ' :: ' + m.text().slice(0, 2500));
+  });
 
   // ---- site wording follows the switch ------------------------------------
   const home = await (await fetch(APP + '/')).text();
@@ -76,6 +81,7 @@ const orderBody = (over) => ({ templateSlug: 'minimal-cream', wedding, tier: 'BU
   const tStatics = ((Date.now() - t0) / 1000).toFixed(0);
   const orderUrl = APP + '/order/' + created.orderId + '?k=' + created.token;
   await page.goto(orderUrl, { waitUntil: 'domcontentloaded' });
+  await page.getByText('Congratulations').waitFor({ timeout: 20000 });
   const waiting = await page.locator('main').innerText();
   check('while the video renders, images are downloadable and the page says the video is on its way', waiting.includes('being created') && (await page.getByRole('link', { name: 'Download' }).count()) === 10, 'statics after ' + tStatics + 's');
 

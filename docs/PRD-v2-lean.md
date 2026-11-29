@@ -70,6 +70,7 @@ Done since the first build:
 - **Experiment scorecard** at `/admin/scorecard`: revenue per buyer, upsell rates per 100 buyers, and results by campaign, landing page and design. The team records what each won lead sold for.
 - **Google Analytics** funnel events alongside the Meta pixel.
 - **End-to-end tests in the repo** (`tests/e2e`), runnable with one command, plus CI for typecheck, unit tests and build.
+- **Order access and sharing:** the private link's secret is kept out of the address bar (and so away from tracking scripts), with one-tap ways to save the link and to share files into WhatsApp from a phone.
 - **Automatic video** (off by default): every design gets a reveal-style video within minutes, with optional music. Manual video stays as the fallback.
 
 Next, in order:

@@ -10,7 +10,14 @@ const SECRET = process.env.CASHFREE_SECRET_KEY;
 const pool = new pg.Pool({ connectionString: process.env.E2E_DATABASE_URL });
 
 let failures = 0;
+const pageErrors = [];
+let errorsSeen = 0;
 function check(name, ok, detail) {
+  // Say where a browser error first showed up, so it can be traced to a step.
+  if (pageErrors.length > errorsSeen) {
+    console.log('  (browser error appeared before the next check: ' + pageErrors.slice(errorsSeen).join(' | ').slice(0, 300) + ')');
+    errorsSeen = pageErrors.length;
+  }
   if (!ok) failures++;
   console.log((ok ? 'PASS ' : 'FAIL ') + name + (detail !== undefined ? '  -> ' + detail : ''));
 }
@@ -65,8 +72,12 @@ const orderBody = (over) => ({
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ httpCredentials: { username: process.env.ADMIN_USER, password: process.env.ADMIN_PASSWORD } });
   const page = await ctx.newPage();
-  const pageErrors = [];
-  page.on('pageerror', (e) => pageErrors.push(e.message));
+  // Record which page an error happened on; a bare message is hard to trace.
+  page.on('pageerror', (e) => pageErrors.push(page.url().replace(APP, '') + ' :: ' + e.message.slice(0, 700)));
+  // A development build reports hydration problems on the console, with the full explanation.
+  page.on('console', (m) => {
+    if (m.type() === 'error' && /hydrat/i.test(m.text())) pageErrors.push(page.url().replace(APP, '') + ' :: ' + m.text().slice(0, 2500));
+  });
 
   // ---- 1. create order -------------------------------------------------
   let res = await post('/api/orders', orderBody());
@@ -88,8 +99,10 @@ const orderBody = (over) => ({
   const orderUrl = APP + '/order/' + orderId + '?k=' + token;
   await page.goto(orderUrl, { waitUntil: 'networkidle' });
   check('unpaid order page offers to pay', (await page.content()).includes('Your payment is not complete yet') && (await page.getByRole('button', { name: /Pay ₹1,397 now/ }).count()) === 1);
-  res = await fetch(APP + '/order/' + orderId + '?k=wrongtoken');
-  check('order page needs the secret link', res.status === 404, res.status);
+  // The order page streams (it shows a loading placeholder first), so a refused visitor gets the
+  // "not found" message in a 200 response rather than a 404 status. What matters is what they see.
+  const refused = await (await fetch(APP + '/order/' + orderId + '?k=wrongtoken')).text();
+  check('order page needs the secret link', refused.includes('We could not find that page') && !refused.includes('Meera') && !refused.includes('9876543210'));
   res = await fetch(APP + '/render/' + orderId + '?secret=' + process.env.RENDER_SECRET + '&event=0');
   check('unpaid order cannot be rendered clean, even with the render secret', res.status === 404, res.status);
 
@@ -115,6 +128,39 @@ const orderBody = (over) => ({
   await page.goto(orderUrl, { waitUntil: 'networkidle' });
   const html = await page.content();
   check('paid order page shows downloads and the video note', html.includes('Congratulations') && (await page.getByRole('link', { name: 'Download' }).count()) === 10 && html.includes('within 2 hours'));
+  // ---- 4b. the private link: kept out of the address bar, easy to keep ----------------
+  check('the secret key is moved out of the address bar', page.url() === APP + '/order/' + orderId, page.url().replace(APP, ''));
+  await page.reload({ waitUntil: 'networkidle' });
+  check('the order still opens after a refresh', (await page.locator('main').innerText()).includes('Congratulations'));
+  check('the page offers the full private link to copy or send to WhatsApp', (await page.getByLabel('Your private order link').inputValue()) === orderUrl && (await page.getByRole('button', { name: 'Send to my WhatsApp' }).count()) === 1);
+  const stranger = await browser.newContext();
+  const strangerPage = await stranger.newPage();
+  const strangerRes = await strangerPage.goto(APP + '/order/' + orderId, { waitUntil: 'networkidle' });
+  const strangerText = await strangerPage.locator('body').innerText();
+  check('without the private link, the order cannot be opened', strangerText.includes('We could not find that page') && !strangerText.includes('Congratulations') && !strangerText.includes('Download'));
+  const headers = strangerRes.headers();
+  check('pages refuse to be framed by other sites', headers['x-frame-options'] === 'DENY' && headers['x-content-type-options'] === 'nosniff');
+  await stranger.close();
+  check('no share buttons on a browser that cannot share files', (await page.getByRole('button', { name: /Share/ }).count()) === 0);
+
+  // A phone that can share: stub the browser's share sheet and record what it is handed.
+  const phone = await browser.newContext();
+  await phone.addInitScript(() => {
+    window.__shared = [];
+    navigator.canShare = () => true;
+    navigator.share = async (data) => {
+      window.__shared.push((data.files || []).map((f) => f.name + '|' + f.type + '|' + f.size));
+    };
+  });
+  const phonePage = await phone.newPage();
+  await phonePage.goto(orderUrl, { waitUntil: 'networkidle' });
+  await phonePage.getByRole('button', { name: 'Share all 4 images on WhatsApp' }).click();
+  await phonePage.waitForFunction(() => window.__shared.length === 1, null, { timeout: 20000 });
+  const shared = await phonePage.evaluate(() => window.__shared[0]);
+  check('"share all" hands this family\'s four images to the phone\'s share sheet', shared.length === 4 && shared.every((f) => /\.png\|image\/png\|\d{5,}$/.test(f)), shared.map((f) => f.split('|')[0]).join(', '));
+  check('each file also has its own share button', (await phonePage.getByRole('button', { name: 'Share', exact: true }).count()) === 10);
+  await phone.close();
+
   check('wedding 100+ days away sees print and production offers', html.includes('See this design on real card stock') && html.includes('Check our team'));
   const href = await page.getByRole('link', { name: 'Download' }).first().getAttribute('href');
   const file = Buffer.from(await (await fetch(href)).arrayBuffer());
@@ -224,6 +270,11 @@ const orderBody = (over) => ({
   const earlyRow = await one('select * from orders where id = $1', [early.orderId]);
   await fetch(STACK + '/pg/_pay/' + earlyRow.cashfree_order_id);
   await page.goto(APP + '/order/' + early.orderId + '?k=' + early.token, { waitUntil: 'domcontentloaded' });
+  // The placeholder is sent first in the page stream; by the time we look, the real content may
+  // already have replaced it, so check the stream itself.
+  const streamed = await (await fetch(APP + '/order/' + early.orderId, { headers: { cookie: 'dsc_order_' + early.orderId + '=' + early.token } })).text();
+  check('a loading message is sent first while the order is looked up', streamed.includes('Opening your order') && streamed.includes('Congratulations'));
+  await page.getByText('Congratulations').waitFor({ timeout: 20000 });
   const firstView = await page.locator('main').innerText();
   check('customer returning before the webhook sees a paid order straight away', firstView.includes('Congratulations') && firstView.includes('Preparing your high-quality files'), firstView.replace(/\s+/g, ' ').slice(0, 80));
   const lateHook = await webhook(earlyRow.cashfree_order_id, 499, 'pay_late');

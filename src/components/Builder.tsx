@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { InviteCard } from '@/components/InviteCard';
+import { rememberOrder } from '@/components/OrderShare';
 import { pixel, trackingPayload } from '@/lib/client-tracking';
 import { blankEvent, EMPTY_DRAFT, HOSTING_LABELS, newEventId, previewData, withTradition, type Draft, type DraftEvent } from '@/lib/draft';
 import { openCashfreeCheckout } from '@/lib/pay-client';
@@ -199,11 +200,13 @@ export function Builder({ initialTemplate, initialTradition }: { initialTemplate
           tracking: trackingPayload(),
         }),
       });
-      const json = (await res.json().catch(() => ({}))) as { error?: string; paymentSessionId?: string };
+      const json = (await res.json().catch(() => ({}))) as { error?: string; paymentSessionId?: string; orderId?: string; token?: string };
       if (!res.ok || !json.paymentSessionId) {
         setPayError(json.error || 'Something went wrong while starting the payment. Please try again.');
         return;
       }
+      // So the header can offer a way back even if the payment tab is closed.
+      if (json.orderId && json.token) rememberOrder(json.orderId, json.token);
       pixel('AddPaymentInfo', { currency: 'INR', value: total / 100 });
       const failure = await openCashfreeCheckout(json.paymentSessionId);
       if (failure) setPayError(failure);

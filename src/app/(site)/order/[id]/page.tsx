@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { after } from 'next/server';
 import { InviteCard } from '@/components/InviteCard';
 import { AutoRefresh, LeadForm, PurchasePixel, RetryPayment, SampleKitForm, UpsellCard } from '@/components/OrderClient';
+import { PrivateLink, ShareFiles } from '@/components/OrderShare';
 import { whatsappLink } from '@/components/SiteChrome';
 import { fetchCashfreeOrder, rupeesToPaise } from '@/lib/cashfree';
 import { getOrder, getProject, isUuid, type OrderRow } from '@/lib/db';
+import { env } from '@/lib/env';
+import { orderCookieName } from '@/lib/order-cookie';
 import { downloadLinks, fulfilOrder, kickVideo, markOrderPaid, purchaseEventId, videoNeedsKick } from '@/lib/orders';
 import { formatInr, PRINT_SAMPLE_KIT, TIERS, type TierId } from '@/lib/pricing';
 import { daysUntil, formatDate, primaryCity, primaryWeddingDate } from '@/lib/schema';
@@ -22,8 +26,11 @@ const KIND_ICON = { IMAGE: '🖼️', PDF: '📄', VIDEO: '🎬' } as const;
 export default async function OrderPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ k?: string }> }) {
   const [{ id }, { k }] = await Promise.all([params, searchParams]);
   if (!isUuid(id)) notFound();
+  // The secret key normally arrives in a cookie: the middleware moves it there from the link
+  // so it never stays in the address bar. The link's own ?k= is still honoured as a fallback.
+  const key = k ?? (await cookies()).get(orderCookieName(id))?.value;
   let order = await getOrder(id);
-  if (!order || !secretsMatch(k, order.access_token)) notFound();
+  if (!order || !secretsMatch(key, order.access_token)) notFound();
 
   // The webhook normally marks the order paid first. If the customer lands here before it
   // arrives, confirm directly with Cashfree so they never see "unpaid" after paying.
@@ -106,6 +113,10 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
 
   /* ---------------- paid digital order ---------------- */
   const links = preparing ? [] : await downloadLinks(order);
+  // One tap to send every card for this family's side into WhatsApp.
+  const shareAll = links
+    .filter((l) => l.kind === 'IMAGE' && l.file && !l.label.startsWith('Other family'))
+    .map((l) => ({ href: l.href, filename: l.file!.name, type: l.file!.type }));
   const tier = TIERS[order.product as TierId];
   const awaitingVideo = order.fulfilment === 'VIDEO_PENDING';
   // Being rendered automatically right now (as opposed to waiting for the team).
@@ -123,7 +134,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Payment received · {formatInr(order.amount_paise)}</p>
         <h1 className="mt-2 font-serif text-3xl font-semibold text-brand sm:text-4xl">Congratulations, {couple}!</h1>
         <p className="mt-2 text-sm text-stone-600">
-          {tier.label} · {template.title}. Bookmark this page — it is your private download link.
+          {tier.label} · {template.title}.
         </p>
       </div>
 
@@ -147,6 +158,11 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                 <a href={help} className="underline">Message us</a>
               </div>
             )}
+            {shareAll.length > 1 && (
+              <div className="mt-4">
+                <ShareFiles primary files={shareAll} label={`Share all ${shareAll.length} images on WhatsApp`} title={`Wedding invitations · ${couple}`} />
+              </div>
+            )}
             {links.length > 0 && (
               <ul className="mt-4 divide-y divide-stone-100">
                 {links.map((l) => (
@@ -155,9 +171,12 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                       <span className="mr-2" aria-hidden>{KIND_ICON[l.kind]}</span>
                       {l.label}
                     </span>
-                    <a href={l.href} className="btn-outline !px-4 !py-1.5" target={l.kind === 'VIDEO' ? '_blank' : undefined} rel="noopener">
-                      Download
-                    </a>
+                    <span className="flex shrink-0 items-center gap-2">
+                      {l.file && <ShareFiles files={[{ href: l.href, filename: l.file.name, type: l.file.type }]} label="Share" title={`${couple} · ${l.label}`} />}
+                      <a href={l.href} className="btn-outline !px-4 !py-1.5" target={l.kind === 'VIDEO' ? '_blank' : undefined} rel="noopener">
+                        Download
+                      </a>
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -173,6 +192,9 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                 🎬 Your video invitation is being crafted and will appear here {express ? 'within 2 hours (9 AM – 9 PM)' : 'within 24 hours'}. We will also message you on WhatsApp.
               </p>
             )}
+            <div className="mt-5">
+              <PrivateLink link={`${env.appUrl()}/order/${order.id}?k=${order.access_token}`} couple={couple} />
+            </div>
             <p className="mt-4 text-xs text-stone-500">
               Need a correction? <a href={help} className="text-brand underline">Message us on WhatsApp</a> with the change.
             </p>

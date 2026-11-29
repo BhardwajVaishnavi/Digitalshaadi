@@ -363,7 +363,15 @@ export async function attachVideo(orderId: string, url: string): Promise<void> {
   if (error) throw new Error(`attachVideo: ${error.message}`);
 }
 
-export type DownloadLink = { kind: Deliverable['kind']; label: string; href: string };
+export type DownloadLink = {
+  kind: Deliverable['kind'];
+  label: string;
+  href: string;
+  /** File name and type, for sharing the file straight into another app. Absent for external links. */
+  file?: { name: string; type: string };
+};
+
+const MIME: Record<Deliverable['kind'], string> = { IMAGE: 'image/png', PDF: 'application/pdf', VIDEO: 'video/mp4' };
 
 /** Short-lived download links for the order page. */
 export async function downloadLinks(order: OrderRow): Promise<DownloadLink[]> {
@@ -376,7 +384,7 @@ export async function downloadLinks(order: OrderRow): Promise<DownloadLink[]> {
         .storage.from(BUCKET_DELIVERABLES)
         .createSignedUrl(d.path, 3600, { download: d.path.split('/').pop() });
       if (error || !data) console.error('[orders] could not sign', d.path, error?.message);
-      else links.push({ kind: d.kind, label: d.label, href: data.signedUrl });
+      else links.push({ kind: d.kind, label: d.label, href: data.signedUrl, file: { name: d.path.split('/').pop() ?? 'invitation', type: MIME[d.kind] } });
     }
   }
   return links;

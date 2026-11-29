@@ -44,7 +44,8 @@ Cashfree cannot reach `localhost`, so locally the order page confirms payment by
 | `src/app/api/orders` | Creates the order and the Cashfree payment session |
 | `src/app/api/webhooks/cashfree` | Verifies the signature, marks paid, starts rendering |
 | `src/lib/orders.ts` | Mark-paid (once only) and fulfilment (render, upload, video queue) |
-| `src/app/(site)/order/[id]` | Private download page with the upsells |
+| `src/app/(site)/order/[id]` | Private download page with the upsells, share buttons and the customer's private link |
+| `src/middleware.ts` | Admin password check; moves an order's secret key from the link into a cookie |
 | `src/app/admin` | Video queue, leads, abandoned checkouts, recent orders (HTTP basic auth) |
 | `src/app/admin/scorecard` | Experiment scorecard: revenue per buyer, upsell rates, results by campaign, landing page and design |
 | `src/app/admin/orders/[id]` | Corrections: edit a paid order's details and re-render its files |
@@ -74,6 +75,20 @@ Prompts for producing the artwork: [`docs/design-prompts.md`](docs/design-prompt
 - **Video version:** add `video: {}` to the entry (manual queue), or `video: { creatomateTemplateId: '…' }` for automatic rendering. Variables sent to the video template come from `toFlatVariables()` (`bride_name`, `event_1_date`, …).
 
 Check a design at `/preview/<slug>` and with `npm run render:sample -- <slug>`.
+
+## How customers get back to their order
+
+There are no accounts. Each order has a private link, `/order/<id>?k=<secret>`.
+
+- Opening the link stores the secret in a cookie and redirects to `/order/<id>`, so the secret
+  never sits in the address bar where the Meta and Google scripts would report it.
+- The order page shows the full link with "Send to my WhatsApp" and "Copy link", and the site
+  header shows "My order" in the browser that placed it.
+- On phones, files have Share buttons that hand them straight to WhatsApp, including one button
+  for all of a family's images.
+- If a customer loses the link, find the order on `/admin` and send them "open order page".
+- An invalid or missing key shows a "could not find that page" message. Because the page streams
+  a loading message first, that arrives as a normal (200) response, not a 404 status.
 
 ## Measuring the experiment
 

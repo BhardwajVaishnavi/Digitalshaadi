@@ -193,7 +193,8 @@ async function storage(req, res, p) {
       return send(res, 200, { signedURL: '/object/sign/' + key + '?token=test' });
     }
     const file = await readFile(path.join(FILES, key));
-    res.writeHead(200, { 'content-type': key.endsWith('.pdf') ? 'application/pdf' : 'image/png' });
+    // Like Supabase Storage, files can be fetched from any origin (the order page's share buttons do this).
+    res.writeHead(200, { 'content-type': key.endsWith('.pdf') ? 'application/pdf' : key.endsWith('.mp4') ? 'video/mp4' : 'image/png', 'access-control-allow-origin': '*' });
     return res.end(file);
   }
   if (p.startsWith(publicPrefix)) {

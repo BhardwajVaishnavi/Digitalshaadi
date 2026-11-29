@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { MyOrderLink } from '@/components/OrderShare';
 import { LANDING_PAGES } from '@/lib/landing';
 
 export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '';
@@ -22,6 +23,7 @@ export function Header() {
           <Link href="/#pricing" className="hidden text-stone-600 hover:text-brand sm:inline">
             Pricing
           </Link>
+          <MyOrderLink />
           <Link href="/create" className="btn-primary !px-4 !py-2">
             Create invite
           </Link>

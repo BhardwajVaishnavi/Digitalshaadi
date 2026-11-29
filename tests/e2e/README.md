@@ -38,6 +38,15 @@ Creatomate settings, so a run never sends real alerts or conversion events even 
 has them. It rebuilds the app, so stop any dev server using `.next` first. Logs land in the temp
 folder it prints.
 
+## A note on rare page errors
+
+The suites fail on any browser error, including ones React recovers from by itself. One such
+error was real: on repeat visits, the order page occasionally activated before its content had
+fully arrived (about 1 load in 20 under CPU load, never on a first visit). The loading placeholder
+in `src/app/(site)/order/[id]/loading.tsx` fixed it by letting the content arrive as its own
+section. If "no browser errors on any page" ever fails intermittently again, load the named page
+a few hundred times on a production build before assuming the test is at fault.
+
 ## Files
 
 - `run.sh`: prepares the database, starts the stand-in and the app, runs one spec.
