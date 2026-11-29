@@ -1,0 +1,153 @@
+import { createHmac } from 'node:crypto';
+import { describe, expect, it } from 'vitest';
+import { rupeesToPaise, verifyCashfreeSignature } from '../src/lib/cashfree';
+import { scoreLead } from '../src/lib/leads';
+import { digitalOrderTotalPaise, formatInr, smallestTierFor } from '../src/lib/pricing';
+import {
+  contactSchema,
+  daysUntil,
+  formatDate,
+  formatTime,
+  orderedNames,
+  otherSide,
+  primaryWeddingDate,
+  toFlatVariables,
+  weddingSchema,
+  type WeddingData,
+} from '../src/lib/schema';
+import { buildCardContent, SAMPLE_WEDDING } from '../src/lib/templates/content';
+import { TEMPLATES } from '../src/lib/templates/registry';
+
+describe('pricing', () => {
+  it('adds each add-on once, even if sent twice', () => {
+    expect(digitalOrderTotalPaise('BUNDLE', [])).toBe(99_900);
+    expect(digitalOrderTotalPaise('BUNDLE', ['OTHER_SIDE', 'OTHER_SIDE', 'EXPRESS'])).toBe(99_900 + 24_900 + 14_900);
+  });
+  it('picks the smallest plan that fits the functions', () => {
+    expect(smallestTierFor(1)).toBe('STARTER');
+    expect(smallestTierFor(2)).toBe('BUNDLE');
+    expect(smallestTierFor(6)).toBe('BUNDLE');
+    expect(smallestTierFor(7)).toBe('PREMIUM');
+  });
+  it('formats rupees the Indian way', () => {
+    expect(formatInr(49_900)).toBe('₹499');
+    expect(formatInr(14_99_900)).toBe('₹14,999');
+  });
+});
+
+describe('wedding schema', () => {
+  const form = {
+    brideName: ' Ananya ',
+    groomName: 'Aarav',
+    hostingSide: 'BRIDE',
+    brideParents: '',
+    groomParents: '',
+    tradition: 'HINDU',
+    invocation: '॥ श्री गणेशाय नमः ॥',
+    hashtag: '',
+    events: [{ id: 'e1', type: 'WEDDING', title: 'Wedding', date: '2027-02-14', time: '', venue: '', city: 'Jaipur', mapUrl: '' }],
+  };
+
+  it('accepts the raw form shape and turns blanks into "not provided"', () => {
+    const parsed = weddingSchema.parse(form);
+    expect(parsed.brideName).toBe('Ananya');
+    expect(parsed.brideParents).toBeUndefined();
+    expect(parsed.events[0].time).toBeUndefined();
+    expect(parsed.events[0].mapUrl).toBeUndefined();
+    expect(parsed.invocation).toBe('॥ श्री गणेशाय नमः ॥');
+  });
+  it('rejects missing names, missing dates and non-https map links', () => {
+    expect(weddingSchema.safeParse({ ...form, brideName: '' }).success).toBe(false);
+    expect(weddingSchema.safeParse({ ...form, events: [{ ...form.events[0], date: '' }] }).success).toBe(false);
+    expect(weddingSchema.safeParse({ ...form, events: [{ ...form.events[0], mapUrl: 'javascript:alert(1)' }] }).success).toBe(false);
+    expect(weddingSchema.safeParse({ ...form, events: [{ ...form.events[0], mapUrl: 'http://maps.example.com' }] }).success).toBe(false);
+    expect(weddingSchema.safeParse({ ...form, events: [] }).success).toBe(false);
+  });
+  it('normalises Indian mobile numbers', () => {
+    expect(contactSchema.parse({ name: 'Riya', phone: '+91 98765 43210', email: '' })).toEqual({ name: 'Riya', phone: '9876543210', email: undefined });
+    expect(contactSchema.parse({ name: 'Riya', phone: '09876543210' }).phone).toBe('9876543210');
+    expect(contactSchema.safeParse({ name: 'Riya', phone: '12345' }).success).toBe(false);
+    expect(contactSchema.safeParse({ name: 'Riya', phone: '5876543210' }).success).toBe(false);
+  });
+});
+
+describe('dates and names', () => {
+  it('formats dates without timezone drift', () => {
+    expect(formatDate('2027-02-14')).toBe('Sunday, 14 February 2027');
+    expect(formatDate('')).toBe('Date to be announced');
+    expect(formatTime('18:30')).toBe('6:30 PM onwards');
+    expect(formatTime('00:05')).toBe('12:05 AM onwards');
+    expect(formatTime(undefined)).toBe('');
+  });
+  it('finds the wedding date and counts days to it', () => {
+    expect(primaryWeddingDate(SAMPLE_WEDDING)).toBe('2027-02-14');
+    expect(daysUntil('2027-02-14', new Date('2027-01-01T10:00:00Z'))).toBe(44);
+    expect(daysUntil(null)).toBeNull();
+  });
+  it('swaps hosts and name order for the other family', () => {
+    expect(orderedNames(SAMPLE_WEDDING)).toEqual(['Ananya', 'Aarav']);
+    const other = otherSide(SAMPLE_WEDDING);
+    expect(other.hostingSide).toBe('GROOM');
+    expect(orderedNames(other)).toEqual(['Aarav', 'Ananya']);
+    expect(buildCardContent(other, other.events[2]).hostLine).toBe('Mrs. Kavita & Mr. Anil Mehta');
+    expect(buildCardContent(other, other.events[2]).inviteLine).toBe('invite you to the wedding ceremony of their son');
+
+    const joint: WeddingData = { ...SAMPLE_WEDDING, hostingSide: 'BOTH' };
+    expect(orderedNames(otherSide(joint))).toEqual(['Aarav', 'Ananya']);
+    expect(orderedNames(otherSide(otherSide(joint)))).toEqual(['Ananya', 'Aarav']);
+  });
+  it('exposes flat variables for video and message templates', () => {
+    const vars = toFlatVariables(SAMPLE_WEDDING);
+    expect(vars.bride_name).toBe('Ananya');
+    expect(vars.event_count).toBe('3');
+    expect(vars.event_3_title).toBe('Wedding');
+    expect(vars.event_3_date).toBe('Sunday, 14 February 2027');
+  });
+});
+
+describe('cashfree webhook signature', () => {
+  const secret = 'test_secret';
+  const body = '{"type":"PAYMENT_SUCCESS_WEBHOOK"}';
+  const ts = '1700000000';
+  const sig = createHmac('sha256', secret).update(ts + body).digest('base64');
+
+  it('accepts a correctly signed payload', () => {
+    expect(verifyCashfreeSignature(body, ts, sig, secret)).toBe(true);
+  });
+  it('rejects tampering, wrong secrets and missing headers', () => {
+    expect(verifyCashfreeSignature(body + ' ', ts, sig, secret)).toBe(false);
+    expect(verifyCashfreeSignature(body, '1700000001', sig, secret)).toBe(false);
+    expect(verifyCashfreeSignature(body, ts, sig, 'other')).toBe(false);
+    expect(verifyCashfreeSignature(body, ts, null, secret)).toBe(false);
+    expect(verifyCashfreeSignature(body, null, sig, secret)).toBe(false);
+    expect(verifyCashfreeSignature(body, ts, 'not-base64!!', secret)).toBe(false);
+  });
+  it('converts rupees to paise exactly', () => {
+    expect(rupeesToPaise(999)).toBe(99_900);
+    expect(rupeesToPaise(1248.0)).toBe(124_800);
+    expect(rupeesToPaise(0.29)).toBe(29);
+  });
+});
+
+describe('lead scoring', () => {
+  const now = new Date('2026-12-01T00:00:00Z');
+  it('flags a premium, multi-function, metro wedding in the sweet spot as hot', () => {
+    const big: WeddingData = { ...SAMPLE_WEDDING, events: [...SAMPLE_WEDDING.events, { ...SAMPLE_WEDDING.events[0], id: 's4', type: 'RECEPTION', title: 'Reception', date: '2027-02-15' }] };
+    const result = scoreLead(big, 'PREMIUM', now);
+    expect(result.score).toBe(100);
+    expect(result.hot).toBe(true);
+  });
+  it('scores a small, imminent, small-town wedding low', () => {
+    const small: WeddingData = { ...SAMPLE_WEDDING, events: [{ ...SAMPLE_WEDDING.events[2], date: '2026-12-05', city: 'Sikar' }] };
+    const result = scoreLead(small, 'STARTER', now);
+    expect(result.score).toBe(0);
+    expect(result.hot).toBe(false);
+  });
+});
+
+describe('template catalogue', () => {
+  it('has unique slugs', () => {
+    const slugs = TEMPLATES.map((t) => t.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+});

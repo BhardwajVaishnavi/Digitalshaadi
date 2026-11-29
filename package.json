@@ -1,0 +1,40 @@
+{
+  "name": "digitalshaadicards",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "render:sample": "tsx scripts/render-sample.mts"
+  },
+  "dependencies": {
+    "@cashfreepayments/cashfree-js": "^1.0.5",
+    "@fontsource/cormorant-garamond": "^5.1.0",
+    "@fontsource/great-vibes": "^5.1.0",
+    "@fontsource/noto-naskh-arabic": "^5.3.0",
+    "@fontsource/noto-sans-gurmukhi": "^5.3.0",
+    "@fontsource/poppins": "^5.1.0",
+    "@fontsource/tiro-devanagari-hindi": "^5.1.0",
+    "@sparticuz/chromium": "^158.0.0",
+    "@supabase/supabase-js": "^2.45.0",
+    "next": "15.5.29",
+    "puppeteer-core": "^25.19.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.0",
+    "vitest": "^5.1.2"
+  }
+}

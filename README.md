@@ -1,0 +1,67 @@
+# Digital Shaadi Cards
+
+Lean MVP for digitalshaadicards.com: fill wedding details once, preview invitations for every function, pay through Cashfree, download images and a PDF, then see print and production upsells.
+
+Product scope and the reasoning behind it: [`docs/PRD-v2-lean.md`](docs/PRD-v2-lean.md).
+
+## Stack
+
+Next.js 15 (App Router) · Tailwind · Supabase (Postgres + Storage) · Cashfree Payment Gateway · headless Chromium for PNG/PDF output. Optional: Meta Pixel + Conversions API, Creatomate for automatic video, a Slack-style webhook for team alerts.
+
+## Setup
+
+1. **Install:** `npm install`
+2. **Supabase:** create a project (Mumbai region), then run `supabase/migrations/0001_init.sql` in the SQL editor. It creates the tables and the two storage buckets.
+3. **Environment:** copy `.env.example` to `.env.local` and fill it in. For local rendering set `CHROME_EXECUTABLE_PATH` to a Chrome/Chromium binary.
+4. **Cashfree:** use sandbox keys first. In the Cashfree dashboard, add the webhook `https://<your-domain>/api/webhooks/cashfree` for payment success events.
+5. **Run:** `npm run dev`
+
+Cashfree cannot reach `localhost`, so locally the order page confirms payment by asking Cashfree directly when the customer returns. On a deployed URL the webhook does it first.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Local development server |
+| `npm run build` / `npm start` | Production build and server |
+| `npm test` | Unit tests (pricing, validation, webhook signature, lead scoring) |
+| `npm run typecheck` | TypeScript check |
+| `npm run render:sample [-- <slug> [other]]` | Renders the sample wedding to `./tmp-render` through the real pipeline (needs the dev server running) |
+
+## How it fits together
+
+| Path | Role |
+|---|---|
+| `src/lib/schema.ts` | The fill-once data contract (Zod). Everything renders from this |
+| `src/lib/pricing.ts` | Plans, add-ons and prices |
+| `src/lib/templates/` | Design catalogue (`registry.ts`), card wording (`content.ts`), layouts |
+| `src/components/InviteCard.tsx` | One card; used for thumbnails, preview and final output |
+| `src/components/Builder.tsx` | The three-step flow: details → design → checkout |
+| `src/app/api/orders` | Creates the order and the Cashfree payment session |
+| `src/app/api/webhooks/cashfree` | Verifies the signature, marks paid, starts rendering |
+| `src/lib/orders.ts` | Mark-paid (once only) and fulfilment (render, upload, video queue) |
+| `src/app/(site)/order/[id]` | Private download page with the upsells |
+| `src/app/admin` | Video queue, leads, abandoned checkouts, recent orders (HTTP basic auth) |
+| `src/app/render/[orderId]` | Internal page the headless browser captures; needs `RENDER_SECRET` |
+| `src/app/preview/[slug]` | Watermarked full-size sample of any design |
+
+## Adding a design
+
+- **New colourway:** add one entry to `TEMPLATES` in `src/lib/templates/registry.ts`.
+- **New look:** add a layout component in `src/lib/templates/layouts/layouts.tsx`, register it in `InviteCard.tsx`, then add entries. Size everything with the `u()` helper so it scales from thumbnail to full size.
+- **Video version:** add `video: {}` to the entry (manual queue), or `video: { creatomateTemplateId: '…' }` for automatic rendering. Variables sent to the video template come from `toFlatVariables()` (`bride_name`, `event_1_date`, …).
+
+Check a design at `/preview/<slug>` and with `npm run render:sample -- <slug>`.
+
+## Deploying (Vercel)
+
+- Set every variable from `.env.example` except `CHROME_EXECUTABLE_PATH` (the bundled serverless Chromium is used).
+- Choose the Mumbai region (`bom1`) so the app sits next to the database.
+- `NEXT_PUBLIC_APP_URL` must be the public URL: the renderer and Cashfree both call back to it.
+
+## Before going live
+
+- Replace the placeholders in `src/app/(site)/legal/[slug]/page.tsx` and have the policies reviewed.
+- Switch `CASHFREE_ENV` and `NEXT_PUBLIC_CASHFREE_MODE` to `production`.
+- Set a strong `ADMIN_PASSWORD` and `RENDER_SECRET`.
+- Run one real ₹499 order end to end, including the webhook and a download on a phone.

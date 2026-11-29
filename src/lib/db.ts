@@ -1,0 +1,102 @@
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { env } from './env';
+import type { BumpId, Product } from './pricing';
+import type { WeddingData } from './schema';
+
+/**
+ * Server-only database access through the Supabase service role.
+ * Row Level Security is on with no policies, so nothing is readable from the browser.
+ */
+
+export type Tracking = {
+  utm?: Record<string, string>;
+  fbp?: string;
+  fbc?: string;
+  sourceUrl?: string;
+  userAgent?: string;
+  ip?: string;
+};
+
+export type ProjectRow = {
+  id: string;
+  template_slug: string;
+  data: WeddingData;
+  contact_name: string;
+  phone: string;
+  email: string | null;
+  whatsapp_consent: boolean;
+  tracking: Tracking;
+  created_at: string;
+};
+
+export type Deliverable = {
+  kind: 'IMAGE' | 'PDF' | 'VIDEO';
+  label: string;
+  /** Path inside the private "deliverables" bucket. */
+  path?: string;
+  /** External URL (manually attached or third-party rendered video). */
+  url?: string;
+};
+
+export type OrderStatus = 'CREATED' | 'PAID';
+export type Fulfilment = 'PENDING' | 'RENDERING' | 'VIDEO_PENDING' | 'DELIVERED' | 'MANUAL' | 'FAILED';
+
+export type OrderRow = {
+  id: string;
+  project_id: string;
+  access_token: string;
+  product: Product;
+  bumps: BumpId[];
+  amount_paise: number;
+  status: OrderStatus;
+  cashfree_order_id: string;
+  cf_payment_id: string | null;
+  paid_at: string | null;
+  fulfilment: Fulfilment;
+  fulfil_started_at: string | null;
+  fulfil_attempts: number;
+  deliverables: Deliverable[];
+  meta: Record<string, unknown>;
+  created_at: string;
+};
+
+export type LeadKind = 'PRINT_SAMPLE' | 'PRINT_CARDS' | 'GIFT_BOX' | 'PRODUCTION' | 'ADDON';
+export type LeadRow = {
+  id: string;
+  project_id: string;
+  order_id: string | null;
+  kind: LeadKind;
+  details: Record<string, unknown>;
+  score: number;
+  status: string;
+  created_at: string;
+};
+
+let client: SupabaseClient | undefined;
+
+export function db(): SupabaseClient {
+  if (!client) {
+    client = createClient(env.supabaseUrl(), env.supabaseServiceKey(), {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+  }
+  return client;
+}
+
+export const BUCKET_DELIVERABLES = 'deliverables';
+export const BUCKET_UPLOADS = 'uploads';
+
+export async function getOrder(id: string): Promise<OrderRow | null> {
+  const { data, error } = await db().from('orders').select('*').eq('id', id).maybeSingle();
+  if (error) throw new Error(`getOrder: ${error.message}`);
+  return (data as OrderRow | null) ?? null;
+}
+
+export async function getProject(id: string): Promise<ProjectRow | null> {
+  const { data, error } = await db().from('projects').select('*').eq('id', id).maybeSingle();
+  if (error) throw new Error(`getProject: ${error.message}`);
+  return (data as ProjectRow | null) ?? null;
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export const isUuid = (v: string) => UUID.test(v);
