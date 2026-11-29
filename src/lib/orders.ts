@@ -438,18 +438,30 @@ export type DownloadLink = {
 
 const MIME: Record<Deliverable['kind'], string> = { IMAGE: 'image/png', PDF: 'application/pdf', VIDEO: 'video/mp4' };
 
-/** Short-lived download links for a set of delivered files (an order's current ones, or an earlier version's). */
+/**
+ * Short-lived download links for a set of delivered files (an order's current ones, or an
+ * earlier version's). All stored files are signed in one request: an order can have a dozen
+ * files, and signing them one at a time made the order page noticeably slower.
+ */
 export async function downloadLinks(order: Pick<OrderRow, 'deliverables'>): Promise<DownloadLink[]> {
+  const stored = order.deliverables.flatMap((d) => (d.path ? [d.path] : []));
+  const signed = new Map<string, string>();
+  if (stored.length > 0) {
+    // download: true makes the browser save each file under its own name.
+    const { data, error } = await db().storage.from(BUCKET_DELIVERABLES).createSignedUrls(stored, 3600, { download: true });
+    if (error || !data) console.error('[orders] could not sign download links', error?.message);
+    for (const s of data ?? []) {
+      if (s.path && s.signedUrl && !s.error) signed.set(s.path, s.signedUrl);
+      else console.error('[orders] could not sign', s.path, s.error);
+    }
+  }
+
   const links: DownloadLink[] = [];
   for (const d of order.deliverables) {
     if (d.url) {
       links.push({ kind: d.kind, label: d.label, href: d.url });
-    } else if (d.path) {
-      const { data, error } = await db()
-        .storage.from(BUCKET_DELIVERABLES)
-        .createSignedUrl(d.path, 3600, { download: d.path.split('/').pop() });
-      if (error || !data) console.error('[orders] could not sign', d.path, error?.message);
-      else links.push({ kind: d.kind, label: d.label, href: data.signedUrl, file: { name: d.path.split('/').pop() ?? 'invitation', type: MIME[d.kind] } });
+    } else if (d.path && signed.has(d.path)) {
+      links.push({ kind: d.kind, label: d.label, href: signed.get(d.path)!, file: { name: d.path.split('/').pop() ?? 'invitation', type: MIME[d.kind] } });
     }
   }
   return links;

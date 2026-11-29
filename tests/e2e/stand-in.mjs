@@ -205,7 +205,11 @@ async function storage(req, res, p) {
   if (p.startsWith(signPrefix)) {
     const key = decodeURIComponent(p.slice(signPrefix.length));
     if (req.method === 'POST') {
-      await readBody(req);
+      const body = JSON.parse((await readBody(req)).toString() || '{}');
+      // Batch signing: POST /object/sign/<bucket> with { expiresIn, paths }.
+      if (Array.isArray(body.paths)) {
+        return send(res, 200, body.paths.map((item) => ({ path: item, signedURL: '/object/sign/' + key + '/' + item + '?token=test', error: null })));
+      }
       return send(res, 200, { signedURL: '/object/sign/' + key + '?token=test' });
     }
     const file = await readFile(path.join(FILES, key));
