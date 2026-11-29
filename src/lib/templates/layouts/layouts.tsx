@@ -45,7 +45,7 @@ export function RoyalLayout({ c, p }: LayoutProps) {
       <RoyalCorner color={p.accent} style={{ right: u(6.5), bottom: u(6.5), transform: 'scale(-1,-1)' }} />
 
       <div style={column(`${u(20)} ${u(13)} ${u(18)}`)}>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(3.5) }}>
+        <div data-layer="a" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(3.5) }}>
           <Invocation text={c.invocation} color={p.accent} />
           <div style={{ fontFamily: FONT.serif, fontSize: u(4.1), lineHeight: 1.3, color: p.ink, fontWeight: 500 }}>{c.hostLine}</div>
           <div style={{ fontFamily: FONT.serif, fontStyle: 'italic', fontSize: u(3.5), lineHeight: 1.35, color: p.soft, maxWidth: u(62) }}>
@@ -53,13 +53,13 @@ export function RoyalLayout({ c, p }: LayoutProps) {
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div data-layer="b" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <div style={{ fontFamily: FONT.script, fontSize: nameSize(c, 17), lineHeight: 1.05, color: p.accent }}>{c.firstName}</div>
           <div style={{ fontFamily: FONT.serif, fontStyle: 'italic', fontSize: u(5), color: p.soft, margin: `${u(1)} 0` }}>weds</div>
           <div style={{ fontFamily: FONT.script, fontSize: nameSize(c, 17), lineHeight: 1.05, color: p.accent }}>{c.secondName}</div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(3) }}>
+        <div data-layer="c" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(3) }}>
           <Divider color={p.accent} />
           <div style={{ ...eyebrow(p.accent), fontSize: u(3.4), fontWeight: 500 }}>{c.eventTitle}</div>
           <div>
@@ -86,7 +86,7 @@ export function FloralLayout({ c, p }: LayoutProps) {
       <div style={{ ...fill, margin: u(6), border: `${u(0.2)} solid ${p.accent}`, borderRadius: u(40), opacity: 0.45 }} />
 
       <div style={column(`${u(34)} ${u(14)} ${u(32)}`)}>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(3) }}>
+        <div data-layer="a" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(3) }}>
           <Invocation text={c.invocation} color={p.accent} />
           <div style={{ fontFamily: FONT.serif, fontSize: u(3.9), lineHeight: 1.3, fontWeight: 500 }}>{c.hostLine}</div>
           <div style={{ fontFamily: FONT.serif, fontStyle: 'italic', fontSize: u(3.4), lineHeight: 1.35, color: p.soft, maxWidth: u(58) }}>
@@ -94,13 +94,13 @@ export function FloralLayout({ c, p }: LayoutProps) {
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div data-layer="b" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <div style={{ fontFamily: FONT.script, fontSize: nameSize(c, 15.5), lineHeight: 1.05, color: p.accent }}>{c.firstName}</div>
           <div style={{ fontFamily: FONT.script, fontSize: u(7), color: p.soft, lineHeight: 1 }}>&amp;</div>
           <div style={{ fontFamily: FONT.script, fontSize: nameSize(c, 15.5), lineHeight: 1.05, color: p.accent }}>{c.secondName}</div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(2.6) }}>
+        <div data-layer="c" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(2.6) }}>
           <div style={{ ...eyebrow(p.accent), fontSize: u(3.2), fontWeight: 500 }}>{c.eventTitle}</div>
           <Divider color={p.accent} width={32} />
           <div>
@@ -123,12 +123,12 @@ export function MinimalLayout({ c, p }: LayoutProps) {
     <div style={{ ...fill, background: p.bg, color: p.ink }}>
       <div style={{ ...fill, margin: u(5), border: `${u(0.2)} solid ${p.accent2}` }} />
       <div style={column(`${u(16)} ${u(12)} ${u(15)}`)}>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(3) }}>
+        <div data-layer="a" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(3) }}>
           <Invocation text={c.invocation} color={p.accent} />
           <div style={eyebrow(p.soft)}>{c.eventTitle}</div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(1) }}>
+        <div data-layer="b" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(1) }}>
           <div style={{ fontFamily: FONT.serif, fontSize: nameSize(c, 16), lineHeight: 1, fontWeight: 500, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
             {c.firstName}
           </div>
@@ -138,7 +138,7 @@ export function MinimalLayout({ c, p }: LayoutProps) {
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(3.2), width: '100%' }}>
+        <div data-layer="c" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(3.2), width: '100%' }}>
           <div style={{ fontFamily: FONT.serif, fontSize: u(3.6), lineHeight: 1.4, color: p.soft, maxWidth: u(64) }}>
             {c.hostLine} {c.inviteLine.replace(/ of( their (daughter|son))?$/, '')}
           </div>
@@ -185,7 +185,7 @@ export function PhotoLayout({ c, p }: LayoutProps) {
     <div style={{ ...fill, background: p.bg, color: p.ink }}>
       <div style={{ ...fill, margin: u(4), border: `${u(0.3)} solid ${p.accent}`, borderRadius: u(1.5) }} />
       <div style={column(`${u(11)} ${u(11)} ${u(12)}`)}>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(3) }}>
+        <div data-layer="a" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(3) }}>
           <Invocation text={c.invocation} color={p.accent} />
           <div
             style={{
@@ -201,7 +201,7 @@ export function PhotoLayout({ c, p }: LayoutProps) {
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(1.5) }}>
+        <div data-layer="b" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(1.5) }}>
           <div style={{ fontFamily: FONT.serif, fontStyle: 'italic', fontSize: u(3.3), lineHeight: 1.35, color: p.soft, maxWidth: u(66) }}>
             {c.hostLine} {c.inviteLine}
           </div>
@@ -210,7 +210,7 @@ export function PhotoLayout({ c, p }: LayoutProps) {
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(2.4) }}>
+        <div data-layer="c" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(2.4) }}>
           <div style={{ ...eyebrow(p.accent), fontSize: u(3.2), fontWeight: 500 }}>{c.eventTitle}</div>
           <Divider color={p.accent} width={32} />
           <div>

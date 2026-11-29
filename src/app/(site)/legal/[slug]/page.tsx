@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SUPPORT_EMAIL, WHATSAPP_NUMBER } from '@/components/SiteChrome';
+import { VIDEO_COPY } from '@/lib/video-mode';
 
 /**
  * Policy pages payment gateways ask for before activating an account.
@@ -49,7 +50,7 @@ const PAGES: Record<string, { title: string; sections: Array<[string, string[]]>
   shipping: {
     title: 'Shipping & Delivery Policy',
     sections: [
-      ['Digital invitations', ['Delivered online. Images and PDFs appear on your private order page within minutes of payment. Videos are delivered within 24 hours, or within 2 hours (9 AM – 9 PM IST) with express delivery.']],
+      ['Digital invitations', [`Delivered online. ${VIDEO_COPY.shipping}`]],
       ['Printed sample kits', ['Dispatched by courier within 2 working days and usually delivered within 4–7 working days across India. Tracking details are shared on WhatsApp.']],
       ['Printed cards and gift boxes', ['Production and delivery timelines are confirmed in your quote before you pay, and depend on quantity and finish.']],
       ['Delays', [`If your order is late, contact us at ${SUPPORT_EMAIL} or on WhatsApp and we will prioritise it.`]],

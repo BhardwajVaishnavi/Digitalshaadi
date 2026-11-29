@@ -52,6 +52,7 @@ export function ArtworkLayout({
       {place && <div style={{ fontFamily: FONT.serif, fontSize: z(5.8, 3.3), fontWeight: 500, lineHeight: 1.25 }}>{place}</div>}
       {c.mapUrl && (
         <div
+          data-maps-pill
           style={{
             marginTop: z(2.6, 1.5),
             display: 'inline-flex',
@@ -132,13 +133,13 @@ export function ArtworkLayout({
         }}
       >
         <div style={{ ...fill, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', textAlign: 'center' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: z(3.2, 1.8) }}>
+          <div data-layer="a" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: z(3.2, 1.8) }}>
             {c.invocation && <div style={{ fontFamily: FONT.indic, fontSize: z(5.2, 3), color: p.accent, letterSpacing: '0.04em' }}>{c.invocation}</div>}
             <div style={{ fontFamily: FONT.serif, fontSize: z(5.6, 3.2), fontWeight: 500, lineHeight: 1.3 }}>{c.hostLine}</div>
             <div style={{ fontFamily: FONT.serif, fontStyle: 'italic', fontSize: z(4.7, 2.7), lineHeight: 1.35, color: p.soft, maxWidth: '86cqw' }}>{c.inviteLine}</div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', color: p.accent }}>
+          <div data-layer="b" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', color: p.accent }}>
             <div style={nameStyle}>{c.firstName}</div>
             <div style={{ fontFamily: serifNames ? FONT.script : FONT.serif, fontStyle: serifNames ? 'normal' : 'italic', fontSize: z(serifNames ? 9 : 6.5, serifNames ? 5 : 3.7), color: p.soft, lineHeight: 1.2 }}>
               {serifNames ? 'and' : 'weds'}
@@ -146,7 +147,7 @@ export function ArtworkLayout({
             <div style={nameStyle}>{c.secondName}</div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: z(2.8, 1.6) }}>
+          <div data-layer="c" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: z(2.8, 1.6) }}>
             <Divider color={p.accent} width={44} />
             <div style={{ fontFamily: FONT.sans, fontSize: z(4.4, 2.5), fontWeight: 500, letterSpacing: '0.3em', textTransform: 'uppercase', color: p.accent }}>{c.eventTitle}</div>
             <div>

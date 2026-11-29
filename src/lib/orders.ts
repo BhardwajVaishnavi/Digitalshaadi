@@ -7,7 +7,10 @@ import { notifyTeam } from './notify';
 import { formatInr, TIERS, type TierId } from './pricing';
 import { renderCardSet } from './render';
 import { primaryCity, primaryWeddingDate, toFlatVariables, weddingSchema, type WeddingData } from './schema';
-import { getTemplate } from './templates/registry';
+import { secretsMatch } from './secure';
+import { designHasVideo, getTemplate } from './templates/registry';
+import { renderInviteVideo } from './video';
+import { AUTO_VIDEO } from './video-mode';
 
 const MAX_FULFIL_ATTEMPTS = 3;
 const STALE_RENDER_MS = 5 * 60_000;
@@ -127,24 +130,35 @@ export async function fulfilOrder(orderId: string): Promise<void> {
       deliverables.push({ kind: 'PDF', label: `${prefix}All functions · PDF with Maps links`, path: pdfPath });
     }
 
-    const wantsVideo = TIERS[order.product as TierId].includesVideo && Boolean(template.video);
-    let autoVideo = false;
+    const wantsVideo = TIERS[order.product as TierId].includesVideo && designHasVideo(template);
+    // Three ways a video gets made, in order of preference: a Creatomate template for this
+    // design, our own automatic renderer, or the team (manual queue on /admin).
+    let videoBy: 'creatomate' | 'auto' | 'team' = AUTO_VIDEO ? 'auto' : 'team';
     if (wantsVideo && template.video?.creatomateTemplateId && creatomateEnabled()) {
       try {
         await startVideoRender({ templateId: template.video.creatomateTemplateId, variables: toFlatVariables(project.data), orderId: order.id });
-        autoVideo = true;
+        videoBy = 'creatomate';
       } catch (err) {
-        console.error('[orders] automatic video render failed, falling back to manual queue', err);
+        console.error('[orders] Creatomate render failed, falling back', err);
       }
     }
 
     const { error } = await db()
       .from('orders')
-      .update({ deliverables, fulfilment: wantsVideo ? 'VIDEO_PENDING' : 'DELIVERED' })
+      .update({
+        deliverables,
+        fulfilment: wantsVideo ? 'VIDEO_PENDING' : 'DELIVERED',
+        // 'FAILED' here means "not for the automatic renderer": the order shows as needing the team.
+        video_status: wantsVideo && videoBy === 'team' ? 'FAILED' : 'PENDING',
+        video_started_at: null,
+        video_attempts: 0,
+      })
       .eq('id', order.id);
     if (error) throw new Error(error.message);
 
-    if (wantsVideo && !autoVideo) {
+    if (wantsVideo && videoBy === 'auto') await kickVideo(order.id);
+
+    if (wantsVideo && videoBy === 'team') {
       const redo = Number(order.meta.corrections ?? 0) > 0;
       await notifyTeam(`🎬 Video ${redo ? 'to redo after a correction' : 'needed'}${order.bumps.includes('EXPRESS') ? ' — EXPRESS (2 hours)' : ''}`, [
         `${project.data.brideName} & ${project.data.groomName} · ${template.title}`,
@@ -156,6 +170,129 @@ export async function fulfilOrder(orderId: string): Promise<void> {
     console.error(`[orders] fulfilment failed for ${orderId}`, err);
     // Release the claim so the next trigger retries (up to MAX_FULFIL_ATTEMPTS).
     await db().from('orders').update({ fulfilment: 'PENDING' }).eq('id', orderId).eq('fulfilment', 'RENDERING');
+  }
+}
+
+/* ------------------------------ automatic video ------------------------------ */
+
+const MAX_VIDEO_ATTEMPTS = 2;
+/** Longer than the video function is allowed to run, so a live render is never taken for a dead one. */
+const STALE_VIDEO_MS = 6 * 60_000;
+
+/**
+ * Ask the video function to render this order's video, without waiting for it.
+ * The request only needs to arrive: rendering continues after we stop listening.
+ * Safe to call repeatedly; the function itself makes sure only one render runs.
+ */
+export async function kickVideo(orderId: string): Promise<void> {
+  try {
+    await fetch(`${env.appUrl()}/api/internal/video`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-render-secret': env.renderSecret() },
+      body: JSON.stringify({ orderId }),
+      signal: AbortSignal.timeout(2_000),
+    });
+  } catch {
+    /* expected: we hang up before the render finishes */
+  }
+}
+
+/** Put an order's video in the team's manual queue (automatic or third-party rendering did not work out). */
+export async function handVideoToTeam(orderId: string, why: string): Promise<void> {
+  await db().from('orders').update({ video_status: 'FAILED' }).eq('id', orderId).eq('fulfilment', 'VIDEO_PENDING');
+  await notifyTeam('🎬 Automatic video failed — please make this one by hand', [`Order ${orderId}`, why, `${env.appUrl()}/admin`]);
+}
+
+/** Does this order's video need (another) push? Used by the order page while the customer waits. */
+export function videoNeedsKick(order: OrderRow): boolean {
+  if (!AUTO_VIDEO || order.fulfilment !== 'VIDEO_PENDING') return false;
+  if (order.video_status === 'PENDING') return true;
+  return order.video_status === 'RENDERING' && Boolean(order.video_started_at) && Date.now() - new Date(order.video_started_at!).getTime() > STALE_VIDEO_MS;
+}
+
+export const isVideoCaller = (secret: string | null) => secretsMatch(secret, env.renderSecret());
+
+let musicCache: { url: string; data: Buffer } | undefined;
+
+/** Optional soundtrack from VIDEO_MUSIC_URL. A missing or broken track never blocks a video: it renders silent. */
+async function loadMusic(): Promise<Buffer | undefined> {
+  const url = env.videoMusicUrl();
+  if (!url) return undefined;
+  if (musicCache?.url === url) return musicCache.data;
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    musicCache = { url, data: Buffer.from(await res.arrayBuffer()) };
+    return musicCache.data;
+  } catch (err) {
+    console.error('[orders] could not load video music, rendering without sound', err);
+    return undefined;
+  }
+}
+
+/**
+ * Render and deliver the video for a paid order whose images are already done.
+ * One render at a time per order; a failed render is retried once, then handed to the team.
+ */
+export async function renderOrderVideo(orderId: string): Promise<void> {
+  const current = await getOrder(orderId);
+  if (!current || current.status !== 'PAID' || current.fulfilment !== 'VIDEO_PENDING') return;
+  if (current.video_status === 'DONE' || current.video_status === 'FAILED') return;
+
+  if (current.video_attempts >= MAX_VIDEO_ATTEMPTS) return handVideoToTeam(orderId, `Gave up after ${current.video_attempts} attempts`);
+
+  const claimedAt = new Date().toISOString();
+  const staleBefore = new Date(Date.now() - STALE_VIDEO_MS).toISOString();
+  const { data: claimed, error: claimError } = await db()
+    .from('orders')
+    .update({ video_status: 'RENDERING', video_started_at: claimedAt, video_attempts: current.video_attempts + 1 })
+    .eq('id', orderId)
+    .eq('fulfilment', 'VIDEO_PENDING')
+    .or(`video_status.eq.PENDING,and(video_status.eq.RENDERING,video_started_at.lt."${staleBefore}")`)
+    .select('*')
+    .maybeSingle();
+  if (claimError) throw new Error(`renderOrderVideo claim: ${claimError.message}`);
+  if (!claimed) return;
+  const order = claimed as OrderRow;
+
+  try {
+    const project = await getProject(order.project_id);
+    if (!project) throw new Error('Project not found');
+    const music = await loadMusic();
+    const secret = encodeURIComponent(env.renderSecret());
+    const sides: Array<'main' | 'other'> = order.bumps.includes('OTHER_SIDE') ? ['main', 'other'] : ['main'];
+    const videos: Deliverable[] = [];
+
+    for (const side of sides) {
+      const mp4 = await renderInviteVideo((i) => `${env.appUrl()}/render/${order.id}?secret=${secret}&side=${side}&event=${i}`, project.data.events.length, music);
+      const path = `${order.id}/${side}/invitation.mp4`;
+      await upload(path, mp4, 'video/mp4');
+      videos.push({ kind: 'VIDEO', label: side === 'other' ? 'Other family · Video invitation' : 'Video invitation', path });
+    }
+
+    // Deliver only if this is still the render that was asked for. A correction made
+    // meanwhile resets video_started_at, and this result (old details) is dropped.
+    const latest = await getOrder(order.id);
+    if (!latest) return;
+    const { data: delivered, error } = await db()
+      .from('orders')
+      .update({ deliverables: [...latest.deliverables.filter((d) => d.kind !== 'VIDEO'), ...videos], fulfilment: 'DELIVERED', video_status: 'DONE' })
+      .eq('id', order.id)
+      .eq('fulfilment', 'VIDEO_PENDING')
+      .eq('video_status', 'RENDERING')
+      .eq('video_started_at', claimedAt)
+      .select('id')
+      .maybeSingle();
+    if (error) throw new Error(error.message);
+    if (!delivered) console.log(`[orders] video for ${order.id} was superseded and discarded`);
+  } catch (err) {
+    console.error(`[orders] video render failed for ${orderId}`, err);
+    if (order.video_attempts >= MAX_VIDEO_ATTEMPTS) {
+      await handVideoToTeam(orderId, err instanceof Error ? err.message.slice(0, 300) : 'Unknown error');
+    } else {
+      // Release the claim; the next push (order page or retry) tries once more.
+      await db().from('orders').update({ video_status: 'PENDING' }).eq('id', orderId).eq('video_status', 'RENDERING').eq('video_started_at', claimedAt);
+    }
   }
 }
 
@@ -206,6 +343,9 @@ export async function applyCorrection(orderId: string, input: unknown, templateS
       fulfilment: 'PENDING',
       fulfil_attempts: 0,
       fulfil_started_at: null,
+      video_status: 'PENDING',
+      video_started_at: null,
+      video_attempts: 0,
       deliverables: [],
       meta: { ...order.meta, corrections: Number(order.meta.corrections ?? 0) + 1, lastCorrectionAt: new Date().toISOString() },
     })
@@ -219,7 +359,7 @@ export async function attachVideo(orderId: string, url: string): Promise<void> {
   const order = await getOrder(orderId);
   if (!order) throw new Error('Order not found');
   const deliverables = [...order.deliverables.filter((d) => d.kind !== 'VIDEO'), { kind: 'VIDEO', label: 'Video invitation', url } satisfies Deliverable];
-  const { error } = await db().from('orders').update({ deliverables, fulfilment: 'DELIVERED' }).eq('id', orderId);
+  const { error } = await db().from('orders').update({ deliverables, fulfilment: 'DELIVERED', video_status: 'DONE' }).eq('id', orderId);
   if (error) throw new Error(`attachVideo: ${error.message}`);
 }
 

@@ -70,6 +70,7 @@ export function VenueBlock({
       )}
       {c.mapUrl && (
         <div
+          data-maps-pill
           style={{
             marginTop: u(2.4),
             display: 'inline-flex',

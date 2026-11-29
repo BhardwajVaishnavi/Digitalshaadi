@@ -18,7 +18,8 @@ import {
   type EventType,
   type Tradition,
 } from '@/lib/schema';
-import { STYLE_LABELS, STYLES_IN_USE, templateOrDefault, templatesFor, type StyleTag } from '@/lib/templates/registry';
+import { designHasVideo, STYLE_LABELS, STYLES_IN_USE, templateOrDefault, templatesFor, type StyleTag } from '@/lib/templates/registry';
+import { AUTO_VIDEO } from '@/lib/video-mode';
 
 const DRAFT_KEY = 'dsc_draft_v1';
 /** Design tiles shown at first and added per "Show more". */
@@ -101,8 +102,10 @@ export function Builder({ initialTemplate, initialTradition }: { initialTemplate
     if (TIERS[tier].maxEvents < eventCount) setTier(minTier);
   }, [eventCount, tier, minTier]);
 
-  const videoOffered = TIERS[tier].includesVideo && Boolean(template.video);
-  const activeBumps = bumps.filter((b) => b !== 'EXPRESS' || videoOffered);
+  const videoOffered = TIERS[tier].includesVideo && designHasVideo(template);
+  // Express delivery only makes sense while videos are made by hand.
+  const expressOffered = videoOffered && !AUTO_VIDEO;
+  const activeBumps = bumps.filter((b) => b !== 'EXPRESS' || expressOffered);
   const total = digitalOrderTotalPaise(tier, activeBumps);
 
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) => setDraft((d) => ({ ...d, [key]: value }));
@@ -478,7 +481,7 @@ export function Builder({ initialTemplate, initialTradition }: { initialTemplate
                     >
                       <div className="relative">
                         <InviteCard template={t} wedding={wedding} event={wedding.events[eventIndex]} watermark={false} quality="thumb" />
-                        {t.video && <span className="absolute left-1 top-1 rounded bg-black/70 px-1.5 py-0.5 text-[9px] font-medium text-white">▶ Video</span>}
+                        {!AUTO_VIDEO && t.video && <span className="absolute left-1 top-1 rounded bg-black/70 px-1.5 py-0.5 text-[9px] font-medium text-white">▶ Video</span>}
                       </div>
                       <div className="truncate px-1.5 py-1 text-[11px] font-medium">{t.title}</div>
                     </button>
@@ -532,7 +535,7 @@ export function Builder({ initialTemplate, initialTradition }: { initialTemplate
                     );
                   })}
                 </div>
-                {TIERS[tier].includesVideo && !template.video && (
+                {TIERS[tier].includesVideo && !designHasVideo(template) && (
                   <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
                     “{template.title}” is an image and PDF design. To also get a video invite, go back and pick a design marked “▶ Video”.
                   </p>
@@ -542,7 +545,7 @@ export function Builder({ initialTemplate, initialTradition }: { initialTemplate
               <section className="panel">
                 <h2 className="font-semibold">Popular add-ons</h2>
                 <div className="mt-3 space-y-3">
-                  {BUMP_IDS.filter((b) => b !== 'EXPRESS' || videoOffered).map((id) => (
+                  {BUMP_IDS.filter((b) => b !== 'EXPRESS' || expressOffered).map((id) => (
                     <label key={id} className="flex cursor-pointer items-start gap-3 rounded-xl border border-dashed border-gold/60 bg-amber-50/40 p-3">
                       <input
                         type="checkbox"

@@ -7,7 +7,7 @@ import { AutoRefresh, LeadForm, PurchasePixel, RetryPayment, SampleKitForm, Upse
 import { whatsappLink } from '@/components/SiteChrome';
 import { fetchCashfreeOrder, rupeesToPaise } from '@/lib/cashfree';
 import { getOrder, getProject, isUuid, type OrderRow } from '@/lib/db';
-import { downloadLinks, fulfilOrder, markOrderPaid, purchaseEventId } from '@/lib/orders';
+import { downloadLinks, fulfilOrder, kickVideo, markOrderPaid, purchaseEventId, videoNeedsKick } from '@/lib/orders';
 import { formatInr, PRINT_SAMPLE_KIT, TIERS, type TierId } from '@/lib/pricing';
 import { daysUntil, formatDate, primaryCity, primaryWeddingDate } from '@/lib/schema';
 import { secretsMatch } from '@/lib/secure';
@@ -53,6 +53,10 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
   if (preparing) {
     const orderId = order.id;
     after(() => fulfilOrder(orderId));
+  } else if (videoNeedsKick(order)) {
+    // Safety net: if the first push to the video renderer was lost, the waiting customer's page sends another.
+    const orderId = order.id;
+    after(() => kickVideo(orderId));
   }
 
   const couple = `${wedding.brideName} & ${wedding.groomName}`;
@@ -104,6 +108,8 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
   const links = preparing ? [] : await downloadLinks(order);
   const tier = TIERS[order.product as TierId];
   const awaitingVideo = order.fulfilment === 'VIDEO_PENDING';
+  // Being rendered automatically right now (as opposed to waiting for the team).
+  const videoOnItsWay = awaitingVideo && (order.video_status === 'PENDING' || order.video_status === 'RENDERING');
   const express = order.bumps.includes('EXPRESS');
   const productionWindow = daysLeft === null || daysLeft >= 45;
   const printWindow = daysLeft === null || daysLeft >= 12;
@@ -111,7 +117,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
       <PurchasePixel orderId={order.id} eventId={purchaseEventId(order.id)} value={order.amount_paise / 100} product={order.product} />
-      {(preparing || awaitingVideo) && <AutoRefresh everyMs={preparing ? 4000 : 30000} />}
+      {(preparing || awaitingVideo) && <AutoRefresh everyMs={preparing ? 4000 : videoOnItsWay ? 8000 : 30000} />}
 
       <div className="text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Payment received · {formatInr(order.amount_paise)}</p>
@@ -156,7 +162,13 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                 ))}
               </ul>
             )}
-            {awaitingVideo && (
+            {awaitingVideo && videoOnItsWay && (
+              <p className="mt-4 flex items-center gap-3 rounded-lg bg-brand-light px-4 py-3 text-sm text-brand" role="status">
+                <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-brand border-t-transparent" />
+                Your video invitation is being created and will appear here in a few minutes. Your images and PDF are ready now.
+              </p>
+            )}
+            {awaitingVideo && !videoOnItsWay && (
               <p className="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">
                 🎬 Your video invitation is being crafted and will appear here {express ? 'within 2 hours (9 AM – 9 PM)' : 'within 24 hours'}. We will also message you on WhatsApp.
               </p>

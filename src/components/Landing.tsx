@@ -3,6 +3,7 @@ import { Gallery } from '@/components/Gallery';
 import { InviteCard } from '@/components/InviteCard';
 import { heroTemplates, landingTemplates, type LandingConfig } from '@/lib/landing';
 import { formatInr, TIER_IDS, TIERS } from '@/lib/pricing';
+import { VIDEO_COPY } from '@/lib/video-mode';
 
 const STEPS = [
   ['Fill your details once', 'Names, functions, dates and venues. Type them a single time.'],
@@ -11,7 +12,7 @@ const STEPS = [
 ];
 
 const FAQ = [
-  ['How fast will I get my invitations?', 'Images and the PDF are ready within a few minutes of payment. Video invitations are delivered within 24 hours, or within 2 hours with express delivery.'],
+  ['How fast will I get my invitations?', VIDEO_COPY.faq],
   ['Can I make changes after paying?', 'Yes. Every plan includes free corrections for spelling, dates and venues. Message us on WhatsApp with your order link.'],
   ['Can I write names in Hindi, Punjabi or Urdu?', 'Yes. Type in any script and the card will show it exactly as entered.'],
   ['Do you also print cards?', 'Yes. After you buy a digital invite you can order a printed sample kit, or request a quote for printed cards and gift invite boxes in the same design.'],

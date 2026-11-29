@@ -18,6 +18,7 @@ export const env = {
     (process.env.CASHFREE_ENV === 'production' ? 'https://api.cashfree.com/pg' : 'https://sandbox.cashfree.com/pg'),
   renderSecret: () => required('RENDER_SECRET'),
   chromePath: () => process.env.CHROME_EXECUTABLE_PATH || undefined,
+  videoMusicUrl: () => process.env.VIDEO_MUSIC_URL || undefined,
   notifyWebhookUrl: () => process.env.NOTIFY_WEBHOOK_URL || undefined,
   metaPixelId: () => process.env.NEXT_PUBLIC_META_PIXEL_ID || undefined,
   metaCapiToken: () => process.env.META_CAPI_ACCESS_TOKEN || undefined,

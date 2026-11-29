@@ -56,7 +56,11 @@ export default async function AdminPage() {
   const leads = (leadsRes.data ?? []) as LeadWithProject[];
 
   const paid = orders.filter((o) => o.status === 'PAID');
-  const videoQueue = paid.filter((o) => o.fulfilment === 'VIDEO_PENDING');
+  // Orders the automatic renderer is still working on are not the team's job yet.
+  // A render still unfinished 20 minutes after payment is treated as stuck and shown to the team too.
+  const stuck = (o: OrderWithProject) => Boolean(o.paid_at) && Date.now() - new Date(o.paid_at!).getTime() > 20 * 60_000;
+  const videoQueue = paid.filter((o) => o.fulfilment === 'VIDEO_PENDING' && (o.video_status === 'FAILED' || stuck(o)));
+  const videoRendering = paid.filter((o) => o.fulfilment === 'VIDEO_PENDING' && !videoQueue.includes(o)).length;
   const failed = paid.filter((o) => o.fulfilment === 'FAILED');
   // Unpaid checkouts whose phone number never went on to pay: the abandoned-cart call list.
   const paidPhones = new Set(paid.map((o) => o.projects.phone));
@@ -85,7 +89,11 @@ export default async function AdminPage() {
         ))}
       </div>
 
-      <Section title="Videos to make" count={videoQueue.length} hint="Paid orders waiting for a video. Paste the link to the finished video (Google Drive, storage URL) to deliver it.">
+      <Section
+        title="Videos to make"
+        count={videoQueue.length}
+        hint={`Paid orders that need a video made by hand. Paste the link to the finished video (Google Drive, storage URL) to deliver it.${videoRendering ? ` ${videoRendering} more being rendered automatically right now.` : ''}`}
+      >
         {videoQueue.length === 0 ? empty('No videos waiting.') : (
           <table className="w-full">
             <thead><tr><th className={th}>Paid</th><th className={th}>Customer</th><th className={th}>Design</th><th className={th}>Deliver</th></tr></thead>

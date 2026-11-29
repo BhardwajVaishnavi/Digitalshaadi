@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { isUuid } from '@/lib/db';
 import { env } from '@/lib/env';
-import { attachVideo } from '@/lib/orders';
+import { attachVideo, handVideoToTeam } from '@/lib/orders';
 import { secretsMatch } from '@/lib/secure';
 
 export const runtime = 'nodejs';
@@ -18,8 +18,9 @@ export async function POST(req: NextRequest) {
   if (body.status === 'succeeded' && body.url && /^https:\/\//.test(body.url)) {
     await attachVideo(body.metadata, body.url);
   } else {
-    // Failed renders stay VIDEO_PENDING, which keeps them in the manual queue on /admin.
+    // A failed render goes to the team's manual queue on /admin.
     console.error(`[webhook/creatomate] render for order ${body.metadata} ended with status ${body.status}`);
+    await handVideoToTeam(body.metadata, `Creatomate render ended with status ${body.status ?? 'unknown'}`);
   }
   return NextResponse.json({ ok: true });
 }

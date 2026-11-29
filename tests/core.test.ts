@@ -230,3 +230,43 @@ describe('corrections and landing pages', () => {
     expect(withTradition({ ...EMPTY_DRAFT, invocation: 'Shubh Vivah' }, 'SIKH').invocation).toBe('Shubh Vivah');
   });
 });
+
+describe('invitation video', () => {
+  const stills = (functions: number) => Array.from({ length: functions }, (_, e) => [0, 1, 2, 3].map((s) => `/tmp/e${e}-s${s}.jpg`));
+
+  it('runs 5 s per function, less the cross-fades', async () => {
+    const { videoDuration } = await import('../src/lib/video');
+    expect(videoDuration(1)).toBe(5);
+    expect(videoDuration(4)).toBeCloseTo(18.2, 5);
+    expect(videoDuration(12)).toBeCloseTo(53.4, 5);
+  });
+  it('builds one input per still and cross-fades functions in order', async () => {
+    const { buildFfmpegArgs } = await import('../src/lib/video');
+    const args = buildFfmpegArgs(stills(3), '/tmp/out.mp4');
+    expect(args.filter((a) => a === '-i').length).toBe(12);
+    // Each still is read only for as long as it is on screen.
+    const durations = args.flatMap((a, i) => (a === '-t' && args[i + 2] === '-i' ? [args[i + 1]] : [])).slice(0, 4);
+    expect(durations).toEqual(['1.100', '1.600', '1.700', '2.800']);
+    const graph = args[args.indexOf('-filter_complex') + 1];
+    expect(graph).toContain('[seg0][seg1]xfade=transition=fade:duration=0.6:offset=4.400[x1]');
+    expect(graph).toContain('[x1][seg2]xfade=transition=fade:duration=0.6:offset=8.800[x2]');
+    expect(args).toContain('-an');
+    expect(args[args.indexOf('-map') + 1]).toBe('[x2]');
+    expect(args.at(-1)).toBe('/tmp/out.mp4');
+  });
+  it('adds a looped, faded soundtrack when music is given', async () => {
+    const { buildFfmpegArgs } = await import('../src/lib/video');
+    const args = buildFfmpegArgs(stills(1), '/tmp/out.mp4', '/tmp/music');
+    const graph = args[args.indexOf('-filter_complex') + 1];
+    expect(args.join(' ')).toContain('-stream_loop -1 -i /tmp/music');
+    expect(graph).toContain('[4:a]atrim=0:5.000');
+    expect(graph).toContain('afade=t=out:st=3.500:d=1.5[music]');
+    expect(args).not.toContain('-an');
+    expect(args[args.indexOf('-map') + 1]).toBe('[seg0]');
+  });
+  it('refuses a function with the wrong number of stills', async () => {
+    const { buildFfmpegArgs } = await import('../src/lib/video');
+    expect(() => buildFfmpegArgs([['a.jpg', 'b.jpg']], '/tmp/out.mp4')).toThrow();
+    expect(() => buildFfmpegArgs([], '/tmp/out.mp4')).toThrow();
+  });
+});

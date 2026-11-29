@@ -6,7 +6,7 @@ import { saveCorrectionAction } from '@/app/admin/actions';
 import { InviteCard } from '@/components/InviteCard';
 import { blankEvent, HOSTING_LABELS, newEventId, previewData, toDraft, withTradition, type Draft, type DraftEvent } from '@/lib/draft';
 import { EVENT_LABELS, EVENT_TYPES, HOSTING_SIDES, TRADITION_LABELS, TRADITIONS, type EventType, type HostingSide, type Tradition, type WeddingData } from '@/lib/schema';
-import { templateOrDefault, TEMPLATES } from '@/lib/templates/registry';
+import { designHasVideo, templateOrDefault, TEMPLATES } from '@/lib/templates/registry';
 
 /**
  * Team tool: fix a customer's details after payment and render the files again.
@@ -107,7 +107,7 @@ export function CorrectionEditor({
             <div className="sm:col-span-2">
               <label className="label" htmlFor="c-template">Design</label>
               <select id="c-template" className="input" value={templateSlug} onChange={(e) => { setTemplateSlug(e.target.value); setState('idle'); }}>
-                {TEMPLATES.map((t) => <option key={t.slug} value={t.slug}>{t.title}{t.video ? ' (video)' : ''}</option>)}
+                {TEMPLATES.map((t) => <option key={t.slug} value={t.slug}>{t.title}{designHasVideo(t) ? ' (video)' : ''}</option>)}
               </select>
             </div>
           </div>

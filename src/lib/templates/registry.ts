@@ -1,4 +1,5 @@
 import type { Tradition } from '../schema';
+import { AUTO_VIDEO } from '../video-mode';
 import type { ArtworkTemplate, Zone } from './artwork';
 import artworkManifest from './artwork-manifest.json';
 
@@ -203,6 +204,11 @@ const FROM_PACKS: TemplateDef[] = (artworkManifest as ArtworkTemplate[]).map((a)
 
 /** Pack designs first: they are the real catalogue; built-ins are the starter set. */
 export const TEMPLATES: TemplateDef[] = [...FROM_PACKS, ...BUILT_IN.filter((b) => !FROM_PACKS.some((p) => p.slug === b.slug))];
+
+/** Does an order for this design include a video? With automatic video on, every design does. */
+export function designHasVideo(t: Pick<TemplateDef, 'video'>): boolean {
+  return AUTO_VIDEO || Boolean(t.video);
+}
 
 export const DEFAULT_TEMPLATE_SLUG = 'royal-maroon';
 

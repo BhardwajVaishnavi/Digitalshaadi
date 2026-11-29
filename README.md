@@ -28,6 +28,7 @@ Cashfree cannot reach `localhost`, so locally the order page confirms payment by
 | `npm run typecheck` | TypeScript check |
 | `npm run templates:import -- <pack> [--dry-run]` | Checks a template pack and adds its designs to the gallery |
 | `npm run og:build` | Rebuilds the link-preview images in `public/og` (needs the dev server running and `CHROME_EXECUTABLE_PATH`) |
+| `npm run video:sample [-- <slug> [SIKH\|MUSLIM\|CHRISTIAN] [music.mp3]]` | Renders a sample invitation video to `./tmp-render` (needs the dev server, `CHROME_EXECUTABLE_PATH` and `FFMPEG_PATH`) |
 | `npm run render:sample [-- <slug> [other]]` | Renders the sample wedding to `./tmp-render` through the real pipeline (needs the dev server running) |
 
 ## How it fits together
@@ -45,6 +46,8 @@ Cashfree cannot reach `localhost`, so locally the order page confirms payment by
 | `src/app/(site)/order/[id]` | Private download page with the upsells |
 | `src/app/admin` | Video queue, leads, abandoned checkouts, recent orders (HTTP basic auth) |
 | `src/app/admin/orders/[id]` | Corrections: edit a paid order's details and re-render its files |
+| `src/lib/video.ts` | Automatic invitation video: stills captured from the cards, assembled by ffmpeg |
+| `src/lib/video-mode.ts` | The automatic/manual video switch and the customer wording that follows it |
 | `src/lib/landing.ts` | Ad landing pages (`/hindu-wedding-invitations`, …): add an entry to add a page |
 | `src/lib/rate-limit.ts` | Request limits on the order and lead endpoints |
 | `src/app/render/[orderId]` | Internal page the headless browser captures; needs `RENDER_SECRET` |
@@ -69,6 +72,25 @@ Prompts for producing the artwork: [`docs/design-prompts.md`](docs/design-prompt
 - **Video version:** add `video: {}` to the entry (manual queue), or `video: { creatomateTemplateId: '…' }` for automatic rendering. Variables sent to the video template come from `toFlatVariables()` (`bride_name`, `event_1_date`, …).
 
 Check a design at `/preview/<slug>` and with `npm run render:sample -- <slug>`.
+
+## Videos
+
+Two modes, chosen by `NEXT_PUBLIC_AUTO_VIDEO`:
+
+- **Manual (default):** only designs marked with a video offer one. Paid orders wait in "Videos to make"
+  on `/admin` until someone pastes a link to the finished video.
+- **Automatic (`1`):** every design gets a video. After the images are ready, the app captures each
+  function's card with its text appearing in three steps, and ffmpeg fades them together
+  (5 seconds per function, 720×1280, under 1 MB per function). It runs as its own function
+  (`/api/internal/video`), retries once, and hands the order to the team queue if it still fails.
+  The express-delivery add-on is no longer offered, and the site says "ready in minutes".
+
+Set `VIDEO_MUSIC_URL` to a licensed MP3 to add a soundtrack; it is looped or trimmed to length and faded out.
+Try a design with `npm run video:sample -- <slug>`.
+
+Before switching automatic mode on for customers, place a test order on the real hosting: the video
+function needs the bundled ffmpeg binary to load there and enough time to run (up to 300 seconds for
+the largest orders), which depends on the hosting plan.
 
 ## Ad landing pages
 

@@ -55,6 +55,9 @@ export type OrderRow = {
   fulfilment: Fulfilment;
   fulfil_started_at: string | null;
   fulfil_attempts: number;
+  video_status: 'PENDING' | 'RENDERING' | 'DONE' | 'FAILED';
+  video_started_at: string | null;
+  video_attempts: number;
   deliverables: Deliverable[];
   meta: Record<string, unknown>;
   created_at: string;

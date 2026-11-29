@@ -50,3 +50,38 @@ export async function renderCardSet(pageUrl: (q: { event?: number; pdf?: boolean
     await browser.close();
   }
 }
+
+/** How many text groups a card reveals in the video: none, hosts, names, details. */
+export const REVEAL_STEPS = 4;
+
+/**
+ * Capture the stills a video is built from: for every function, the card with
+ * 0, 1, 2 and 3 text groups showing (see REVEAL_CSS in CardPages).
+ * @param outputWidth pixel width of the stills (the layout itself is always 1080 wide)
+ * @returns one array of REVEAL_STEPS JPEGs per function.
+ */
+export async function captureRevealFrames(pageUrl: (eventIndex: number) => string, eventCount: number, outputWidth: number = CARD_WIDTH): Promise<Buffer[][]> {
+  const browser = await launch();
+  try {
+    const page = await browser.newPage();
+    // Same 1080-wide layout as the images, captured directly at the video's pixel size.
+    await page.setViewport({ width: CARD_WIDTH, height: CARD_HEIGHT, deviceScaleFactor: outputWidth / CARD_WIDTH });
+    const frames: Buffer[][] = [];
+    for (let i = 0; i < eventCount; i++) {
+      const res = await page.goto(pageUrl(i), { waitUntil: 'networkidle0', timeout: 30_000 });
+      if (!res || !res.ok()) throw new Error(`Render page returned ${res?.status() ?? 'no response'}`);
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      const steps: Buffer[] = [];
+      for (let step = 0; step < REVEAL_STEPS; step++) {
+        await page.evaluate((s) => {
+          document.documentElement.dataset.reveal = String(s);
+        }, step);
+        steps.push(Buffer.from(await page.screenshot({ type: 'jpeg', quality: 93, clip: { x: 0, y: 0, width: CARD_WIDTH, height: CARD_HEIGHT } })));
+      }
+      frames.push(steps);
+    }
+    return frames;
+  } finally {
+    await browser.close();
+  }
+}

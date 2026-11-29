@@ -1,3 +1,5 @@
+import { VIDEO_COPY } from './video-mode';
+
 /**
  * Single source of truth for what we sell and what it costs.
  * Amounts are in paise. The server always recomputes the total from these tables,
@@ -21,7 +23,7 @@ export const TIERS = {
     includesVideo: true,
     corrections: 2,
     blurb: 'Up to 6 functions · image + PDF + video',
-    features: ['Up to 6 functions in one matching design', 'HD image for every function', 'Multi-page PDF with tappable Maps links', 'Video invite on video designs (within 24 hours)', '2 free corrections'],
+    features: ['Up to 6 functions in one matching design', 'HD image for every function', 'Multi-page PDF with tappable Maps links', VIDEO_COPY.feature, '2 free corrections'],
   },
   PREMIUM: {
     label: 'Premium Bundle',

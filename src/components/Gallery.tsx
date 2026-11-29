@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { InviteCard } from '@/components/InviteCard';
 import type { Tradition, WeddingData } from '@/lib/schema';
-import { getTemplate, STYLE_LABELS, type StyleTag } from '@/lib/templates/registry';
+import { designHasVideo, getTemplate, STYLE_LABELS, type StyleTag } from '@/lib/templates/registry';
+import { AUTO_VIDEO } from '@/lib/video-mode';
 
 type Filter = StyleTag | 'ALL' | 'VIDEO';
 /** Tiles shown at first and added per "Show more", so a large catalogue stays fast on phones. */
@@ -29,12 +30,12 @@ export function Gallery({
   const templates = useMemo(() => slugs.map((s) => getTemplate(s)).filter((t) => t !== undefined), [slugs]);
   const filters = useMemo<Filter[]>(() => {
     const styles = (Object.keys(STYLE_LABELS) as StyleTag[]).filter((s) => templates.some((t) => t.style === s));
-    return ['ALL', ...(styles.length > 1 ? styles : []), ...(templates.some((t) => t.video) && !templates.every((t) => t.video) ? (['VIDEO'] as const) : [])];
+    return ['ALL', ...(styles.length > 1 ? styles : []), ...(templates.some(designHasVideo) && !templates.every(designHasVideo) ? (['VIDEO'] as const) : [])];
   }, [templates]);
   const [filter, setFilter] = useState<Filter>(filters.includes(initialFilter) ? initialFilter : 'ALL');
   const [limit, setLimit] = useState(PAGE);
 
-  const shown = templates.filter((t) => (filter === 'ALL' ? true : filter === 'VIDEO' ? Boolean(t.video) : t.style === filter));
+  const shown = templates.filter((t) => (filter === 'ALL' ? true : filter === 'VIDEO' ? designHasVideo(t) : t.style === filter));
   const sampleEvent = sample.events[sample.events.length - 1];
 
   return (
@@ -68,7 +69,8 @@ export function Gallery({
           >
             <div className="relative">
               <InviteCard template={t} wedding={sample} event={sampleEvent} quality="thumb" />
-              {t.video && (
+              {/* With automatic video every design has one, so the badge would say nothing. */}
+              {!AUTO_VIDEO && t.video && (
                 <span className="absolute left-2 top-2 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-white">
                   ▶ Video + image
                 </span>

@@ -40,7 +40,7 @@ All prices live in `src/lib/pricing.ts`.
 | Cut | Why | Revisit when |
 |---|---|---|
 | 1,500 templates | 14 starter designs ship now; 40–50 real designs arrive as template packs | Sales show which styles sell |
-| Automatic video for every order | Videos go to a manual queue; Creatomate hook is ready | Video orders exceed what an editor can turn around |
+| Motion-designed video for every order | A simple automatic reveal video is built (off by default); richer videos stay manual or via Creatomate | Customers ask for more than the reveal style |
 | User accounts / OTP login | A secret order link is enough | Repeat purchases matter |
 | WhatsApp Business API drips | Sales follows up by hand from `/admin` | Lead volume is too high for manual follow-up |
 | AI background removal, caricatures, custom song sync | Manual, slow, hard to promise | Sold as a separate manual add-on later |
@@ -67,14 +67,16 @@ Done since the first build:
 - **Ad landing pages** for each community and style, with link previews for WhatsApp and Facebook.
 - **Rate limiting** on the order and lead endpoints.
 - **Full local test of the paid path** against stand-ins for the database, file storage and Cashfree.
+- **Automatic video** (off by default): every design gets a reveal-style video within minutes, with optional music. Manual video stays as the fallback.
 
 Next, in order:
 
 1. **End-to-end test on real accounts** (needs Supabase and Cashfree sandbox keys). The local test covers the app's own logic; this confirms the real services behave the same way.
-2. **Video hosting and automation:** move video loops to file storage, then render finished videos automatically (text animated over the loop) instead of the manual queue.
-3. **GST invoices** (needs GSTIN and registered business details).
-4. **Automated WhatsApp messages** for delivery and abandoned checkouts (needs Meta Business verification and a WhatsApp API provider).
-5. **Self-serve corrections** for customers, once the volume of correction requests justifies it.
+2. **Switch automatic video on** after a test order on the real hosting, and add a licensed music track.
+3. **Animated backgrounds:** move video loops from template packs to file storage and use them behind the text in the final video (today the video background is still).
+4. **GST invoices** (needs GSTIN and registered business details).
+5. **Automated WhatsApp messages** for delivery and abandoned checkouts (needs Meta Business verification and a WhatsApp API provider).
+6. **Self-serve corrections** for customers, once the volume of correction requests justifies it.
 
 ## 7. Things only the business can do
 

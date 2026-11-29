@@ -1,6 +1,7 @@
 import type { Tradition, WeddingData } from './schema';
 import { SAMPLE_WEDDING, SAMPLE_WEDDINGS, SAVE_THE_DATE_SAMPLE } from './templates/content';
-import { templatesFor, TEMPLATES, type StyleTag, type TemplateDef } from './templates/registry';
+import { designHasVideo, templatesFor, TEMPLATES, type StyleTag, type TemplateDef } from './templates/registry';
+import { VIDEO_COPY } from './video-mode';
 
 /**
  * Landing pages for ad campaigns. Each ad set points at the page that matches its
@@ -131,9 +132,9 @@ export const LANDING_PAGES: LandingConfig[] = [
     slug: 'wedding-video-invitations',
     eyebrow: 'Wedding video invitations',
     headline: 'A video invitation, plus matching cards for every function.',
-    sub: 'Pick a video design, fill your details once, and get your video invite within 24 hours along with images and a PDF you can download in minutes.',
+    sub: VIDEO_COPY.landingSub,
     metaTitle: 'Wedding Video Invitation Online — With Matching Cards',
-    metaDescription: 'Wedding video invitations with matching image and PDF cards for every function. Free preview, video delivered within 24 hours.',
+    metaDescription: VIDEO_COPY.landingMeta,
     galleryTitle: 'Designs with a video invitation',
     videoOnly: true,
     sample: SAMPLE_WEDDING,
@@ -158,7 +159,7 @@ export function getLanding(slug: string): LandingConfig | undefined {
 export function landingTemplates(config: Pick<LandingConfig, 'tradition' | 'style' | 'videoOnly'>): TemplateDef[] {
   let list = config.tradition ? templatesFor(config.tradition, { only: true }) : TEMPLATES;
   if (config.style) list = list.filter((t) => t.style === config.style);
-  if (config.videoOnly) list = list.filter((t) => t.video);
+  if (config.videoOnly) list = list.filter(designHasVideo);
   // Never show an empty page: fall back to the whole catalogue.
   return list.length > 0 ? list : TEMPLATES;
 }

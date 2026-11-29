@@ -7,7 +7,8 @@ import { BUMP_IDS, digitalOrderTotalPaise, TIER_IDS, TIERS, type BumpId, type Ti
 import { clientIp, HOUR, TOO_MANY, withinRateLimit } from '@/lib/rate-limit';
 import { contactSchema, weddingSchema } from '@/lib/schema';
 import { newToken } from '@/lib/secure';
-import { getTemplate } from '@/lib/templates/registry';
+import { designHasVideo, getTemplate } from '@/lib/templates/registry';
+import { AUTO_VIDEO } from '@/lib/video-mode';
 
 export const runtime = 'nodejs';
 
@@ -58,9 +59,9 @@ export async function POST(req: NextRequest) {
   if (input.wedding.events.length > tier.maxEvents) {
     return fail(`The ${tier.label} plan covers ${tier.maxEvents} function(s). Please choose a bigger plan.`);
   }
-  // Express delivery only applies when a video is actually part of the order.
-  const videoIncluded = tier.includesVideo && Boolean(template.video);
-  const bumps = Array.from(new Set(input.bumps)).filter((b) => b !== 'EXPRESS' || videoIncluded);
+  // Express delivery only applies when a video is part of the order and videos are made by hand.
+  const expressAllowed = tier.includesVideo && designHasVideo(template) && !AUTO_VIDEO;
+  const bumps = Array.from(new Set(input.bumps)).filter((b) => b !== 'EXPRESS' || expressAllowed);
   const amountPaise = digitalOrderTotalPaise(input.tier, bumps);
 
   try {
