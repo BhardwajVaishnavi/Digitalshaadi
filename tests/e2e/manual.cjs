@@ -77,7 +77,7 @@ const orderBody = (over) => ({
   const page = await ctx.newPage();
   // Background refreshes of the main page (React Server Component requests), reported if the run crashes.
   const started = new Map();
-  page.on('request', (r) => { if (r.headers()['rsc']) started.set(r, Date.now()); });
+  page.on('request', (r) => { if (r.headers()['rsc'] || (r.resourceType() === 'script' && r.url().includes('/_next/'))) started.set(r, Date.now()); });
   const settle = (r, outcome) => {
     if (!started.has(r)) return;
     rscLog.push(`${new Date().toISOString().slice(11, 23)} ${r.url().replace(APP, '').slice(0, 70)} ${outcome} after ${Date.now() - started.get(r)} ms`);
