@@ -20,9 +20,14 @@ export async function setLeadStatusAction(formData: FormData): Promise<void> {
   const leadId = String(formData.get('leadId') ?? '');
   const status = String(formData.get('status') ?? '');
   if (!isUuid(leadId) || !LEAD_STATUSES.includes(status)) return;
-  const { error } = await db().from('leads').update({ status }).eq('id', leadId);
+  // The sale amount only means something for a won lead; it feeds the experiment scorecard.
+  const rupees = Number(String(formData.get('wonValue') ?? '').replace(/[,\s₹]/g, ''));
+  const wonValuePaise = status === 'WON' && Number.isFinite(rupees) && rupees > 0 && rupees <= 1_00_00_000 ? Math.round(rupees * 100) : null;
+  const notes = String(formData.get('notes') ?? '').trim().slice(0, 500) || null;
+  const { error } = await db().from('leads').update({ status, won_value_paise: wonValuePaise, notes }).eq('id', leadId);
   if (error) throw new Error(`setLeadStatus: ${error.message}`);
   revalidatePath('/admin');
+  revalidatePath('/admin/scorecard');
 }
 
 /** Put a failed render back in the queue; it is picked up when the order page is next opened. */

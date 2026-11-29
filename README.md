@@ -24,7 +24,8 @@ Cashfree cannot reach `localhost`, so locally the order page confirms payment by
 |---|---|
 | `npm run dev` | Local development server |
 | `npm run build` / `npm start` | Production build and server |
-| `npm test` | Unit tests (pricing, validation, webhook signature, lead scoring) |
+| `npm test` | Unit tests (pricing, validation, webhook signature, lead scoring, video, scorecard) |
+| `tests/e2e/run.sh manual\|auto` | End-to-end test of the whole paid path in a real browser, no accounts needed ([details](tests/e2e/README.md)) |
 | `npm run typecheck` | TypeScript check |
 | `npm run templates:import -- <pack> [--dry-run]` | Checks a template pack and adds its designs to the gallery |
 | `npm run og:build` | Rebuilds the link-preview images in `public/og` (needs the dev server running and `CHROME_EXECUTABLE_PATH`) |
@@ -45,6 +46,7 @@ Cashfree cannot reach `localhost`, so locally the order page confirms payment by
 | `src/lib/orders.ts` | Mark-paid (once only) and fulfilment (render, upload, video queue) |
 | `src/app/(site)/order/[id]` | Private download page with the upsells |
 | `src/app/admin` | Video queue, leads, abandoned checkouts, recent orders (HTTP basic auth) |
+| `src/app/admin/scorecard` | Experiment scorecard: revenue per buyer, upsell rates, results by campaign, landing page and design |
 | `src/app/admin/orders/[id]` | Corrections: edit a paid order's details and re-render its files |
 | `src/lib/video.ts` | Automatic invitation video: stills captured from the cards, assembled by ffmpeg |
 | `src/lib/video-mode.ts` | The automatic/manual video switch and the customer wording that follows it |
@@ -72,6 +74,21 @@ Prompts for producing the artwork: [`docs/design-prompts.md`](docs/design-prompt
 - **Video version:** add `video: {}` to the entry (manual queue), or `video: { creatomateTemplateId: '…' }` for automatic rendering. Variables sent to the video template come from `toFlatVariables()` (`bride_name`, `event_1_date`, …).
 
 Check a design at `/preview/<slug>` and with `npm run render:sample -- <slug>`.
+
+## Measuring the experiment
+
+`/admin/scorecard` answers the three questions in the PRD for the last 7, 30 or 90 days or all time:
+does the invite sell, do buyers take an upsell, and do those leads close. Its headline number is
+**revenue per buyer** (invites + sample kits + upsells won, divided by buyers), which is what to
+compare with the ad cost of a purchase. It also breaks results down by ad campaign, landing page
+and design.
+
+Upsell revenue only appears if the team records it: when a lead is won, set its status to WON on
+`/admin` and enter what it sold for.
+
+Campaign names come from the `utm_campaign` (or `utm_source`) on the ad link, so tag every ad.
+Set `NEXT_PUBLIC_GA_ID` to also send the funnel steps (design viewed, details completed, checkout,
+payment, purchase, upsell lead) to Google Analytics, alongside the Meta pixel.
 
 ## Videos
 

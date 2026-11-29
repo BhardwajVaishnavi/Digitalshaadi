@@ -67,6 +67,9 @@ Done since the first build:
 - **Ad landing pages** for each community and style, with link previews for WhatsApp and Facebook.
 - **Rate limiting** on the order and lead endpoints.
 - **Full local test of the paid path** against stand-ins for the database, file storage and Cashfree.
+- **Experiment scorecard** at `/admin/scorecard`: revenue per buyer, upsell rates per 100 buyers, and results by campaign, landing page and design. The team records what each won lead sold for.
+- **Google Analytics** funnel events alongside the Meta pixel.
+- **End-to-end tests in the repo** (`tests/e2e`), runnable with one command, plus CI for typecheck, unit tests and build.
 - **Automatic video** (off by default): every design gets a reveal-style video within minutes, with optional music. Manual video stays as the fallback.
 
 Next, in order:

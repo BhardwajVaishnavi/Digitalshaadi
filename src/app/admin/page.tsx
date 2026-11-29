@@ -74,7 +74,10 @@ export default async function AdminPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-2xl font-semibold">Digital Shaadi Cards · Admin</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-semibold">Digital Shaadi Cards · Admin</h1>
+        <a href="/admin/scorecard" className="btn-outline !px-4 !py-2">Experiment scorecard →</a>
+      </div>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
           ['Revenue (14 days)', formatInr(revenue)],
@@ -142,7 +145,7 @@ export default async function AdminPage() {
         </Section>
       )}
 
-      <Section title="Upsell leads" count={leads.length} hint="Print, gift box and production enquiries. Highest score first within each day.">
+      <Section title="Upsell leads" count={leads.length} hint="Print, gift box and production enquiries, newest first. When a lead is won, enter what it sold for: that feeds the scorecard.">
         {leads.length === 0 ? empty('No leads yet.') : (
           <table className="w-full">
             <thead><tr><th className={th}>When</th><th className={th}>Score</th><th className={th}>Customer</th><th className={th}>Wants</th><th className={th}>Status</th></tr></thead>
@@ -157,11 +160,13 @@ export default async function AdminPage() {
                     <div className="text-xs text-stone-500">{Object.entries(l.details).filter(([, v]) => typeof v === 'string').map(([k, v]) => `${k}: ${v as string}`).join(' · ')}</div>
                   </td>
                   <td className={td}>
-                    <form action={setLeadStatusAction} className="flex gap-2">
+                    <form action={setLeadStatusAction} className="flex flex-wrap gap-2">
                       <input type="hidden" name="leadId" value={l.id} />
                       <select name="status" defaultValue={l.status} aria-label="Lead status" className="input !w-36 !py-1.5 !text-sm">
                         {['NEW', 'CONTACTED', 'QUOTE_SENT', 'WON', 'LOST', 'SAMPLE_PAID'].map((s) => <option key={s}>{s}</option>)}
                       </select>
+                      <input name="wonValue" inputMode="numeric" defaultValue={l.won_value_paise ? String(l.won_value_paise / 100) : ''} placeholder="Sold for ₹" aria-label="Amount sold for, in rupees (when won)" className="input !w-28 !py-1.5 !text-sm" />
+                      <input name="notes" defaultValue={l.notes ?? ''} maxLength={500} placeholder="Notes" aria-label="Notes" className="input !w-40 !py-1.5 !text-sm" />
                       <button className="btn-outline !px-3 !py-1.5">Save</button>
                     </form>
                   </td>

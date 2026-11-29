@@ -283,3 +283,82 @@ describe('invitation video', () => {
     expect(() => buildFfmpegArgs([], CREDIT, '/tmp/out.mp4')).toThrow();
   });
 });
+
+describe('experiment scorecard', () => {
+  const order = (over: Record<string, unknown>) => ({
+    product: 'BUNDLE',
+    bumps: [],
+    amountPaise: 99_900,
+    paid: true,
+    phone: '9000000001',
+    projectId: 'p1',
+    templateSlug: 'royal-maroon',
+    tracking: { utm: { utm_campaign: 'hindu_reels', landing: '/hindu-wedding-invitations' } },
+    ...over,
+  });
+  const lead = (over: Record<string, unknown>) => ({ kind: 'PRODUCTION', status: 'NEW', score: 60, wonValuePaise: null, projectId: 'p1', ...over });
+
+  it('answers the three experiment questions', async () => {
+    const { buildScorecard } = await import('../src/lib/scorecard');
+    const s = buildScorecard(
+      [
+        order({ bumps: ['OTHER_SIDE'], amountPaise: 124_800 }),
+        // Same person abandoned once, then came back: one buyer, one checkout.
+        order({ paid: false }),
+        order({ product: 'PRINT_SAMPLE_KIT', amountPaise: 99_900 }),
+        order({ product: 'STARTER', amountPaise: 49_900, phone: '9000000002', projectId: 'p2', templateSlug: 'floral-blush', tracking: { utm: { utm_campaign: 'sikh_search' } } }),
+        order({ paid: false, phone: '9000000003', projectId: 'p3', tracking: {} }),
+      ] as never,
+      [
+        lead({ status: 'WON', wonValuePaise: 7_500_000 }),
+        lead({ kind: 'PRINT_CARDS', score: 30 }),
+        lead({ kind: 'PRINT_SAMPLE', status: 'SAMPLE_PAID' }),
+      ] as never,
+    );
+    expect(s.checkouts).toBe(3);
+    expect(s.buyers).toBe(2);
+    expect(s.conversion).toBeCloseTo(2 / 3, 5);
+    expect(s.digitalPaise).toBe(174_700);
+    expect(s.averageOrderPaise).toBe(87_350);
+    expect(s.tiers).toEqual({ STARTER: 1, BUNDLE: 1, PREMIUM: 0 });
+    expect(s.addOns.OTHER_SIDE).toBe(1);
+    expect(s.kits).toBe(1);
+    // The paid kit's automatic lead is not an enquiry.
+    expect(s.leads).toBe(2);
+    expect(s.hotLeads).toBe(1);
+    expect(s.wonLeads).toBe(1);
+    expect(s.wonPaise).toBe(7_500_000);
+    expect(s.totalPaise).toBe(174_700 + 99_900 + 7_500_000);
+    expect(s.revenuePerBuyerPaise).toBe(Math.round((174_700 + 99_900 + 7_500_000) / 2));
+    expect(s.kitsPer100).toBe(50);
+    expect(s.leadsPer100).toBe(100);
+    expect(s.wonPer100).toBe(50);
+  });
+  it('credits each campaign with its buyers, kits, leads and won upsells', async () => {
+    const { buildScorecard } = await import('../src/lib/scorecard');
+    const s = buildScorecard(
+      [
+        order({}),
+        order({ product: 'PRINT_SAMPLE_KIT' }),
+        order({ product: 'STARTER', amountPaise: 49_900, phone: '9000000002', projectId: 'p2', tracking: { utm: { utm_source: 'google' } } }),
+        order({ paid: false, phone: '9000000003', projectId: 'p3', tracking: {} }),
+      ] as never,
+      [lead({ status: 'WON', wonValuePaise: 5_000_000 })] as never,
+    );
+    expect(s.campaigns.map((c) => c.name)).toEqual(['hindu_reels', 'google']);
+    expect(s.campaigns[0]).toMatchObject({ buyers: 1, digitalPaise: 99_900, kits: 1, leads: 1, wonPaise: 5_000_000, totalPaise: 99_900 + 99_900 + 5_000_000 });
+    expect(s.campaigns[1]).toMatchObject({ buyers: 1, digitalPaise: 49_900, kits: 0, leads: 0, wonPaise: 0 });
+    // Unpaid, lead-less traffic does not create a row.
+    expect(s.campaigns.some((c) => c.name === '(no campaign)')).toBe(false);
+    expect(s.landings[0].name).toBe('/hindu-wedding-invitations');
+    expect(s.designs[0]).toEqual({ slug: 'royal-maroon', orders: 2, paise: 149_800 });
+  });
+  it('handles an empty period without dividing by zero', async () => {
+    const { buildScorecard } = await import('../src/lib/scorecard');
+    const s = buildScorecard([], []);
+    expect(s.conversion).toBeNull();
+    expect(s.revenuePerBuyerPaise).toBeNull();
+    expect(s.kitsPer100).toBeNull();
+    expect(s.campaigns).toEqual([]);
+  });
+});

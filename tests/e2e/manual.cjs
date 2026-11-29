@@ -1,0 +1,249 @@
+// End-to-end run of the paid path with videos made by hand (the default mode).
+// Run with: tests/e2e/run.sh manual
+const { createHmac } = require('node:crypto');
+const { chromium } = require('playwright');
+const pg = require('pg');
+
+const APP = process.env.NEXT_PUBLIC_APP_URL;
+const STACK = process.env.SUPABASE_URL;
+const SECRET = process.env.CASHFREE_SECRET_KEY;
+const pool = new pg.Pool({ connectionString: process.env.E2E_DATABASE_URL });
+
+let failures = 0;
+function check(name, ok, detail) {
+  if (!ok) failures++;
+  console.log((ok ? 'PASS ' : 'FAIL ') + name + (detail !== undefined ? '  -> ' + detail : ''));
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const post = (path, body, headers) => fetch(APP + path, { method: 'POST', headers: { 'content-type': 'application/json', ...(headers || {}) }, body: typeof body === 'string' ? body : JSON.stringify(body) });
+const one = async (sql, params) => (await pool.query(sql, params)).rows[0];
+
+function webhook(cfOrderId, rupees, paymentId) {
+  const body = JSON.stringify({ type: 'PAYMENT_SUCCESS_WEBHOOK', data: { order: { order_id: cfOrderId, order_amount: rupees }, payment: { cf_payment_id: paymentId, payment_status: 'SUCCESS', payment_amount: rupees } } });
+  const ts = String(Date.now());
+  const sig = createHmac('sha256', SECRET).update(ts + body).digest('base64');
+  return post('/api/webhooks/cashfree', body, { 'x-webhook-timestamp': ts, 'x-webhook-signature': sig });
+}
+
+async function waitFor(orderId, wanted, seconds) {
+  for (let i = 0; i < seconds; i++) {
+    const row = await one('select fulfilment from orders where id = $1', [orderId]);
+    if (wanted.includes(row.fulfilment)) return row.fulfilment;
+    await sleep(1000);
+  }
+  return (await one('select fulfilment from orders where id = $1', [orderId])).fulfilment;
+}
+
+const wedding = {
+  brideName: 'Meera',
+  groomName: 'Kabir',
+  hostingSide: 'BRIDE',
+  brideParents: 'Mrs. Lata & Mr. Vinod Kapoor',
+  groomParents: 'Mrs. Rekha & Mr. Sunil Malhotra',
+  tradition: 'HINDU',
+  invocation: '॥ श्री गणेशाय नमः ॥',
+  hashtag: '#MeeraKaKabir',
+  events: [
+    { id: 'a1', type: 'HALDI', title: 'Haldi', date: '2027-03-10', time: '10:00', venue: 'Kapoor Residence', city: 'Delhi', mapUrl: 'https://maps.app.goo.gl/haldi' },
+    { id: 'a2', type: 'SANGEET', title: 'Sangeet', date: '2027-03-11', time: '19:00', venue: 'The Leela', city: 'Delhi', mapUrl: '' },
+    { id: 'a3', type: 'WEDDING', title: 'Wedding', date: '2027-03-12', time: '18:30', venue: 'ITC Maurya', city: 'Delhi', mapUrl: 'https://maps.app.goo.gl/wedding' },
+    { id: 'a4', type: 'RECEPTION', title: 'Reception', date: '2027-03-13', time: '20:00', venue: 'ITC Maurya', city: 'Delhi', mapUrl: '' },
+  ],
+};
+const orderBody = (over) => ({
+  templateSlug: 'royal-maroon',
+  wedding,
+  tier: 'BUNDLE',
+  bumps: ['OTHER_SIDE', 'EXPRESS', 'OTHER_SIDE'],
+  contact: { name: 'Riya Kapoor', phone: '+91 98765 43210', email: 'riya@example.com' },
+  whatsappConsent: true,
+  tracking: { utm: { utm_source: 'meta', utm_campaign: 'hindu_test' }, sourceUrl: APP + '/create' },
+  ...(over || {}),
+});
+
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ httpCredentials: { username: process.env.ADMIN_USER, password: process.env.ADMIN_PASSWORD } });
+  const page = await ctx.newPage();
+  const pageErrors = [];
+  page.on('pageerror', (e) => pageErrors.push(e.message));
+
+  // ---- 1. create order -------------------------------------------------
+  let res = await post('/api/orders', orderBody());
+  let created = await res.json();
+  check('order is created with a payment session', res.status === 200 && Boolean(created.paymentSessionId), res.status + ' ' + JSON.stringify(created).slice(0, 120));
+  const orderId = created.orderId;
+  const token = created.token;
+  let row = await one('select * from orders where id = $1', [orderId]);
+  check('server computed the price itself (999 + 249 + 149, duplicate add-on ignored)', row.amount_paise === 139700, row.amount_paise);
+  check('order starts unpaid', row.status === 'CREATED' && row.fulfilment === 'PENDING');
+  const project = await one('select * from projects where id = $1', [row.project_id]);
+  check('phone normalised and consent + campaign stored', project.phone === '9876543210' && project.whatsapp_consent === true && project.tracking.utm.utm_campaign === 'hindu_test', project.phone);
+  check('blank map link stored as not provided', project.data.events[1].mapUrl === undefined);
+
+  res = await post('/api/orders', orderBody({ tier: 'STARTER' }));
+  check('plan too small for 4 functions is refused', res.status === 400, (await res.json()).error);
+
+  // ---- 2. order page before paying --------------------------------------
+  const orderUrl = APP + '/order/' + orderId + '?k=' + token;
+  await page.goto(orderUrl, { waitUntil: 'networkidle' });
+  check('unpaid order page offers to pay', (await page.content()).includes('Your payment is not complete yet') && (await page.getByRole('button', { name: /Pay ₹1,397 now/ }).count()) === 1);
+  res = await fetch(APP + '/order/' + orderId + '?k=wrongtoken');
+  check('order page needs the secret link', res.status === 404, res.status);
+  res = await fetch(APP + '/render/' + orderId + '?secret=' + process.env.RENDER_SECRET + '&event=0');
+  check('unpaid order cannot be rendered clean, even with the render secret', res.status === 404, res.status);
+
+  // ---- 3. webhooks ---------------------------------------------------------
+  res = await webhook(row.cashfree_order_id, 999, 'pay_wrong');
+  row = await one('select * from orders where id = $1', [orderId]);
+  check('webhook with the wrong amount does not mark the order paid', res.status === 200 && row.status === 'CREATED');
+
+  res = await webhook(row.cashfree_order_id, 1397, 'pay_1001');
+  const res2 = await webhook(row.cashfree_order_id, 1397, 'pay_1001');
+  row = await one('select * from orders where id = $1', [orderId]);
+  check('signed payment webhook marks the order paid', res.status === 200 && row.status === 'PAID' && row.cf_payment_id === 'pay_1001', row.status);
+  check('duplicate webhook is accepted and changes nothing', res2.status === 200 && row.cf_payment_id === 'pay_1001');
+
+  // ---- 4. fulfilment -------------------------------------------------------
+  const state = await waitFor(orderId, ['VIDEO_PENDING', 'DELIVERED', 'FAILED'], 90);
+  row = await one('select * from orders where id = $1', [orderId]);
+  check('files rendered; order waits only for its video', state === 'VIDEO_PENDING', state + ' attempts=' + row.fulfil_attempts);
+  const kinds = row.deliverables.map((d) => d.kind);
+  check('4 images + 1 PDF for each family (10 files)', kinds.filter((k) => k === 'IMAGE').length === 8 && kinds.filter((k) => k === 'PDF').length === 2, kinds.join(','));
+  check('rendered once despite two webhooks', row.fulfil_attempts === 1, row.fulfil_attempts);
+
+  await page.goto(orderUrl, { waitUntil: 'networkidle' });
+  const html = await page.content();
+  check('paid order page shows downloads and the video note', html.includes('Congratulations') && (await page.getByRole('link', { name: 'Download' }).count()) === 10 && html.includes('within 2 hours'));
+  check('wedding 100+ days away sees print and production offers', html.includes('See this design on real card stock') && html.includes('Check our team'));
+  const href = await page.getByRole('link', { name: 'Download' }).first().getAttribute('href');
+  const file = Buffer.from(await (await fetch(href)).arrayBuffer());
+  check('downloaded image is a 1080x1920 PNG', file.readUInt32BE(16) === 1080 && file.readUInt32BE(20) === 1920, file.readUInt32BE(16) + 'x' + file.readUInt32BE(20));
+  const pdfHref = await page.locator('li', { hasText: 'All functions · PDF' }).first().getByRole('link').getAttribute('href');
+  const pdf = Buffer.from(await (await fetch(pdfHref)).arrayBuffer()).toString('latin1');
+  check('PDF has 4 pages and the 2 map links', (pdf.match(/\/Type\s*\/Page[^s]/g) || []).length === 4 && pdf.includes('maps.app.goo.gl/haldi') && pdf.includes('maps.app.goo.gl/wedding'), (pdf.match(/\/Type\s*\/Page[^s]/g) || []).length + ' pages');
+
+  // ---- 5. upsell lead + rate limit -------------------------------------------
+  res = await post('/api/leads', { orderId, token, kind: 'PRODUCTION', details: { 'What are you looking for?': 'Wedding film', Budget: '₹1.5 – ₹5 lakh' } });
+  const lead = await one("select * from leads where order_id = $1 and kind = 'PRODUCTION'", [orderId]);
+  check('production lead saved with a score', res.status === 200 && lead && lead.score >= 50, lead && lead.score);
+  res = await post('/api/leads', { orderId, token: 'nope', kind: 'PRODUCTION', details: {} });
+  check('lead with a wrong token is refused', res.status === 404, res.status);
+  let last = 0;
+  for (let i = 0; i < 12; i++) last = (await post('/api/leads', { orderId, token, kind: 'ADDON', details: { n: String(i) } })).status;
+  const leadCount = Number((await one('select count(*) from leads where order_id = $1', [orderId])).count);
+  check('lead flood is cut off by the rate limit', last === 429 && leadCount <= 10, 'last=' + last + ' saved=' + leadCount);
+
+  // ---- 6. print sample kit, confirmed on return (no webhook) -----------------
+  res = await post('/api/orders/sample-kit', { orderId, token, address: { line1: '12 Lodhi Road', city: 'New Delhi', state: 'Delhi', pincode: '110003' } });
+  const kit = await res.json();
+  check('sample kit order opens a payment session', res.status === 200 && Boolean(kit.paymentSessionId), JSON.stringify(kit).slice(0, 100));
+  const kitRow = await one("select * from orders where product = 'PRINT_SAMPLE_KIT' and project_id = $1", [row.project_id]);
+  await fetch(STACK + '/pg/_pay/' + kitRow.cashfree_order_id);
+  await page.goto(APP + '/order/' + kitRow.id + '?k=' + kitRow.access_token, { waitUntil: 'networkidle' });
+  const kitAfter = await one('select * from orders where id = $1', [kitRow.id]);
+  const kitLead = await one("select * from leads where order_id = $1 and kind = 'PRINT_SAMPLE'", [kitRow.id]);
+  check('returning from payment confirms the kit without a webhook', kitAfter.status === 'PAID' && (await page.content()).includes('Your sample kit is confirmed'), kitAfter.status);
+  check('paid kit creates a print lead with the address', Boolean(kitLead) && kitLead.details.address.pincode === '110003' && kitAfter.fulfilment === 'MANUAL');
+  check('kit page links back to the invitations', (await page.getByRole('link', { name: 'Back to my invitations' }).count()) === 1);
+
+  // ---- 7. admin: video queue --------------------------------------------------
+  res = await fetch(APP + '/admin');
+  check('admin is closed without a password', res.status === 401, res.status);
+  await page.goto(APP + '/admin', { waitUntil: 'networkidle' });
+  let admin = await page.content();
+  check('admin lists the order in the video queue, marked express', admin.includes('Videos to make') && admin.includes('EXPRESS') && admin.includes('Riya Kapoor'));
+  const adminText = await page.locator('body').innerText();
+  check('admin shows the leads and revenue', adminText.includes('PRODUCTION') && adminText.includes('PRINT SAMPLE') && adminText.includes('₹2,396'));
+  await page.getByLabel('Video link').first().fill('https://files.example.com/meera-kabir.mp4');
+  await page.getByRole('button', { name: 'Deliver' }).first().click();
+  await page.waitForLoadState('networkidle');
+  await sleep(500);
+  row = await one('select * from orders where id = $1', [orderId]);
+  check('attaching a video link delivers the order', row.fulfilment === 'DELIVERED' && row.deliverables.some((d) => d.kind === 'VIDEO' && d.url.includes('meera-kabir.mp4')), row.fulfilment);
+
+  // ---- 7b. won lead and the scorecard ------------------------------------------------
+  await page.goto(APP + '/admin', { waitUntil: 'networkidle' });
+  const leadRow = page.locator('tr', { hasText: 'Wedding film' });
+  await leadRow.getByLabel('Lead status').selectOption('WON');
+  await leadRow.getByLabel('Amount sold for, in rupees (when won)').fill('75,000');
+  await leadRow.getByLabel('Notes').fill('Booked 2-day film package');
+  await leadRow.getByRole('button', { name: 'Save' }).click();
+  await page.waitForLoadState('networkidle');
+  await sleep(500);
+  const wonLead = await one("select * from leads where order_id = $1 and kind = 'PRODUCTION'", [orderId]);
+  check('marking a lead won records what it sold for', wonLead.status === 'WON' && wonLead.won_value_paise === 7500000 && wonLead.notes === 'Booked 2-day film package', wonLead.status + ' ' + wonLead.won_value_paise);
+  await page.goto(APP + '/admin/scorecard?days=all', { waitUntil: 'networkidle' });
+  const score = await page.locator('body').innerText();
+  // One buyer: invite 1,397 + sample kit 999 + won upsell 75,000.
+  check('scorecard adds invites, kits and won upsells into revenue per buyer', score.includes('₹77,396') && score.includes('REVENUE PER BUYER'), (score.match(/REVENUE PER BUYER\s+\S+/) || [''])[0].replace(/\s+/g, ' '));
+  const campaignRow = await page.locator('tr', { hasText: 'hindu_test' }).first().innerText();
+  check('scorecard credits the campaign with its buyer, kit and upsell', /hindu_test\s+1\s+₹1,397\s+1\s+\d+\s+₹75,000\s+₹77,396/.test(campaignRow), campaignRow.replace(/\s+/g, ' '));
+  check('scorecard lists the design that sold', score.includes('Royal Maroon'));
+
+  // ---- 8. admin: correction -----------------------------------------------------
+  await page.goto(APP + '/admin/orders/' + orderId, { waitUntil: 'networkidle' });
+  const fixText = await page.locator('body').innerText();
+  check('correction page shows the allowance and the video warning', fixText.includes('Corrections used: 0 of 2') && fixText.includes('delivered video'));
+  await page.locator('#c-brideName').fill('Meera Devi');
+  await page.getByLabel('Venue').nth(2).fill('Taj Palace');
+  await page.getByRole('button', { name: 'Save correction and re-render' }).click();
+  await page.getByText('Saved. New files are being prepared').waitFor({ timeout: 15000 });
+  const afterFix = await waitFor(orderId, ['VIDEO_PENDING', 'DELIVERED', 'FAILED'], 90);
+  row = await one('select * from orders where id = $1', [orderId]);
+  const fixed = await one('select * from projects where id = $1', [row.project_id]);
+  check('correction saved to the wedding details', fixed.data.brideName === 'Meera Devi' && fixed.data.events[2].venue === 'Taj Palace', fixed.data.brideName);
+  check('files re-rendered, old video withdrawn, back in the video queue', afterFix === 'VIDEO_PENDING' && row.deliverables.length === 10 && !row.deliverables.some((d) => d.kind === 'VIDEO') && row.meta.corrections === 1, afterFix + ' files=' + row.deliverables.length);
+  await page.goto(APP + '/admin/orders/' + orderId, { waitUntil: 'networkidle' });
+  await page.locator('#c-brideName').fill('');
+  await page.getByRole('button', { name: 'Save correction and re-render' }).click();
+  const alert = page.locator('div.text-red-700[role="alert"]');
+  await alert.waitFor({ timeout: 15000 });
+  check('invalid correction is refused with a reason', (await alert.innerText()).includes("bride's name"), await alert.innerText());
+  const unchanged = await one('select meta from orders where id = $1', [orderId]);
+  check('refused correction is not counted', unchanged.meta.corrections === 1, unchanged.meta.corrections);
+
+  // ---- 9. photo design + abandoned checkout ----------------------------------------
+  const pixel = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+  res = await post('/api/orders', orderBody({ templateSlug: 'photo-arch-ivory', tier: 'PREMIUM', bumps: [], photoDataUrl: pixel, contact: { name: 'Arjun Mehta', phone: '9123456780' }, whatsappConsent: false }));
+  const photoOrder = await res.json();
+  const photoProject = await one('select p.* from projects p join orders o on o.project_id = p.id where o.id = $1', [photoOrder.orderId]);
+  check('couple photo is stored and linked', res.status === 200 && /\/object\/public\/uploads\/.+\.png$/.test(photoProject.data.photoUrl || ''), photoProject.data.photoUrl);
+  res = await post('/api/orders', orderBody({ photoDataUrl: 'data:text/html;base64,PHNjcmlwdD4=', templateSlug: 'photo-arch-ivory', contact: { name: 'Nisha Rao', phone: '9123456781' } }));
+  const badPhoto = await one('select p.data from projects p join orders o on o.project_id = p.id where o.id = $1', [(await res.json()).orderId]);
+  check('a non-image upload is ignored', badPhoto.data.photoUrl === undefined);
+  await page.goto(APP + '/admin', { waitUntil: 'networkidle' });
+  const arjunRow = await page.locator('tr', { hasText: 'Arjun Mehta' }).innerText();
+  const nishaRow = await page.locator('tr', { hasText: 'Nisha Rao' }).innerText();
+  check('abandoned checkout without consent shows no WhatsApp link; with consent it does', arjunRow.includes('No WhatsApp consent') && nishaRow.includes('WhatsApp +91 9123456781'), arjunRow.replace(/\s+/g, ' ').slice(0, 90));
+
+  // ---- 9b. customer returns before the webhook arrives ---------------------------
+  const single = { ...wedding, events: [wedding.events[2]] };
+  res = await post('/api/orders', orderBody({ templateSlug: 'floral-blush', wedding: single, tier: 'STARTER', bumps: [], contact: { name: 'Dev Shah', phone: '9811122233' } }));
+  const early = await res.json();
+  const earlyRow = await one('select * from orders where id = $1', [early.orderId]);
+  await fetch(STACK + '/pg/_pay/' + earlyRow.cashfree_order_id);
+  await page.goto(APP + '/order/' + early.orderId + '?k=' + early.token, { waitUntil: 'domcontentloaded' });
+  const firstView = await page.locator('main').innerText();
+  check('customer returning before the webhook sees a paid order straight away', firstView.includes('Congratulations') && firstView.includes('Preparing your high-quality files'), firstView.replace(/\s+/g, ' ').slice(0, 80));
+  const lateHook = await webhook(earlyRow.cashfree_order_id, 499, 'pay_late');
+  const earlyState = await waitFor(early.orderId, ['DELIVERED', 'FAILED'], 90);
+  await page.getByRole('link', { name: 'Download' }).first().waitFor({ timeout: 20000 });
+  const earlyAfter = await one('select * from orders where id = $1', [early.orderId]);
+  check('single-function order without video is delivered and the page updates by itself', earlyState === 'DELIVERED' && (await page.getByRole('link', { name: 'Download' }).count()) === 2 && earlyAfter.deliverables.length === 2, earlyState);
+  check('late webhook after the return visit changes nothing', lateHook.status === 200 && earlyAfter.fulfil_attempts === 1 && earlyAfter.cf_payment_id === null, 'attempts=' + earlyAfter.fulfil_attempts);
+
+  // ---- 10. order flood ------------------------------------------------------------
+  let flood = 0;
+  for (let i = 0; i < 9; i++) flood = (await post('/api/orders', orderBody({ contact: { name: 'Flood', phone: '9000000001' } }))).status;
+  check('ninth order from one phone in an hour is refused', flood === 429, flood);
+
+  check('no browser errors on any page', pageErrors.length === 0, JSON.stringify(pageErrors));
+  console.log(failures === 0 ? '\nALL CHECKS PASSED' : '\n' + failures + ' CHECK(S) FAILED');
+  await browser.close();
+  await pool.end();
+  process.exit(failures ? 1 : 0);
+})().catch((e) => {
+  console.error('E2E crashed:', e);
+  process.exit(2);
+});

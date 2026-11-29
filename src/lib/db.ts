@@ -72,6 +72,9 @@ export type LeadRow = {
   details: Record<string, unknown>;
   score: number;
   status: string;
+  /** What the upsell was sold for, recorded by the team when the lead is marked WON. */
+  won_value_paise: number | null;
+  notes: string | null;
   created_at: string;
 };
 

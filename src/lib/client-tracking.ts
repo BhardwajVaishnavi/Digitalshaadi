@@ -40,8 +40,34 @@ export function trackingPayload() {
 
 type Fbq = (action: 'track' | 'trackCustom', event: string, data?: Record<string, unknown>, opts?: { eventID?: string }) => void;
 
+type Gtag = (command: 'event', name: string, params?: Record<string, unknown>) => void;
+
+/** The same funnel steps under Google Analytics' own event names. */
+const GA_EVENT: Record<string, string> = {
+  ViewContent: 'view_item',
+  InitiateCheckout: 'begin_checkout',
+  AddPaymentInfo: 'add_payment_info',
+  Purchase: 'purchase',
+  Lead: 'generate_lead',
+};
+
+function toGaParams(data: Record<string, unknown> | undefined, eventId?: string): Record<string, unknown> {
+  const { content_ids, content_type: _contentType, ...rest } = data ?? {};
+  return {
+    ...rest,
+    ...(Array.isArray(content_ids) ? { items: content_ids.map((id) => ({ item_id: String(id) })) } : {}),
+    // Google de-duplicates purchases on transaction_id, as Meta does on eventID.
+    ...(eventId ? { transaction_id: eventId } : {}),
+  };
+}
+
+/**
+ * Report a funnel step to every analytics tool that is loaded (Meta pixel, Google Analytics).
+ * Standard steps use Meta's event names; anything else is sent as a custom event.
+ */
 export function pixel(event: string, data?: Record<string, unknown>, eventId?: string): void {
-  const fbq = (window as unknown as { fbq?: Fbq }).fbq;
-  if (!fbq) return;
-  fbq('track', event, data, eventId ? { eventID: eventId } : undefined);
+  const w = window as unknown as { fbq?: Fbq; gtag?: Gtag };
+  const standard = event in GA_EVENT;
+  if (w.fbq) w.fbq(standard ? 'track' : 'trackCustom', event, data, eventId ? { eventID: eventId } : undefined);
+  if (w.gtag) w.gtag('event', standard ? GA_EVENT[event] : event.replace(/([a-z])([A-Z])/g, '$1_$2').toLowerCase(), toGaParams(data, eventId));
 }

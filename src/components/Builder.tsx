@@ -151,8 +151,13 @@ export function Builder({ initialTemplate, initialTradition }: { initialTemplate
   };
 
   const continueFromDetails = () => {
-    if (validateDetails()) goTo(2);
-    else topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (validateDetails()) {
+      // Custom funnel step: shows how many visitors finish the form before choosing a design.
+      pixel('DetailsCompleted', { functions: draft.events.length, tradition: draft.tradition });
+      goTo(2);
+    } else {
+      topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   const continueToCheckout = () => {
