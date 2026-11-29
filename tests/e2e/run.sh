@@ -45,6 +45,13 @@ export RESEND_API_KEY="e2e-email-key"
 export EMAIL_API_BASE="http://localhost:$E2E_STAND_IN_PORT"
 export EMAIL_FROM="Test <test@example.com>"
 export CHECKOUT_REMINDERS="1"
+# A made-up but well-formed registration, so tax invoices are tested (seller in Maharashtra).
+export BUSINESS_NAME="Test Studio LLP"
+export BUSINESS_ADDRESS="12 Linking Road, Mumbai 400050"
+export GSTIN="27AAAPL1234C1ZV"
+export GST_SAC_DIGITAL="000000"
+export GST_HSN_PRINT="1111"
+export INVOICE_PREFIX="TST"
 export ADMIN_USER="admin"
 export ADMIN_PASSWORD="e2e-admin"
 export NEXT_PUBLIC_WHATSAPP_NUMBER="919999999999"
@@ -81,7 +88,7 @@ PSQL=(psql "$E2E_DATABASE_URL" -v ON_ERROR_STOP=1 -q)
 for migration in supabase/migrations/*.sql; do
   "${PSQL[@]}" -f "$migration" > /dev/null 2>&1
 done
-"${PSQL[@]}" -c "truncate leads, order_versions, orders, projects, sessions, login_codes, accounts, rate_limits cascade"
+"${PSQL[@]}" -c "truncate leads, order_versions, invoices, invoice_counters, orders, projects, sessions, login_codes, accounts, rate_limits cascade"
 
 PIDS=()
 stop_all() {

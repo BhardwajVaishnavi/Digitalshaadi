@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SUPPORT_EMAIL, WHATSAPP_NUMBER } from '@/components/SiteChrome';
+import { businessDetails } from '@/lib/business';
 import { RETENTION_DAYS } from '@/lib/pricing';
 import { VIDEO_COPY } from '@/lib/video-mode';
 
 /**
  * Policy pages payment gateways ask for before activating an account.
- * These are plain-language starting drafts: have them reviewed and fill in the
- * registered business name and address before going live.
+ * These are plain-language starting drafts: have them reviewed before going live.
+ * The business name, address and GSTIN come from the environment (src/lib/business.ts).
  */
-const BUSINESS = '[Registered business name]';
-const ADDRESS = '[Registered business address]';
+// From BUSINESS_NAME and BUSINESS_ADDRESS; placeholders until they are set.
+const { name: BUSINESS, address: ADDRESS, gstin: GSTIN } = businessDetails();
 
 const PAGES: Record<string, { title: string; sections: Array<[string, string[]]> }> = {
   terms: {
@@ -22,7 +23,7 @@ const PAGES: Record<string, { title: string; sections: Array<[string, string[]]>
       ['Delivery', ['Images and PDFs are normally available on your order page within minutes of payment. Videos are delivered within the time stated at checkout. See our Shipping & Delivery policy.']],
       ['Corrections', [`Each plan includes the number of free corrections stated at checkout, for text changes such as spelling, dates and venues. You can make them yourself from your order page within ${RETENTION_DAYS} days of payment. A change of design is a new order.`]],
       ['Use of designs', ['You may share your invitations freely for your own wedding. Designs may not be resold or redistributed as templates.']],
-      ['Payments', ['Prices are in Indian Rupees and include applicable taxes unless stated. Payments are processed by Cashfree Payments. We do not store card or bank details.']],
+      ['Payments', ['Prices are in Indian Rupees and include applicable taxes unless stated. Payments are processed by Cashfree Payments. We do not store card or bank details. An invoice for every payment can be downloaded from your order page.']],
       ['Liability', ['Our total liability for any order is limited to the amount you paid for it. We are not liable for indirect losses such as costs caused by an error in details you provided.']],
       ['Governing law', ['These terms are governed by the laws of India. Disputes are subject to the courts at the place of our registered office.']],
     ],
@@ -62,7 +63,7 @@ const PAGES: Record<string, { title: string; sections: Array<[string, string[]]>
     title: 'Contact Us',
     sections: [
       ['Get in touch', [`Email: ${SUPPORT_EMAIL}`, WHATSAPP_NUMBER ? `WhatsApp: +${WHATSAPP_NUMBER}` : 'WhatsApp: [number]', 'Hours: 9 AM – 9 PM IST, all days during wedding season.']],
-      ['Business details', [BUSINESS, ADDRESS]],
+      ['Business details', [BUSINESS, ADDRESS, ...(GSTIN ? [`GSTIN: ${GSTIN}`] : [])]],
     ],
   },
 };

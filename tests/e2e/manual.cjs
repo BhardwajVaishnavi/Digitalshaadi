@@ -147,7 +147,7 @@ const orderBody = (over) => ({
 
   await page.goto(orderUrl, { waitUntil: 'networkidle' });
   const html = await page.content();
-  check('paid order page shows downloads and the video note', html.includes('Congratulations') && (await page.getByRole('link', { name: 'Download' }).count()) === 10 && html.includes('within 2 hours'));
+  check('paid order page shows downloads and the video note', html.includes('Congratulations') && (await page.getByRole('link', { name: 'Download', exact: true }).count()) === 10 && html.includes('within 2 hours'));
   // ---- 4b. the private link: kept out of the address bar, easy to keep ----------------
   check('the secret key is moved out of the address bar', page.url() === APP + '/order/' + orderId, page.url().replace(APP, ''));
   await page.reload({ waitUntil: 'networkidle' });
@@ -182,7 +182,7 @@ const orderBody = (over) => ({
   await phone.close();
 
   check('wedding 100+ days away sees print and production offers', html.includes('See this design on real card stock') && html.includes('Check our team'));
-  const href = await page.getByRole('link', { name: 'Download' }).first().getAttribute('href');
+  const href = await page.getByRole('link', { name: 'Download', exact: true }).first().getAttribute('href');
   const file = Buffer.from(await (await fetch(href)).arrayBuffer());
   check('downloaded image is a 1080x1920 PNG', file.readUInt32BE(16) === 1080 && file.readUInt32BE(20) === 1920, file.readUInt32BE(16) + 'x' + file.readUInt32BE(20));
   const pdfHref = await page.locator('li', { hasText: 'All functions · PDF' }).first().getByRole('link').getAttribute('href');
@@ -212,6 +212,24 @@ const orderBody = (over) => ({
   check('returning from payment confirms the kit without a webhook', kitAfter.status === 'PAID' && (await page.content()).includes('Your sample kit is confirmed'), kitAfter.status);
   check('paid kit creates a print lead with the address', Boolean(kitLead) && kitLead.details.address.pincode === '110003' && kitAfter.fulfilment === 'MANUAL');
   check('kit page links back to the invitations', (await page.getByRole('link', { name: 'Back to my invitations' }).count()) === 1);
+
+  // ---- 6b. invoices -------------------------------------------------------------
+  const inv = await one('select * from invoices where order_id = $1', [orderId]);
+  const kitInv = await one('select * from invoices where order_id = $1', [kitRow.id]);
+  check('a tax invoice is issued at payment, numbered in sequence', inv && inv.kind === 'TAX_INVOICE' && inv.number === 'TST/26-27/00001' && kitInv && kitInv.number === 'TST/26-27/00002', inv && inv.number + ' / ' + (kitInv && kitInv.number));
+  const t = inv.data.totals;
+  check('digital order: CGST and SGST in the seller\'s state, adding up to what was paid', inv.data.intraState && t.cgstPaise > 0 && t.sgstPaise > 0 && t.igstPaise === 0 && t.taxablePaise + t.cgstPaise + t.sgstPaise === 139700 && inv.data.lines.length === 3, JSON.stringify(t));
+  check('kit sent to Delhi from Maharashtra: IGST, with the delivery address', !kitInv.data.intraState && kitInv.data.totals.igstPaise === 15239 && kitInv.data.placeOfSupply.code === '07' && kitInv.data.buyer.address.includes('110003'));
+  const pdfRes = await page.request.get(APP + '/order/' + orderId + '/invoice');
+  const pdfBytes = Buffer.from(await pdfRes.body());
+  check('the customer downloads the invoice as a PDF', pdfRes.status() === 200 && pdfBytes.slice(0, 4).toString() === '%PDF' && (pdfRes.headers()['content-disposition'] || '').includes('invoice-TST-26-27-00001.pdf'), pdfRes.status() + ' ' + pdfRes.headers()['content-disposition']);
+  const strangerInvoice = await fetch(APP + '/order/' + orderId + '/invoice');
+  check('nobody else can download it', strangerInvoice.status === 404, strangerInvoice.status);
+  check('the order page links to the invoice', (await (await page.goto(orderUrl, { waitUntil: 'networkidle' }), page.getByRole('link', { name: 'Download your invoice (PDF)' }).count())) === 1);
+  const csvRes = await page.request.get(APP + '/admin/invoices.csv');
+  const csv = await csvRes.text();
+  check('the accountant\'s register lists both invoices with their tax', csvRes.status() === 200 && csv.split('\r\n').length === 4 && csv.includes('"TST/26-27/00001"') && csv.includes('"Delhi (07)"') && csv.includes('"1397.00"'), csv.split('\r\n')[1]);
+  check('the register is behind the admin password', (await fetch(APP + '/admin/invoices.csv')).status === 401);
 
   // ---- 7. admin: video queue --------------------------------------------------
   res = await fetch(APP + '/admin');
@@ -305,7 +323,7 @@ const orderBody = (over) => ({
 
   await acct.getByRole('link', { name: 'Open and download' }).first().click();
   await acct.getByText('Congratulations').waitFor({ timeout: 15000 });
-  check('a logged-in customer opens their order without the private link', acct.url() === APP + '/order/' + orderId && (await acct.getByRole('link', { name: 'Download' }).count()) === 10);
+  check('a logged-in customer opens their order without the private link', acct.url() === APP + '/order/' + orderId && (await acct.getByRole('link', { name: 'Download', exact: true }).count()) === 10);
   check('the order page offers a self-edit with the corrections left', (await acct.locator('main').innerText()).includes('You have 1 free correction left'));
 
   await acct.getByRole('link', { name: 'Edit details' }).click();
@@ -356,7 +374,7 @@ const orderBody = (over) => ({
   await pool.query("update orders set expires_at = now() - interval '1 day' where id = $1", [orderId]);
   await acct.goto(APP + '/order/' + orderId, { waitUntil: 'networkidle' });
   const expiredText = await acct.locator('main').innerText();
-  check('an order past 60 days shows no files and cannot be edited', expiredText.includes('files have been removed') && (await acct.getByRole('link', { name: 'Download' }).count()) === 0 && !expiredText.includes('Edit details') && !expiredText.includes('Earlier versions'));
+  check('an order past 60 days shows no files and cannot be edited', expiredText.includes('files have been removed') && (await acct.getByRole('link', { name: 'Download', exact: true }).count()) === 0 && !expiredText.includes('Edit details') && !expiredText.includes('Earlier versions'));
   await acct.goto(APP + '/account', { waitUntil: 'networkidle' });
   check('it also leaves the account history', !(await acct.locator('main').innerText()).includes('Complete Wedding Bundle'));
   res = await fetch(APP + '/api/internal/cleanup');
@@ -410,9 +428,9 @@ const orderBody = (over) => ({
   check('customer returning before the webhook sees a paid order straight away', firstView.includes('Congratulations') && firstView.includes('Preparing your high-quality files'), firstView.replace(/\s+/g, ' ').slice(0, 80));
   const lateHook = await webhook(earlyRow.cashfree_order_id, 499, 'pay_late');
   const earlyState = await waitFor(early.orderId, ['DELIVERED', 'FAILED'], 90);
-  await page.getByRole('link', { name: 'Download' }).first().waitFor({ timeout: 20000 });
+  await page.getByRole('link', { name: 'Download', exact: true }).first().waitFor({ timeout: 20000 });
   const earlyAfter = await one('select * from orders where id = $1', [early.orderId]);
-  check('single-function order without video is delivered and the page updates by itself', earlyState === 'DELIVERED' && (await page.getByRole('link', { name: 'Download' }).count()) === 2 && earlyAfter.deliverables.length === 2, earlyState);
+  check('single-function order without video is delivered and the page updates by itself', earlyState === 'DELIVERED' && (await page.getByRole('link', { name: 'Download', exact: true }).count()) === 2 && earlyAfter.deliverables.length === 2, earlyState);
   check('late webhook after the return visit changes nothing', lateHook.status === 200 && earlyAfter.fulfil_attempts === 1 && earlyAfter.cf_payment_id === null, 'attempts=' + earlyAfter.fulfil_attempts);
 
   // ---- 10. order flood ------------------------------------------------------------

@@ -20,6 +20,20 @@ async function launch(): Promise<Browser> {
 
 export type RenderedSet = { images: Buffer[]; pdf: Buffer };
 
+/** Print one page (an invoice) to an A4 PDF. */
+export async function renderA4Pdf(url: string): Promise<Buffer> {
+  const browser = await launch();
+  try {
+    const page = await browser.newPage();
+    const res = await page.goto(url, { waitUntil: 'networkidle0', timeout: 30_000 });
+    if (!res || !res.ok()) throw new Error(`Render page returned ${res?.status() ?? 'no response'}`);
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    return Buffer.from(await page.pdf({ format: 'A4', printBackground: true, margin: { top: '14mm', right: '14mm', bottom: '14mm', left: '14mm' } }));
+  } finally {
+    await browser.close();
+  }
+}
+
 /**
  * @param pageUrl builds the URL for one card (`{ event: i }`) or for the stacked all-cards PDF page (`{ pdf: true }`).
  */

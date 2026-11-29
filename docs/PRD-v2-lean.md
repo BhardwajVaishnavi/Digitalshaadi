@@ -70,6 +70,7 @@ Done since the first build:
 - **Experiment scorecard** at `/admin/scorecard`: revenue per buyer, upsell rates per 100 buyers, and results by campaign, landing page and design. The team records what each won lead sold for.
 - **Google Analytics** funnel events alongside the Meta pixel.
 - **End-to-end tests in the repo** (`tests/e2e`), runnable with one command, plus CI for typecheck, unit tests and build.
+- **Invoices:** a GST tax invoice (or a receipt, until registered) for every payment, as a PDF for the customer and a CSV register for the accountant. Policy pages take the business name and address from settings.
 - **Illustrated sets:** a design can have its own painted scene per function, with poster or formal layouts, five lettering styles and readability backdrops; plus a per-function dress code.
 - **Accounts and history:** login by emailed code, a "My invitations" page, self-service corrections within the plan's allowance, earlier versions kept, and files removed automatically after 60 days.
 - **Email follow-ups:** video ready, a warning a week before files are removed, and an optional one-time reminder for unfinished checkouts. Admin search by mobile, email or name.
@@ -81,8 +82,7 @@ Next, in order:
 1. **End-to-end test on real accounts** (needs Supabase and Cashfree sandbox keys). The local test covers the app's own logic; this confirms the real services behave the same way.
 2. **Switch automatic video on** after a test order on the real hosting, and add a licensed music track.
 3. **Animated backgrounds:** move video loops from template packs to file storage and use them behind the text in the final video (today the video background is still).
-4. **GST invoices** (needs GSTIN and registered business details).
-5. **WhatsApp messages** for delivery and reminders, alongside the emails that exist now (needs Meta Business verification and a WhatsApp API provider).
+4. **WhatsApp messages** for delivery and reminders, alongside the emails that exist now (needs Meta Business verification and a WhatsApp API provider).
 
 ## 7. Things only the business can do
 

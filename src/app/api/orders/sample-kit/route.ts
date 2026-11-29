@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { createCashfreeOrder } from '@/lib/cashfree';
 import { db, getOrder, getProject, isUuid } from '@/lib/db';
 import { env } from '@/lib/env';
+import { stateCodeFor } from '@/lib/business';
 import { PRINT_SAMPLE_KIT } from '@/lib/pricing';
 import { HOUR, TOO_MANY, withinRateLimit } from '@/lib/rate-limit';
 import { newToken, secretsMatch } from '@/lib/secure';
@@ -16,7 +17,8 @@ const bodySchema = z.object({
     line1: z.string().trim().min(5, 'Enter your full address').max(160),
     line2: z.string().trim().max(160).optional(),
     city: z.string().trim().min(2, 'Enter your city').max(60),
-    state: z.string().trim().min(2, 'Enter your state').max(60),
+    // A known state name: it decides the GST place of supply on the invoice.
+    state: z.string().trim().refine((s) => stateCodeFor(s) !== undefined, 'Choose your state from the list'),
     pincode: z.string().trim().regex(/^[1-9]\d{5}$/, 'Enter a valid 6-digit PIN code'),
   }),
 });

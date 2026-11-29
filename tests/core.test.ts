@@ -425,3 +425,89 @@ describe('experiment scorecard', () => {
     expect(s.campaigns).toEqual([]);
   });
 });
+
+describe('GST invoices', () => {
+  const env = {
+    BUSINESS_NAME: 'Shaadi Cards Studio LLP',
+    BUSINESS_ADDRESS: '12 Linking Road, Mumbai 400050',
+    GSTIN: '27AAAPL1234C1ZV',
+    GST_SAC_DIGITAL: '000000',
+    GST_HSN_PRINT: '1111',
+  };
+  const order = (over: Record<string, unknown>) => ({
+    id: 'o1', project_id: 'p1', access_token: 't', product: 'BUNDLE', bumps: ['OTHER_SIDE'], amount_paise: 124_800, status: 'PAID',
+    cashfree_order_id: 'dsc_o1', cf_payment_id: 'pay_1', paid_at: '2026-12-01T10:00:00Z', meta: {}, ...over,
+  }) as never;
+  const buyer = { name: 'Riya Kapoor', phone: '9876543210', email: 'riya@example.com' };
+
+  it('splits a GST-inclusive price exactly, within or across states', async () => {
+    const { splitInclusive } = await import('../src/lib/invoice-math');
+    expect(splitInclusive(99_900, true)).toEqual({ taxablePaise: 84_661, cgstPaise: 7_619, sgstPaise: 7_620, igstPaise: 0 });
+    expect(splitInclusive(99_900, false)).toEqual({ taxablePaise: 84_661, cgstPaise: 0, sgstPaise: 0, igstPaise: 15_239 });
+    for (const amount of [1, 49_900, 14_900, 1_24_800, 12_34_567]) {
+      const s = splitInclusive(amount, true);
+      expect(s.taxablePaise + s.cgstPaise + s.sgstPaise + s.igstPaise).toBe(amount);
+    }
+  });
+  it('numbers invoices by Indian financial year', async () => {
+    const { financialYear, invoiceNumber } = await import('../src/lib/invoice-math');
+    expect(financialYear(new Date('2026-12-01T10:00:00Z'))).toBe('26-27');
+    expect(financialYear(new Date('2027-03-31T18:00:00Z'))).toBe('26-27'); // 11:30 PM on 31 March in India
+    expect(financialYear(new Date('2027-03-31T18:31:00Z'))).toBe('27-28'); // just past midnight, 1 April in India
+    expect(invoiceNumber('DSC', '26-27', 42)).toBe('DSC/26-27/00042');
+    expect(() => invoiceNumber('DIGITALSHAADI', '26-27', 1)).toThrow();
+  });
+  it('writes amounts in words the Indian way', async () => {
+    const { rupeesInWords } = await import('../src/lib/invoice-math');
+    expect(rupeesInWords(1_24_800)).toBe('Rupees One Thousand Two Hundred Forty-Eight Only');
+    expect(rupeesInWords(49_900)).toBe('Rupees Four Hundred Ninety-Nine Only');
+    expect(rupeesInWords(1_23_45_67_800)).toBe('Rupees One Crore Twenty-Three Lakh Forty-Five Thousand Six Hundred Seventy-Eight Only');
+    expect(rupeesInWords(10_050)).toBe('Rupees One Hundred and Fifty Paise Only');
+  });
+  it('accepts only a well-formed GSTIN and reads the state from it', async () => {
+    const { businessDetails, canIssueTaxInvoices, stateCodeFor } = await import('../src/lib/business');
+    const b = businessDetails(env);
+    expect(b).toMatchObject({ gstin: '27AAAPL1234C1ZV', stateCode: '27', stateName: 'Maharashtra', complete: true });
+    expect(canIssueTaxInvoices(b)).toBe(true);
+    expect(businessDetails({ ...env, GSTIN: '27AAAPL1234C1Z' }).gstin).toBeUndefined();
+    expect(businessDetails({ ...env, GSTIN: '99AAAPL1234C1ZV' }).gstin).toBeUndefined();
+    expect(canIssueTaxInvoices(businessDetails({ ...env, GST_HSN_PRINT: '' }))).toBe(false);
+    expect(businessDetails({}).name).toBe('[Registered business name]');
+    expect(stateCodeFor(' delhi ')).toBe('07');
+    expect(stateCodeFor('Bombay')).toBeUndefined();
+  });
+  it('itemises a digital order with CGST and SGST in the seller\'s state', async () => {
+    const { businessDetails } = await import('../src/lib/business');
+    const { buildInvoiceData } = await import('../src/lib/invoices');
+    const d = buildInvoiceData(order({}), buyer, businessDetails(env));
+    expect(d.kind).toBe('TAX_INVOICE');
+    expect(d.intraState).toBe(true);
+    expect(d.placeOfSupply).toEqual({ code: '27', name: 'Maharashtra' });
+    expect(d.lines.map((l) => [l.code, l.amountPaise])).toEqual([['000000', 99_900], ['000000', 24_900]]);
+    expect(d.totals.amountPaise).toBe(124_800);
+    expect(d.totals.taxablePaise + d.totals.cgstPaise + d.totals.sgstPaise).toBe(124_800);
+    expect(d.totals.igstPaise).toBe(0);
+  });
+  it('charges IGST on printed goods sent to another state', async () => {
+    const { businessDetails } = await import('../src/lib/business');
+    const { buildInvoiceData } = await import('../src/lib/invoices');
+    const kit = order({ product: 'PRINT_SAMPLE_KIT', bumps: [], amount_paise: 99_900, meta: { address: { line1: '12 Lodhi Road', city: 'New Delhi', state: 'Delhi', pincode: '110003' } } });
+    const d = buildInvoiceData(kit, buyer, businessDetails(env));
+    expect(d.intraState).toBe(false);
+    expect(d.placeOfSupply).toEqual({ code: '07', name: 'Delhi' });
+    expect(d.lines[0].code).toBe('1111');
+    expect(d.totals.igstPaise).toBe(15_239);
+    expect(d.buyer.address).toBe('12 Lodhi Road, New Delhi, Delhi, 110003');
+  });
+  it('falls back to a receipt without GST until the business is registered, and to one line if prices changed', async () => {
+    const { businessDetails } = await import('../src/lib/business');
+    const { buildInvoiceData } = await import('../src/lib/invoices');
+    const receipt = buildInvoiceData(order({}), buyer, businessDetails({ BUSINESS_NAME: 'X', BUSINESS_ADDRESS: 'Y' }));
+    expect(receipt.kind).toBe('RECEIPT');
+    expect(receipt.seller.gstin).toBeUndefined();
+    expect(receipt.totals).toMatchObject({ taxablePaise: 124_800, cgstPaise: 0, igstPaise: 0 });
+    const repriced = buildInvoiceData(order({ amount_paise: 1_19_900 }), buyer, businessDetails(env));
+    expect(repriced.lines).toHaveLength(1);
+    expect(repriced.lines[0].amountPaise).toBe(1_19_900);
+  });
+});

@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { pixel } from '@/lib/client-tracking';
+import { STATE_NAMES } from '@/lib/business';
 import { openCashfreeCheckout } from '@/lib/pay-client';
 
 /** Re-fetch the server-rendered order page every few seconds while files are being prepared. */
@@ -202,7 +203,10 @@ export function SampleKitForm({ orderId, token, priceLabel }: { orderId: string;
         </div>
         <div>
           <label className="label" htmlFor="sk-state">State</label>
-          <input id="sk-state" name="state" className="input" required maxLength={60} autoComplete="address-level1" />
+          <select id="sk-state" name="state" className="input" required defaultValue="" autoComplete="address-level1">
+            <option value="" disabled>Select…</option>
+            {STATE_NAMES.map((s) => <option key={s} value={s}>{s}</option>)}
+          </select>
         </div>
         <div>
           <label className="label" htmlFor="sk-pin">PIN code</label>

@@ -52,6 +52,7 @@ Cashfree cannot reach `localhost`, so locally the order page confirms payment by
 | `src/app/admin/orders/[id]` | Corrections: edit a paid order's details and re-render its files |
 | `src/lib/video.ts` | Automatic invitation video: stills captured from the cards, assembled by ffmpeg |
 | `src/lib/video-mode.ts` | The automatic/manual video switch and the customer wording that follows it |
+| `src/lib/invoices.ts`, `src/lib/business.ts` | Invoice issuing (GST or receipt) and the business details behind it |
 | `src/lib/auth.ts`, `src/lib/email.ts` | Email-code login and sessions; email sending through Resend |
 | `src/app/(site)/account`, `login`, `order/[id]/edit` | My invitations, login, and the customer's own corrections |
 | `src/lib/landing.ts` | Ad landing pages (`/hindu-wedding-invitations`, …): add an entry to add a page |
@@ -99,6 +100,27 @@ A customer's email address is their account. There are no passwords.
   order leaves the history, and the daily job at `/api/internal/cleanup` deletes the files.
   Order, payment and lead records are kept. On Vercel the job runs from `vercel.json`; set
   `CRON_SECRET` so only the scheduler can call it.
+
+## Invoices and business details
+
+Every paid order gets an invoice at the moment of payment, downloadable as a PDF from the order
+page ("Download your invoice") and from `/admin`. `/admin/invoices.csv` is the register for your
+accountant (one financial year at a time: `?fy=26-27`).
+
+What it is depends on these settings:
+
+| Set | Result |
+|---|---|
+| `BUSINESS_NAME`, `BUSINESS_ADDRESS` | Fill in the policy pages; shown on every invoice |
+| plus `GSTIN`, `GST_SAC_DIGITAL`, `GST_HSN_PRINT` | **Tax invoices**: GST taken out of the GST-inclusive price, CGST + SGST within your state, IGST across states |
+| none of the GST settings | **Payment receipts** with no GST shown (for an unregistered business) |
+
+- Numbers run without gaps per financial year: `DSC/26-27/00001` (`INVOICE_PREFIX`, 16 characters at most).
+- Everything on an invoice is frozen when it is issued, so later price or address changes never alter it.
+- Place of supply: the delivery state for printed products; for digital invitations (no customer
+  address held), your own state. The sample-kit address form now offers a list of states for this.
+- Confirm the SAC and HSN codes, and the place-of-supply treatment, with your accountant before
+  switching tax invoices on. Credit notes for refunds are not built; issue those manually for now.
 
 ## Emails the system sends
 

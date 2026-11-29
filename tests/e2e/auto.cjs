@@ -83,7 +83,7 @@ const orderBody = (over) => ({ templateSlug: 'minimal-cream', wedding, tier: 'BU
   await page.goto(orderUrl, { waitUntil: 'domcontentloaded' });
   await page.getByText('Congratulations').waitFor({ timeout: 20000 });
   const waiting = await page.locator('main').innerText();
-  check('while the video renders, images are downloadable and the page says the video is on its way', waiting.includes('being created') && (await page.getByRole('link', { name: 'Download' }).count()) === 10, 'statics after ' + tStatics + 's');
+  check('while the video renders, images are downloadable and the page says the video is on its way', waiting.includes('being created') && (await page.getByRole('link', { name: 'Download', exact: true }).count()) === 10, 'statics after ' + tStatics + 's');
 
   row = await waitFor(created.orderId, (r) => r.fulfilment === 'DELIVERED' || r.video_status === 'FAILED', 240);
   const tTotal = ((Date.now() - t0) / 1000).toFixed(0);
@@ -93,8 +93,8 @@ const orderBody = (over) => ({ templateSlug: 'minimal-cream', wedding, tier: 'BU
   const sentMail = (await (await fetch(process.env.SUPABASE_URL + '/_state')).json()).emails.filter((m) => m.to[0] === 'riya@example.com');
   check('customer gets the "invitations ready" email, then one "video ready" email', sentMail.filter((m) => m.subject.includes('are ready')).length === 1 && sentMail.filter((m) => m.subject.includes('video invitation')).length === 1, sentMail.map((m) => m.subject).join(' | '));
 
-  await page.getByRole('link', { name: 'Download' }).nth(11).waitFor({ timeout: 20000 });
-  check('order page updates by itself to show the videos', (await page.getByRole('link', { name: 'Download' }).count()) === 12);
+  await page.getByRole('link', { name: 'Download', exact: true }).nth(11).waitFor({ timeout: 20000 });
+  check('order page updates by itself to show the videos', (await page.getByRole('link', { name: 'Download', exact: true }).count()) === 12);
   const href = await page.locator('li', { hasText: 'Video invitation' }).first().getByRole('link').getAttribute('href');
   writeFileSync(VIDEO_FILE, Buffer.from(await (await fetch(href)).arrayBuffer()));
   const info = probe(VIDEO_FILE);

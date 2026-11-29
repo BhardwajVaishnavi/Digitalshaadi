@@ -104,6 +104,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
             <Link href={`/order/${parent.id}?k=${parent.access_token}`} className="btn-primary">Back to my invitations</Link>
           )}
           <a href={whatsappLink(`Hi, I ordered a print sample kit (order ${order.id})`)} className="text-sm text-brand underline">Chat with our print team</a>
+          <a href={`/order/${order.id}/invoice`} className="text-sm text-brand underline">Download your invoice (PDF)</a>
         </div>
       </div>
     );
@@ -253,6 +254,8 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
               </div>
             )}
             <p className="mt-4 text-xs text-stone-500">
+              <a href={`/order/${order.id}/invoice`} className="text-brand underline">Download your invoice (PDF)</a>
+              {' · '}
               You can also <Link href="/account" prefetch={false} className="text-brand underline">log in with your email</Link> any time to find everything you have made.
             </p>
           </section>

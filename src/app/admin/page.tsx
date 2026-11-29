@@ -100,7 +100,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     <div className="mx-auto max-w-6xl px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">Digital Shaadi Cards · Admin</h1>
-        <a href="/admin/scorecard" className="btn-outline !px-4 !py-2">Experiment scorecard →</a>
+        <span className="flex flex-wrap gap-2">
+          <a href="/admin/invoices.csv" className="btn-outline !px-4 !py-2">Invoice register (CSV)</a>
+          <a href="/admin/scorecard" className="btn-outline !px-4 !py-2">Experiment scorecard →</a>
+        </span>
       </div>
 
       <form method="get" action="/admin" className="mt-4 flex flex-wrap gap-2" role="search">
@@ -276,6 +279,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                   <td className={td}>{o.product} · {formatInr(o.amount_paise)}{o.bumps.length > 0 && <div className="text-xs text-stone-500">+ {o.bumps.join(', ')}</div>}</td>
                   <td className={td}>
                     {o.fulfilment} · <a className="text-brand underline" href={`/order/${o.id}?k=${o.access_token}`} target="_blank">open</a>
+                    {' · '}
+                    <a className="text-brand underline" href={`/order/${o.id}/invoice?k=${o.access_token}`}>invoice</a>
                     {o.product !== 'PRINT_SAMPLE_KIT' && (
                       <>
                         {' · '}

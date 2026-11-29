@@ -1,5 +1,6 @@
 import { BUCKET_DELIVERABLES, BUCKET_UPLOADS, db, getOrder, getProject, type Deliverable, type OrderRow, type OrderVersionRow, type ProjectRow } from './db';
 import { orderReadyEmail, sendEmail } from './email';
+import { ensureInvoice } from './invoices';
 import { creatomateEnabled, startVideoRender } from './creatomate';
 import { env } from './env';
 import { emailVideoReady } from './follow-ups';
@@ -41,6 +42,15 @@ export async function markOrderPaid(order: OrderRow, cfPaymentId: string | null)
   if (!project) return true;
 
   const lead = scoreLead(project.data, order.product);
+
+  // Issue the invoice at the moment of payment. A failure here must not undo the payment:
+  // the order page and admin issue it on demand later.
+  try {
+    const paid = await getOrder(order.id);
+    if (paid) await ensureInvoice(paid);
+  } catch (err) {
+    console.error(`[orders] could not issue invoice for ${order.id}; it will be issued on first download`, err);
+  }
 
   await Promise.all([
     sendMetaEvent({
