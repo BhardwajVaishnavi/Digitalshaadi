@@ -12,6 +12,7 @@ const pool = new pg.Pool({ connectionString: process.env.E2E_DATABASE_URL });
 let failures = 0;
 const pageErrors = [];
 let errorsSeen = 0;
+let openBrowser = null;
 function check(name, ok, detail) {
   // Say where a browser error first showed up, so it can be traced to a step.
   if (pageErrors.length > errorsSeen) {
@@ -70,6 +71,7 @@ const orderBody = (over) => ({
 
 (async () => {
   const browser = await chromium.launch();
+  openBrowser = browser;
   const ctx = await browser.newContext({ httpCredentials: { username: process.env.ADMIN_USER, password: process.env.ADMIN_PASSWORD } });
   const page = await ctx.newPage();
   // Record which page an error happened on; a bare message is hard to trace.
@@ -478,7 +480,17 @@ const orderBody = (over) => ({
   await browser.close();
   await pool.end();
   process.exit(failures ? 1 : 0);
-})().catch((e) => {
+})().catch(async (e) => {
   console.error('E2E crashed:', e);
+  // Say where every open page was stuck, so a timeout can be told apart from a slow server.
+  try {
+    for (const [c, context] of (openBrowser ? openBrowser.contexts() : []).entries()) {
+      for (const [n, p] of context.pages().entries()) {
+        const text = (await p.locator('body').innerText({ timeout: 2000 }).catch(() => '')).replace(/\s+/g, ' ').slice(0, 400);
+        console.error(`open page ${c}.${n}: ${p.url()}\n  ${text}`);
+        if (process.env.E2E_DUMP_DIR) await p.screenshot({ path: `${process.env.E2E_DUMP_DIR}/crash-${c}-${n}.png` }).catch(() => {});
+      }
+    }
+  } catch { /* the report above is what matters */ }
   process.exit(2);
 });
