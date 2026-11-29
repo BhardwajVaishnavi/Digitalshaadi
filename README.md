@@ -47,7 +47,7 @@ Cashfree cannot reach `localhost`, so locally the order page confirms payment by
 | `src/lib/orders.ts` | Mark-paid (once only) and fulfilment (render, upload, video queue) |
 | `src/app/(site)/order/[id]` | Private download page with the upsells, share buttons and the customer's private link |
 | `src/middleware.ts` | Admin password check; moves an order's secret key from the link into a cookie |
-| `src/app/admin` | Video queue, leads, abandoned checkouts, recent orders (HTTP basic auth) |
+| `src/app/admin` | Customer search, video queue, leads, abandoned checkouts, recent orders (HTTP basic auth) |
 | `src/app/admin/scorecard` | Experiment scorecard: revenue per buyer, upsell rates, results by campaign, landing page and design |
 | `src/app/admin/orders/[id]` | Corrections: edit a paid order's details and re-render its files |
 | `src/lib/video.ts` | Automatic invitation video: stills captured from the cards, assembled by ffmpeg |
@@ -97,6 +97,21 @@ A customer's email address is their account. There are no passwords.
   order leaves the history, and the daily job at `/api/internal/cleanup` deletes the files.
   Order, payment and lead records are kept. On Vercel the job runs from `vercel.json`; set
   `CRON_SECRET` so only the scheduler can call it.
+
+## Emails the system sends
+
+All through Resend, each at most once per order (`src/lib/follow-ups.ts`, `src/lib/email.ts`):
+
+| Email | When |
+|---|---|
+| Login code | On request at `/login` |
+| Your invitations are ready | On payment, with the private link |
+| Your video invitation is ready | When a video is delivered, by the team or automatically |
+| Download before … | 7 days before an order's files are removed |
+| Your invitations are saved | Only with `CHECKOUT_REMINDERS=1`: about an hour after someone reaches payment and leaves, once per person, never to someone who went on to pay |
+
+The last two go out from the daily scheduled job and, on busy days, shortly after new orders
+come in, so no frequent scheduler is needed.
 
 ## How customers get back to their order
 

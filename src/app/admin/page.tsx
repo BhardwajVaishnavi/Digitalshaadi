@@ -44,7 +44,31 @@ const th = 'px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide te
 const td = 'px-3 py-2 align-top text-sm';
 const empty = (text: string) => <p className="px-4 py-6 text-sm text-stone-500">{text}</p>;
 
-export default async function AdminPage() {
+/**
+ * Find a customer's orders by mobile number, email or name, across the whole history.
+ * For "I lost my link" and "where is my order" calls.
+ */
+async function searchOrders(query: string): Promise<OrderWithProject[]> {
+  // Only letters, digits and a few safe characters go into the database filter.
+  const clean = query.replace(/[^\p{L}\p{N}@.+_\- ]/gu, '').trim();
+  const digits = query.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+  const parts: string[] = [];
+  if (clean.length >= 2) parts.push(`contact_name.ilike."*${clean}*"`, `email.ilike."*${clean}*"`);
+  if (digits.length >= 4) parts.push(`phone.ilike."*${digits}*"`);
+  if (parts.length === 0) return [];
+
+  const { data: projects, error } = await db().from('projects').select('id').or(parts.join(',')).limit(100);
+  if (error) throw new Error(error.message);
+  const ids = ((projects ?? []) as Array<{ id: string }>).map((p) => p.id);
+  if (ids.length === 0) return [];
+  const { data, error: orderError } = await db().from('orders').select('*, projects(*)').in('project_id', ids).order('created_at', { ascending: false }).limit(100);
+  if (orderError) throw new Error(orderError.message);
+  return (data ?? []) as OrderWithProject[];
+}
+
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const q = ((await searchParams).q ?? '').trim().slice(0, 80);
+  const found = q ? await searchOrders(q) : null;
   const since = new Date(Date.now() - 14 * 86_400_000).toISOString();
   const [ordersRes, leadsRes] = await Promise.all([
     db().from('orders').select('*, projects(*)').gte('created_at', since).order('created_at', { ascending: false }).limit(300),
@@ -78,6 +102,43 @@ export default async function AdminPage() {
         <h1 className="text-2xl font-semibold">Digital Shaadi Cards · Admin</h1>
         <a href="/admin/scorecard" className="btn-outline !px-4 !py-2">Experiment scorecard →</a>
       </div>
+
+      <form method="get" action="/admin" className="mt-4 flex flex-wrap gap-2" role="search">
+        <input name="q" defaultValue={q} placeholder="Find a customer: mobile number, email or name" aria-label="Find a customer by mobile number, email or name" className="input !w-full sm:!w-96" />
+        <button className="btn-primary !px-4 !py-2">Search</button>
+        {q && <a href="/admin" className="btn-outline !px-4 !py-2">Clear</a>}
+      </form>
+
+      {found && (
+        <Section title={`Orders matching “${q}”`} count={found.length} hint="Every order from matching customers, newest first, including ones older than 14 days. Send “open” to a customer who lost their link.">
+          {found.length === 0 ? empty('No customer matches that. Try the 10-digit mobile number or the email they used at checkout.') : (
+            <table className="w-full">
+              <thead><tr><th className={th}>Created</th><th className={th}>Customer</th><th className={th}>Order</th><th className={th}>Status</th></tr></thead>
+              <tbody className="divide-y divide-stone-100">
+                {found.map((o) => (
+                  <tr key={o.id}>
+                    <td className={td}>{when(o.created_at)}</td>
+                    <td className={td}><Who p={o.projects} /><div className="text-xs text-stone-500">+91 {o.projects.phone} · {o.projects.email ?? 'no email'}</div></td>
+                    <td className={td}>{o.product} · {formatInr(o.amount_paise)}{o.version > 1 && <div className="text-xs text-stone-500">version {o.version}</div>}</td>
+                    <td className={td}>
+                      {o.status === 'PAID' ? o.fulfilment : 'NOT PAID'}
+                      {o.files_deleted_at && <span className="text-xs text-stone-500"> · files removed after 60 days</span>}
+                      {' · '}
+                      <a className="text-brand underline" href={`/order/${o.id}?k=${o.access_token}`} target="_blank">open</a>
+                      {o.status === 'PAID' && o.product !== 'PRINT_SAMPLE_KIT' && (
+                        <>
+                          {' · '}
+                          <a className="text-brand underline" href={`/admin/orders/${o.id}`}>correct details</a>
+                        </>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </Section>
+      )}
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
           ['Revenue (14 days)', formatInr(revenue)],

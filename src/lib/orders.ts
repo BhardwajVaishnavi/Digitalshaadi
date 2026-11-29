@@ -2,6 +2,7 @@ import { BUCKET_DELIVERABLES, BUCKET_UPLOADS, db, getOrder, getProject, type Del
 import { orderReadyEmail, sendEmail } from './email';
 import { creatomateEnabled, startVideoRender } from './creatomate';
 import { env } from './env';
+import { emailVideoReady } from './follow-ups';
 import { scoreLead } from './leads';
 import { sendMetaEvent } from './meta';
 import { notifyTeam } from './notify';
@@ -299,6 +300,7 @@ export async function renderOrderVideo(orderId: string): Promise<void> {
       .maybeSingle();
     if (error) throw new Error(error.message);
     if (!delivered) console.log(`[orders] video for ${order.id} was superseded and discarded`);
+    else await emailVideoReady(order);
   } catch (err) {
     console.error(`[orders] video render failed for ${orderId}`, err);
     if (order.video_attempts >= MAX_VIDEO_ATTEMPTS) {
@@ -413,6 +415,7 @@ export async function attachVideo(orderId: string, url: string): Promise<void> {
   const deliverables = [...order.deliverables.filter((d) => d.kind !== 'VIDEO'), { kind: 'VIDEO', label: 'Video invitation', url } satisfies Deliverable];
   const { error } = await db().from('orders').update({ deliverables, fulfilment: 'DELIVERED', video_status: 'DONE' }).eq('id', orderId);
   if (error) throw new Error(`attachVideo: ${error.message}`);
+  await emailVideoReady(order);
 }
 
 export type DownloadLink = {

@@ -1,9 +1,10 @@
-import { NextResponse, type NextRequest } from 'next/server';
+import { after, NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
 import { findOrCreateAccount } from '@/lib/auth';
 import { createCashfreeOrder } from '@/lib/cashfree';
 import { BUCKET_UPLOADS, db, type Tracking } from '@/lib/db';
 import { env } from '@/lib/env';
+import { sendDueFollowUpsOccasionally } from '@/lib/follow-ups';
 import { BUMP_IDS, digitalOrderTotalPaise, TIER_IDS, TIERS, type BumpId, type TierId } from '@/lib/pricing';
 import { clientIp, HOUR, TOO_MANY, withinRateLimit } from '@/lib/rate-limit';
 import { contactSchema, weddingSchema } from '@/lib/schema';
@@ -115,6 +116,8 @@ export async function POST(req: NextRequest) {
       note: `${tier.label} · ${template.title}`,
     });
 
+    // Busy moments double as the scheduler for reminder emails (see follow-ups.ts).
+    after(() => sendDueFollowUpsOccasionally());
     return NextResponse.json({ orderId, token, paymentSessionId: cf.payment_session_id });
   } catch (err) {
     console.error('[api/orders] failed', err);

@@ -65,6 +65,10 @@ export type OrderRow = {
   /** Files, versions and history are available until this time (payment + 60 days). */
   expires_at: string | null;
   files_deleted_at: string | null;
+  /** When the one checkout reminder was sent (unpaid orders). */
+  reminded_at: string | null;
+  /** When the "files will be removed soon" email was sent. */
+  expiry_notice_at: string | null;
   meta: Record<string, unknown>;
   created_at: string;
 };

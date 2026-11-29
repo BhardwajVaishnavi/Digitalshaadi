@@ -210,6 +210,8 @@ const orderBody = (over) => ({
   await sleep(500);
   row = await one('select * from orders where id = $1', [orderId]);
   check('attaching a video link delivers the order', row.fulfilment === 'DELIVERED' && row.deliverables.some((d) => d.kind === 'VIDEO' && d.url.includes('meera-kabir.mp4')), row.fulfilment);
+  const videoMails = (await (await fetch(STACK + '/_state')).json()).emails.filter((m) => m.to[0] === 'riya@example.com' && m.subject.includes('video invitation'));
+  check('the customer is emailed when their video is ready', videoMails.length === 1 && videoMails[0].text.includes('/order/' + orderId + '?k=' + token));
 
   // ---- 7b. won lead and the scorecard ------------------------------------------------
   await page.goto(APP + '/admin', { waitUntil: 'networkidle' });
@@ -400,6 +402,41 @@ const orderBody = (over) => ({
   let flood = 0;
   for (let i = 0; i < 9; i++) flood = (await post('/api/orders', orderBody({ contact: { name: 'Flood', phone: '9000000001', email: 'flood@example.com' } }))).status;
   check('ninth order from one phone in an hour is refused', flood === 429, flood);
+
+  // ---- 11. follow-up emails ---------------------------------------------------------
+  const cron = () => fetch(APP + '/api/internal/cleanup', { headers: { authorization: 'Bearer ' + process.env.CRON_SECRET } }).then((r) => r.json());
+  const mailsTo = async (to, subjectPart) => (await (await fetch(STACK + '/_state')).json()).emails.filter((m) => m.to[0] === to && m.subject.includes(subjectPart));
+
+  // Files due to be removed within a week: one warning, with the date and the link.
+  await pool.query("update orders set expires_at = now() + interval '3 days' where id = $1", [keep.orderId]);
+  let ran = await cron();
+  const warn = await mailsTo('keep@example.com', 'Download your invitations');
+  check('a week before files are removed, the customer is warned once', ran.expiryNotices === 1 && warn.length === 1 && warn[0].text.includes('/order/' + keep.orderId + '?k=' + keep.token) && warn[0].text.includes('will be removed on'), JSON.stringify(ran));
+  check('orders with weeks left get no warning', (await mailsTo('dev@example.com', 'Download your invitations')).length === 0);
+
+  // Unfinished checkouts from over an hour ago: one reminder per person, none for buyers.
+  check('nobody is reminded within the first hour', ran.checkoutReminders === 0 && (await mailsTo('arjun@example.com', 'are saved')).length === 0);
+  await pool.query("update orders set created_at = created_at - interval '2 hours' where status = 'CREATED'");
+  // Dev paid on a second attempt after abandoning one: add that abandoned attempt.
+  await pool.query("insert into orders (project_id, access_token, product, amount_paise, cashfree_order_id, created_at) select project_id, 'abandonedattempt0000000000000000000000000000000000', product, amount_paise, 'dsc_abandoned_dev', paid_at - interval '3 hours' from orders where id = $1", [early.orderId]);
+  ran = await cron();
+  const arjunMail = await mailsTo('arjun@example.com', 'are saved');
+  const floodMail = await mailsTo('flood@example.com', 'are saved');
+  check('someone who left at payment gets one reminder with their link', arjunMail.length === 1 && arjunMail[0].text.includes('/order/' + photoOrder.orderId + '?k=') && arjunMail[0].text.includes('₹1,499') && arjunMail[0].text.includes('only reminder'), JSON.stringify(ran));
+  check('eight attempts by one person still mean one reminder', floodMail.length === 1);
+  check('a customer who went on to pay is not reminded', (await mailsTo('dev@example.com', 'are saved')).length === 0 && (await mailsTo('riya@example.com', 'are saved')).length === 0);
+  ran = await cron();
+  check('reminders are never sent twice', ran.checkoutReminders === 0 && ran.expiryNotices === 0 && (await mailsTo('arjun@example.com', 'are saved')).length === 1 && (await mailsTo('keep@example.com', 'Download your invitations')).length === 1, JSON.stringify(ran));
+
+  // ---- 12. admin search --------------------------------------------------------------
+  await page.goto(APP + '/admin?q=' + encodeURIComponent('+91 91234 56780'), { waitUntil: 'networkidle' });
+  let results = await page.locator('section', { hasText: 'Orders matching' }).innerText();
+  check('the team can find a customer by mobile number', results.includes('Arjun Mehta') && results.includes('arjun@example.com') && results.includes('NOT PAID') && !results.includes('Riya Kapoor'));
+  await page.goto(APP + '/admin?q=riya@example.com', { waitUntil: 'networkidle' });
+  results = await page.locator('section', { hasText: 'Orders matching' }).innerText();
+  check('or by email, including orders whose files have been removed', results.includes('Riya Kapoor') && results.includes('files removed after 60 days') && results.includes('PRINT_SAMPLE_KIT') && results.includes('version 3'));
+  await page.goto(APP + '/admin?q=' + encodeURIComponent('zzz") or (id.neq.x'), { waitUntil: 'networkidle' });
+  check('a search with odd characters is handled safely', (await page.locator('section', { hasText: 'Orders matching' }).innerText()).includes('No customer matches'));
 
   check('no browser errors on any page', pageErrors.length === 0, JSON.stringify(pageErrors));
   console.log(failures === 0 ? '\nALL CHECKS PASSED' : '\n' + failures + ' CHECK(S) FAILED');

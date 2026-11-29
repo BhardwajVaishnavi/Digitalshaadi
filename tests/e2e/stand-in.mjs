@@ -59,7 +59,7 @@ function unquote(v) {
   return v.startsWith('"') && v.endsWith('"') ? v.slice(1, -1) : v;
 }
 
-const OPS = { eq: '=', lt: '<', gte: '>=', gt: '>', lte: '<=' };
+const OPS = { eq: '=', neq: '<>', lt: '<', gte: '>=', gt: '>', lte: '<=' };
 
 function cond(col, expr, params) {
   const dot = expr.indexOf('.');
@@ -68,6 +68,10 @@ function cond(col, expr, params) {
   if (op === 'in') {
     params.push(splitTop(raw.slice(1, -1)).map(unquote));
     return ident(col) + ' = any($' + params.length + ')';
+  }
+  if (op === 'ilike') {
+    params.push(unquote(raw).replace(/\*/g, '%'));
+    return ident(col) + ' ilike $' + params.length;
   }
   if (op === 'is') {
     if (raw !== 'null') throw new Error('unsupported is.' + raw);

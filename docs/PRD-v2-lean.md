@@ -71,6 +71,7 @@ Done since the first build:
 - **Google Analytics** funnel events alongside the Meta pixel.
 - **End-to-end tests in the repo** (`tests/e2e`), runnable with one command, plus CI for typecheck, unit tests and build.
 - **Accounts and history:** login by emailed code, a "My invitations" page, self-service corrections within the plan's allowance, earlier versions kept, and files removed automatically after 60 days.
+- **Email follow-ups:** video ready, a warning a week before files are removed, and an optional one-time reminder for unfinished checkouts. Admin search by mobile, email or name.
 - **Order access and sharing:** the private link's secret is kept out of the address bar (and so away from tracking scripts), with one-tap ways to save the link and to share files into WhatsApp from a phone.
 - **Automatic video** (off by default): every design gets a reveal-style video within minutes, with optional music. Manual video stays as the fallback.
 
@@ -80,7 +81,7 @@ Next, in order:
 2. **Switch automatic video on** after a test order on the real hosting, and add a licensed music track.
 3. **Animated backgrounds:** move video loops from template packs to file storage and use them behind the text in the final video (today the video background is still).
 4. **GST invoices** (needs GSTIN and registered business details).
-5. **Automated WhatsApp messages** for delivery and abandoned checkouts (needs Meta Business verification and a WhatsApp API provider).
+5. **WhatsApp messages** for delivery and reminders, alongside the emails that exist now (needs Meta Business verification and a WhatsApp API provider).
 
 ## 7. Things only the business can do
 

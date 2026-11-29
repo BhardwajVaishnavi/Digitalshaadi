@@ -31,7 +31,7 @@ const PAGES: Record<string, { title: string; sections: Array<[string, string[]]>
     title: 'Privacy Policy',
     sections: [
       ['What we collect', ['Your name, phone number and email; the wedding details and photos you enter; payment references from our payment partner; and basic usage and advertising data (such as which ad brought you here).']],
-      ['How we use it', ['To create and deliver your invitations, provide support, process payments, and, if you agree, contact you on WhatsApp about related wedding services such as printing and photography.']],
+      ['How we use it', ['To create and deliver your invitations, provide support, process payments, and, if you agree, contact you on WhatsApp about related wedding services such as printing and photography.', 'We email you about your own order: your download link, when a video is ready, and a notice before your files are removed. If you start an order and do not finish it, we may email you once to say it is saved.']],
       ['Sharing', ['We share data only with service providers that help us run the service (hosting, payments, messaging, analytics and advertising platforms), and with print or production partners when you request those services. We do not sell your data.']],
       ['Your choices', [`You can ask us to correct or delete your data, or to stop marketing messages at any time, by writing to ${SUPPORT_EMAIL} or replying STOP on WhatsApp.`]],
       ['Retention', [`Your invitation files, earlier versions and uploaded photo are kept for ${RETENTION_DAYS} days after payment so you can download or correct them, then deleted. Order and payment records are kept as required by law.`]],

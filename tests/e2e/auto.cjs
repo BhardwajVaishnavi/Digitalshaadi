@@ -90,6 +90,8 @@ const orderBody = (over) => ({ templateSlug: 'minimal-cream', wedding, tier: 'BU
   const videos = row.deliverables.filter((d) => d.kind === 'VIDEO');
   check('order is delivered automatically with a video for each family', row.fulfilment === 'DELIVERED' && row.video_status === 'DONE' && videos.length === 2 && row.deliverables.length === 12, row.fulfilment + '/' + row.video_status + ' after ' + tTotal + 's');
   check('video rendered once', row.video_attempts === 1, row.video_attempts);
+  const sentMail = (await (await fetch(process.env.SUPABASE_URL + '/_state')).json()).emails.filter((m) => m.to[0] === 'riya@example.com');
+  check('customer gets the "invitations ready" email, then one "video ready" email', sentMail.filter((m) => m.subject.includes('are ready')).length === 1 && sentMail.filter((m) => m.subject.includes('video invitation')).length === 1, sentMail.map((m) => m.subject).join(' | '));
 
   await page.getByRole('link', { name: 'Download' }).nth(11).waitFor({ timeout: 20000 });
   check('order page updates by itself to show the videos', (await page.getByRole('link', { name: 'Download' }).count()) === 12);
