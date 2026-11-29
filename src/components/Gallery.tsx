@@ -3,50 +3,71 @@
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { InviteCard } from '@/components/InviteCard';
-import { SAMPLE_WEDDING } from '@/lib/templates/content';
-import { STYLE_LABELS, STYLES_IN_USE, TEMPLATES, type StyleTag } from '@/lib/templates/registry';
+import type { Tradition, WeddingData } from '@/lib/schema';
+import { getTemplate, STYLE_LABELS, type StyleTag } from '@/lib/templates/registry';
 
-const SAMPLE_EVENT = SAMPLE_WEDDING.events[2];
-const FILTERS: Array<StyleTag | 'ALL' | 'VIDEO'> = ['ALL', ...STYLES_IN_USE, ...(TEMPLATES.some((t) => t.video) ? (['VIDEO'] as const) : [])];
+type Filter = StyleTag | 'ALL' | 'VIDEO';
 /** Tiles shown at first and added per "Show more", so a large catalogue stays fast on phones. */
 const PAGE = 24;
 
-export function Gallery() {
-  const [filter, setFilter] = useState<(typeof FILTERS)[number]>('ALL');
+/**
+ * Design gallery. The page decides which designs to offer (`slugs`, already in display
+ * order) and whose names appear on the sample cards.
+ */
+export function Gallery({
+  slugs,
+  sample,
+  tradition,
+  initialFilter = 'ALL',
+}: {
+  slugs: string[];
+  sample: WeddingData;
+  /** Carried into the builder so the form starts on the right tradition. */
+  tradition?: Tradition;
+  initialFilter?: Filter;
+}) {
+  const templates = useMemo(() => slugs.map((s) => getTemplate(s)).filter((t) => t !== undefined), [slugs]);
+  const filters = useMemo<Filter[]>(() => {
+    const styles = (Object.keys(STYLE_LABELS) as StyleTag[]).filter((s) => templates.some((t) => t.style === s));
+    return ['ALL', ...(styles.length > 1 ? styles : []), ...(templates.some((t) => t.video) && !templates.every((t) => t.video) ? (['VIDEO'] as const) : [])];
+  }, [templates]);
+  const [filter, setFilter] = useState<Filter>(filters.includes(initialFilter) ? initialFilter : 'ALL');
   const [limit, setLimit] = useState(PAGE);
-  const shown = useMemo(
-    () => TEMPLATES.filter((t) => (filter === 'ALL' ? true : filter === 'VIDEO' ? Boolean(t.video) : t.style === filter)),
-    [filter],
-  );
+
+  const shown = templates.filter((t) => (filter === 'ALL' ? true : filter === 'VIDEO' ? Boolean(t.video) : t.style === filter));
+  const sampleEvent = sample.events[sample.events.length - 1];
+
   return (
     <div>
-      <div className="flex flex-wrap justify-center gap-2">
-        {FILTERS.map((f) => (
-          <button
-            key={f}
-            type="button"
-            onClick={() => {
-              setFilter(f);
-              setLimit(PAGE);
-            }}
-            aria-pressed={filter === f}
-            className={`rounded-full border px-4 py-1.5 text-sm transition ${
-              filter === f ? 'border-brand bg-brand text-white' : 'border-stone-300 bg-white text-stone-700 hover:border-brand'
-            }`}
-          >
-            {f === 'ALL' ? 'All designs' : f === 'VIDEO' ? 'Video available' : STYLE_LABELS[f]}
-          </button>
-        ))}
-      </div>
+      {filters.length > 1 && (
+        <div className="flex flex-wrap justify-center gap-2">
+          {filters.map((f) => (
+            <button
+              key={f}
+              type="button"
+              onClick={() => {
+                setFilter(f);
+                setLimit(PAGE);
+              }}
+              aria-pressed={filter === f}
+              className={`rounded-full border px-4 py-1.5 text-sm transition ${
+                filter === f ? 'border-brand bg-brand text-white' : 'border-stone-300 bg-white text-stone-700 hover:border-brand'
+              }`}
+            >
+              {f === 'ALL' ? 'All designs' : f === 'VIDEO' ? 'Video available' : STYLE_LABELS[f]}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
         {shown.slice(0, limit).map((t) => (
           <Link
             key={t.slug}
-            href={`/create?template=${t.slug}`}
+            href={`/create?template=${t.slug}${tradition ? `&tradition=${tradition}` : ''}`}
             className="group overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
           >
             <div className="relative">
-              <InviteCard template={t} wedding={SAMPLE_WEDDING} event={SAMPLE_EVENT} quality="thumb" />
+              <InviteCard template={t} wedding={sample} event={sampleEvent} quality="thumb" />
               {t.video && (
                 <span className="absolute left-2 top-2 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-white">
                   ▶ Video + image

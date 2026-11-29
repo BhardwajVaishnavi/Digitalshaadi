@@ -10,6 +10,7 @@ export const TIERS = {
     pricePaise: 49_900,
     maxEvents: 1,
     includesVideo: false,
+    corrections: 1,
     blurb: '1 function · HD image + clickable PDF',
     features: ['1 function (Save the Date or Wedding card)', 'HD image for WhatsApp (1080×1920)', 'PDF with tappable Google Maps link', '1 free correction'],
   },
@@ -18,6 +19,7 @@ export const TIERS = {
     pricePaise: 99_900,
     maxEvents: 6,
     includesVideo: true,
+    corrections: 2,
     blurb: 'Up to 6 functions · image + PDF + video',
     features: ['Up to 6 functions in one matching design', 'HD image for every function', 'Multi-page PDF with tappable Maps links', 'Video invite on video designs (within 24 hours)', '2 free corrections'],
   },
@@ -26,6 +28,7 @@ export const TIERS = {
     pricePaise: 149_900,
     maxEvents: 12,
     includesVideo: true,
+    corrections: 4,
     blurb: 'Up to 12 functions · priority delivery',
     features: ['Up to 12 functions', 'Everything in the Complete Bundle', 'Priority video delivery', '4 free corrections', 'Dedicated WhatsApp support'],
   },
@@ -47,6 +50,7 @@ export const BUMPS = {
   EXTRA_REVISION: {
     label: 'Extra corrections pack',
     pricePaise: 14_900,
+    extraCorrections: 3,
     blurb: '3 more corrections after delivery.',
   },
 } as const;
@@ -69,6 +73,11 @@ export function digitalOrderTotalPaise(tier: TierId, bumps: BumpId[]): number {
 export function formatInr(paise: number): string {
   const rupees = paise / 100;
   return `₹${rupees.toLocaleString('en-IN', { maximumFractionDigits: rupees % 1 === 0 ? 0 : 2 })}`;
+}
+
+/** Free corrections included with an order: the plan's allowance plus the extra pack if bought. */
+export function correctionsAllowed(tier: TierId, bumps: readonly string[]): number {
+  return TIERS[tier].corrections + (bumps.includes('EXTRA_REVISION') ? BUMPS.EXTRA_REVISION.extraCorrections : 0);
 }
 
 /** The cheapest tier that fits this many functions. */

@@ -4,6 +4,7 @@ import { createCashfreeOrder } from '@/lib/cashfree';
 import { db, getOrder, getProject, isUuid } from '@/lib/db';
 import { env } from '@/lib/env';
 import { PRINT_SAMPLE_KIT } from '@/lib/pricing';
+import { HOUR, TOO_MANY, withinRateLimit } from '@/lib/rate-limit';
 import { newToken, secretsMatch } from '@/lib/secure';
 
 export const runtime = 'nodejs';
@@ -28,6 +29,7 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? 'Please check the address.');
   const { orderId, token, address } = parsed.data;
   if (!isUuid(orderId)) return fail('Order not found.', 404);
+  if (!(await withinRateLimit(`kit:order:${orderId}`, 6, HOUR))) return fail(TOO_MANY, 429);
 
   try {
     const parent = await getOrder(orderId);

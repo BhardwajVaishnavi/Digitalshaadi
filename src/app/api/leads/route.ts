@@ -5,6 +5,7 @@ import { env } from '@/lib/env';
 import { scoreLead } from '@/lib/leads';
 import { sendMetaEvent } from '@/lib/meta';
 import { notifyTeam } from '@/lib/notify';
+import { clientIp, HOUR, TOO_MANY, withinRateLimit } from '@/lib/rate-limit';
 import { primaryCity, primaryWeddingDate } from '@/lib/schema';
 import { secretsMatch } from '@/lib/secure';
 
@@ -26,6 +27,9 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) return fail('Please check the form and try again.');
   const { orderId, token, kind, details, eventId } = parsed.data;
   if (!isUuid(orderId)) return fail('Order not found.', 404);
+  if (!(await withinRateLimit(`lead:ip:${clientIp(req)}`, 60, HOUR)) || !(await withinRateLimit(`lead:order:${orderId}`, 10, HOUR))) {
+    return fail(TOO_MANY, 429);
+  }
 
   try {
     const order = await getOrder(orderId);

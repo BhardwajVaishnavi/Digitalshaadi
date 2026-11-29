@@ -13,7 +13,9 @@ export const env = {
   cashfreeAppId: () => required('CASHFREE_APP_ID'),
   cashfreeSecret: () => required('CASHFREE_SECRET_KEY'),
   cashfreeBaseUrl: () =>
-    process.env.CASHFREE_ENV === 'production' ? 'https://api.cashfree.com/pg' : 'https://sandbox.cashfree.com/pg',
+    // CASHFREE_API_BASE is for automated tests against a stand-in server; leave it unset otherwise.
+    process.env.CASHFREE_API_BASE ||
+    (process.env.CASHFREE_ENV === 'production' ? 'https://api.cashfree.com/pg' : 'https://sandbox.cashfree.com/pg'),
   renderSecret: () => required('RENDER_SECRET'),
   chromePath: () => process.env.CHROME_EXECUTABLE_PATH || undefined,
   notifyWebhookUrl: () => process.env.NOTIFY_WEBHOOK_URL || undefined,

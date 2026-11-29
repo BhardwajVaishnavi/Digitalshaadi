@@ -1,8 +1,9 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { after } from 'next/server';
 import { db, isUuid } from '@/lib/db';
-import { attachVideo } from '@/lib/orders';
+import { applyCorrection, attachVideo, fulfilOrder, type CorrectionResult } from '@/lib/orders';
 
 const LEAD_STATUSES = ['NEW', 'CONTACTED', 'QUOTE_SENT', 'WON', 'LOST', 'SAMPLE_PAID'];
 
@@ -31,4 +32,25 @@ export async function retryFulfilmentAction(formData: FormData): Promise<void> {
   const { error } = await db().from('orders').update({ fulfilment: 'PENDING', fulfil_attempts: 0 }).eq('id', orderId).eq('fulfilment', 'FAILED');
   if (error) throw new Error(`retryFulfilment: ${error.message}`);
   revalidatePath('/admin');
+}
+
+/**
+ * Save corrected wedding details for a paid order and render its files again.
+ * Returns a message instead of throwing so the editor can show what to fix.
+ */
+export async function saveCorrectionAction(orderId: string, wedding: unknown, templateSlug: string): Promise<CorrectionResult> {
+  if (!isUuid(orderId) || typeof templateSlug !== 'string') return { ok: false, error: 'Order not found.' };
+  try {
+    const result = await applyCorrection(orderId, wedding, templateSlug);
+    if (result.ok) {
+      // Render in the background so the editor gets its answer straight away.
+      after(() => fulfilOrder(orderId));
+      revalidatePath('/admin');
+      revalidatePath(`/admin/orders/${orderId}`);
+    }
+    return result;
+  } catch (err) {
+    console.error('[admin] correction failed', err);
+    return { ok: false, error: 'Could not save the correction. Please try again.' };
+  }
 }

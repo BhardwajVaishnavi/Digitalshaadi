@@ -6,7 +6,7 @@ import { sendMetaEvent } from './meta';
 import { notifyTeam } from './notify';
 import { formatInr, TIERS, type TierId } from './pricing';
 import { renderCardSet } from './render';
-import { primaryCity, primaryWeddingDate, toFlatVariables } from './schema';
+import { primaryCity, primaryWeddingDate, toFlatVariables, weddingSchema, type WeddingData } from './schema';
 import { getTemplate } from './templates/registry';
 
 const MAX_FULFIL_ATTEMPTS = 3;
@@ -145,7 +145,8 @@ export async function fulfilOrder(orderId: string): Promise<void> {
     if (error) throw new Error(error.message);
 
     if (wantsVideo && !autoVideo) {
-      await notifyTeam(`🎬 Video needed${order.bumps.includes('EXPRESS') ? ' — EXPRESS (2 hours)' : ''}`, [
+      const redo = Number(order.meta.corrections ?? 0) > 0;
+      await notifyTeam(`🎬 Video ${redo ? 'to redo after a correction' : 'needed'}${order.bumps.includes('EXPRESS') ? ' — EXPRESS (2 hours)' : ''}`, [
         `${project.data.brideName} & ${project.data.groomName} · ${template.title}`,
         `Order ${order.id}`,
         `${env.appUrl()}/admin`,
@@ -161,6 +162,56 @@ export async function fulfilOrder(orderId: string): Promise<void> {
 async function upload(path: string, body: Buffer, contentType: string) {
   const { error } = await db().storage.from(BUCKET_DELIVERABLES).upload(path, body, { contentType, upsert: true });
   if (error) throw new Error(`Upload ${path}: ${error.message}`);
+}
+
+export type CorrectionResult = { ok: true } | { ok: false; error: string };
+
+/**
+ * Team correction: replace an order's wedding details (and optionally its design),
+ * then queue it to be rendered again. The caller triggers fulfilOrder afterwards.
+ *
+ * The existing files are withdrawn straight away so nobody downloads the old version,
+ * and any video goes back to the video queue because it shows the old details.
+ */
+export async function applyCorrection(orderId: string, input: unknown, templateSlug: string): Promise<CorrectionResult> {
+  const order = await getOrder(orderId);
+  if (!order || order.status !== 'PAID' || order.product === 'PRINT_SAMPLE_KIT') return { ok: false, error: 'Order not found or not a paid invitation order.' };
+  const project = await getProject(order.project_id);
+  if (!project) return { ok: false, error: 'Order details not found.' };
+
+  const stale = order.fulfil_started_at ? Date.now() - new Date(order.fulfil_started_at).getTime() > STALE_RENDER_MS : true;
+  if (order.fulfilment === 'RENDERING' && !stale) return { ok: false, error: 'Files for this order are being prepared right now. Try again in a minute.' };
+
+  const template = getTemplate(templateSlug);
+  if (!template) return { ok: false, error: 'That design does not exist.' };
+
+  const parsed = weddingSchema.omit({ photoUrl: true, nameOrder: true }).safeParse(input);
+  if (!parsed.success) {
+    const issue = parsed.error.issues[0];
+    return { ok: false, error: `${issue.path.join(' › ') || 'Details'}: ${issue.message}` };
+  }
+  const tier = TIERS[order.product as TierId];
+  if (parsed.data.events.length > tier.maxEvents) {
+    return { ok: false, error: `The ${tier.label} plan covers ${tier.maxEvents} function(s); this has ${parsed.data.events.length}.` };
+  }
+
+  // The couple photo is not editable here, so carry it over.
+  const data: WeddingData = { ...parsed.data, photoUrl: project.data.photoUrl };
+  const { error: projectError } = await db().from('projects').update({ data, template_slug: template.slug }).eq('id', project.id);
+  if (projectError) throw new Error(`applyCorrection project: ${projectError.message}`);
+
+  const { error: orderError } = await db()
+    .from('orders')
+    .update({
+      fulfilment: 'PENDING',
+      fulfil_attempts: 0,
+      fulfil_started_at: null,
+      deliverables: [],
+      meta: { ...order.meta, corrections: Number(order.meta.corrections ?? 0) + 1, lastCorrectionAt: new Date().toISOString() },
+    })
+    .eq('id', order.id);
+  if (orderError) throw new Error(`applyCorrection order: ${orderError.message}`);
+  return { ok: true };
 }
 
 /** Add a finished video (manual upload link or Creatomate output) and close the order. */

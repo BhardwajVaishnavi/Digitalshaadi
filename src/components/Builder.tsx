@@ -3,11 +3,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { InviteCard } from '@/components/InviteCard';
 import { pixel, trackingPayload } from '@/lib/client-tracking';
+import { blankEvent, EMPTY_DRAFT, HOSTING_LABELS, newEventId, previewData, withTradition, type Draft, type DraftEvent } from '@/lib/draft';
 import { openCashfreeCheckout } from '@/lib/pay-client';
 import { BUMP_IDS, BUMPS, digitalOrderTotalPaise, formatInr, smallestTierFor, TIER_IDS, TIERS, type BumpId, type TierId } from '@/lib/pricing';
 import {
   contactSchema,
-  DEFAULT_INVOCATION,
   EVENT_LABELS,
   EVENT_TYPES,
   HOSTING_SIDES,
@@ -16,72 +16,14 @@ import {
   TRADITIONS,
   weddingSchema,
   type EventType,
-  type HostingSide,
   type Tradition,
-  type WeddingData,
 } from '@/lib/schema';
 import { STYLE_LABELS, STYLES_IN_USE, templateOrDefault, templatesFor, type StyleTag } from '@/lib/templates/registry';
 
-/* The form keeps plain strings while typing; it is validated into WeddingData on "next". */
-type DraftEvent = { id: string; type: EventType; title: string; date: string; time: string; venue: string; city: string; mapUrl: string };
-type Draft = {
-  brideName: string;
-  groomName: string;
-  hostingSide: HostingSide;
-  brideParents: string;
-  groomParents: string;
-  tradition: Tradition;
-  invocation: string;
-  hashtag: string;
-  events: DraftEvent[];
-};
-
 const DRAFT_KEY = 'dsc_draft_v1';
-const HOSTING_LABELS: Record<HostingSide, string> = { BRIDE: "Bride's family", GROOM: "Groom's family", BOTH: 'Both families together' };
 /** Design tiles shown at first and added per "Show more". */
 const DESIGN_PAGE = 24;
 const QUICK_ADD: EventType[] = ['SAVE_THE_DATE', 'HALDI', 'MEHENDI', 'SANGEET', 'WEDDING', 'RECEPTION'];
-
-const blankEvent = (type: EventType, id: string, city = ''): DraftEvent => ({ id, type, title: EVENT_LABELS[type], date: '', time: '', venue: '', city, mapUrl: '' });
-
-const EMPTY: Draft = {
-  brideName: '',
-  groomName: '',
-  hostingSide: 'BRIDE',
-  brideParents: '',
-  groomParents: '',
-  tradition: 'HINDU',
-  invocation: DEFAULT_INVOCATION.HINDU,
-  hashtag: '',
-  events: [blankEvent('WEDDING', 'e1')],
-};
-
-const newId = () => Math.random().toString(36).slice(2, 10);
-
-/** Preview data: blanks fall back to friendly placeholders so the card never looks broken. */
-function previewData(d: Draft, photo: string | null): WeddingData {
-  return {
-    brideName: d.brideName.trim() || 'Bride',
-    groomName: d.groomName.trim() || 'Groom',
-    hostingSide: d.hostingSide,
-    brideParents: d.brideParents.trim() || undefined,
-    groomParents: d.groomParents.trim() || undefined,
-    tradition: d.tradition,
-    invocation: d.invocation.trim() || undefined,
-    hashtag: d.hashtag.trim() || undefined,
-    photoUrl: photo ?? undefined,
-    events: d.events.map((e) => ({
-      id: e.id,
-      type: e.type,
-      title: e.title.trim() || EVENT_LABELS[e.type],
-      date: e.date,
-      time: e.time || undefined,
-      venue: e.venue.trim() || undefined,
-      city: e.city.trim() || undefined,
-      mapUrl: /^https:\/\/\S+$/i.test(e.mapUrl.trim()) ? e.mapUrl.trim() : undefined,
-    })),
-  };
-}
 
 /** Shrink a phone photo in the browser so uploads stay small and fast on mobile data. */
 async function downscale(file: File, maxSide = 1400): Promise<string> {
@@ -94,8 +36,8 @@ async function downscale(file: File, maxSide = 1400): Promise<string> {
   return canvas.toDataURL('image/jpeg', 0.85);
 }
 
-export function Builder({ initialTemplate }: { initialTemplate?: string }) {
-  const [draft, setDraft] = useState<Draft>(EMPTY);
+export function Builder({ initialTemplate, initialTradition }: { initialTemplate?: string; initialTradition?: Tradition }) {
+  const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT);
   const [templateSlug, setTemplateSlug] = useState(templateOrDefault(initialTemplate).slug);
   const [photo, setPhoto] = useState<string | null>(null);
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -114,19 +56,24 @@ export function Builder({ initialTemplate }: { initialTemplate?: string }) {
 
   // Restore a saved draft so nobody has to type their details twice.
   useEffect(() => {
+    let restored: Draft = EMPTY_DRAFT;
     try {
       const raw = localStorage.getItem(DRAFT_KEY);
       if (raw) {
         const saved = JSON.parse(raw) as { draft?: Draft; templateSlug?: string };
-        if (saved.draft?.events?.length) setDraft({ ...EMPTY, ...saved.draft });
+        if (saved.draft?.events?.length) restored = { ...EMPTY_DRAFT, ...saved.draft };
         if (!initialTemplate && saved.templateSlug) setTemplateSlug(templateOrDefault(saved.templateSlug).slug);
       }
     } catch {
       /* ignore a corrupt draft */
     }
+    // Arriving from a community landing page presets the tradition, but never
+    // overrides a form the visitor has already started filling in.
+    const untouched = !restored.brideName.trim() && !restored.groomName.trim();
+    setDraft(initialTradition && untouched ? withTradition(restored, initialTradition) : restored);
     loaded.current = true;
     pixel('ViewContent', { content_type: 'product', content_ids: [templateOrDefault(initialTemplate).slug] });
-  }, [initialTemplate]);
+  }, [initialTemplate, initialTradition]);
 
   useEffect(() => {
     if (!loaded.current) return;
@@ -162,16 +109,12 @@ export function Builder({ initialTemplate }: { initialTemplate?: string }) {
   const setEvent = (i: number, patch: Partial<DraftEvent>) =>
     setDraft((d) => ({ ...d, events: d.events.map((e, idx) => (idx === i ? { ...e, ...patch } : e)) }));
 
-  const changeTradition = (t: Tradition) =>
-    setDraft((d) => {
-      const untouched = d.invocation.trim() === '' || Object.values(DEFAULT_INVOCATION).includes(d.invocation);
-      return { ...d, tradition: t, invocation: untouched ? DEFAULT_INVOCATION[t] : d.invocation };
-    });
+  const changeTradition = (t: Tradition) => setDraft((d) => withTradition(d, t));
 
   const addEvent = (type: EventType) => {
     setDraft((d) => {
       if (d.events.length >= MAX_EVENTS) return d;
-      return { ...d, events: [...d.events, blankEvent(type, newId(), d.events.at(-1)?.city ?? '')] };
+      return { ...d, events: [...d.events, blankEvent(type, newEventId(), d.events.at(-1)?.city ?? '')] };
     });
   };
   const removeEvent = (i: number) => setDraft((d) => (d.events.length <= 1 ? d : { ...d, events: d.events.filter((_, idx) => idx !== i) }));

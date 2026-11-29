@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "render:sample": "tsx scripts/render-sample.mts",
-    "templates:import": "tsx scripts/import-templates.mts"
+    "templates:import": "tsx scripts/import-templates.mts",
+    "og:build": "tsx scripts/build-og.mts"
   },
   "dependencies": {
     "@cashfreepayments/cashfree-js": "^1.0.5",

@@ -60,18 +60,21 @@ All prices live in `src/lib/pricing.ts`.
 
 ## 6. Roadmap
 
-Done since the first build: template packs. Artwork designs are imported with one command
-and need no per-design coding (`docs/template-packs.md`).
+Done since the first build:
+
+- **Template packs:** artwork designs are imported with one command (`docs/template-packs.md`).
+- **Corrections tool:** the team edits a paid order's details and re-renders its files.
+- **Ad landing pages** for each community and style, with link previews for WhatsApp and Facebook.
+- **Rate limiting** on the order and lead endpoints.
+- **Full local test of the paid path** against stand-ins for the database, file storage and Cashfree.
 
 Next, in order:
 
-1. **End-to-end test on real accounts** (needs Supabase and Cashfree sandbox keys): order, payment, webhook, download, admin.
-2. **Corrections tool** for the team: edit an order's details and re-render. Today a typo after payment means editing the database by hand.
-3. **Ad landing pages** per community and style, plus link previews for WhatsApp sharing.
-4. **Rate limiting** on the order and lead endpoints.
-5. **Video hosting and automation:** move video loops to file storage, then render finished videos automatically (text animated over the loop) instead of the manual queue.
-6. **GST invoices** (needs GSTIN and registered business details).
-7. **Automated WhatsApp messages** for delivery and abandoned checkouts (needs Meta Business verification and a WhatsApp API provider).
+1. **End-to-end test on real accounts** (needs Supabase and Cashfree sandbox keys). The local test covers the app's own logic; this confirms the real services behave the same way.
+2. **Video hosting and automation:** move video loops to file storage, then render finished videos automatically (text animated over the loop) instead of the manual queue.
+3. **GST invoices** (needs GSTIN and registered business details).
+4. **Automated WhatsApp messages** for delivery and abandoned checkouts (needs Meta Business verification and a WhatsApp API provider).
+5. **Self-serve corrections** for customers, once the volume of correction requests justifies it.
 
 ## 7. Things only the business can do
 

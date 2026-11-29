@@ -189,3 +189,44 @@ describe('template packs', () => {
     expect(readableOn('#5c1420')).toBe('#ffffff');
   });
 });
+
+describe('corrections and landing pages', () => {
+  it('counts free corrections per plan, plus the extra pack', async () => {
+    const { correctionsAllowed } = await import('../src/lib/pricing');
+    expect(correctionsAllowed('STARTER', [])).toBe(1);
+    expect(correctionsAllowed('BUNDLE', ['EXPRESS'])).toBe(2);
+    expect(correctionsAllowed('PREMIUM', ['EXTRA_REVISION'])).toBe(7);
+  });
+  it('invites to a renamed function by its own name', async () => {
+    const { SAMPLE_WEDDINGS } = await import('../src/lib/templates/content');
+    const nikah = SAMPLE_WEDDINGS.MUSLIM.events.find((e) => e.title === 'Nikah')!;
+    const walima = SAMPLE_WEDDINGS.MUSLIM.events.find((e) => e.title === 'Walima')!;
+    expect(buildCardContent(SAMPLE_WEDDINGS.MUSLIM, nikah).inviteLine).toBe('invite you to the Nikah ceremony of their daughter');
+    expect(buildCardContent(SAMPLE_WEDDINGS.MUSLIM, walima).inviteLine).toBe('invite you to the Walima of their daughter');
+  });
+  it('every sample wedding is valid and round-trips through the edit form', async () => {
+    const { SAMPLE_WEDDINGS, SAVE_THE_DATE_SAMPLE } = await import('../src/lib/templates/content');
+    const { toDraft } = await import('../src/lib/draft');
+    for (const sample of [...Object.values(SAMPLE_WEDDINGS), SAVE_THE_DATE_SAMPLE]) {
+      const parsed = weddingSchema.parse(toDraft(sample));
+      expect(parsed.events.length).toBe(sample.events.length);
+      expect(parsed.brideName).toBe(sample.brideName);
+    }
+  });
+  it('landing pages have unique slugs, never clash with app routes, and always show designs', async () => {
+    const { LANDING_PAGES, landingTemplates, heroTemplates } = await import('../src/lib/landing');
+    const slugs = LANDING_PAGES.map((l) => l.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const reserved of ['create', 'order', 'legal', 'admin', 'api', 'render', 'preview', 'og', 'og-art', 'artwork']) expect(slugs).not.toContain(reserved);
+    for (const page of LANDING_PAGES) {
+      expect(landingTemplates(page).length).toBeGreaterThan(0);
+      expect(heroTemplates(page).length).toBe(3);
+      if (page.style) expect(landingTemplates(page).every((t) => t.style === page.style)).toBe(true);
+    }
+  });
+  it('keeps the preset tradition from overwriting a custom opening line', async () => {
+    const { EMPTY_DRAFT, withTradition } = await import('../src/lib/draft');
+    expect(withTradition(EMPTY_DRAFT, 'SIKH').invocation).toBe('ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ');
+    expect(withTradition({ ...EMPTY_DRAFT, invocation: 'Shubh Vivah' }, 'SIKH').invocation).toBe('Shubh Vivah');
+  });
+});

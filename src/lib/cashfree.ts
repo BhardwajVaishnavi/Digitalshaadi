@@ -52,9 +52,11 @@ export async function createCashfreeOrder(input: {
 }
 
 export async function fetchCashfreeOrder(orderId: string): Promise<CashfreeOrder> {
+  // Own abort signal: never reuse an earlier answer for the same order within one page render.
   const res = await fetch(`${env.cashfreeBaseUrl()}/orders/${encodeURIComponent(orderId)}`, {
     headers: headers(),
     cache: 'no-store',
+    signal: new AbortController().signal,
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(`Cashfree get order failed (${res.status}): ${body?.message ?? 'unknown error'}`);

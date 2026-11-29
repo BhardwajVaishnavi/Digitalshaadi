@@ -8,6 +8,7 @@ const nextConfig = {
   outputFileTracingIncludes: {
     '/api/webhooks/cashfree': chromiumBin,
     '/order/[id]': chromiumBin,
+    '/admin/orders/[id]': chromiumBin,
   },
 };
 

@@ -11,7 +11,7 @@ Next.js 15 (App Router) · Tailwind · Supabase (Postgres + Storage) · Cashfree
 ## Setup
 
 1. **Install:** `npm install`
-2. **Supabase:** create a project (Mumbai region), then run `supabase/migrations/0001_init.sql` in the SQL editor. It creates the tables and the two storage buckets.
+2. **Supabase:** create a project (Mumbai region), then run the files in `supabase/migrations/` in order in the SQL editor. They create the tables, the two storage buckets and the rate-limit counter.
 3. **Environment:** copy `.env.example` to `.env.local` and fill it in. For local rendering set `CHROME_EXECUTABLE_PATH` to a Chrome/Chromium binary.
 4. **Cashfree:** use sandbox keys first. In the Cashfree dashboard, add the webhook `https://<your-domain>/api/webhooks/cashfree` for payment success events.
 5. **Run:** `npm run dev`
@@ -27,6 +27,7 @@ Cashfree cannot reach `localhost`, so locally the order page confirms payment by
 | `npm test` | Unit tests (pricing, validation, webhook signature, lead scoring) |
 | `npm run typecheck` | TypeScript check |
 | `npm run templates:import -- <pack> [--dry-run]` | Checks a template pack and adds its designs to the gallery |
+| `npm run og:build` | Rebuilds the link-preview images in `public/og` (needs the dev server running and `CHROME_EXECUTABLE_PATH`) |
 | `npm run render:sample [-- <slug> [other]]` | Renders the sample wedding to `./tmp-render` through the real pipeline (needs the dev server running) |
 
 ## How it fits together
@@ -43,6 +44,9 @@ Cashfree cannot reach `localhost`, so locally the order page confirms payment by
 | `src/lib/orders.ts` | Mark-paid (once only) and fulfilment (render, upload, video queue) |
 | `src/app/(site)/order/[id]` | Private download page with the upsells |
 | `src/app/admin` | Video queue, leads, abandoned checkouts, recent orders (HTTP basic auth) |
+| `src/app/admin/orders/[id]` | Corrections: edit a paid order's details and re-render its files |
+| `src/lib/landing.ts` | Ad landing pages (`/hindu-wedding-invitations`, …): add an entry to add a page |
+| `src/lib/rate-limit.ts` | Request limits on the order and lead endpoints |
 | `src/app/render/[orderId]` | Internal page the headless browser captures; needs `RENDER_SECRET` |
 | `src/app/preview/[slug]` | Watermarked full-size sample of any design |
 
@@ -65,6 +69,22 @@ Prompts for producing the artwork: [`docs/design-prompts.md`](docs/design-prompt
 - **Video version:** add `video: {}` to the entry (manual queue), or `video: { creatomateTemplateId: '…' }` for automatic rendering. Variables sent to the video template come from `toFlatVariables()` (`bride_name`, `event_1_date`, …).
 
 Check a design at `/preview/<slug>` and with `npm run render:sample -- <slug>`.
+
+## Ad landing pages
+
+Each entry in `src/lib/landing.ts` is a page for one audience (a community, a style, video, Save the Date).
+It shows that audience's designs and sample names, and presets the tradition in the builder.
+Point each ad set at its matching page. After adding or changing pages, run `npm run og:build`
+and commit `public/og`, so links shared on WhatsApp and Facebook show the right preview.
+
+Check a design with a community's sample text at `/preview/<slug>?sample=SIKH` (or `MUSLIM`, `CHRISTIAN`).
+
+## Corrections
+
+In `/admin`, "correct details" on a paid order opens an editor with a live preview.
+Saving re-renders the files and replaces them on the customer's order page. A delivered video is
+withdrawn and the order returns to the video queue, because the video shows the old details.
+The page shows how many of the plan's free corrections have been used; going over is the team's call.
 
 ## Deploying (Vercel)
 

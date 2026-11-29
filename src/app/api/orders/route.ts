@@ -4,6 +4,7 @@ import { createCashfreeOrder } from '@/lib/cashfree';
 import { BUCKET_UPLOADS, db, type Tracking } from '@/lib/db';
 import { env } from '@/lib/env';
 import { BUMP_IDS, digitalOrderTotalPaise, TIER_IDS, TIERS, type BumpId, type TierId } from '@/lib/pricing';
+import { clientIp, HOUR, TOO_MANY, withinRateLimit } from '@/lib/rate-limit';
 import { contactSchema, weddingSchema } from '@/lib/schema';
 import { newToken } from '@/lib/secure';
 import { getTemplate } from '@/lib/templates/registry';
@@ -32,6 +33,9 @@ const fail = (error: string, status = 400) => NextResponse.json({ error }, { sta
 
 /** Create a project + unpaid order, then open a Cashfree payment session for it. */
 export async function POST(req: NextRequest) {
+  const ip = clientIp(req);
+  if (!(await withinRateLimit(`order:ip:${ip}`, 40, HOUR))) return fail(TOO_MANY, 429);
+
   let json: unknown;
   try {
     json = await req.json();
@@ -43,6 +47,9 @@ export async function POST(req: NextRequest) {
     return fail(parsed.error.issues[0]?.message ?? 'Please check your details and try again.');
   }
   const input = parsed.data;
+
+  // A real customer retries a payment a few times at most; this stops one number being used to flood orders.
+  if (!(await withinRateLimit(`order:phone:${input.contact.phone}`, 8, HOUR))) return fail(TOO_MANY, 429);
 
   const template = getTemplate(input.templateSlug);
   if (!template) return fail('That design is no longer available. Please choose another.');
@@ -63,7 +70,7 @@ export async function POST(req: NextRequest) {
     const tracking: Tracking = {
       ...input.tracking,
       userAgent: req.headers.get('user-agent')?.slice(0, 400) ?? undefined,
-      ip: req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || undefined,
+      ip: ip === 'unknown' ? undefined : ip,
     };
 
     const { error: projectError } = await db().from('projects').insert({

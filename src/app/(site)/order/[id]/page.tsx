@@ -67,7 +67,9 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
       <div className="mx-auto max-w-xl px-4 py-14 text-center">
         <h1 className="font-serif text-3xl font-semibold text-brand">Your payment is not complete yet</h1>
         <p className="mt-3 text-stone-600">
-          We have saved the invitations for {couple}. Complete the payment of {formatInr(order.amount_paise)} to remove the watermark and download your files.
+          {isKit
+            ? `Complete the payment of ${formatInr(order.amount_paise)} to confirm your printed sample kit.`
+            : `We have saved the invitations for ${couple}. Complete the payment of ${formatInr(order.amount_paise)} to remove the watermark and download your files.`}
         </p>
         <div className="mt-6 flex flex-col items-center gap-3">
           {retrySessionId ? <RetryPayment paymentSessionId={retrySessionId} label={`Pay ${formatInr(order.amount_paise)} now`} /> : <Link href="/create" className="btn-primary">Start again</Link>}

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { LANDING_PAGES } from '@/lib/landing';
 
 export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '';
 export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'support@digitalshaadicards.com';
@@ -44,6 +45,15 @@ export function Footer() {
         <div className="font-serif text-lg font-semibold text-brand">Digital Shaadi Cards</div>
         <p className="mt-1 max-w-md">Wedding invitations for every function — fill your details once.</p>
         <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+          {LANDING_PAGES.map((l) => (
+            <li key={l.slug}>
+              <Link href={`/${l.slug}`} className="hover:text-brand">
+                {l.eyebrow}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-stone-200 pt-5">
           {links.map(([label, href]) => (
             <li key={href}>
               <Link href={href} className="hover:text-brand">

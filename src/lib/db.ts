@@ -74,10 +74,20 @@ export type LeadRow = {
 
 let client: SupabaseClient | undefined;
 
+/**
+ * Every database read must hit the database. While rendering a page, the framework
+ * remembers identical GET requests and replays the first answer, so reading an order,
+ * marking it paid, then reading it again would return the stale unpaid copy.
+ * Giving each request its own abort signal (and no-store) switches that off.
+ */
+const freshFetch: typeof fetch = (input, init) =>
+  fetch(input, { ...init, cache: 'no-store', signal: init?.signal ?? new AbortController().signal });
+
 export function db(): SupabaseClient {
   if (!client) {
     client = createClient(env.supabaseUrl(), env.supabaseServiceKey(), {
       auth: { persistSession: false, autoRefreshToken: false },
+      global: { fetch: freshFetch },
     });
   }
   return client;

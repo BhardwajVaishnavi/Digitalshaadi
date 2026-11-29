@@ -96,7 +96,7 @@ export default async function AdminPage() {
                     {o.paid_at ? when(o.paid_at) : '–'}
                     {o.bumps.includes('EXPRESS') && <div className="mt-1 inline-block rounded bg-red-100 px-1.5 py-0.5 text-xs font-semibold text-red-700">EXPRESS · 2 hrs</div>}
                   </td>
-                  <td className={td}><Who p={o.projects} /><a className="text-xs text-brand underline" href={`/order/${o.id}?k=${o.access_token}`} target="_blank">Open order page</a></td>
+                  <td className={td}><Who p={o.projects} /><a className="text-xs text-brand underline" href={`/order/${o.id}?k=${o.access_token}`} target="_blank">Open order page</a>{' · '}<a className="text-xs text-brand underline" href={`/admin/orders/${o.id}`}>Correct details</a></td>
                   <td className={td}>{o.projects.template_slug}<div className="text-xs text-stone-500">{o.projects.data.events.length} function(s){o.bumps.includes('OTHER_SIDE') ? ' · both families' : ''}</div></td>
                   <td className={td}>
                     <form action={attachVideoAction} className="flex gap-2">
@@ -200,7 +200,16 @@ export default async function AdminPage() {
                   <td className={td}>{o.paid_at ? when(o.paid_at) : '–'}</td>
                   <td className={td}><Who p={o.projects} /><div className="text-xs text-stone-500">{o.projects.tracking?.utm?.utm_campaign ? `Campaign: ${o.projects.tracking.utm.utm_campaign}` : ''}</div></td>
                   <td className={td}>{o.product} · {formatInr(o.amount_paise)}{o.bumps.length > 0 && <div className="text-xs text-stone-500">+ {o.bumps.join(', ')}</div>}</td>
-                  <td className={td}>{o.fulfilment} · <a className="text-brand underline" href={`/order/${o.id}?k=${o.access_token}`} target="_blank">open</a></td>
+                  <td className={td}>
+                    {o.fulfilment} · <a className="text-brand underline" href={`/order/${o.id}?k=${o.access_token}`} target="_blank">open</a>
+                    {o.product !== 'PRINT_SAMPLE_KIT' && (
+                      <>
+                        {' · '}
+                        <a className="text-brand underline" href={`/admin/orders/${o.id}`}>correct details</a>
+                        {Number(o.meta?.corrections ?? 0) > 0 && <div className="text-xs text-stone-500">{Number(o.meta.corrections)} correction(s) made</div>}
+                      </>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>

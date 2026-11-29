@@ -226,8 +226,12 @@ export const STYLE_LABELS: Record<StyleTag, string> = {
 /** Styles that have at least one design, in display order. */
 export const STYLES_IN_USE = (Object.keys(STYLE_LABELS) as StyleTag[]).filter((s) => TEMPLATES.some((t) => t.style === s));
 
-/** Designs for this tradition first, then universal ones, then the rest. */
-export function templatesFor(tradition: Tradition): TemplateDef[] {
+/**
+ * Designs for this tradition first, then universal ones, then the rest.
+ * With `only`, designs made specifically for other traditions are left out.
+ */
+export function templatesFor(tradition: Tradition, opts: { only?: boolean } = {}): TemplateDef[] {
   const rank = (t: TemplateDef) => (t.traditions === 'ALL' ? 1 : t.traditions.includes(tradition) ? 0 : 2);
-  return [...TEMPLATES].sort((a, b) => rank(a) - rank(b));
+  const sorted = [...TEMPLATES].sort((a, b) => rank(a) - rank(b));
+  return opts.only ? sorted.filter((t) => rank(t) < 2) : sorted;
 }
