@@ -13,6 +13,7 @@ let failures = 0;
 const pageErrors = [];
 let errorsSeen = 0;
 let openBrowser = null;
+const rscLog = [];
 function check(name, ok, detail) {
   // Say where a browser error first showed up, so it can be traced to a step.
   if (pageErrors.length > errorsSeen) {
@@ -74,6 +75,17 @@ const orderBody = (over) => ({
   openBrowser = browser;
   const ctx = await browser.newContext({ httpCredentials: { username: process.env.ADMIN_USER, password: process.env.ADMIN_PASSWORD } });
   const page = await ctx.newPage();
+  // Background refreshes of the main page (React Server Component requests), reported if the run crashes.
+  const started = new Map();
+  page.on('request', (r) => { if (r.headers()['rsc']) started.set(r, Date.now()); });
+  const settle = (r, outcome) => {
+    if (!started.has(r)) return;
+    rscLog.push(`${new Date().toISOString().slice(11, 23)} ${r.url().replace(APP, '').slice(0, 70)} ${outcome} after ${Date.now() - started.get(r)} ms`);
+    started.delete(r);
+    if (rscLog.length > 30) rscLog.shift();
+  };
+  page.on('requestfinished', async (r) => settle(r, String((await r.response())?.status())));
+  page.on('requestfailed', (r) => settle(r, 'failed: ' + r.failure()?.errorText));
   // Record which page an error happened on; a bare message is hard to trace.
   page.on('pageerror', (e) => pageErrors.push(page.url().replace(APP, '') + ' :: ' + e.message.slice(0, 700)));
   // With E2E_DUMP_DIR set, keep the server's HTML and the page as the browser ended up with it
@@ -482,6 +494,7 @@ const orderBody = (over) => ({
   process.exit(failures ? 1 : 0);
 })().catch(async (e) => {
   console.error('E2E crashed:', e);
+  if (rscLog.length) console.error('last page refreshes:\n  ' + rscLog.join('\n  '));
   // Say where every open page was stuck, so a timeout can be told apart from a slow server.
   try {
     for (const [c, context] of (openBrowser ? openBrowser.contexts() : []).entries()) {
