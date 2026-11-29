@@ -1,4 +1,6 @@
 import type { Tradition } from '../schema';
+import type { ArtworkTemplate, Zone } from './artwork';
+import artworkManifest from './artwork-manifest.json';
 
 /**
  * Template catalogue.
@@ -6,7 +8,7 @@ import type { Tradition } from '../schema';
  * here; adding a new look is one new layout component plus its entries.
  */
 
-export type LayoutId = 'royal' | 'floral' | 'minimal' | 'photo';
+export type LayoutId = 'royal' | 'floral' | 'minimal' | 'photo' | 'artwork';
 
 export type Palette = {
   /** Card background (CSS colour or gradient). */
@@ -21,7 +23,7 @@ export type Palette = {
   accent2: string;
 };
 
-export type StyleTag = 'ROYAL' | 'FLORAL' | 'MINIMAL' | 'PHOTO';
+export type StyleTag = 'ROYAL' | 'FLORAL' | 'MINIMAL' | 'TRADITIONAL' | 'MODERN' | 'PHOTO';
 
 export type TemplateDef = {
   slug: string;
@@ -38,7 +40,15 @@ export type TemplateDef = {
    * With a creatomateTemplateId (and the API key set) the video renders automatically;
    * otherwise the order lands in the manual video queue in /admin.
    */
-  video?: { sampleUrl?: string; creatomateTemplateId?: string };
+  video?: { sampleUrl?: string; creatomateTemplateId?: string; loopUrl?: string };
+  /** Present on artwork templates (layout 'artwork'): the background files and where text goes. */
+  artwork?: {
+    src: string;
+    thumb: string;
+    textZone: Zone;
+    photoZone?: (Zone & { shape: 'arch' | 'circle' | 'rect' }) | null;
+    nameFont: 'script' | 'serif';
+  };
 };
 
 const royal = (slug: string, title: string, palette: Palette, extra: Partial<TemplateDef> = {}): TemplateDef => ({
@@ -79,7 +89,7 @@ const photo = (slug: string, title: string, palette: Palette, extra: Partial<Tem
   ...extra,
 });
 
-export const TEMPLATES: TemplateDef[] = [
+const BUILT_IN: TemplateDef[] = [
   royal(
     'royal-maroon',
     'Royal Maroon',
@@ -178,6 +188,22 @@ export const TEMPLATES: TemplateDef[] = [
   }),
 ];
 
+/** Designs imported from template packs (see docs/template-packs.md). */
+const FROM_PACKS: TemplateDef[] = (artworkManifest as ArtworkTemplate[]).map((a) => ({
+  slug: a.slug,
+  title: a.title,
+  layout: 'artwork',
+  style: a.style,
+  palette: { bg: '#ffffff', ...a.palette },
+  traditions: a.traditions,
+  usesPhoto: Boolean(a.photoZone),
+  video: a.loop ? { loopUrl: a.loop } : undefined,
+  artwork: { src: a.src, thumb: a.thumb, textZone: a.textZone, photoZone: a.photoZone, nameFont: a.nameFont ?? 'script' },
+}));
+
+/** Pack designs first: they are the real catalogue; built-ins are the starter set. */
+export const TEMPLATES: TemplateDef[] = [...FROM_PACKS, ...BUILT_IN.filter((b) => !FROM_PACKS.some((p) => p.slug === b.slug))];
+
 export const DEFAULT_TEMPLATE_SLUG = 'royal-maroon';
 
 export function getTemplate(slug: string | null | undefined): TemplateDef | undefined {
@@ -185,12 +211,23 @@ export function getTemplate(slug: string | null | undefined): TemplateDef | unde
 }
 
 export function templateOrDefault(slug: string | null | undefined): TemplateDef {
-  return getTemplate(slug) ?? TEMPLATES.find((t) => t.slug === DEFAULT_TEMPLATE_SLUG)!;
+  return getTemplate(slug) ?? getTemplate(DEFAULT_TEMPLATE_SLUG) ?? TEMPLATES[0];
 }
 
 export const STYLE_LABELS: Record<StyleTag, string> = {
   ROYAL: 'Royal',
   FLORAL: 'Floral',
   MINIMAL: 'Minimal',
+  TRADITIONAL: 'Traditional',
+  MODERN: 'Modern',
   PHOTO: 'With photo',
 };
+
+/** Styles that have at least one design, in display order. */
+export const STYLES_IN_USE = (Object.keys(STYLE_LABELS) as StyleTag[]).filter((s) => TEMPLATES.some((t) => t.style === s));
+
+/** Designs for this tradition first, then universal ones, then the rest. */
+export function templatesFor(tradition: Tradition): TemplateDef[] {
+  const rank = (t: TemplateDef) => (t.traditions === 'ALL' ? 1 : t.traditions.includes(tradition) ? 0 : 2);
+  return [...TEMPLATES].sort((a, b) => rank(a) - rank(b));
+}

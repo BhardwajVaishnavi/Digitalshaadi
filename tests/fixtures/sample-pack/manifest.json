@@ -1,0 +1,171 @@
+[
+  {
+    "slug": "peacock-teal-gold",
+    "title": "Peacock Teal",
+    "style": "ROYAL",
+    "traditions": [
+      "HINDU",
+      "SIKH"
+    ],
+    "background": "peacock-teal-gold.svg",
+    "video": null,
+    "palette": {
+      "ink": "#f7f1e3",
+      "soft": "#d9cba6",
+      "accent": "#e6c877",
+      "accent2": "#b8923f"
+    },
+    "textZone": {
+      "x": 15,
+      "y": 13,
+      "w": 70,
+      "h": 74
+    },
+    "photoZone": null
+  },
+  {
+    "slug": "blush-petal",
+    "title": "Blush Petal",
+    "style": "floral",
+    "traditions": [
+      "ALL"
+    ],
+    "background": "blush-petal.png",
+    "video": "blush-petal.mp4",
+    "palette": {
+      "ink": "#5a2f3a",
+      "soft": "#8b5f68",
+      "accent": "#c2586c",
+      "accent2": "#9db892"
+    },
+    "textZone": {
+      "x": 16,
+      "y": 20,
+      "w": 68,
+      "h": 60
+    },
+    "nameFont": "script"
+  },
+  {
+    "slug": "arch-portrait-cream",
+    "title": "Arch Portrait",
+    "style": "PHOTO",
+    "traditions": "ALL",
+    "background": "arch-portrait-cream.svg",
+    "palette": {
+      "ink": "#44291a",
+      "soft": "#7c5d45",
+      "accent": "#a9792b",
+      "accent2": "#e6d3ad"
+    },
+    "textZone": {
+      "x": 12,
+      "y": 46,
+      "w": 76,
+      "h": 47
+    },
+    "photoZone": {
+      "x": 26,
+      "y": 7,
+      "w": 48,
+      "h": 34,
+      "shape": "arch"
+    },
+    "nameFont": "serif"
+  },
+  {
+    "slug": "has-script",
+    "title": "Unsafe SVG",
+    "style": "MODERN",
+    "traditions": "ALL",
+    "background": "has-script.svg",
+    "palette": {
+      "ink": "#ffffff",
+      "soft": "#cccccc",
+      "accent": "#d6b46e",
+      "accent2": "#444444"
+    },
+    "textZone": {
+      "x": 15,
+      "y": 15,
+      "w": 70,
+      "h": 70
+    }
+  },
+  {
+    "slug": "busy-centre",
+    "title": "Busy Centre",
+    "style": "MODERN",
+    "traditions": "ALL",
+    "background": "busy-centre.svg",
+    "palette": {
+      "ink": "#f4f4f4",
+      "soft": "#dddddd",
+      "accent": "#ffe9a8",
+      "accent2": "#444444"
+    },
+    "textZone": {
+      "x": 15,
+      "y": 15,
+      "w": 70,
+      "h": 70
+    }
+  },
+  {
+    "slug": "missing-file",
+    "title": "Missing File",
+    "style": "MINIMAL",
+    "traditions": "ALL",
+    "background": "nope.png",
+    "palette": {
+      "ink": "#222222",
+      "soft": "#666666",
+      "accent": "#a57c3c",
+      "accent2": "#d8cdb8"
+    },
+    "textZone": {
+      "x": 15,
+      "y": 15,
+      "w": 70,
+      "h": 70
+    }
+  },
+  {
+    "slug": "Bad Slug!",
+    "title": "x",
+    "style": "GOTHIC",
+    "traditions": [],
+    "background": "../escape.png",
+    "palette": {
+      "ink": "red",
+      "soft": "#666666",
+      "accent": "#a57c3c",
+      "accent2": "#d8cdb8"
+    },
+    "textZone": {
+      "x": 40,
+      "y": 40,
+      "w": 30,
+      "h": 20
+    }
+  },
+  {
+    "slug": "peacock-teal-gold",
+    "title": "Duplicate",
+    "style": "ROYAL",
+    "traditions": "ALL",
+    "background": "peacock-teal-gold.svg",
+    "palette": {
+      "ink": "#f7f1e3",
+      "soft": "#d9cba6",
+      "accent": "#e6c877",
+      "accent2": "#b8923f"
+    },
+    "textZone": {
+      "x": 15,
+      "y": 13,
+      "w": 70,
+      "h": 74
+    }
+  }
+]

@@ -39,7 +39,7 @@ All prices live in `src/lib/pricing.ts`.
 
 | Cut | Why | Revisit when |
 |---|---|---|
-| 1,500 templates | 14 designs ship now; the target is 40–50 real designs | Sales show which styles sell |
+| 1,500 templates | 14 starter designs ship now; 40–50 real designs arrive as template packs | Sales show which styles sell |
 | Automatic video for every order | Videos go to a manual queue; Creatomate hook is ready | Video orders exceed what an editor can turn around |
 | User accounts / OTP login | A secret order link is enough | Repeat purchases matter |
 | WhatsApp Business API drips | Sales follows up by hand from `/admin` | Lead volume is too high for manual follow-up |
@@ -58,13 +58,20 @@ All prices live in `src/lib/pricing.ts`.
 - Production offers show when it is at least 45 days away; closer weddings see last-minute add-ons (reels, same-day edit, drone).
 - Lead score (0–100): Premium buyer +30, four or more functions +25, big-wedding city +20, wedding 45–180 days away +25. A score of 50+ is flagged hot in alerts and `/admin`.
 
-## 6. Not built yet
+## 6. Roadmap
 
-- The remaining 26–36 designs, and the matching video templates.
-- GST invoices.
-- Automated abandoned-checkout messages (the call list exists in `/admin`).
-- Rate limiting on the order and lead endpoints.
-- Self-serve corrections (handled over WhatsApp for now).
+Done since the first build: template packs. Artwork designs are imported with one command
+and need no per-design coding (`docs/template-packs.md`).
+
+Next, in order:
+
+1. **End-to-end test on real accounts** (needs Supabase and Cashfree sandbox keys): order, payment, webhook, download, admin.
+2. **Corrections tool** for the team: edit an order's details and re-render. Today a typo after payment means editing the database by hand.
+3. **Ad landing pages** per community and style, plus link previews for WhatsApp sharing.
+4. **Rate limiting** on the order and lead endpoints.
+5. **Video hosting and automation:** move video loops to file storage, then render finished videos automatically (text animated over the loop) instead of the manual queue.
+6. **GST invoices** (needs GSTIN and registered business details).
+7. **Automated WhatsApp messages** for delivery and abandoned checkouts (needs Meta Business verification and a WhatsApp API provider).
 
 ## 7. Things only the business can do
 

@@ -20,7 +20,7 @@ import {
   type Tradition,
   type WeddingData,
 } from '@/lib/schema';
-import { STYLE_LABELS, templateOrDefault, TEMPLATES, type StyleTag } from '@/lib/templates/registry';
+import { STYLE_LABELS, STYLES_IN_USE, templateOrDefault, templatesFor, type StyleTag } from '@/lib/templates/registry';
 
 /* The form keeps plain strings while typing; it is validated into WeddingData on "next". */
 type DraftEvent = { id: string; type: EventType; title: string; date: string; time: string; venue: string; city: string; mapUrl: string };
@@ -38,6 +38,8 @@ type Draft = {
 
 const DRAFT_KEY = 'dsc_draft_v1';
 const HOSTING_LABELS: Record<HostingSide, string> = { BRIDE: "Bride's family", GROOM: "Groom's family", BOTH: 'Both families together' };
+/** Design tiles shown at first and added per "Show more". */
+const DESIGN_PAGE = 24;
 const QUICK_ADD: EventType[] = ['SAVE_THE_DATE', 'HALDI', 'MEHENDI', 'SANGEET', 'WEDDING', 'RECEPTION'];
 
 const blankEvent = (type: EventType, id: string, city = ''): DraftEvent => ({ id, type, title: EVENT_LABELS[type], date: '', time: '', venue: '', city, mapUrl: '' });
@@ -99,6 +101,7 @@ export function Builder({ initialTemplate }: { initialTemplate?: string }) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [activeEvent, setActiveEvent] = useState(0);
   const [styleFilter, setStyleFilter] = useState<StyleTag | 'ALL'>('ALL');
+  const [designLimit, setDesignLimit] = useState(DESIGN_PAGE);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [tier, setTier] = useState<TierId>('BUNDLE');
   const [bumps, setBumps] = useState<BumpId[]>([]);
@@ -136,6 +139,12 @@ export function Builder({ initialTemplate }: { initialTemplate?: string }) {
 
   const template = templateOrDefault(templateSlug);
   const wedding = useMemo(() => previewData(draft, photo), [draft, photo]);
+  // Designs made for the family's tradition come first; the chosen design is always visible.
+  const designs = useMemo(() => {
+    const list = templatesFor(draft.tradition).filter((t) => styleFilter === 'ALL' || t.style === styleFilter);
+    const chosen = list.findIndex((t) => t.slug === templateSlug);
+    return chosen >= designLimit ? [list[chosen], ...list.filter((_, i) => i !== chosen)] : list;
+  }, [draft.tradition, styleFilter, templateSlug, designLimit]);
   const eventIndex = Math.min(activeEvent, wedding.events.length - 1);
   const eventCount = draft.events.length;
   const minTier = smallestTierFor(eventCount);
@@ -286,7 +295,7 @@ export function Builder({ initialTemplate }: { initialTemplate?: string }) {
         </div>
       )}
       <div className="mx-auto max-w-[340px] overflow-hidden rounded-xl shadow-lg ring-1 ring-black/5">
-        <InviteCard template={template} wedding={wedding} event={wedding.events[eventIndex]} />
+        <InviteCard template={template} wedding={wedding} event={wedding.events[eventIndex]} motion />
       </div>
       <p className="mt-2 text-center text-xs text-stone-500">Preview only. The watermark is removed after payment.</p>
     </div>
@@ -496,11 +505,14 @@ export function Builder({ initialTemplate }: { initialTemplate?: string }) {
                 <h2 className="font-serif text-2xl font-semibold text-brand">Choose your design</h2>
                 <p className="mt-1 text-sm text-stone-600">Tap any design. Your details are already filled in.</p>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {(['ALL', 'ROYAL', 'FLORAL', 'MINIMAL', 'PHOTO'] as const).map((f) => (
+                  {(['ALL', ...STYLES_IN_USE] as const).map((f) => (
                     <button
                       key={f}
                       type="button"
-                      onClick={() => setStyleFilter(f)}
+                      onClick={() => {
+                        setStyleFilter(f);
+                        setDesignLimit(DESIGN_PAGE);
+                      }}
                       aria-pressed={styleFilter === f}
                       className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
                         styleFilter === f ? 'border-brand bg-brand text-white' : 'border-stone-300 bg-white text-stone-700'
@@ -511,7 +523,7 @@ export function Builder({ initialTemplate }: { initialTemplate?: string }) {
                   ))}
                 </div>
                 <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
-                  {TEMPLATES.filter((t) => styleFilter === 'ALL' || t.style === styleFilter).map((t) => (
+                  {designs.slice(0, designLimit).map((t) => (
                     <button
                       key={t.slug}
                       type="button"
@@ -522,13 +534,20 @@ export function Builder({ initialTemplate }: { initialTemplate?: string }) {
                       }`}
                     >
                       <div className="relative">
-                        <InviteCard template={t} wedding={wedding} event={wedding.events[eventIndex]} watermark={false} />
+                        <InviteCard template={t} wedding={wedding} event={wedding.events[eventIndex]} watermark={false} quality="thumb" />
                         {t.video && <span className="absolute left-1 top-1 rounded bg-black/70 px-1.5 py-0.5 text-[9px] font-medium text-white">▶ Video</span>}
                       </div>
                       <div className="truncate px-1.5 py-1 text-[11px] font-medium">{t.title}</div>
                     </button>
                   ))}
                 </div>
+                {designs.length > designLimit && (
+                  <div className="mt-4 text-center">
+                    <button type="button" className="btn-outline" onClick={() => setDesignLimit((n) => n + DESIGN_PAGE)}>
+                      Show more designs ({designs.length - designLimit} more)
+                    </button>
+                  </div>
+                )}
                 <div className="mt-6 flex items-center justify-between gap-3">
                   <button type="button" className="btn-outline" onClick={() => goTo(1)}>← Edit details</button>
                   <button type="button" className="btn-primary" onClick={continueToCheckout}>Continue to checkout →</button>

@@ -1,11 +1,12 @@
 import type { ComponentType } from 'react';
 import type { WeddingData, WeddingEvent } from '@/lib/schema';
 import { buildCardContent } from '@/lib/templates/content';
+import { ArtworkLayout } from '@/lib/templates/layouts/artwork';
 import { FloralLayout, MinimalLayout, PhotoLayout, RoyalLayout } from '@/lib/templates/layouts/layouts';
 import type { LayoutProps } from '@/lib/templates/layouts/shared';
 import type { LayoutId, TemplateDef } from '@/lib/templates/registry';
 
-const LAYOUTS: Record<LayoutId, ComponentType<LayoutProps>> = {
+const LAYOUTS: Record<Exclude<LayoutId, 'artwork'>, ComponentType<LayoutProps>> = {
   royal: RoyalLayout,
   floral: FloralLayout,
   minimal: MinimalLayout,
@@ -58,6 +59,8 @@ export function InviteCard({
   event,
   watermark = true,
   mapLinkActive = false,
+  quality = 'full',
+  motion = false,
 }: {
   template: TemplateDef;
   wedding: WeddingData;
@@ -65,8 +68,13 @@ export function InviteCard({
   watermark?: boolean;
   /** Make the Maps pill a real link. Only for final output: previews sit inside links and buttons. */
   mapLinkActive?: boolean;
+  /** 'thumb' loads small background images; use it for gallery tiles. */
+  quality?: 'thumb' | 'full';
+  /** Play the design's looping video behind the text, if it has one. */
+  motion?: boolean;
 }) {
-  const Layout = LAYOUTS[template.layout];
+  const content = buildCardContent(wedding, event, { mapLinkActive });
+  const Layout = template.layout === 'artwork' ? null : LAYOUTS[template.layout];
   return (
     <div
       style={{
@@ -77,7 +85,7 @@ export function InviteCard({
         overflow: 'hidden',
       }}
     >
-      <Layout c={buildCardContent(wedding, event, { mapLinkActive })} p={template.palette} />
+      {Layout ? <Layout c={content} p={template.palette} /> : <ArtworkLayout c={content} template={template} quality={quality} motion={motion} />}
       {watermark && <Watermark />}
     </div>
   );

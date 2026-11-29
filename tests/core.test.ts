@@ -151,3 +151,41 @@ describe('template catalogue', () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 });
+
+describe('template packs', () => {
+  const entry = {
+    slug: 'peacock-teal-gold',
+    title: 'Peacock Teal',
+    style: 'royal',
+    traditions: ['all'],
+    background: 'peacock-teal-gold.png',
+    video: null,
+    palette: { ink: '#f7f1e3', soft: '#d9cba6', accent: '#dcbb72', accent2: '#b89246' },
+    textZone: { x: 14, y: 16, w: 72, h: 68 },
+    photoZone: null,
+  };
+
+  it('accepts a well-formed entry and normalises style and traditions', async () => {
+    const { packEntrySchema } = await import('../src/lib/templates/artwork');
+    const parsed = packEntrySchema.parse(entry);
+    expect(parsed.style).toBe('ROYAL');
+    expect(parsed.traditions).toBe('ALL');
+    expect(packEntrySchema.parse({ ...entry, traditions: ['hindu', 'Sikh'] }).traditions).toEqual(['HINDU', 'SIKH']);
+  });
+  it('rejects unsafe file names, bad colours and unusable text zones', async () => {
+    const { packEntrySchema } = await import('../src/lib/templates/artwork');
+    expect(packEntrySchema.safeParse({ ...entry, background: '../../etc/passwd' }).success).toBe(false);
+    expect(packEntrySchema.safeParse({ ...entry, background: 'a/b.png' }).success).toBe(false);
+    expect(packEntrySchema.safeParse({ ...entry, palette: { ...entry.palette, ink: 'gold' } }).success).toBe(false);
+    expect(packEntrySchema.safeParse({ ...entry, textZone: { x: 30, y: 30, w: 40, h: 30 } }).success).toBe(false);
+    expect(packEntrySchema.safeParse({ ...entry, textZone: { x: 40, y: 16, w: 72, h: 68 } }).success).toBe(false);
+    expect(packEntrySchema.safeParse({ ...entry, photoZone: { x: 26, y: 7, w: 48, h: 34, shape: 'star' } }).success).toBe(false);
+  });
+  it('measures text contrast', async () => {
+    const { contrastRatio, hexToRgb, readableOn } = await import('../src/lib/templates/artwork');
+    expect(contrastRatio([0, 0, 0], [255, 255, 255])).toBeCloseTo(21, 0);
+    expect(contrastRatio(hexToRgb('#f4f4f4'), hexToRgb('#ffffff'))).toBeLessThan(1.2);
+    expect(readableOn('#e6c877')).toBe('#22160c');
+    expect(readableOn('#5c1420')).toBe('#ffffff');
+  });
+});

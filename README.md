@@ -26,6 +26,7 @@ Cashfree cannot reach `localhost`, so locally the order page confirms payment by
 | `npm run build` / `npm start` | Production build and server |
 | `npm test` | Unit tests (pricing, validation, webhook signature, lead scoring) |
 | `npm run typecheck` | TypeScript check |
+| `npm run templates:import -- <pack> [--dry-run]` | Checks a template pack and adds its designs to the gallery |
 | `npm run render:sample [-- <slug> [other]]` | Renders the sample wedding to `./tmp-render` through the real pipeline (needs the dev server running) |
 
 ## How it fits together
@@ -45,7 +46,19 @@ Cashfree cannot reach `localhost`, so locally the order page confirms payment by
 | `src/app/render/[orderId]` | Internal page the headless browser captures; needs `RENDER_SECRET` |
 | `src/app/preview/[slug]` | Watermarked full-size sample of any design |
 
-## Adding a design
+## Adding designs from a template pack
+
+The main way to grow the catalogue: text-free artwork plus a `manifest.json`, imported with
+
+```bash
+npm run templates:import -- path/to/pack --dry-run   # check only
+npm run templates:import -- path/to/pack             # import, then commit
+```
+
+Format, rules and what the checker reports: [`docs/template-packs.md`](docs/template-packs.md).
+Prompts for producing the artwork: [`docs/design-prompts.md`](docs/design-prompts.md).
+
+## Adding a coded design
 
 - **New colourway:** add one entry to `TEMPLATES` in `src/lib/templates/registry.ts`.
 - **New look:** add a layout component in `src/lib/templates/layouts/layouts.tsx`, register it in `InviteCard.tsx`, then add entries. Size everything with the `u()` helper so it scales from thumbnail to full size.
