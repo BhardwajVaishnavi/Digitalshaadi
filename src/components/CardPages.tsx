@@ -2,7 +2,8 @@ import { InviteCard } from '@/components/InviteCard';
 import { BRAND_DOMAIN } from '@/lib/brand';
 import { CARD_HEIGHT, CARD_WIDTH } from '@/lib/card-size';
 import type { WeddingData } from '@/lib/schema';
-import type { TemplateDef } from '@/lib/templates/registry';
+import { sceneFor, type TemplateDef } from '@/lib/templates/registry';
+import type { EventType } from '@/lib/schema';
 
 /**
  * Video frames: each card's text sits in three groups (data-layer a, b, c: hosts, names, details).
@@ -23,9 +24,11 @@ html[data-reveal="credit"] [data-layer] { opacity: 0; }
 html[data-reveal="credit"] [data-credit] { display: flex; }`;
 
 /** Closing card text, placed where the wedding text normally sits and in the design's own colours. */
-function ClosingCredit({ template }: { template: TemplateDef }) {
-  const zone = template.artwork?.textZone ?? { x: 0, y: 0, w: 100, h: 100 };
-  const p = template.palette;
+function ClosingCredit({ template, eventType }: { template: TemplateDef; eventType: EventType }) {
+  // On artwork designs the credit sits where that function's scene puts its text, in its colours.
+  const scene = sceneFor(template, eventType);
+  const zone = scene?.textZone ?? { x: 0, y: 0, w: 100, h: 100 };
+  const p = scene?.palette ?? template.palette;
   return (
     <div
       data-credit
@@ -73,7 +76,7 @@ export function CardPages({
         // Break before every card except the first, so the PDF has no blank trailing page.
         <div key={event.id} style={{ position: 'relative', width: CARD_WIDTH, height: CARD_HEIGHT, overflow: 'hidden', breakBefore: i > 0 ? 'page' : 'auto', breakInside: 'avoid' }}>
           <InviteCard template={template} wedding={wedding} event={event} watermark={watermark} mapLinkActive />
-          <ClosingCredit template={template} />
+          <ClosingCredit template={template} eventType={event.type} />
         </div>
       ))}
     </>

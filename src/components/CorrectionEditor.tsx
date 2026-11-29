@@ -158,7 +158,8 @@ export function CorrectionEditor({
                   <input className="input" aria-label="Time" type="time" value={e.time} onChange={(ev) => editEvent(i, { time: ev.target.value })} />
                   <input className="input" aria-label="Venue" placeholder="Venue" value={e.venue} maxLength={120} onChange={(ev) => editEvent(i, { venue: ev.target.value })} />
                   <input className="input" aria-label="City" placeholder="City" value={e.city} maxLength={60} onChange={(ev) => editEvent(i, { city: ev.target.value })} />
-                  <input className="input sm:col-span-3" aria-label="Google Maps link" type="url" placeholder="Google Maps link (https://…)" value={e.mapUrl} maxLength={500} onChange={(ev) => editEvent(i, { mapUrl: ev.target.value })} />
+                  <input className="input sm:col-span-2" aria-label="Google Maps link" type="url" placeholder="Google Maps link (https://…)" value={e.mapUrl} maxLength={500} onChange={(ev) => editEvent(i, { mapUrl: ev.target.value })} />
+                  <input className="input" aria-label="Dress code" placeholder="Dress code" value={e.dressCode} maxLength={80} onChange={(ev) => editEvent(i, { dressCode: ev.target.value })} />
                 </div>
               </fieldset>
             ))}

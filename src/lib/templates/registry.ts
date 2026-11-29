@@ -1,6 +1,6 @@
-import type { Tradition } from '../schema';
+import type { EventType, Tradition } from '../schema';
 import { AUTO_VIDEO } from '../video-mode';
-import type { ArtworkTemplate, Zone } from './artwork';
+import type { Align, ArtworkTemplate, Backdrop, Emphasis, Lettering, PhotoZone, Zone } from './artwork';
 import artworkManifest from './artwork-manifest.json';
 
 /**
@@ -22,9 +22,27 @@ export type Palette = {
   accent: string;
   /** Second ornament colour (petals, fills). */
   accent2: string;
+  /** Colour behind the text on artwork scenes with a glow or panel. */
+  panel?: string;
 };
 
-export type StyleTag = 'ROYAL' | 'FLORAL' | 'MINIMAL' | 'TRADITIONAL' | 'MODERN' | 'PHOTO';
+/** One background of an artwork design and how text is set on it. */
+export type ArtworkScene = {
+  /** Functions this scene is for. Empty on the main scene, which covers every other function. */
+  functions: EventType[];
+  src: string;
+  thumb: string;
+  loop?: string;
+  textZone: Zone;
+  photoZone: PhotoZone | null;
+  palette: Palette;
+  lettering: Lettering;
+  emphasis: Emphasis;
+  align: Align;
+  backdrop: Backdrop;
+};
+
+export type StyleTag = 'ROYAL' | 'FLORAL' | 'MINIMAL' | 'TRADITIONAL' | 'MODERN' | 'PHOTO' | 'ILLUSTRATED';
 
 export type TemplateDef = {
   slug: string;
@@ -42,14 +60,8 @@ export type TemplateDef = {
    * otherwise the order lands in the manual video queue in /admin.
    */
   video?: { sampleUrl?: string; creatomateTemplateId?: string; loopUrl?: string };
-  /** Present on artwork templates (layout 'artwork'): the background files and where text goes. */
-  artwork?: {
-    src: string;
-    thumb: string;
-    textZone: Zone;
-    photoZone?: (Zone & { shape: 'arch' | 'circle' | 'rect' }) | null;
-    nameFont: 'script' | 'serif';
-  };
+  /** Present on artwork templates (layout 'artwork'). scenes[0] is the main scene. */
+  artwork?: { scenes: ArtworkScene[] };
 };
 
 const royal = (slug: string, title: string, palette: Palette, extra: Partial<TemplateDef> = {}): TemplateDef => ({
@@ -190,17 +202,30 @@ const BUILT_IN: TemplateDef[] = [
 ];
 
 /** Designs imported from template packs (see docs/template-packs.md). */
-const FROM_PACKS: TemplateDef[] = (artworkManifest as ArtworkTemplate[]).map((a) => ({
-  slug: a.slug,
-  title: a.title,
-  layout: 'artwork',
-  style: a.style,
-  palette: { bg: '#ffffff', ...a.palette },
-  traditions: a.traditions,
-  usesPhoto: Boolean(a.photoZone),
-  video: a.loop ? { loopUrl: a.loop } : undefined,
-  artwork: { src: a.src, thumb: a.thumb, textZone: a.textZone, photoZone: a.photoZone, nameFont: a.nameFont ?? 'script' },
-}));
+const FROM_PACKS: TemplateDef[] = (artworkManifest as unknown as ArtworkTemplate[]).map((a) => {
+  const scenes: ArtworkScene[] = a.scenes.map((s) => ({ ...s, palette: { bg: '#ffffff', ...s.palette } }));
+  return {
+    slug: a.slug,
+    title: a.title,
+    layout: 'artwork',
+    style: a.style,
+    palette: scenes[0].palette,
+    traditions: a.traditions,
+    usesPhoto: scenes.some((s) => s.photoZone),
+    video: scenes[0].loop ? { loopUrl: scenes[0].loop } : undefined,
+    artwork: { scenes },
+  };
+});
+
+/** The scene an artwork design uses for this function: its own scene if it has one, else the main scene. */
+export function sceneFor(t: Pick<TemplateDef, 'artwork'>, type: EventType): ArtworkScene | undefined {
+  const scenes = t.artwork?.scenes;
+  if (!scenes || scenes.length === 0) return undefined;
+  return scenes.find((s, i) => i > 0 && s.functions.includes(type)) ?? scenes[0];
+}
+
+/** Number of different scenes in a design (1 for a single background or a coded layout). */
+export const sceneCount = (t: Pick<TemplateDef, 'artwork'>) => t.artwork?.scenes.length ?? 1;
 
 /** Pack designs first: they are the real catalogue; built-ins are the starter set. */
 export const TEMPLATES: TemplateDef[] = [...FROM_PACKS, ...BUILT_IN.filter((b) => !FROM_PACKS.some((p) => p.slug === b.slug))];
@@ -227,6 +252,7 @@ export const STYLE_LABELS: Record<StyleTag, string> = {
   TRADITIONAL: 'Traditional',
   MODERN: 'Modern',
   PHOTO: 'With photo',
+  ILLUSTRATED: 'Illustrated',
 };
 
 /** Styles that have at least one design, in display order. */

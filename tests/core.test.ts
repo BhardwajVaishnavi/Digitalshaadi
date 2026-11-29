@@ -106,6 +106,8 @@ describe('dates and names', () => {
     expect(vars.event_count).toBe('3');
     expect(vars.event_3_title).toBe('Wedding');
     expect(vars.event_3_date).toBe('Sunday, 14 February 2027');
+    expect(vars.event_1_dress_code).toBe('Yellows & oranges');
+    expect(vars.event_3_dress_code).toBe('');
   });
 });
 
@@ -169,12 +171,17 @@ describe('template packs', () => {
     photoZone: null,
   };
 
-  it('accepts a well-formed entry and normalises style and traditions', async () => {
-    const { packEntrySchema } = await import('../src/lib/templates/artwork');
+  it('accepts a well-formed single-scene entry and fills in the defaults', async () => {
+    const { packEntrySchema, resolveScenes } = await import('../src/lib/templates/artwork');
     const parsed = packEntrySchema.parse(entry);
     expect(parsed.style).toBe('ROYAL');
     expect(parsed.traditions).toBe('ALL');
     expect(packEntrySchema.parse({ ...entry, traditions: ['hindu', 'Sikh'] }).traditions).toEqual(['HINDU', 'SIKH']);
+    const [main, ...rest] = resolveScenes(parsed);
+    expect(rest).toEqual([]);
+    expect(main).toMatchObject({ functions: [], lettering: 'script', emphasis: 'names', align: 'center', backdrop: 'none' });
+    // The older nameFont field still chooses the lettering.
+    expect(resolveScenes(packEntrySchema.parse({ ...entry, nameFont: 'serif' }))[0].lettering).toBe('serif');
   });
   it('rejects unsafe file names, bad colours and unusable text zones', async () => {
     const { packEntrySchema } = await import('../src/lib/templates/artwork');
@@ -184,13 +191,65 @@ describe('template packs', () => {
     expect(packEntrySchema.safeParse({ ...entry, textZone: { x: 30, y: 30, w: 40, h: 30 } }).success).toBe(false);
     expect(packEntrySchema.safeParse({ ...entry, textZone: { x: 40, y: 16, w: 72, h: 68 } }).success).toBe(false);
     expect(packEntrySchema.safeParse({ ...entry, photoZone: { x: 26, y: 7, w: 48, h: 34, shape: 'star' } }).success).toBe(false);
+    expect(packEntrySchema.safeParse({ ...entry, lettering: 'comic' }).success).toBe(false);
   });
-  it('measures text contrast', async () => {
-    const { contrastRatio, hexToRgb, readableOn } = await import('../src/lib/templates/artwork');
+  it('lets a poster-style card use a shorter text zone than a formal one', async () => {
+    const { packEntrySchema } = await import('../src/lib/templates/artwork');
+    const short = { x: 10, y: 6, w: 80, h: 34 };
+    expect(packEntrySchema.safeParse({ ...entry, textZone: short }).success).toBe(false);
+    expect(packEntrySchema.safeParse({ ...entry, textZone: short, emphasis: 'event' }).success).toBe(true);
+  });
+
+  describe('illustrated sets', () => {
+    const set = {
+      ...entry,
+      style: 'illustrated',
+      scenes: [
+        { functions: ['haldi'], background: 'haldi.png', textZone: { x: 10, y: 6, w: 80, h: 34 }, emphasis: 'event', lettering: 'playful', backdrop: 'soft' },
+        { functions: ['SANGEET', 'MEHENDI'], background: 'sangeet.png', palette: { ink: '#ffffff', soft: '#eeeeee', accent: '#ffcf70', accent2: '#e05a8a' } },
+      ],
+    };
+    it('fills each scene\'s gaps from the main scene', async () => {
+      const { packEntrySchema, resolveScenes } = await import('../src/lib/templates/artwork');
+      const scenes = resolveScenes(packEntrySchema.parse(set));
+      expect(scenes.map((s) => s.functions)).toEqual([[], ['HALDI'], ['SANGEET', 'MEHENDI']]);
+      expect(scenes[1]).toMatchObject({ background: 'haldi.png', emphasis: 'event', lettering: 'playful', backdrop: 'soft', palette: entry.palette });
+      // The Sangeet scene keeps the main text zone and lettering but has its own colours.
+      expect(scenes[2]).toMatchObject({ textZone: entry.textZone, lettering: 'script', emphasis: 'names', palette: { ink: '#ffffff' } });
+      expect(scenes[2].video).toBeUndefined();
+    });
+    it('rejects a function given two scenes, unknown functions and cramped scene zones', async () => {
+      const { packEntrySchema } = await import('../src/lib/templates/artwork');
+      expect(packEntrySchema.safeParse({ ...set, scenes: [...set.scenes, { functions: ['HALDI'], background: 'x.png' }] }).success).toBe(false);
+      expect(packEntrySchema.safeParse({ ...set, scenes: [{ functions: ['BARAAT'], background: 'x.png' }] }).success).toBe(false);
+      expect(packEntrySchema.safeParse({ ...set, scenes: [{ functions: [], background: 'x.png' }] }).success).toBe(false);
+      const cramped = packEntrySchema.safeParse({ ...set, scenes: [{ ...set.scenes[0], textZone: { x: 10, y: 6, w: 80, h: 20 } }] });
+      expect(cramped.success).toBe(false);
+      expect(cramped.error?.issues[0].path).toEqual(['scenes', 0, 'textZone']);
+    });
+    it('picks each function\'s scene, falling back to the main scene', async () => {
+      const { sceneFor, sceneCount } = await import('../src/lib/templates/registry');
+      const scene = (functions: string[], src: string) => ({ functions, src }) as never;
+      const t = { artwork: { scenes: [scene([], 'main'), scene(['HALDI'], 'haldi'), scene(['SANGEET', 'MEHENDI'], 'sangeet')] } };
+      expect(sceneFor(t, 'HALDI')?.src).toBe('haldi');
+      expect(sceneFor(t, 'MEHENDI')?.src).toBe('sangeet');
+      expect(sceneFor(t, 'WEDDING')?.src).toBe('main');
+      expect(sceneCount(t)).toBe(3);
+      expect(sceneFor({}, 'HALDI')).toBeUndefined();
+      expect(sceneCount({})).toBe(1);
+    });
+  });
+
+  it('measures text contrast and picks a backdrop colour that suits the ink', async () => {
+    const { backdropColor, contrastRatio, hexToRgb, mixRgb, readableOn } = await import('../src/lib/templates/artwork');
     expect(contrastRatio([0, 0, 0], [255, 255, 255])).toBeCloseTo(21, 0);
     expect(contrastRatio(hexToRgb('#f4f4f4'), hexToRgb('#ffffff'))).toBeLessThan(1.2);
     expect(readableOn('#e6c877')).toBe('#22160c');
     expect(readableOn('#5c1420')).toBe('#ffffff');
+    expect(backdropColor({ ink: '#3b2414' })).toBe('#fffaf0');
+    expect(backdropColor({ ink: '#fdf3e3' })).toBe('#1c1410');
+    expect(backdropColor({ ink: '#3b2414', panel: '#eeddcc' })).toBe('#eeddcc');
+    expect(mixRgb([0, 0, 0], [200, 100, 50], 0.5)).toEqual([100, 50, 25]);
   });
 });
 

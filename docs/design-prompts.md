@@ -192,6 +192,60 @@ Animate the attached invitation background into a seamless looping video.
 
 Save the loop as `<slug>.mp4` in the pack and set `"video": "<slug>.mp4"` in that design's entry.
 
+## Prompt 5: an illustrated set, one scene per function (the premium look)
+
+Use this for richly painted designs where every function gets its own scene, at the level of
+hand-illustrated invitations. Make one set at a time and judge it as a set: the scenes must look
+like one artist painted them for one wedding.
+
+**Step A — fix the style once.** Ask for the main scene first and refine it until it is right.
+
+```text
+Paint an original background for an Indian wedding invitation, the first of a matching set.
+
+Setting and story: [e.g. a beach wedding in Goa: palms, a whitewashed chapel, bougainvillea,
+fishing boats, string lights, brass lamps, marigold strings]
+Medium: hand-painted watercolour and gouache on textured cotton paper, visible brush strokes,
+soft deckled paper edges, rich but harmonious colour.
+
+Rules:
+- Portrait 9:16 (1080×1920), or 2:3 with every important element inside the central 84% of the width.
+- No text, letters, numbers, calligraphy or anything that looks like writing.
+- No people's faces in close-up, no deities, logos, watermarks or signatures.
+- Leave a calmer, open area for text: [top 45% | upper middle | left half] — open sky, sand,
+  water or a plain wall, lightly textured, nothing important there.
+- Detail and objects concentrate around the edges and the bottom third.
+- Original artwork; do not imitate a specific existing design, studio or artist.
+- Flat front-on view of the painting itself: no mock-up, paper shadow or frame.
+```
+
+**Step B — the other scenes, in the same hand.** In the same conversation, attach the approved
+main scene and ask for each function:
+
+```text
+Using the attached painting as the exact style reference (same medium, brushwork, paper texture,
+colour treatment and level of detail), paint the [HALDI] scene of the same wedding:
+
+Scene: [a sunny beach morning: yellow umbrellas, low tables with turmeric bowls, marigolds,
+floor cushions, a calm sea]
+Open area for text: [top 40% — clear morning sky]
+
+Same rules as before: no text of any kind, no close-up faces, original artwork, 9:16.
+```
+
+Good scenes to plan per function: Haldi (sunlight, yellows, marigold), Mehendi (green, henna
+patterns as decoration, swings), Sangeet (night, lights, music), Wedding (mandap, florals, the
+venue's architecture), Reception (evening glamour, lanterns, the city or landscape).
+
+**Step C — the manifest entry.** For each scene note the open area as the `textZone`, pick text
+colours that read on it, choose `lettering`, `emphasis` and `backdrop` (see
+[`template-packs.md`](template-packs.md)), then run the importer with `--dry-run` and fix whatever
+it warns about.
+
+**Quality bar.** Reject a scene if it does not match its siblings' style, if anything resembles
+lettering, if the text area is cluttered, or if a figure's hands, faces or architecture look
+malformed. Five consistent scenes are worth more than ten that do not belong together.
+
 ## Review before importing
 
 - Start with 40–50 designs and check each one.

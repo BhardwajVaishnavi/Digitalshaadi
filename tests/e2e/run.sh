@@ -86,6 +86,8 @@ done
 PIDS=()
 stop_all() {
   for pid in "${PIDS[@]}"; do kill "$pid" 2> /dev/null || true; done
+  # Wait for them to exit, so a run started straight after finds the ports and .next free.
+  for pid in "${PIDS[@]}"; do wait "$pid" 2> /dev/null || true; done
 }
 trap stop_all EXIT
 

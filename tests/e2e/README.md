@@ -48,6 +48,16 @@ in `src/app/(site)/order/[id]/loading.tsx` fixed it by letting the content arriv
 section. If "no browser errors on any page" ever fails intermittently again, load the named page
 a few hundred times on a production build before assuming the test is at fault.
 
+To diagnose one, set `E2E_DUMP_DIR` to an empty folder before running `manual`: whenever a
+browser error happens, the server's HTML and the page as the browser ended up with it are saved
+there for comparison.
+
+Status as of the illustrated-sets change: the order page still very occasionally reports React's
+hydration error #418 on a full load while the server is busy (3 of 10 runs in one session, then
+0 of the next 6). Comparing the captured pages showed identical content after React's automatic
+recovery, so customers see at most a brief re-render; the cause is a timing race in how the page
+streams in, not wrong content. The check stays strict so a real mismatch is never hidden.
+
 ## Files
 
 - `run.sh`: prepares the database, starts the stand-in and the app, runs one spec.

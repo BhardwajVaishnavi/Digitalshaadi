@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Divider, FloralCorner, FONT, fill, Mandala, nameSize, RoyalCorner, u, VenueBlock, type LayoutProps } from './shared';
+import { Divider, DressCode, FloralCorner, FONT, fill, Mandala, nameSize, RoyalCorner, u, VenueBlock, type LayoutProps } from './shared';
 
 function Invocation({ text, color }: { text?: string; color: string }) {
   if (!text) return null;
@@ -65,6 +65,7 @@ export function RoyalLayout({ c, p }: LayoutProps) {
           <div>
             <div style={{ fontFamily: FONT.serif, fontSize: u(5.2), fontWeight: 600, lineHeight: 1.2 }}>{c.dateLine}</div>
             {c.timeLine && <div style={{ fontFamily: FONT.serif, fontSize: u(4), color: p.soft, marginTop: u(0.8) }}>{c.timeLine}</div>}
+            <DressCode text={c.dressCode} color={p.soft} />
           </div>
           <VenueBlock c={c} ink={p.ink} soft={p.soft} accent={p.accent} pillInk="#2b1608" />
           <Hashtag text={c.hashtag} color={p.soft} />
@@ -106,6 +107,7 @@ export function FloralLayout({ c, p }: LayoutProps) {
           <div>
             <div style={{ fontFamily: FONT.serif, fontSize: u(4.9), fontWeight: 600, lineHeight: 1.2 }}>{c.dateLine}</div>
             {c.timeLine && <div style={{ fontFamily: FONT.serif, fontSize: u(3.8), color: p.soft, marginTop: u(0.8) }}>{c.timeLine}</div>}
+            <DressCode text={c.dressCode} color={p.soft} />
           </div>
           <VenueBlock c={c} ink={p.ink} soft={p.soft} accent={p.accent} pillInk="#ffffff" />
           <Hashtag text={c.hashtag} color={p.soft} />
@@ -146,6 +148,7 @@ export function MinimalLayout({ c, p }: LayoutProps) {
             <div style={eyebrow(p.accent)}>{weekday}</div>
             <div style={{ fontFamily: FONT.serif, fontSize: u(6.2), fontWeight: 600, lineHeight: 1.2, marginTop: u(0.8) }}>{rest.join(', ') || c.dateLine}</div>
             {c.timeLine && <div style={{ fontFamily: FONT.sans, fontSize: u(2.8), color: p.soft, marginTop: u(1), letterSpacing: '0.1em' }}>{c.timeLine}</div>}
+            <DressCode text={c.dressCode} color={p.soft} />
           </div>
           <VenueBlock c={c} ink={p.ink} soft={p.soft} accent={p.accent} pillInk={p.bg} />
           <Hashtag text={c.hashtag} color={p.soft} />
@@ -216,6 +219,7 @@ export function PhotoLayout({ c, p }: LayoutProps) {
           <div>
             <div style={{ fontFamily: FONT.serif, fontSize: u(4.8), fontWeight: 600, lineHeight: 1.2 }}>{c.dateLine}</div>
             {c.timeLine && <div style={{ fontFamily: FONT.serif, fontSize: u(3.7), color: p.soft, marginTop: u(0.6) }}>{c.timeLine}</div>}
+            <DressCode text={c.dressCode} color={p.soft} />
           </div>
           <VenueBlock c={c} ink={p.ink} soft={p.soft} accent={p.accent} pillInk="#2b1608" />
           <Hashtag text={c.hashtag} color={p.soft} />

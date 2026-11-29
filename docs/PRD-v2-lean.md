@@ -70,6 +70,7 @@ Done since the first build:
 - **Experiment scorecard** at `/admin/scorecard`: revenue per buyer, upsell rates per 100 buyers, and results by campaign, landing page and design. The team records what each won lead sold for.
 - **Google Analytics** funnel events alongside the Meta pixel.
 - **End-to-end tests in the repo** (`tests/e2e`), runnable with one command, plus CI for typecheck, unit tests and build.
+- **Illustrated sets:** a design can have its own painted scene per function, with poster or formal layouts, five lettering styles and readability backdrops; plus a per-function dress code.
 - **Accounts and history:** login by emailed code, a "My invitations" page, self-service corrections within the plan's allowance, earlier versions kept, and files removed automatically after 60 days.
 - **Email follow-ups:** video ready, a warning a week before files are removed, and an optional one-time reminder for unfinished checkouts. Admin search by mobile, email or name.
 - **Order access and sharing:** the private link's secret is kept out of the address bar (and so away from tracking scripts), with one-tap ways to save the link and to share files into WhatsApp from a phone.

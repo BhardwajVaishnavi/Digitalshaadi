@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { InviteCard } from '@/components/InviteCard';
 import type { Tradition, WeddingData } from '@/lib/schema';
-import { designHasVideo, getTemplate, STYLE_LABELS, type StyleTag } from '@/lib/templates/registry';
+import { designHasVideo, getTemplate, sceneCount, STYLE_LABELS, type StyleTag } from '@/lib/templates/registry';
 import { AUTO_VIDEO } from '@/lib/video-mode';
 
 type Filter = StyleTag | 'ALL' | 'VIDEO';
@@ -73,6 +73,11 @@ export function Gallery({
               {!AUTO_VIDEO && t.video && (
                 <span className="absolute left-2 top-2 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-white">
                   ▶ Video + image
+                </span>
+              )}
+              {sceneCount(t) > 1 && (
+                <span className="absolute bottom-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-brand shadow-sm">
+                  {sceneCount(t)} scenes · one per function
                 </span>
               )}
             </div>

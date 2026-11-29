@@ -5,7 +5,7 @@ import { DEFAULT_INVOCATION, EVENT_LABELS, type EventType, type HostingSide, typ
  * the draft is validated into WeddingData (weddingSchema) when they continue or save.
  * Shared by the customer builder and the team's corrections editor.
  */
-export type DraftEvent = { id: string; type: EventType; title: string; date: string; time: string; venue: string; city: string; mapUrl: string };
+export type DraftEvent = { id: string; type: EventType; title: string; date: string; time: string; venue: string; city: string; mapUrl: string; dressCode: string };
 export type Draft = {
   brideName: string;
   groomName: string;
@@ -29,6 +29,7 @@ export const blankEvent = (type: EventType, id: string, city = ''): DraftEvent =
   venue: '',
   city,
   mapUrl: '',
+  dressCode: '',
 });
 
 export const EMPTY_DRAFT: Draft = {
@@ -71,6 +72,7 @@ export function toDraft(w: WeddingData): Draft {
       venue: e.venue ?? '',
       city: e.city ?? '',
       mapUrl: e.mapUrl ?? '',
+      dressCode: e.dressCode ?? '',
     })),
   };
 }
@@ -96,6 +98,7 @@ export function previewData(d: Draft, photo: string | null): WeddingData {
       venue: e.venue.trim() || undefined,
       city: e.city.trim() || undefined,
       mapUrl: /^https:\/\/\S+$/i.test(e.mapUrl.trim()) ? e.mapUrl.trim() : undefined,
+      dressCode: (e.dressCode ?? '').trim() || undefined,
     })),
   };
 }

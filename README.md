@@ -68,6 +68,8 @@ npm run templates:import -- path/to/pack --dry-run   # check only
 npm run templates:import -- path/to/pack             # import, then commit
 ```
 
+A design can be one background for every function, or an illustrated set with its own scene,
+text position, lettering and colours for each function.
 Format, rules and what the checker reports: [`docs/template-packs.md`](docs/template-packs.md).
 Prompts for producing the artwork: [`docs/design-prompts.md`](docs/design-prompts.md).
 

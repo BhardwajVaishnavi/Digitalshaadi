@@ -4,7 +4,7 @@
  *   npm run templates:import -- <pack-folder> [--dry-run]
  *
  * The pack folder holds manifest.json (an array of entries, see docs/template-packs.md)
- * plus the background and video files it names. For every entry this script:
+ * plus the background and video files it names. For every design, and each of its scenes:
  *   1. validates the entry,
  *   2. checks the artwork (size, shape, stray text in SVGs, a calm and readable text zone),
  *   3. writes site-ready files to public/artwork (1080×1920 image + small thumbnail),
@@ -12,11 +12,23 @@
  *
  * Entries with errors are skipped and listed; warnings are imported but should be looked at.
  */
-import { copyFile, mkdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, stat, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 import { CARD_HEIGHT, CARD_WIDTH } from '../src/lib/card-size';
-import { contrastRatio, hexToRgb, packEntrySchema, type ArtworkTemplate, type PackEntry } from '../src/lib/templates/artwork';
+import {
+  backdropColor,
+  contrastRatio,
+  hexToRgb,
+  mixRgb,
+  packEntrySchema,
+  resolveScenes,
+  SOFT_GLOW_STRENGTH,
+  type ArtworkTemplate,
+  type ManifestScene,
+  type PackEntry,
+  type ResolvedScene,
+} from '../src/lib/templates/artwork';
 
 const THUMB_WIDTH = 432;
 const MAX_SVG_BYTES = 600 * 1024;
@@ -52,9 +64,13 @@ function svgProblems(svg: string): { errors: string[]; warnings: string[] } {
   return { errors, warnings };
 }
 
-/** Is the text zone calm enough to read on, and do the text colours stand out from it? */
-async function checkTextZone(full: Buffer, entry: PackEntry, report: Report) {
-  const zone = entry.textZone;
+/**
+ * Is the text zone calm enough to read on, and do the text colours stand out from it?
+ * A glow or panel behind the text changes what the text actually sits on, so it is
+ * taken into account: a panel covers the art completely, a glow mostly.
+ */
+async function checkTextZone(full: Buffer, scene: ResolvedScene, note: (msg: string) => string, report: Report) {
+  const zone = scene.textZone;
   const region = {
     left: Math.round((zone.x / 100) * CARD_WIDTH),
     top: Math.round((zone.y / 100) * CARD_HEIGHT),
@@ -68,69 +84,102 @@ async function checkTextZone(full: Buffer, entry: PackEntry, report: Report) {
   const stats = await sharp(zonePixels).stats();
   const mean: [number, number, number] = [stats.channels[0].mean, stats.channels[1].mean, stats.channels[2].mean];
   const busyness = Math.max(...stats.channels.slice(0, 3).map((ch) => ch.stdev));
-  if (busyness > 38) report.warnings.push(`text zone looks busy (variation ${busyness.toFixed(0)}); text may be hard to read`);
+
+  const glow = hexToRgb(backdropColor(scene.palette));
+  const behindText = scene.backdrop === 'panel' ? glow : scene.backdrop === 'soft' ? mixRgb(mean, glow, SOFT_GLOW_STRENGTH) : mean;
+  const busyLimit = scene.backdrop === 'panel' ? Infinity : scene.backdrop === 'soft' ? 60 : 38;
+  if (busyness > busyLimit) {
+    report.warnings.push(note(`text zone looks busy (variation ${busyness.toFixed(0)}); text may be hard to read${scene.backdrop === 'none' ? ' (try "backdrop": "soft" or "panel")' : ''}`));
+  }
   for (const key of ['ink', 'accent'] as const) {
-    const ratio = contrastRatio(hexToRgb(entry.palette[key]), mean);
+    const ratio = contrastRatio(hexToRgb(scene.palette[key]), behindText);
     const needed = key === 'ink' ? 4.5 : 3;
-    if (ratio < needed) report.warnings.push(`${key} colour ${entry.palette[key]} has low contrast on the text zone (${ratio.toFixed(1)}:1, want ${needed}:1)`);
+    if (ratio < needed) report.warnings.push(note(`${key} colour ${scene.palette[key]} has low contrast on the text zone (${ratio.toFixed(1)}:1, want ${needed}:1)`));
   }
 }
 
-async function importEntry(entry: PackEntry, report: Report): Promise<ArtworkTemplate | null> {
-  const bgPath = path.join(packDir!, entry.background);
+/** Check and convert one scene's artwork. `name` is the file name stem used in public/artwork. */
+async function importScene(scene: ResolvedScene, name: string, note: (msg: string) => string, report: Report): Promise<ManifestScene | null> {
+  const bgPath = path.join(packDir!, scene.background);
   if (!(await exists(bgPath))) {
-    report.errors.push(`background file "${entry.background}" not found in the pack`);
+    report.errors.push(note(`background file "${scene.background}" not found in the pack`));
     return null;
   }
-  const ext = path.extname(entry.background).toLowerCase();
+  const ext = path.extname(scene.background).toLowerCase();
   let fullName: string;
   let fullBuffer: Buffer; // 1080×1920 raster, used for the checks and the thumbnail
   let svgSource: Buffer | null = null;
 
   if (ext === '.svg') {
     svgSource = await readFile(bgPath);
-    if (svgSource.byteLength > MAX_SVG_BYTES) report.warnings.push(`SVG is ${(svgSource.byteLength / 1024).toFixed(0)} KB; large SVGs load slowly on phones`);
+    if (svgSource.byteLength > MAX_SVG_BYTES) report.warnings.push(note(`SVG is ${(svgSource.byteLength / 1024).toFixed(0)} KB; large SVGs load slowly on phones`));
     const problems = svgProblems(svgSource.toString('utf8'));
-    report.errors.push(...problems.errors);
-    report.warnings.push(...problems.warnings);
+    report.errors.push(...problems.errors.map(note));
+    report.warnings.push(...problems.warnings.map(note));
     if (problems.errors.length) return null;
-    fullName = `${entry.slug}.svg`;
+    fullName = `${name}.svg`;
     fullBuffer = await sharp(svgSource, { density: 150 }).resize(CARD_WIDTH, CARD_HEIGHT, { fit: 'cover' }).png().toBuffer();
   } else if (RASTER.includes(ext)) {
     const meta = await sharp(bgPath).metadata();
     const w = meta.width ?? 0;
     const h = meta.height ?? 0;
-    if (w < 900 || h < 1500) report.warnings.push(`image is only ${w}×${h}; it will look soft at full size (want 1080×1920 or larger)`);
-    if (Math.abs(w / h - CARD_WIDTH / CARD_HEIGHT) > 0.01) report.warnings.push(`image is ${w}×${h}, not 9:16; the sides or top and bottom were cropped to fit`);
-    fullName = `${entry.slug}.webp`;
+    if (w < 900 || h < 1500) report.warnings.push(note(`image is only ${w}×${h}; it will look soft at full size (want 1080×1920 or larger)`));
+    if (Math.abs(w / h - CARD_WIDTH / CARD_HEIGHT) > 0.01) report.warnings.push(note(`image is ${w}×${h}, not 9:16; the sides or top and bottom were cropped to fit`));
+    fullName = `${name}.webp`;
     fullBuffer = await sharp(bgPath).resize(CARD_WIDTH, CARD_HEIGHT, { fit: 'cover' }).webp({ quality: 86 }).toBuffer();
   } else {
-    report.errors.push(`unsupported background type "${ext}" (use PNG, JPG, WebP or SVG)`);
+    report.errors.push(note(`unsupported background type "${ext}" (use PNG, JPG, WebP or SVG)`));
     return null;
   }
 
-  await checkTextZone(fullBuffer, entry, report);
+  await checkTextZone(fullBuffer, scene, note, report);
 
   let loop: string | undefined;
-  if (entry.video) {
-    const videoPath = path.join(packDir!, entry.video);
-    if (path.extname(entry.video).toLowerCase() !== '.mp4') report.warnings.push(`video "${entry.video}" is not an .mp4 and was skipped`);
-    else if (!(await exists(videoPath))) report.warnings.push(`video "${entry.video}" not found and was skipped`);
+  if (scene.video) {
+    const videoPath = path.join(packDir!, scene.video);
+    if (path.extname(scene.video).toLowerCase() !== '.mp4') report.warnings.push(note(`video "${scene.video}" is not an .mp4 and was skipped`));
+    else if (!(await exists(videoPath))) report.warnings.push(note(`video "${scene.video}" not found and was skipped`));
     else {
       const size = (await stat(videoPath)).size;
-      if (size > MAX_VIDEO_BYTES) report.warnings.push(`video is ${(size / 1024 / 1024).toFixed(1)} MB; compress it below 12 MB for mobile data`);
-      loop = `/artwork/${entry.slug}.mp4`;
-      if (!dryRun) await copyFile(videoPath, path.join(outDir, `${entry.slug}.mp4`));
+      if (size > MAX_VIDEO_BYTES) report.warnings.push(note(`video is ${(size / 1024 / 1024).toFixed(1)} MB; compress it below 12 MB for mobile data`));
+      loop = `/artwork/${name}.mp4`;
+      if (!dryRun) await copyFile(videoPath, path.join(outDir, `${name}.mp4`));
     }
   }
 
   if (!dryRun) {
     await writeFile(path.join(outDir, fullName), svgSource ?? fullBuffer);
-    await sharp(fullBuffer).resize(THUMB_WIDTH).webp({ quality: 72 }).toFile(path.join(outDir, `${entry.slug}.thumb.webp`));
+    await sharp(fullBuffer).resize(THUMB_WIDTH).webp({ quality: 72 }).toFile(path.join(outDir, `${name}.thumb.webp`));
   }
 
-  const { background: _background, video: _video, ...rest } = entry;
-  return { ...rest, src: `/artwork/${fullName}`, thumb: `/artwork/${entry.slug}.thumb.webp`, ...(loop ? { loop } : {}) };
+  const { background: _background, video: _video, ...look } = scene;
+  return { ...look, src: `/artwork/${fullName}`, thumb: `/artwork/${name}.thumb.webp`, ...(loop ? { loop } : {}) };
+}
+
+/**
+ * Import one design: its main scene and any extra scenes. Files are named <slug> for the
+ * main scene and <slug>--2, <slug>--3… for the others. Any scene with an error skips the design.
+ */
+async function importEntry(entry: PackEntry, report: Report): Promise<ArtworkTemplate | null> {
+  const scenes = resolveScenes(entry);
+  const out: ManifestScene[] = [];
+  for (const [i, scene] of scenes.entries()) {
+    // Only name the scene in messages when the design has more than one.
+    const label = i === 0 ? 'main scene' : `scene for ${scene.functions.join(', ')}`;
+    const note = (msg: string) => (scenes.length > 1 ? `${label}: ${msg}` : msg);
+    const imported = await importScene(scene, i === 0 ? entry.slug : `${entry.slug}--${i + 1}`, note, report);
+    if (!imported) return null;
+    out.push(imported);
+  }
+  // Re-importing a design with fewer scenes than before: remove the scene files it no longer has.
+  if (!dryRun) {
+    const stale = new RegExp(`^${entry.slug}--(\\d+)\\.`);
+    for (const file of await readdir(outDir)) {
+      const m = stale.exec(file);
+      if (m && Number(m[1]) > scenes.length) await unlink(path.join(outDir, file));
+    }
+  }
+  return { slug: entry.slug, title: entry.title, style: entry.style, traditions: entry.traditions, scenes: out };
 }
 
 /* ------------------------------- run ------------------------------- */

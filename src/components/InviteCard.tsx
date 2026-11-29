@@ -4,7 +4,7 @@ import { buildCardContent } from '@/lib/templates/content';
 import { ArtworkLayout } from '@/lib/templates/layouts/artwork';
 import { FloralLayout, MinimalLayout, PhotoLayout, RoyalLayout } from '@/lib/templates/layouts/layouts';
 import type { LayoutProps } from '@/lib/templates/layouts/shared';
-import type { LayoutId, TemplateDef } from '@/lib/templates/registry';
+import { sceneFor, type LayoutId, type TemplateDef } from '@/lib/templates/registry';
 
 const LAYOUTS: Record<Exclude<LayoutId, 'artwork'>, ComponentType<LayoutProps>> = {
   royal: RoyalLayout,
@@ -74,7 +74,9 @@ export function InviteCard({
   motion?: boolean;
 }) {
   const content = buildCardContent(wedding, event, { mapLinkActive });
-  const Layout = template.layout === 'artwork' ? null : LAYOUTS[template.layout];
+  const scene = template.layout === 'artwork' ? sceneFor(template, event.type) : undefined;
+  // An artwork design always has scenes; the royal layout is only a safety net for a broken entry.
+  const Layout = scene ? null : LAYOUTS[template.layout === 'artwork' ? 'royal' : template.layout];
   return (
     <div
       style={{
@@ -85,7 +87,7 @@ export function InviteCard({
         overflow: 'hidden',
       }}
     >
-      {Layout ? <Layout c={content} p={template.palette} /> : <ArtworkLayout c={content} template={template} quality={quality} motion={motion} />}
+      {scene ? <ArtworkLayout c={content} scene={scene} quality={quality} motion={motion} /> : Layout && <Layout c={content} p={template.palette} />}
       {watermark && <Watermark />}
     </div>
   );

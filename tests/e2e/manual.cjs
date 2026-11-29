@@ -74,6 +74,23 @@ const orderBody = (over) => ({
   const page = await ctx.newPage();
   // Record which page an error happened on; a bare message is hard to trace.
   page.on('pageerror', (e) => pageErrors.push(page.url().replace(APP, '') + ' :: ' + e.message.slice(0, 700)));
+  // With E2E_DUMP_DIR set, keep the server's HTML and the page as the browser ended up with it
+  // whenever a browser error happens, so a mismatch can be compared line by line.
+  if (process.env.E2E_DUMP_DIR) {
+    const fs = require('node:fs');
+    let lastDocument = null;
+    page.on('response', async (r) => {
+      if (r.request().resourceType() === 'document' && r.status() === 200) {
+        try { lastDocument = { url: r.url(), body: await r.text() }; } catch { /* redirects have no body */ }
+      }
+    });
+    page.on('pageerror', async () => {
+      const n = pageErrors.length;
+      await new Promise((r) => setTimeout(r, 1500));
+      fs.writeFileSync(process.env.E2E_DUMP_DIR + '/error-' + n + '-server.html', lastDocument ? lastDocument.url + '\n' + lastDocument.body : 'none');
+      fs.writeFileSync(process.env.E2E_DUMP_DIR + '/error-' + n + '-client.html', await page.content());
+    });
+  }
   // A development build reports hydration problems on the console, with the full explanation.
   page.on('console', (m) => {
     if (m.type() === 'error' && /hydrat/i.test(m.text())) pageErrors.push(page.url().replace(APP, '') + ' :: ' + m.text().slice(0, 2500));

@@ -16,6 +16,7 @@ export type CardContent = {
   mapUrl?: string;
   /** True only in final output, where the pill is a real tappable link. Previews stay inert. */
   mapLinkActive: boolean;
+  dressCode?: string;
   hashtag?: string;
   photoUrl?: string;
 };
@@ -61,6 +62,7 @@ export function buildCardContent(w: WeddingData, e: WeddingEvent, opts: { mapLin
     city: e.city,
     mapUrl: e.mapUrl,
     mapLinkActive: Boolean(opts.mapLinkActive),
+    dressCode: e.dressCode,
     hashtag: w.hashtag ? (w.hashtag.startsWith('#') ? w.hashtag : `#${w.hashtag}`) : undefined,
     photoUrl: w.photoUrl,
   };
@@ -77,8 +79,8 @@ export const SAMPLE_WEDDING: WeddingData = {
   invocation: '॥ श्री गणेशाय नमः ॥',
   hashtag: '#AaravKiAnanya',
   events: [
-    { id: 's1', type: 'HALDI', title: 'Haldi', date: '2027-02-12', time: '10:00', venue: 'Sharma Residence', city: 'Jaipur', mapUrl: 'https://maps.google.com/?q=Jaipur' },
-    { id: 's2', type: 'SANGEET', title: 'Sangeet', date: '2027-02-13', time: '19:00', venue: 'The Raj Mahal Lawns', city: 'Jaipur', mapUrl: 'https://maps.google.com/?q=Jaipur' },
+    { id: 's1', type: 'HALDI', title: 'Haldi', date: '2027-02-12', time: '10:00', venue: 'Sharma Residence', city: 'Jaipur', mapUrl: 'https://maps.google.com/?q=Jaipur', dressCode: 'Yellows & oranges' },
+    { id: 's2', type: 'SANGEET', title: 'Sangeet', date: '2027-02-13', time: '19:00', venue: 'The Raj Mahal Lawns', city: 'Jaipur', mapUrl: 'https://maps.google.com/?q=Jaipur', dressCode: 'Indo-western' },
     { id: 's3', type: 'WEDDING', title: 'Wedding', date: '2027-02-14', time: '18:30', venue: 'Rambagh Palace', city: 'Jaipur', mapUrl: 'https://maps.google.com/?q=Rambagh+Palace+Jaipur' },
   ],
 };

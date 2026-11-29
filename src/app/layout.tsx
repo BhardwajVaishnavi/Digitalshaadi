@@ -11,6 +11,13 @@ import '@fontsource/great-vibes/400.css';
 import '@fontsource/tiro-devanagari-hindi/400.css';
 import '@fontsource/noto-sans-gurmukhi/400.css';
 import '@fontsource/noto-naskh-arabic/400.css';
+// Lettering for illustrated designs. Browsers fetch a font file only when a card uses it.
+import '@fontsource/amatic-sc/700.css';
+import '@fontsource/kaushan-script/400.css';
+import '@fontsource/cinzel-decorative/700.css';
+import '@fontsource/abril-fatface/400.css';
+import '@fontsource/playfair-display/400-italic.css';
+import '@fontsource/playfair-display/700-italic.css';
 import './globals.css';
 
 export const metadata: Metadata = {

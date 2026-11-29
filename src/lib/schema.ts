@@ -85,6 +85,8 @@ export const eventSchema = z.object({
     .refine((u) => /^https:\/\//i.test(u), 'Link must start with https://')
     .optional()
     .or(z.literal('').transform(() => undefined)),
+  /** Optional theme for guests, e.g. "Yellows & oranges" or "Indo-western". */
+  dressCode: optionalText(80),
 });
 export type WeddingEvent = z.infer<typeof eventSchema>;
 
@@ -121,7 +123,7 @@ export type Contact = z.infer<typeof contactSchema>;
 /* ---------- helpers shared by preview, renderer and messaging ---------- */
 
 export function newEvent(type: EventType, id: string): WeddingEvent {
-  return { id, type, title: EVENT_LABELS[type], date: '', time: undefined, venue: undefined, city: undefined, mapUrl: undefined };
+  return { id, type, title: EVENT_LABELS[type], date: '', time: undefined, venue: undefined, city: undefined, mapUrl: undefined, dressCode: undefined };
 }
 
 /** Parse YYYY-MM-DD as a calendar date without any timezone shifting. */
@@ -217,6 +219,7 @@ export function toFlatVariables(w: WeddingData): Record<string, string> {
     vars[`event_${n}_venue`] = e.venue ?? '';
     vars[`event_${n}_city`] = e.city ?? '';
     vars[`event_${n}_map_url`] = e.mapUrl ?? '';
+    vars[`event_${n}_dress_code`] = e.dressCode ?? '';
   });
   return vars;
 }

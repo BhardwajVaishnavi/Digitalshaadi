@@ -18,7 +18,7 @@ import {
   type EventType,
   type Tradition,
 } from '@/lib/schema';
-import { designHasVideo, STYLE_LABELS, STYLES_IN_USE, templateOrDefault, templatesFor, type StyleTag } from '@/lib/templates/registry';
+import { designHasVideo, sceneCount, STYLE_LABELS, STYLES_IN_USE, templateOrDefault, templatesFor, type StyleTag } from '@/lib/templates/registry';
 import { AUTO_VIDEO } from '@/lib/video-mode';
 
 const DRAFT_KEY = 'dsc_draft_v1';
@@ -62,7 +62,10 @@ export function Builder({ initialTemplate, initialTradition }: { initialTemplate
       const raw = localStorage.getItem(DRAFT_KEY);
       if (raw) {
         const saved = JSON.parse(raw) as { draft?: Draft; templateSlug?: string };
-        if (saved.draft?.events?.length) restored = { ...EMPTY_DRAFT, ...saved.draft };
+        if (saved.draft?.events?.length) {
+          // Fill in fields added since the draft was saved, so every input stays controlled.
+          restored = { ...EMPTY_DRAFT, ...saved.draft, events: saved.draft.events.map((e) => ({ ...blankEvent(e.type, e.id), ...e })) };
+        }
         if (!initialTemplate && saved.templateSlug) setTemplateSlug(templateOrDefault(saved.templateSlug).slug);
       }
     } catch {
@@ -418,6 +421,10 @@ export function Builder({ initialTemplate, initialTradition }: { initialTemplate
                           <input id={`map-${e.id}`} type="url" inputMode="url" className="input" value={e.mapUrl} maxLength={500} onChange={(ev) => setEvent(i, { mapUrl: ev.target.value })} placeholder="https://maps.app.goo.gl/…" />
                           {err(`events.${i}.mapUrl`)}
                         </div>
+                        <div className="sm:col-span-2">
+                          <label className="label" htmlFor={`dress-${e.id}`}>Dress code (optional)</label>
+                          <input id={`dress-${e.id}`} className="input" value={e.dressCode} maxLength={80} onChange={(ev) => setEvent(i, { dressCode: ev.target.value })} placeholder="Yellows & oranges" />
+                        </div>
                       </div>
                     </fieldset>
                   ))}
@@ -487,6 +494,7 @@ export function Builder({ initialTemplate, initialTradition }: { initialTemplate
                       <div className="relative">
                         <InviteCard template={t} wedding={wedding} event={wedding.events[eventIndex]} watermark={false} quality="thumb" />
                         {!AUTO_VIDEO && t.video && <span className="absolute left-1 top-1 rounded bg-black/70 px-1.5 py-0.5 text-[9px] font-medium text-white">▶ Video</span>}
+                        {sceneCount(t) > 1 && <span className="absolute bottom-1 left-1 rounded bg-white/90 px-1.5 py-0.5 text-[9px] font-medium text-brand">{sceneCount(t)} scenes</span>}
                       </div>
                       <div className="truncate px-1.5 py-1 text-[11px] font-medium">{t.title}</div>
                     </button>

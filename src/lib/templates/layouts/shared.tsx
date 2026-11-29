@@ -15,6 +15,12 @@ export const FONT = {
   serif: '"Cormorant Garamond", "Tiro Devanagari Hindi", Georgia, serif',
   sans: 'Poppins, "Tiro Devanagari Hindi", system-ui, sans-serif',
   indic: '"Tiro Devanagari Hindi", "Noto Sans Gurmukhi", "Noto Naskh Arabic", serif',
+  // Lettering for illustrated designs (src/lib/templates/layouts/artwork.tsx).
+  playful: '"Amatic SC", "Tiro Devanagari Hindi", sans-serif',
+  brush: '"Kaushan Script", "Tiro Devanagari Hindi", cursive',
+  royal: '"Cinzel Decorative", "Tiro Devanagari Hindi", serif',
+  display: '"Abril Fatface", "Tiro Devanagari Hindi", serif',
+  elegant: '"Playfair Display", "Tiro Devanagari Hindi", Georgia, serif',
 };
 
 export const fill: CSSProperties = { position: 'absolute', inset: 0 };
@@ -45,6 +51,17 @@ export function PinIcon({ color, size = 4 }: { color: string; size?: number }) {
     <svg viewBox="0 0 24 24" style={{ width: u(size), height: u(size), display: 'inline-block', verticalAlign: 'middle' }} aria-hidden>
       <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7Zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5Z" fill={color} />
     </svg>
+  );
+}
+
+/** "Dress code: …" line, shown under the time when a function has one. */
+export function DressCode({ text, color, size = 3.3 }: { text?: string; color: string; size?: number }) {
+  if (!text) return null;
+  return (
+    <div style={{ fontFamily: FONT.serif, fontSize: u(size), lineHeight: 1.3, color, marginTop: u(0.6) }}>
+      <span style={{ fontFamily: FONT.sans, fontSize: '0.72em', letterSpacing: '0.18em', textTransform: 'uppercase' }}>Dress code · </span>
+      <span style={{ fontStyle: 'italic' }}>{text}</span>
+    </div>
   );
 }
 
