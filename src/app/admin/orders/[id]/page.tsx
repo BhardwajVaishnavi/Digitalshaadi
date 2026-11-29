@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CorrectionEditor } from '@/components/CorrectionEditor';
+import { saveCorrectionAction } from '../../actions';
 import { getOrder, getProject, isUuid } from '@/lib/db';
 import { correctionsAllowed, formatInr, TIERS, type TierId } from '@/lib/pricing';
 
@@ -28,7 +29,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
         Correct order · {project.data.brideName} &amp; {project.data.groomName}
       </h1>
       <p className="mt-1 text-sm text-stone-600">
-        {project.contact_name} · +91 {project.phone} · {tier.label} ({formatInr(order.amount_paise)}) · files: {order.fulfilment}
+        {project.contact_name} · +91 {project.phone} · {project.email ?? 'no email'} · {tier.label} ({formatInr(order.amount_paise)}) · version {order.version} · files: {order.fulfilment}
         {' · '}
         <a className="text-brand underline" href={`/order/${order.id}?k=${order.access_token}`} target="_blank">customer&apos;s order page</a>
       </p>
@@ -40,7 +41,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
         <p className="mt-2 text-sm text-amber-800">This order has a delivered video. Saving a correction removes it and puts the order back in the video queue.</p>
       )}
       <div className="mt-6">
-        <CorrectionEditor orderId={order.id} initial={project.data} initialTemplate={project.template_slug} maxEvents={tier.maxEvents} />
+        <CorrectionEditor save={saveCorrectionAction.bind(null, order.id)} initial={project.data} initialTemplate={project.template_slug} maxEvents={tier.maxEvents} allowDesignChange />
       </div>
     </div>
   );

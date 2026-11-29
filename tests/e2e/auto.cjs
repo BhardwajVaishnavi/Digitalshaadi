@@ -47,7 +47,7 @@ const events = [
   { id: 'a4', type: 'RECEPTION', title: 'Reception', date: '2027-03-13', time: '20:00', venue: 'ITC Maurya', city: 'Delhi', mapUrl: '' },
 ];
 const wedding = { brideName: 'Meera', groomName: 'Kabir', hostingSide: 'BRIDE', brideParents: 'Mrs. Lata & Mr. Vinod Kapoor', groomParents: 'Mrs. Rekha & Mr. Sunil Malhotra', tradition: 'HINDU', invocation: '॥ श्री गणेशाय नमः ॥', hashtag: '#MeeraKaKabir', events };
-const orderBody = (over) => ({ templateSlug: 'minimal-cream', wedding, tier: 'BUNDLE', bumps: ['OTHER_SIDE', 'EXPRESS'], contact: { name: 'Riya Kapoor', phone: '9876543210' }, whatsappConsent: true, ...(over || {}) });
+const orderBody = (over) => ({ templateSlug: 'minimal-cream', wedding, tier: 'BUNDLE', bumps: ['OTHER_SIDE', 'EXPRESS'], contact: { name: 'Riya Kapoor', phone: '9876543210', email: 'riya@example.com' }, whatsappConsent: true, ...(over || {}) });
 
 (async () => {
   const browser = await chromium.launch();
@@ -109,7 +109,7 @@ const orderBody = (over) => ({ templateSlug: 'minimal-cream', wedding, tier: 'BU
   check('nothing lands in the team video queue', admin.includes('No videos waiting.'));
 
   // ---- correction made while a video is rendering -----------------------------
-  res = await post('/api/orders', orderBody({ contact: { name: 'Second Buyer', phone: '9876500002' }, bumps: [] }));
+  res = await post('/api/orders', orderBody({ contact: { name: 'Second Buyer', phone: '9876500002', email: 'second@example.com' }, bumps: [] }));
   const second = await res.json();
   let row2 = await one('select * from orders where id = $1', [second.orderId]);
   await webhook(row2.cashfree_order_id, 999, 'pay_auto_2');
@@ -126,7 +126,7 @@ const orderBody = (over) => ({ templateSlug: 'minimal-cream', wedding, tier: 'BU
   check('the video with the old details was discarded', log.includes('was superseded and discarded'));
 
   // ---- single-function plan has no video ----------------------------------------
-  res = await post('/api/orders', orderBody({ wedding: { ...wedding, events: [events[2]] }, tier: 'STARTER', bumps: [], contact: { name: 'Third Buyer', phone: '9876500003' } }));
+  res = await post('/api/orders', orderBody({ wedding: { ...wedding, events: [events[2]] }, tier: 'STARTER', bumps: [], contact: { name: 'Third Buyer', phone: '9876500003', email: 'third@example.com' } }));
   const third = await res.json();
   let row3 = await one('select * from orders where id = $1', [third.orderId]);
   await webhook(row3.cashfree_order_id, 499, 'pay_auto_3');

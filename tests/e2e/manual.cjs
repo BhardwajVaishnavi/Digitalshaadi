@@ -92,6 +92,9 @@ const orderBody = (over) => ({
   check('phone normalised and consent + campaign stored', project.phone === '9876543210' && project.whatsapp_consent === true && project.tracking.utm.utm_campaign === 'hindu_test', project.phone);
   check('blank map link stored as not provided', project.data.events[1].mapUrl === undefined);
 
+  res = await post('/api/orders', orderBody({ contact: { name: 'No Email', phone: '9876543299' } }));
+  check('checkout needs an email (it is the customer\'s login)', res.status === 400, (await res.json()).error);
+
   res = await post('/api/orders', orderBody({ tier: 'STARTER' }));
   check('plan too small for 4 functions is refused', res.status === 400, (await res.json()).error);
 
@@ -249,13 +252,122 @@ const orderBody = (over) => ({
   const unchanged = await one('select meta from orders where id = $1', [orderId]);
   check('refused correction is not counted', unchanged.meta.corrections === 1, unchanged.meta.corrections);
 
+  // ---- 8b. accounts: login by email code, history, own edits, versions ----------------
+  const mail = async (to, subjectPart) => {
+    const { emails } = await (await fetch(STACK + '/_state')).json();
+    return emails.filter((m) => m.to[0] === to && m.subject.includes(subjectPart)).pop();
+  };
+  const readyMail = await mail('riya@example.com', 'are ready');
+  check('customer is emailed their private link after paying', Boolean(readyMail) && readyMail.text.includes(orderUrl) && readyMail.text.includes('/account') && readyMail.text.includes('60 days'));
+
+  const mine = await browser.newContext();
+  const acct = await mine.newPage();
+  acct.on('pageerror', (e) => pageErrors.push('account ' + acct.url().replace(APP, '') + ' :: ' + e.message.slice(0, 300)));
+  await acct.goto(APP + '/account', { waitUntil: 'networkidle' });
+  check('"My invitations" asks a visitor to log in', acct.url().startsWith(APP + '/login'), acct.url().replace(APP, ''));
+  await acct.getByLabel('Email you used at checkout').fill('Riya@Example.com');
+  await acct.getByRole('button', { name: 'Email me a login code' }).click();
+  await acct.getByLabel('Login code').waitFor({ timeout: 15000 });
+  const codeMail = await mail('riya@example.com', 'login code');
+  const code = (codeMail.text.match(/\b(\d{6})\b/) || [])[1];
+  const stored = await one("select code_hash from login_codes where email = 'riya@example.com' order by created_at desc limit 1");
+  check('login code is emailed, and only a hash of it is stored', /^\d{6}$/.test(code) && stored.code_hash.length === 64 && !stored.code_hash.includes(code));
+  await acct.getByLabel('Login code').fill(code === '000000' ? '111111' : '000000');
+  await acct.getByRole('button', { name: 'Log in' }).click();
+  await acct.locator('p[role="alert"]').waitFor({ timeout: 15000 });
+  check('a wrong code is refused', (await acct.locator('p[role="alert"]').innerText()).includes('not right'));
+  await acct.getByLabel('Login code').fill(code);
+  await acct.getByRole('button', { name: 'Log in' }).click();
+  await acct.getByRole('heading', { name: 'My invitations' }).waitFor({ timeout: 15000 });
+  const history = await acct.locator('main').innerText();
+  check('after login the account lists the invitation and the sample kit', history.includes('Meera Devi & Kabir') && history.includes('Complete Wedding Bundle') && history.includes('version 2') && history.includes('Printed Card Sample Kit') && history.includes('available until'), history.replace(/\s+/g, ' ').slice(0, 120));
+  res = await post('/api/auth/verify', { email: 'riya@example.com', code });
+  check('a login code works only once', res.status === 401, res.status);
+
+  await acct.getByRole('link', { name: 'Open and download' }).first().click();
+  await acct.getByText('Congratulations').waitFor({ timeout: 15000 });
+  check('a logged-in customer opens their order without the private link', acct.url() === APP + '/order/' + orderId && (await acct.getByRole('link', { name: 'Download' }).count()) === 10);
+  check('the order page offers a self-edit with the corrections left', (await acct.locator('main').innerText()).includes('You have 1 free correction left'));
+
+  await acct.getByRole('link', { name: 'Edit details' }).click();
+  await acct.getByRole('heading', { name: 'Edit your invitation' }).waitFor({ timeout: 15000 });
+  check('customers can correct details but not switch design', (await acct.locator('#c-template').count()) === 0 && (await acct.locator('#c-brideName').inputValue()) === 'Meera Devi');
+  await acct.getByLabel('Venue').nth(0).fill('Kapoor Farmhouse');
+  await acct.getByRole('button', { name: 'Save and remake my invitations' }).click();
+  await acct.waitForURL(APP + '/order/' + orderId, { timeout: 20000 });
+  const afterEdit = await waitFor(orderId, ['VIDEO_PENDING', 'DELIVERED', 'FAILED'], 90);
+  row = await one('select * from orders where id = $1', [orderId]);
+  const editedProject = await one('select data from projects where id = $1', [row.project_id]);
+  const versionRows = (await pool.query('select version, replaced_by, jsonb_array_length(deliverables) as files, data from order_versions where order_id = $1 order by version', [orderId])).rows;
+  check('the customer\'s edit is saved and re-rendered as version 3', afterEdit === 'VIDEO_PENDING' && row.version === 3 && row.meta.corrections === 2 && editedProject.data.events[0].venue === 'Kapoor Farmhouse' && row.deliverables.length === 10, afterEdit + ' v' + row.version);
+  check('each replaced version is kept with its own files', versionRows.length === 2 && versionRows[0].replaced_by === 'team' && versionRows[1].replaced_by === 'customer' && versionRows[1].files === 10 && versionRows[0].data.brideName === 'Meera' && versionRows[1].data.events[0].venue === 'Kapoor Residence', JSON.stringify(versionRows.map((v) => [v.version, v.replaced_by, v.files])));
+  check('new files live in their own version folder', row.deliverables.every((d) => d.path.startsWith(orderId + '/v3/')));
+  await acct.goto(APP + '/order/' + orderId, { waitUntil: 'networkidle' });
+  await acct.getByText('Earlier versions (2)').click();
+  const oldLink = await acct.locator('details', { hasText: 'Earlier versions' }).getByRole('link').first().getAttribute('href');
+  const oldFile = Buffer.from(await (await fetch(oldLink)).arrayBuffer());
+  check('an earlier version can still be downloaded', oldFile.readUInt32BE(16) === 1080 && oldLink.includes('/v2/'), oldLink.split('/object/sign/')[1]);
+  check('with no corrections left, the customer is pointed to the team', (await acct.locator('main').innerText()).includes('used the free corrections'));
+  await acct.goto(APP + '/order/' + orderId + '/edit', { waitUntil: 'networkidle' });
+  check('the edit page refuses once the allowance is used', (await acct.locator('main').innerText()).includes('used all 2 free corrections') && (await acct.getByRole('button', { name: 'Save and remake my invitations' }).count()) === 0);
+
+  // Someone else's account cannot open this order.
+  const other = await browser.newContext();
+  const otherPage = await other.newPage();
+  await otherPage.goto(APP + '/login', { waitUntil: 'networkidle' });
+  await otherPage.getByLabel('Email you used at checkout').fill('stranger@example.com');
+  await otherPage.getByRole('button', { name: 'Email me a login code' }).click();
+  await otherPage.getByLabel('Login code').waitFor({ timeout: 15000 });
+  await otherPage.getByLabel('Login code').fill(((await mail('stranger@example.com', 'login code')).text.match(/\b(\d{6})\b/) || [])[1]);
+  await otherPage.getByRole('button', { name: 'Log in' }).click();
+  await otherPage.getByRole('heading', { name: 'My invitations' }).waitFor({ timeout: 15000 });
+  const emptyHistory = await otherPage.locator('main').innerText();
+  await otherPage.goto(APP + '/order/' + orderId, { waitUntil: 'networkidle' });
+  check('a different account sees an empty history and cannot open this order', emptyHistory.includes('Nothing here yet') && (await otherPage.locator('body').innerText()).includes('We could not find that page'));
+  await other.close();
+
+  // ---- 8c. after 60 days ---------------------------------------------------------------
+  // A second, recent order that must survive the clean-up untouched.
+  res = await post('/api/orders', orderBody({ templateSlug: 'minimal-cream', wedding: { ...wedding, events: [wedding.events[2]] }, tier: 'STARTER', bumps: [], contact: { name: 'Keep Me', phone: '9811100001', email: 'keep@example.com' } }));
+  const keep = await res.json();
+  const keepRow = await one('select * from orders where id = $1', [keep.orderId]);
+  await webhook(keepRow.cashfree_order_id, 499, 'pay_keep');
+  await waitFor(keep.orderId, ['DELIVERED', 'FAILED'], 90);
+
+  await pool.query("update orders set expires_at = now() - interval '1 day' where id = $1", [orderId]);
+  await acct.goto(APP + '/order/' + orderId, { waitUntil: 'networkidle' });
+  const expiredText = await acct.locator('main').innerText();
+  check('an order past 60 days shows no files and cannot be edited', expiredText.includes('files have been removed') && (await acct.getByRole('link', { name: 'Download' }).count()) === 0 && !expiredText.includes('Edit details') && !expiredText.includes('Earlier versions'));
+  await acct.goto(APP + '/account', { waitUntil: 'networkidle' });
+  check('it also leaves the account history', !(await acct.locator('main').innerText()).includes('Complete Wedding Bundle'));
+  res = await fetch(APP + '/api/internal/cleanup');
+  check('the clean-up job cannot be run by outsiders', res.status === 401, res.status);
+  res = await fetch(APP + '/api/internal/cleanup', { headers: { authorization: 'Bearer ' + process.env.CRON_SECRET } });
+  const cleaned = await res.json();
+  const { removed } = await (await fetch(STACK + '/_state')).json();
+  row = await one('select * from orders where id = $1', [orderId]);
+  const leftVersions = await one('select coalesce(sum(jsonb_array_length(deliverables)), 0)::int as files from order_versions where order_id = $1', [orderId]);
+  // 10 files for each of the three versions (the hand-attached video was a link, not a stored file).
+  check('the clean-up job removes that order\'s files, including earlier versions', res.status === 200 && cleaned.orders === 1 && cleaned.files === 30 && removed.filter((f) => f.includes(orderId)).length === 30 && row.files_deleted_at !== null && row.deliverables.length === 0 && leftVersions.files === 0, JSON.stringify(cleaned));
+  const kept = await one('select fulfilment, files_deleted_at, deliverables from orders where id = $1', [keep.orderId]);
+  const keptFile = await fetch(STACK + '/storage/v1/object/sign/deliverables/' + kept.deliverables[0].path);
+  check('an order inside its 60 days is left alone', kept.fulfilment === 'DELIVERED' && kept.files_deleted_at === null && kept.deliverables.length === 2 && keptFile.status === 200 && removed.every((f) => f.includes(orderId)));
+  res = await fetch(APP + '/api/internal/cleanup', { headers: { authorization: 'Bearer ' + process.env.CRON_SECRET } });
+  check('running the clean-up again does nothing more', (await res.json()).orders === 0);
+
+  await acct.getByRole('button', { name: 'Log out' }).click();
+  await acct.waitForURL(APP + '/', { timeout: 15000 });
+  await acct.goto(APP + '/account', { waitUntil: 'networkidle' });
+  check('after logging out, the history is closed again', acct.url().startsWith(APP + '/login'));
+  await mine.close();
+
   // ---- 9. photo design + abandoned checkout ----------------------------------------
   const pixel = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
-  res = await post('/api/orders', orderBody({ templateSlug: 'photo-arch-ivory', tier: 'PREMIUM', bumps: [], photoDataUrl: pixel, contact: { name: 'Arjun Mehta', phone: '9123456780' }, whatsappConsent: false }));
+  res = await post('/api/orders', orderBody({ templateSlug: 'photo-arch-ivory', tier: 'PREMIUM', bumps: [], photoDataUrl: pixel, contact: { name: 'Arjun Mehta', phone: '9123456780', email: 'arjun@example.com' }, whatsappConsent: false }));
   const photoOrder = await res.json();
   const photoProject = await one('select p.* from projects p join orders o on o.project_id = p.id where o.id = $1', [photoOrder.orderId]);
   check('couple photo is stored and linked', res.status === 200 && /\/object\/public\/uploads\/.+\.png$/.test(photoProject.data.photoUrl || ''), photoProject.data.photoUrl);
-  res = await post('/api/orders', orderBody({ photoDataUrl: 'data:text/html;base64,PHNjcmlwdD4=', templateSlug: 'photo-arch-ivory', contact: { name: 'Nisha Rao', phone: '9123456781' } }));
+  res = await post('/api/orders', orderBody({ photoDataUrl: 'data:text/html;base64,PHNjcmlwdD4=', templateSlug: 'photo-arch-ivory', contact: { name: 'Nisha Rao', phone: '9123456781', email: 'nisha@example.com' } }));
   const badPhoto = await one('select p.data from projects p join orders o on o.project_id = p.id where o.id = $1', [(await res.json()).orderId]);
   check('a non-image upload is ignored', badPhoto.data.photoUrl === undefined);
   await page.goto(APP + '/admin', { waitUntil: 'networkidle' });
@@ -265,7 +377,7 @@ const orderBody = (over) => ({
 
   // ---- 9b. customer returns before the webhook arrives ---------------------------
   const single = { ...wedding, events: [wedding.events[2]] };
-  res = await post('/api/orders', orderBody({ templateSlug: 'floral-blush', wedding: single, tier: 'STARTER', bumps: [], contact: { name: 'Dev Shah', phone: '9811122233' } }));
+  res = await post('/api/orders', orderBody({ templateSlug: 'floral-blush', wedding: single, tier: 'STARTER', bumps: [], contact: { name: 'Dev Shah', phone: '9811122233', email: 'dev@example.com' } }));
   const early = await res.json();
   const earlyRow = await one('select * from orders where id = $1', [early.orderId]);
   await fetch(STACK + '/pg/_pay/' + earlyRow.cashfree_order_id);
@@ -286,7 +398,7 @@ const orderBody = (over) => ({
 
   // ---- 10. order flood ------------------------------------------------------------
   let flood = 0;
-  for (let i = 0; i < 9; i++) flood = (await post('/api/orders', orderBody({ contact: { name: 'Flood', phone: '9000000001' } }))).status;
+  for (let i = 0; i < 9; i++) flood = (await post('/api/orders', orderBody({ contact: { name: 'Flood', phone: '9000000001', email: 'flood@example.com' } }))).status;
   check('ninth order from one phone in an hour is refused', flood === 429, flood);
 
   check('no browser errors on any page', pageErrors.length === 0, JSON.stringify(pageErrors));

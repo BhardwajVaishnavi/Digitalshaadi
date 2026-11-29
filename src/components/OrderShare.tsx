@@ -1,38 +1,6 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-
-const LAST_ORDER_KEY = 'dsc_last_order_v1';
-type LastOrder = { id: string; token: string; at: number };
-
-/** Remember the customer's most recent order in this browser, so the site can lead them back to it. */
-export function rememberOrder(id: string, token: string): void {
-  try {
-    localStorage.setItem(LAST_ORDER_KEY, JSON.stringify({ id, token, at: Date.now() } satisfies LastOrder));
-  } catch {
-    /* storage unavailable: the private link still works */
-  }
-}
-
-/** Header link back to the most recent order placed from this browser (kept for 90 days). */
-export function MyOrderLink() {
-  const [order, setOrder] = useState<LastOrder | null>(null);
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(LAST_ORDER_KEY) ?? 'null') as LastOrder | null;
-      if (saved?.id && saved.token && Date.now() - saved.at < 90 * 86_400_000) setOrder(saved);
-    } catch {
-      /* ignore */
-    }
-  }, []);
-  if (!order) return null;
-  return (
-    <Link href={`/order/${order.id}?k=${order.token}`} prefetch={false} className="text-stone-600 hover:text-brand">
-      My order
-    </Link>
-  );
-}
 
 /**
  * The customer's private link, with one-tap ways to keep it: copy, or send to their own WhatsApp.

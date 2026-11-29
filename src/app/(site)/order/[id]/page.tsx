@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { cookies } from 'next/headers';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { after } from 'next/server';
 import { InviteCard } from '@/components/InviteCard';
 import { AutoRefresh, LeadForm, PurchasePixel, RetryPayment, SampleKitForm, UpsellCard } from '@/components/OrderClient';
@@ -10,11 +9,10 @@ import { whatsappLink } from '@/components/SiteChrome';
 import { fetchCashfreeOrder, rupeesToPaise } from '@/lib/cashfree';
 import { getOrder, getProject, isUuid, type OrderRow } from '@/lib/db';
 import { env } from '@/lib/env';
-import { orderCookieName } from '@/lib/order-cookie';
-import { downloadLinks, fulfilOrder, kickVideo, markOrderPaid, purchaseEventId, videoNeedsKick } from '@/lib/orders';
-import { formatInr, PRINT_SAMPLE_KIT, TIERS, type TierId } from '@/lib/pricing';
+import { canAccessOrder } from '@/lib/order-access';
+import { correctionsLeft, downloadLinks, fulfilOrder, getVersions, isExpired, kickVideo, markOrderPaid, purchaseEventId, videoNeedsKick } from '@/lib/orders';
+import { formatInr, PRINT_SAMPLE_KIT, RETENTION_DAYS, TIERS, type TierId } from '@/lib/pricing';
 import { daysUntil, formatDate, primaryCity, primaryWeddingDate } from '@/lib/schema';
-import { secretsMatch } from '@/lib/secure';
 import { templateOrDefault } from '@/lib/templates/registry';
 
 export const dynamic = 'force-dynamic';
@@ -26,11 +24,12 @@ const KIND_ICON = { IMAGE: '🖼️', PDF: '📄', VIDEO: '🎬' } as const;
 export default async function OrderPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ k?: string }> }) {
   const [{ id }, { k }] = await Promise.all([params, searchParams]);
   if (!isUuid(id)) notFound();
-  // The secret key normally arrives in a cookie: the middleware moves it there from the link
-  // so it never stays in the address bar. The link's own ?k= is still honoured as a fallback.
-  const key = k ?? (await cookies()).get(orderCookieName(id))?.value;
   let order = await getOrder(id);
-  if (!order || !secretsMatch(key, order.access_token)) notFound();
+  const owner = order ? await getProject(order.project_id) : null;
+  if (!order || !owner) notFound();
+  // Two ways in: the private link's key (normally in a cookie by now; the middleware moves it
+  // there so it never stays in the address bar), or being logged in to the order's account.
+  if (!(await canAccessOrder(order, owner, k))) notFound();
 
   // The webhook normally marks the order paid first. If the customer lands here before it
   // arrives, confirm directly with Cashfree so they never see "unpaid" after paying.
@@ -49,8 +48,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
     }
   }
 
-  const project = await getProject(order.project_id);
-  if (!project) notFound();
+  const project = owner;
   const wedding = project.data;
   const template = templateOrDefault(project.template_slug);
   const isKit = order.product === 'PRINT_SAMPLE_KIT';
@@ -112,7 +110,11 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
   }
 
   /* ---------------- paid digital order ---------------- */
-  const links = preparing ? [] : await downloadLinks(order);
+  const expired = isExpired(order);
+  const links = preparing || expired ? [] : await downloadLinks(order);
+  const editsLeft = correctionsLeft(order);
+  // Earlier versions and their files, for as long as the order is kept.
+  const versions = expired ? [] : await Promise.all((await getVersions(order.id)).map(async (v) => ({ ...v, links: await downloadLinks(v) })));
   // One tap to send every card for this family's side into WhatsApp.
   const shareAll = links
     .filter((l) => l.kind === 'IMAGE' && l.file && !l.label.startsWith('Other family'))
@@ -134,7 +136,9 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Payment received · {formatInr(order.amount_paise)}</p>
         <h1 className="mt-2 font-serif text-3xl font-semibold text-brand sm:text-4xl">Congratulations, {couple}!</h1>
         <p className="mt-2 text-sm text-stone-600">
-          {tier.label} · {template.title}.
+          {tier.label} · {template.title}
+          {order.version > 1 && ` · version ${order.version}`}
+          {order.expires_at && !expired && ` · available until ${new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(order.expires_at))}`}
         </p>
       </div>
 
@@ -152,7 +156,13 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                 Preparing your high-quality files. This usually takes under a minute; the page updates by itself.
               </div>
             )}
-            {order.fulfilment === 'FAILED' && (
+            {expired && (
+              <div className="mt-4 rounded-lg bg-stone-100 px-4 py-3 text-sm text-stone-700">
+                Files are kept for {RETENTION_DAYS} days after payment, and this order is older than that, so its files have been removed.{' '}
+                <a href={help} className="text-brand underline">Message us</a> if you need them again.
+              </div>
+            )}
+            {order.fulfilment === 'FAILED' && !expired && (
               <div className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
                 We hit a problem preparing your files. Our team has been alerted and will send them to you on WhatsApp shortly.{' '}
                 <a href={help} className="underline">Message us</a>
@@ -192,11 +202,58 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                 🎬 Your video invitation is being crafted and will appear here {express ? 'within 2 hours (9 AM – 9 PM)' : 'within 24 hours'}. We will also message you on WhatsApp.
               </p>
             )}
-            <div className="mt-5">
-              <PrivateLink link={`${env.appUrl()}/order/${order.id}?k=${order.access_token}`} couple={couple} />
-            </div>
+            {!expired && (
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-200 p-4">
+                <div className="text-sm">
+                  <p className="font-medium">Spotted a mistake?</p>
+                  <p className="text-xs text-stone-600">
+                    {editsLeft > 0
+                      ? `Fix names, dates or venues yourself. You have ${editsLeft} free correction${editsLeft === 1 ? '' : 's'} left.`
+                      : 'You have used the free corrections in your plan. Message us and we will help.'}
+                  </p>
+                </div>
+                {editsLeft > 0 ? (
+                  <Link href={`/order/${order.id}/edit`} prefetch={false} className="btn-outline !px-4 !py-2">Edit details</Link>
+                ) : (
+                  <a href={help} className="btn-outline !px-4 !py-2">Message us</a>
+                )}
+              </div>
+            )}
+            {versions.length > 0 && (
+              <details className="mt-4 rounded-xl border border-stone-200 p-4">
+                <summary className="cursor-pointer text-sm font-medium text-brand">Earlier versions ({versions.length})</summary>
+                <div className="mt-3 space-y-4">
+                  {versions.map((v) => (
+                    <div key={v.id}>
+                      <p className="text-sm font-medium">
+                        Version {v.version} · {v.data.brideName} &amp; {v.data.groomName}
+                        <span className="ml-2 text-xs font-normal text-stone-500">
+                          replaced {new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }).format(new Date(v.created_at))}
+                        </span>
+                      </p>
+                      {v.links.length === 0 ? (
+                        <p className="text-xs text-stone-500">No files were ready for this version.</p>
+                      ) : (
+                        <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                          {v.links.map((l) => (
+                            <li key={l.href}>
+                              <a href={l.href} className="text-brand underline" rel="noopener">{l.label}</a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </details>
+            )}
+            {!expired && (
+              <div className="mt-5">
+                <PrivateLink link={`${env.appUrl()}/order/${order.id}?k=${order.access_token}`} couple={couple} />
+              </div>
+            )}
             <p className="mt-4 text-xs text-stone-500">
-              Need a correction? <a href={help} className="text-brand underline">Message us on WhatsApp</a> with the change.
+              You can also <Link href="/account" prefetch={false} className="text-brand underline">log in with your email</Link> any time to find everything you have made.
             </p>
           </section>
 

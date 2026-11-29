@@ -67,6 +67,9 @@ export const PRINT_SAMPLE_KIT = {
 
 export type Product = TierId | 'PRINT_SAMPLE_KIT';
 
+/** How long a customer's files, versions and history are kept after payment. */
+export const RETENTION_DAYS = 60;
+
 export function digitalOrderTotalPaise(tier: TierId, bumps: BumpId[]): number {
   const unique = Array.from(new Set(bumps));
   return TIERS[tier].pricePaise + unique.reduce((sum, b) => sum + BUMPS[b].pricePaise, 0);

@@ -24,6 +24,7 @@ export type ProjectRow = {
   contact_name: string;
   phone: string;
   email: string | null;
+  account_id: string | null;
   whatsapp_consent: boolean;
   tracking: Tracking;
   created_at: string;
@@ -59,9 +60,27 @@ export type OrderRow = {
   video_started_at: string | null;
   video_attempts: number;
   deliverables: Deliverable[];
+  /** Current version of the invitation; each correction adds one. */
+  version: number;
+  /** Files, versions and history are available until this time (payment + 60 days). */
+  expires_at: string | null;
+  files_deleted_at: string | null;
   meta: Record<string, unknown>;
   created_at: string;
 };
+
+export type OrderVersionRow = {
+  id: string;
+  order_id: string;
+  version: number;
+  data: WeddingData;
+  template_slug: string;
+  deliverables: Deliverable[];
+  replaced_by: 'customer' | 'team';
+  created_at: string;
+};
+
+export type AccountRow = { id: string; email: string; created_at: string; last_login_at: string | null };
 
 export type LeadKind = 'PRINT_SAMPLE' | 'PRINT_CARDS' | 'GIFT_BOX' | 'PRODUCTION' | 'ADDON';
 export type LeadRow = {

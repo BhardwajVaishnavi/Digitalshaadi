@@ -39,6 +39,11 @@ export CASHFREE_API_BASE="http://localhost:$E2E_STAND_IN_PORT/pg"
 export CASHFREE_ENV="sandbox"
 export NEXT_PUBLIC_CASHFREE_MODE="sandbox"
 export RENDER_SECRET="e2e-render-secret"
+export AUTH_SECRET="e2e-auth-secret"
+export CRON_SECRET="e2e-cron-secret"
+export RESEND_API_KEY="e2e-email-key"
+export EMAIL_API_BASE="http://localhost:$E2E_STAND_IN_PORT"
+export EMAIL_FROM="Test <test@example.com>"
 export ADMIN_USER="admin"
 export ADMIN_PASSWORD="e2e-admin"
 export NEXT_PUBLIC_WHATSAPP_NUMBER="919999999999"
@@ -75,7 +80,7 @@ PSQL=(psql "$E2E_DATABASE_URL" -v ON_ERROR_STOP=1 -q)
 for migration in supabase/migrations/*.sql; do
   "${PSQL[@]}" -f "$migration" > /dev/null 2>&1
 done
-"${PSQL[@]}" -c "truncate leads, orders, projects, rate_limits cascade"
+"${PSQL[@]}" -c "truncate leads, order_versions, orders, projects, sessions, login_codes, accounts, rate_limits cascade"
 
 PIDS=()
 stop_all() {

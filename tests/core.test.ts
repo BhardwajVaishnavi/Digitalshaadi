@@ -64,10 +64,14 @@ describe('wedding schema', () => {
     expect(weddingSchema.safeParse({ ...form, events: [] }).success).toBe(false);
   });
   it('normalises Indian mobile numbers', () => {
-    expect(contactSchema.parse({ name: 'Riya', phone: '+91 98765 43210', email: '' })).toEqual({ name: 'Riya', phone: '9876543210', email: undefined });
-    expect(contactSchema.parse({ name: 'Riya', phone: '09876543210' }).phone).toBe('9876543210');
-    expect(contactSchema.safeParse({ name: 'Riya', phone: '12345' }).success).toBe(false);
-    expect(contactSchema.safeParse({ name: 'Riya', phone: '5876543210' }).success).toBe(false);
+    expect(contactSchema.parse({ name: 'Riya', phone: '+91 98765 43210', email: ' Riya@Example.com ' })).toEqual({ name: 'Riya', phone: '9876543210', email: 'riya@example.com' });
+    expect(contactSchema.parse({ name: 'Riya', phone: '09876543210', email: 'r@example.com' }).phone).toBe('9876543210');
+    expect(contactSchema.safeParse({ name: 'Riya', phone: '12345', email: 'r@example.com' }).success).toBe(false);
+    expect(contactSchema.safeParse({ name: 'Riya', phone: '5876543210', email: 'r@example.com' }).success).toBe(false);
+    // Email is the customer's login, so checkout cannot go ahead without a valid one.
+    expect(contactSchema.safeParse({ name: 'Riya', phone: '9876543210', email: '' }).success).toBe(false);
+    expect(contactSchema.safeParse({ name: 'Riya', phone: '9876543210' }).success).toBe(false);
+    expect(contactSchema.safeParse({ name: 'Riya', phone: '9876543210', email: 'not-an-email' }).success).toBe(false);
   });
 });
 

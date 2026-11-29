@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { InviteCard } from '@/components/InviteCard';
-import { rememberOrder } from '@/components/OrderShare';
 import { pixel, trackingPayload } from '@/lib/client-tracking';
 import { blankEvent, EMPTY_DRAFT, HOSTING_LABELS, newEventId, previewData, withTradition, type Draft, type DraftEvent } from '@/lib/draft';
 import { openCashfreeCheckout } from '@/lib/pay-client';
@@ -205,8 +204,6 @@ export function Builder({ initialTemplate, initialTradition }: { initialTemplate
         setPayError(json.error || 'Something went wrong while starting the payment. Please try again.');
         return;
       }
-      // So the header can offer a way back even if the payment tab is closed.
-      if (json.orderId && json.token) rememberOrder(json.orderId, json.token);
       pixel('AddPaymentInfo', { currency: 'INR', value: total / 100 });
       const failure = await openCashfreeCheckout(json.paymentSessionId);
       if (failure) setPayError(failure);
@@ -587,8 +584,9 @@ export function Builder({ initialTemplate, initialTradition }: { initialTemplate
                     {err('contact.phone')}
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="label" htmlFor="c-email">Email (optional)</label>
-                    <input id="c-email" className="input" type="email" autoComplete="email" value={contact.email} maxLength={120} onChange={(e) => setContact({ ...contact, email: e.target.value })} />
+                    <label className="label" htmlFor="c-email">Email</label>
+                    <input id="c-email" className="input" type="email" autoComplete="email" value={contact.email} maxLength={120} onChange={(e) => setContact({ ...contact, email: e.target.value })} placeholder="you@example.com" />
+                    <p className="mt-1 text-xs text-stone-500">We email your download link here. It is also your login to see and edit your invitations later.</p>
                     {err('contact.email')}
                   </div>
                 </div>

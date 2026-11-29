@@ -3,8 +3,9 @@
 //   /rest/v1     the subset of the Supabase REST API the app uses, backed by a real local Postgres
 //   /storage/v1  file uploads and signed links, kept on disk
 //   /pg          Cashfree's Orders API (create / fetch), plus /pg/_pay/<id> to simulate a payment
+//   /emails      the email provider: messages are kept so the checks can read login codes
 import http from 'node:http';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import pg from 'pg';
 
@@ -13,6 +14,8 @@ const FILES = path.join(process.env.E2E_TMP || '.', 'files');
 const PORT = Number(process.env.E2E_STAND_IN_PORT || 54331);
 const cfOrders = new Map();
 const uploads = [];
+const removed = [];
+const emails = [];
 
 const colTypes = {};
 const colRows = await pool.query("select table_name, column_name, udt_name from information_schema.columns where table_schema='public'");
@@ -65,6 +68,10 @@ function cond(col, expr, params) {
   if (op === 'in') {
     params.push(splitTop(raw.slice(1, -1)).map(unquote));
     return ident(col) + ' = any($' + params.length + ')';
+  }
+  if (op === 'is') {
+    if (raw !== 'null') throw new Error('unsupported is.' + raw);
+    return ident(col) + ' is null';
   }
   if (!OPS[op]) throw new Error('unsupported op ' + op);
   params.push(unquote(raw));
@@ -178,6 +185,11 @@ async function rest(req, res, url) {
     return wantsRows ? reply(r.rows) : send(res, 204);
   }
 
+  if (req.method === 'DELETE') {
+    const r = await pool.query('delete from ' + ident(table) + ' as t' + where(query, params) + ' returning ' + selectList(sel), params);
+    return wantsRows ? reply(r.rows) : send(res, 204);
+  }
+
   return send(res, 405, { message: 'unsupported method' });
 }
 
@@ -201,6 +213,16 @@ async function storage(req, res, p) {
     const file = await readFile(path.join(FILES, decodeURIComponent(p.slice(publicPrefix.length))));
     res.writeHead(200, { 'content-type': 'image/jpeg' });
     return res.end(file);
+  }
+  if (req.method === 'DELETE') {
+    // supabase-js remove(): DELETE /object/<bucket> with { prefixes: [paths] }
+    const bucket = decodeURIComponent(p.slice(objectPrefix.length));
+    const { prefixes = [] } = JSON.parse((await readBody(req)).toString() || '{}');
+    for (const item of prefixes) {
+      await rm(path.join(FILES, bucket, item), { force: true });
+      removed.push(bucket + '/' + item);
+    }
+    return send(res, 200, prefixes.map((name) => ({ name })));
   }
   if (req.method === 'POST') {
     const key = decodeURIComponent(p.slice(objectPrefix.length));
@@ -255,7 +277,13 @@ http
       if (p.startsWith('/rest/v1/')) return await rest(req, res, url);
       if (p.startsWith('/storage/v1/object/')) return await storage(req, res, p);
       if (p.startsWith('/pg/')) return await cashfree(req, res, p);
-      if (p === '/_state') return send(res, 200, { uploads, cfOrders: [...cfOrders.values()] });
+      if (p === '/emails' && req.method === 'POST') {
+        // Stand-in for the email provider: keep each message so the checks can read login codes.
+        if (req.headers.authorization !== 'Bearer ' + process.env.RESEND_API_KEY) return send(res, 401, { message: 'bad key' });
+        emails.push(JSON.parse((await readBody(req)).toString()));
+        return send(res, 200, { id: 'email_' + emails.length });
+      }
+      if (p === '/_state') return send(res, 200, { uploads, removed, emails, cfOrders: [...cfOrders.values()] });
       return send(res, 404, { message: 'no route ' + p });
     } catch (e) {
       console.error(req.method, req.url, e.message);

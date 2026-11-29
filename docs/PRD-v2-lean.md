@@ -41,7 +41,7 @@ All prices live in `src/lib/pricing.ts`.
 |---|---|---|
 | 1,500 templates | 14 starter designs ship now; 40–50 real designs arrive as template packs | Sales show which styles sell |
 | Motion-designed video for every order | A simple automatic reveal video is built (off by default); richer videos stay manual or via Creatomate | Customers ask for more than the reveal style |
-| User accounts / OTP login | A secret order link is enough | Repeat purchases matter |
+| Phone (SMS or WhatsApp) login | Accounts use an emailed code, which needs no approvals | An SMS or WhatsApp provider is set up |
 | WhatsApp Business API drips | Sales follows up by hand from `/admin` | Lead volume is too high for manual follow-up |
 | AI background removal, caricatures, custom song sync | Manual, slow, hard to promise | Sold as a separate manual add-on later |
 | RSVP site, CRM, queue infrastructure | Not needed to answer the three questions above | After the experiment succeeds |
@@ -70,6 +70,7 @@ Done since the first build:
 - **Experiment scorecard** at `/admin/scorecard`: revenue per buyer, upsell rates per 100 buyers, and results by campaign, landing page and design. The team records what each won lead sold for.
 - **Google Analytics** funnel events alongside the Meta pixel.
 - **End-to-end tests in the repo** (`tests/e2e`), runnable with one command, plus CI for typecheck, unit tests and build.
+- **Accounts and history:** login by emailed code, a "My invitations" page, self-service corrections within the plan's allowance, earlier versions kept, and files removed automatically after 60 days.
 - **Order access and sharing:** the private link's secret is kept out of the address bar (and so away from tracking scripts), with one-tap ways to save the link and to share files into WhatsApp from a phone.
 - **Automatic video** (off by default): every design gets a reveal-style video within minutes, with optional music. Manual video stays as the fallback.
 
@@ -80,7 +81,6 @@ Next, in order:
 3. **Animated backgrounds:** move video loops from template packs to file storage and use them behind the text in the final video (today the video background is still).
 4. **GST invoices** (needs GSTIN and registered business details).
 5. **Automated WhatsApp messages** for delivery and abandoned checkouts (needs Meta Business verification and a WhatsApp API provider).
-6. **Self-serve corrections** for customers, once the volume of correction requests justifies it.
 
 ## 7. Things only the business can do
 

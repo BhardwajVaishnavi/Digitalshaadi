@@ -23,6 +23,7 @@ Run both before and after any change to payments, fulfilment, the order page or 
 | Image, PDF and video rendering | Real (Chromium and ffmpeg) |
 | Supabase's REST API and file storage | `stand-in.mjs`: a small imitation covering only the calls the app makes |
 | Cashfree | `stand-in.mjs`: create order, fetch order, and a test-only "mark as paid" |
+| Email (Resend) | `stand-in.mjs`: accepts messages and keeps them, so the checks can read login codes |
 
 Because Supabase and Cashfree are imitated, these tests prove the app's own logic, not that the
 real services behave identically. One sandbox order on real accounts covers that gap.

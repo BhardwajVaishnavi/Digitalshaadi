@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { MyOrderLink } from '@/components/OrderShare';
 import { LANDING_PAGES } from '@/lib/landing';
 
 export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '';
@@ -13,7 +12,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-stone-200/70 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link href="/" className="font-serif text-xl font-semibold tracking-wide text-brand">
+        <Link href="/" className="whitespace-nowrap font-serif text-lg font-semibold tracking-wide text-brand sm:text-xl">
           Digital Shaadi Cards
         </Link>
         <nav className="flex items-center gap-4 text-sm">
@@ -23,8 +22,15 @@ export function Header() {
           <Link href="/#pricing" className="hidden text-stone-600 hover:text-brand sm:inline">
             Pricing
           </Link>
-          <MyOrderLink />
-          <Link href="/create" className="btn-primary !px-4 !py-2">
+          {/* A person icon on phones, where there is no room for the words. */}
+          <Link href="/account" prefetch={false} aria-label="My invitations" className="flex items-center text-stone-600 hover:text-brand">
+            <svg viewBox="0 0 24 24" className="h-6 w-6 sm:hidden" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7" strokeLinecap="round" />
+            </svg>
+            <span className="hidden sm:inline">My invitations</span>
+          </Link>
+          <Link href="/create" className="btn-primary whitespace-nowrap !px-4 !py-2">
             Create invite
           </Link>
         </nav>

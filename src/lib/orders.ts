@@ -1,10 +1,11 @@
-import { BUCKET_DELIVERABLES, db, getOrder, getProject, type Deliverable, type OrderRow, type ProjectRow } from './db';
+import { BUCKET_DELIVERABLES, BUCKET_UPLOADS, db, getOrder, getProject, type Deliverable, type OrderRow, type OrderVersionRow, type ProjectRow } from './db';
+import { orderReadyEmail, sendEmail } from './email';
 import { creatomateEnabled, startVideoRender } from './creatomate';
 import { env } from './env';
 import { scoreLead } from './leads';
 import { sendMetaEvent } from './meta';
 import { notifyTeam } from './notify';
-import { formatInr, TIERS, type TierId } from './pricing';
+import { correctionsAllowed, formatInr, RETENTION_DAYS, TIERS, type TierId } from './pricing';
 import { renderCardSet } from './render';
 import { primaryCity, primaryWeddingDate, toFlatVariables, weddingSchema, type WeddingData } from './schema';
 import { secretsMatch } from './secure';
@@ -27,7 +28,7 @@ const slugify = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, '-').repla
 export async function markOrderPaid(order: OrderRow, cfPaymentId: string | null): Promise<boolean> {
   const { data, error } = await db()
     .from('orders')
-    .update({ status: 'PAID', paid_at: new Date().toISOString(), cf_payment_id: cfPaymentId })
+    .update({ status: 'PAID', paid_at: new Date().toISOString(), cf_payment_id: cfPaymentId, expires_at: new Date(Date.now() + RETENTION_DAYS * 86_400_000).toISOString() })
     .eq('id', order.id)
     .eq('status', 'CREATED')
     .select('id')
@@ -57,6 +58,18 @@ export async function markOrderPaid(order: OrderRow, cfPaymentId: string | null)
       `${env.appUrl()}/admin`,
     ]),
     order.product === 'PRINT_SAMPLE_KIT' ? recordSampleKitLead(order, project, lead.score) : Promise.resolve(),
+    order.product !== 'PRINT_SAMPLE_KIT' && project.email
+      ? sendEmail({
+          to: project.email,
+          ...orderReadyEmail({
+            couple: `${project.data.brideName} & ${project.data.groomName}`,
+            orderLink: `${env.appUrl()}/order/${order.id}?k=${order.access_token}`,
+            accountLink: `${env.appUrl()}/account`,
+            days: RETENTION_DAYS,
+            hasVideo: TIERS[order.product as TierId].includesVideo && designHasVideo(getTemplate(project.template_slug) ?? {}),
+          }),
+        })
+      : Promise.resolve(),
   ]);
   return true;
 }
@@ -117,7 +130,8 @@ export async function fulfilOrder(orderId: string): Promise<void> {
         `${env.appUrl()}/render/${order.id}?secret=${secret}&side=${side}` + (q.pdf ? '&mode=pdf' : `&event=${q.event}`);
       const set = await renderCardSet(url, project.data.events.length);
       const prefix = side === 'other' ? 'Other family · ' : '';
-      const folder = `${order.id}/${side}`;
+      // Each version keeps its own files, so earlier versions stay downloadable.
+      const folder = `${order.id}/v${order.version}/${side}`;
 
       for (let i = 0; i < set.images.length; i++) {
         const event = project.data.events[i];
@@ -265,7 +279,7 @@ export async function renderOrderVideo(orderId: string): Promise<void> {
 
     for (const side of sides) {
       const mp4 = await renderInviteVideo((i) => `${env.appUrl()}/render/${order.id}?secret=${secret}&side=${side}&event=${i}`, project.data.events.length, music);
-      const path = `${order.id}/${side}/invitation.mp4`;
+      const path = `${order.id}/v${order.version}/${side}/invitation.mp4`;
       await upload(path, mp4, 'video/mp4');
       videos.push({ kind: 'VIDEO', label: side === 'other' ? 'Other family · Video invitation' : 'Video invitation', path });
     }
@@ -303,23 +317,44 @@ async function upload(path: string, body: Buffer, contentType: string) {
 
 export type CorrectionResult = { ok: true } | { ok: false; error: string };
 
+/** Has the order passed its 60-day window? Files and edits stop then. */
+export function isExpired(order: Pick<OrderRow, 'expires_at'>, now: number = Date.now()): boolean {
+  return Boolean(order.expires_at) && new Date(order.expires_at!).getTime() < now;
+}
+
+/** Free corrections a customer still has on this order. */
+export function correctionsLeft(order: Pick<OrderRow, 'product' | 'bumps' | 'meta'>): number {
+  if (order.product === 'PRINT_SAMPLE_KIT') return 0;
+  return Math.max(0, correctionsAllowed(order.product as TierId, order.bumps) - Number(order.meta.corrections ?? 0));
+}
+
 /**
- * Team correction: replace an order's wedding details (and optionally its design),
- * then queue it to be rendered again. The caller triggers fulfilOrder afterwards.
+ * Correct an order: replace its wedding details, keep the old version, and queue the new
+ * one to be rendered. The caller triggers fulfilOrder afterwards.
  *
- * The existing files are withdrawn straight away so nobody downloads the old version,
- * and any video goes back to the video queue because it shows the old details.
+ * - The version being replaced (its details and files) is saved to order_versions, so the
+ *   customer can still download it until the order expires.
+ * - A customer can only change details, only within their plan's free corrections, and only
+ *   before the order expires. The team can also change the design and go over the allowance.
+ * - Any video is made again, because the old one shows the old details.
  */
-export async function applyCorrection(orderId: string, input: unknown, templateSlug: string): Promise<CorrectionResult> {
+export async function applyCorrection(orderId: string, input: unknown, templateSlug: string | null, by: 'customer' | 'team' = 'team'): Promise<CorrectionResult> {
   const order = await getOrder(orderId);
   if (!order || order.status !== 'PAID' || order.product === 'PRINT_SAMPLE_KIT') return { ok: false, error: 'Order not found or not a paid invitation order.' };
   const project = await getProject(order.project_id);
   if (!project) return { ok: false, error: 'Order details not found.' };
 
+  if (by === 'customer') {
+    if (isExpired(order)) return { ok: false, error: `This order is more than ${RETENTION_DAYS} days old and can no longer be edited.` };
+    if (correctionsLeft(order) <= 0) return { ok: false, error: 'You have used all the free corrections in your plan. Message us on WhatsApp and we will help.' };
+    // Customers correct details; choosing a different design is a new order.
+    templateSlug = project.template_slug;
+  }
+
   const stale = order.fulfil_started_at ? Date.now() - new Date(order.fulfil_started_at).getTime() > STALE_RENDER_MS : true;
   if (order.fulfilment === 'RENDERING' && !stale) return { ok: false, error: 'Files for this order are being prepared right now. Try again in a minute.' };
 
-  const template = getTemplate(templateSlug);
+  const template = getTemplate(templateSlug ?? project.template_slug);
   if (!template) return { ok: false, error: 'That design does not exist.' };
 
   const parsed = weddingSchema.omit({ photoUrl: true, nameOrder: true }).safeParse(input);
@@ -334,6 +369,22 @@ export async function applyCorrection(orderId: string, input: unknown, templateS
 
   // The couple photo is not editable here, so carry it over.
   const data: WeddingData = { ...parsed.data, photoUrl: project.data.photoUrl };
+  if (JSON.stringify(data) === JSON.stringify(project.data) && template.slug === project.template_slug) {
+    return { ok: false, error: 'Nothing was changed, so no correction was used.' };
+  }
+
+  // Keep the version being replaced. The unique (order_id, version) key also stops two
+  // corrections submitted at the same moment from both going through.
+  const { error: versionError } = await db().from('order_versions').insert({
+    order_id: order.id,
+    version: order.version,
+    data: project.data,
+    template_slug: project.template_slug,
+    deliverables: order.deliverables,
+    replaced_by: by,
+  });
+  if (versionError) return { ok: false, error: 'This order was just changed by someone else. Reload the page and try again.' };
+
   const { error: projectError } = await db().from('projects').update({ data, template_slug: template.slug }).eq('id', project.id);
   if (projectError) throw new Error(`applyCorrection project: ${projectError.message}`);
 
@@ -347,6 +398,7 @@ export async function applyCorrection(orderId: string, input: unknown, templateS
       video_started_at: null,
       video_attempts: 0,
       deliverables: [],
+      version: order.version + 1,
       meta: { ...order.meta, corrections: Number(order.meta.corrections ?? 0) + 1, lastCorrectionAt: new Date().toISOString() },
     })
     .eq('id', order.id);
@@ -373,8 +425,8 @@ export type DownloadLink = {
 
 const MIME: Record<Deliverable['kind'], string> = { IMAGE: 'image/png', PDF: 'application/pdf', VIDEO: 'video/mp4' };
 
-/** Short-lived download links for the order page. */
-export async function downloadLinks(order: OrderRow): Promise<DownloadLink[]> {
+/** Short-lived download links for a set of delivered files (an order's current ones, or an earlier version's). */
+export async function downloadLinks(order: Pick<OrderRow, 'deliverables'>): Promise<DownloadLink[]> {
   const links: DownloadLink[] = [];
   for (const d of order.deliverables) {
     if (d.url) {
@@ -388,4 +440,59 @@ export async function downloadLinks(order: OrderRow): Promise<DownloadLink[]> {
     }
   }
   return links;
+}
+
+/** Earlier versions of an order, newest first. */
+export async function getVersions(orderId: string): Promise<OrderVersionRow[]> {
+  const { data, error } = await db().from('order_versions').select('*').eq('order_id', orderId).order('version', { ascending: false });
+  if (error) throw new Error(`getVersions: ${error.message}`);
+  return (data ?? []) as OrderVersionRow[];
+}
+
+/**
+ * Daily housekeeping: remove the files of orders past their 60-day window (current and
+ * earlier versions, and the couple photo), and clear out expired logins.
+ * Order and payment records stay; only the files and photo go.
+ * Works through a limited batch per run so one run can never take too long.
+ */
+export async function removeExpiredFiles(limit = 40): Promise<{ orders: number; files: number }> {
+  const now = new Date().toISOString();
+  const { data, error } = await db()
+    .from('orders')
+    .select('*')
+    .eq('status', 'PAID')
+    .lt('expires_at', now)
+    .is('files_deleted_at', null)
+    .order('expires_at', { ascending: true })
+    .limit(limit);
+  if (error) throw new Error(`removeExpiredFiles: ${error.message}`);
+
+  let files = 0;
+  const orders = (data ?? []) as OrderRow[];
+  for (const order of orders) {
+    const versions = await getVersions(order.id);
+    const paths = [...order.deliverables, ...versions.flatMap((v) => v.deliverables)].flatMap((d) => (d.path ? [d.path] : []));
+    if (paths.length > 0) {
+      const { error: removeError } = await db().storage.from(BUCKET_DELIVERABLES).remove(paths);
+      if (removeError) {
+        console.error(`[orders] could not remove files of expired order ${order.id}`, removeError.message);
+        continue; // leave it for the next run
+      }
+      files += paths.length;
+    }
+
+    const project = await getProject(order.project_id);
+    const photoPath = project?.data.photoUrl?.split(`/object/public/${BUCKET_UPLOADS}/`)[1];
+    if (project && photoPath) {
+      await db().storage.from(BUCKET_UPLOADS).remove([decodeURIComponent(photoPath)]);
+      await db().from('projects').update({ data: { ...project.data, photoUrl: undefined } }).eq('id', project.id);
+    }
+
+    await db().from('order_versions').update({ deliverables: [] }).eq('order_id', order.id);
+    await db().from('orders').update({ deliverables: [], files_deleted_at: now }).eq('id', order.id);
+  }
+
+  await db().from('sessions').delete().lt('expires_at', now);
+  await db().from('login_codes').delete().lt('created_at', new Date(Date.now() - 86_400_000).toISOString());
+  return { orders: orders.length, files };
 }

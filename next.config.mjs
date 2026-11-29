@@ -21,6 +21,7 @@ const nextConfig = {
     '/api/webhooks/cashfree': chromiumBin,
     '/order/[id]': chromiumBin,
     '/admin/orders/[id]': chromiumBin,
+    '/order/[id]/edit': chromiumBin,
     // The video function captures stills with Chromium and assembles them with ffmpeg.
     '/api/internal/video': [...chromiumBin, ...ffmpegBin],
   },

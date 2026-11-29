@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Gallery } from '@/components/Gallery';
 import { InviteCard } from '@/components/InviteCard';
 import { heroTemplates, landingTemplates, type LandingConfig } from '@/lib/landing';
-import { formatInr, TIER_IDS, TIERS } from '@/lib/pricing';
+import { formatInr, RETENTION_DAYS, TIER_IDS, TIERS } from '@/lib/pricing';
 import { VIDEO_COPY } from '@/lib/video-mode';
 
 const STEPS = [
@@ -13,7 +13,8 @@ const STEPS = [
 
 const FAQ = [
   ['How fast will I get my invitations?', VIDEO_COPY.faq],
-  ['Can I make changes after paying?', 'Yes. Every plan includes free corrections for spelling, dates and venues. Message us on WhatsApp with your order link.'],
+  ['Can I make changes after paying?', 'Yes. Every plan includes free corrections for spelling, dates and venues. Edit the details yourself from your order page and your files are remade in about a minute; earlier versions stay available.'],
+  ['What if I lose my download link?', `Log in with the email you used at checkout to see everything you have made. Your files are kept for ${RETENTION_DAYS} days after payment.`],
   ['Can I write names in Hindi, Punjabi or Urdu?', 'Yes. Type in any script and the card will show it exactly as entered.'],
   ['Do you also print cards?', 'Yes. After you buy a digital invite you can order a printed sample kit, or request a quote for printed cards and gift invite boxes in the same design.'],
 ];

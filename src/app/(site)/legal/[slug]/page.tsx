@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SUPPORT_EMAIL, WHATSAPP_NUMBER } from '@/components/SiteChrome';
+import { RETENTION_DAYS } from '@/lib/pricing';
 import { VIDEO_COPY } from '@/lib/video-mode';
 
 /**
@@ -19,7 +20,7 @@ const PAGES: Record<string, { title: string; sections: Array<[string, string[]]>
       ['What we sell', ['Digital wedding invitations (images, PDFs and videos) created from the details you enter, and optional printed products and photography or film services that are quoted separately.']],
       ['Your details and content', ['You are responsible for the accuracy of names, dates, venues and links you enter. You confirm you have the right to use any photo or audio you upload. We may refuse content that is unlawful or offensive.']],
       ['Delivery', ['Images and PDFs are normally available on your order page within minutes of payment. Videos are delivered within the time stated at checkout. See our Shipping & Delivery policy.']],
-      ['Corrections', ['Each plan includes the number of free corrections stated at checkout, for text changes such as spelling, dates and venues. A change of design is a new order.']],
+      ['Corrections', [`Each plan includes the number of free corrections stated at checkout, for text changes such as spelling, dates and venues. You can make them yourself from your order page within ${RETENTION_DAYS} days of payment. A change of design is a new order.`]],
       ['Use of designs', ['You may share your invitations freely for your own wedding. Designs may not be resold or redistributed as templates.']],
       ['Payments', ['Prices are in Indian Rupees and include applicable taxes unless stated. Payments are processed by Cashfree Payments. We do not store card or bank details.']],
       ['Liability', ['Our total liability for any order is limited to the amount you paid for it. We are not liable for indirect losses such as costs caused by an error in details you provided.']],
@@ -33,7 +34,8 @@ const PAGES: Record<string, { title: string; sections: Array<[string, string[]]>
       ['How we use it', ['To create and deliver your invitations, provide support, process payments, and, if you agree, contact you on WhatsApp about related wedding services such as printing and photography.']],
       ['Sharing', ['We share data only with service providers that help us run the service (hosting, payments, messaging, analytics and advertising platforms), and with print or production partners when you request those services. We do not sell your data.']],
       ['Your choices', [`You can ask us to correct or delete your data, or to stop marketing messages at any time, by writing to ${SUPPORT_EMAIL} or replying STOP on WhatsApp.`]],
-      ['Retention', ['Order files are kept for 12 months so you can download them again, then deleted. Payment records are kept as required by law.']],
+      ['Retention', [`Your invitation files, earlier versions and uploaded photo are kept for ${RETENTION_DAYS} days after payment so you can download or correct them, then deleted. Order and payment records are kept as required by law.`]],
+      ['Your account', ['Your email address is your login. We send a one-time code to it when you log in and a link to your files after payment. We do not set or store a password.']],
       ['Contact', [`${BUSINESS}, ${ADDRESS}. Email: ${SUPPORT_EMAIL}.`]],
     ],
   },

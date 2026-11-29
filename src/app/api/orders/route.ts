@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
+import { findOrCreateAccount } from '@/lib/auth';
 import { createCashfreeOrder } from '@/lib/cashfree';
 import { BUCKET_UPLOADS, db, type Tracking } from '@/lib/db';
 import { env } from '@/lib/env';
@@ -74,13 +75,17 @@ export async function POST(req: NextRequest) {
       ip: ip === 'unknown' ? undefined : ip,
     };
 
+    // The email is the customer's account: logging in with it later shows this order.
+    const account = await findOrCreateAccount(input.contact.email);
+
     const { error: projectError } = await db().from('projects').insert({
       id: projectId,
+      account_id: account.id,
       template_slug: template.slug,
       data: { ...input.wedding, photoUrl },
       contact_name: input.contact.name,
       phone: input.contact.phone,
-      email: input.contact.email ?? null,
+      email: input.contact.email,
       whatsapp_consent: input.whatsappConsent,
       tracking,
     });

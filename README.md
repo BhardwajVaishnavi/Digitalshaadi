@@ -12,9 +12,10 @@ Next.js 15 (App Router) · Tailwind · Supabase (Postgres + Storage) · Cashfree
 
 1. **Install:** `npm install`
 2. **Supabase:** create a project (Mumbai region), then run the files in `supabase/migrations/` in order in the SQL editor. They create the tables, the two storage buckets and the rate-limit counter.
-3. **Environment:** copy `.env.example` to `.env.local` and fill it in. For local rendering set `CHROME_EXECUTABLE_PATH` to a Chrome/Chromium binary.
-4. **Cashfree:** use sandbox keys first. In the Cashfree dashboard, add the webhook `https://<your-domain>/api/webhooks/cashfree` for payment success events.
-5. **Run:** `npm run dev`
+3. **Resend (email):** create an account at resend.com, verify your sending domain, and put the API key in `RESEND_API_KEY` and your address in `EMAIL_FROM`. It sends login codes and the "your invitations are ready" email. Without a key, codes are printed in the server log in development and login is unavailable in production.
+4. **Environment:** copy `.env.example` to `.env.local` and fill it in. For local rendering set `CHROME_EXECUTABLE_PATH` to a Chrome/Chromium binary.
+5. **Cashfree:** use sandbox keys first. In the Cashfree dashboard, add the webhook `https://<your-domain>/api/webhooks/cashfree` for payment success events.
+6. **Run:** `npm run dev`
 
 Cashfree cannot reach `localhost`, so locally the order page confirms payment by asking Cashfree directly when the customer returns. On a deployed URL the webhook does it first.
 
@@ -51,6 +52,8 @@ Cashfree cannot reach `localhost`, so locally the order page confirms payment by
 | `src/app/admin/orders/[id]` | Corrections: edit a paid order's details and re-render its files |
 | `src/lib/video.ts` | Automatic invitation video: stills captured from the cards, assembled by ffmpeg |
 | `src/lib/video-mode.ts` | The automatic/manual video switch and the customer wording that follows it |
+| `src/lib/auth.ts`, `src/lib/email.ts` | Email-code login and sessions; email sending through Resend |
+| `src/app/(site)/account`, `login`, `order/[id]/edit` | My invitations, login, and the customer's own corrections |
 | `src/lib/landing.ts` | Ad landing pages (`/hindu-wedding-invitations`, …): add an entry to add a page |
 | `src/lib/rate-limit.ts` | Request limits on the order and lead endpoints |
 | `src/app/render/[orderId]` | Internal page the headless browser captures; needs `RENDER_SECRET` |
@@ -76,17 +79,37 @@ Prompts for producing the artwork: [`docs/design-prompts.md`](docs/design-prompt
 
 Check a design at `/preview/<slug>` and with `npm run render:sample -- <slug>`.
 
+## Accounts, versions and the 60-day history
+
+A customer's email address is their account. There are no passwords.
+
+- **Login:** `/login` emails a 6-digit code (valid 10 minutes, 5 tries, single use). Only a keyed
+  hash of the code and a hash of the session token are stored.
+- **My invitations (`/account`):** every order paid with that email in the last 60 days, with its
+  status, plus checkouts that were not finished ("Complete payment").
+- **Own edits:** from the order page or the account, a customer can correct names, dates, times
+  and venues themselves, within the free corrections of their plan. They cannot change the
+  design. The team can do both, and go over the allowance, from `/admin`.
+- **Versions:** every correction keeps the version it replaced, with its files, under
+  "Earlier versions" on the order page. Files live in `<order>/v<version>/…` in storage.
+- **60 days:** an order's files, earlier versions and couple photo are kept for 60 days after
+  payment (`RETENTION_DAYS` in `src/lib/pricing.ts`). After that the order page says so, the
+  order leaves the history, and the daily job at `/api/internal/cleanup` deletes the files.
+  Order, payment and lead records are kept. On Vercel the job runs from `vercel.json`; set
+  `CRON_SECRET` so only the scheduler can call it.
+
 ## How customers get back to their order
 
-There are no accounts. Each order has a private link, `/order/<id>?k=<secret>`.
+Besides logging in, each order has a private link, `/order/<id>?k=<secret>`.
 
 - Opening the link stores the secret in a cookie and redirects to `/order/<id>`, so the secret
   never sits in the address bar where the Meta and Google scripts would report it.
-- The order page shows the full link with "Send to my WhatsApp" and "Copy link", and the site
-  header shows "My order" in the browser that placed it.
+- The order page shows the full link with "Send to my WhatsApp" and "Copy link", and the same
+  link is emailed to the customer when they pay.
 - On phones, files have Share buttons that hand them straight to WhatsApp, including one button
   for all of a family's images.
-- If a customer loses the link, find the order on `/admin` and send them "open order page".
+- If a customer loses the link, they log in with their email; or find the order on `/admin`
+  and send them "open order page".
 - An invalid or missing key shows a "could not find that page" message. Because the page streams
   a loading message first, that arrives as a normal (200) response, not a 404 status.
 

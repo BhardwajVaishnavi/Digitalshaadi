@@ -2,26 +2,38 @@
 
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
-import { saveCorrectionAction } from '@/app/admin/actions';
 import { InviteCard } from '@/components/InviteCard';
 import { blankEvent, HOSTING_LABELS, newEventId, previewData, toDraft, withTradition, type Draft, type DraftEvent } from '@/lib/draft';
 import { EVENT_LABELS, EVENT_TYPES, HOSTING_SIDES, TRADITION_LABELS, TRADITIONS, type EventType, type HostingSide, type Tradition, type WeddingData } from '@/lib/schema';
 import { designHasVideo, templateOrDefault, TEMPLATES } from '@/lib/templates/registry';
 
+export type SaveCorrection = (wedding: unknown, templateSlug: string) => Promise<{ ok: true } | { ok: false; error: string }>;
+
 /**
- * Team tool: fix a customer's details after payment and render the files again.
+ * Edit an order's details after payment and render the files again. Used by the team
+ * (who may also change the design) and by customers correcting their own invitation.
  * Shows the corrected card live, without a watermark, before anything is saved.
  */
 export function CorrectionEditor({
-  orderId,
+  save: saveCorrection,
   initial,
   initialTemplate,
   maxEvents,
+  allowDesignChange,
+  saveLabel = 'Save correction and re-render',
+  savedMessage = "Saved. New files are being prepared and will replace the old ones on the customer's order page in about a minute.",
+  onSavedHref,
 }: {
-  orderId: string;
+  /** Server action that stores the correction. */
+  save: SaveCorrection;
   initial: WeddingData;
   initialTemplate: string;
   maxEvents: number;
+  allowDesignChange: boolean;
+  saveLabel?: string;
+  savedMessage?: string;
+  /** Where to send the person after a successful save (customers go back to their order). */
+  onSavedHref?: string;
 }) {
   const router = useRouter();
   const [draft, setDraft] = useState<Draft>(() => toDraft(initial));
@@ -51,13 +63,14 @@ export function CorrectionEditor({
     setState('saving');
     setError(null);
     try {
-      const result = await saveCorrectionAction(orderId, draft, templateSlug);
+      const result = await saveCorrection(draft, templateSlug);
       if (!result.ok) {
         setError(result.error);
         setState('idle');
         return;
       }
       setState('saved');
+      if (onSavedHref) router.push(onSavedHref);
       router.refresh();
     } catch {
       setError('Could not reach the server. Please try again.');
@@ -104,12 +117,14 @@ export function CorrectionEditor({
             </div>
             {text('Opening line', 'invocation', 80)}
             {text('Hashtag', 'hashtag', 40)}
-            <div className="sm:col-span-2">
-              <label className="label" htmlFor="c-template">Design</label>
-              <select id="c-template" className="input" value={templateSlug} onChange={(e) => { setTemplateSlug(e.target.value); setState('idle'); }}>
-                {TEMPLATES.map((t) => <option key={t.slug} value={t.slug}>{t.title}{designHasVideo(t) ? ' (video)' : ''}</option>)}
-              </select>
-            </div>
+            {allowDesignChange && (
+              <div className="sm:col-span-2">
+                <label className="label" htmlFor="c-template">Design</label>
+                <select id="c-template" className="input" value={templateSlug} onChange={(e) => { setTemplateSlug(e.target.value); setState('idle'); }}>
+                  {TEMPLATES.map((t) => <option key={t.slug} value={t.slug}>{t.title}{designHasVideo(t) ? ' (video)' : ''}</option>)}
+                </select>
+              </div>
+            )}
           </div>
         </section>
 
@@ -161,11 +176,11 @@ export function CorrectionEditor({
         {error && <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
         {state === 'saved' && (
           <div role="status" className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
-            ✓ Saved. New files are being prepared and will replace the old ones on the customer&apos;s order page in about a minute.
+            ✓ {savedMessage}
           </div>
         )}
         <button type="button" className="btn-primary" onClick={save} disabled={state === 'saving'}>
-          {state === 'saving' ? 'Saving…' : 'Save correction and re-render'}
+          {state === 'saving' ? 'Saving…' : saveLabel}
         </button>
       </div>
 

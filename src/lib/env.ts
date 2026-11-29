@@ -17,6 +17,14 @@ export const env = {
     process.env.CASHFREE_API_BASE ||
     (process.env.CASHFREE_ENV === 'production' ? 'https://api.cashfree.com/pg' : 'https://sandbox.cashfree.com/pg'),
   renderSecret: () => required('RENDER_SECRET'),
+  /** Keys the hashes of login codes. Falls back to RENDER_SECRET so a fresh setup works without another secret. */
+  authSecret: () => process.env.AUTH_SECRET || required('RENDER_SECRET'),
+  /** Vercel Cron sends this as a bearer token to the cleanup job. */
+  cronSecret: () => process.env.CRON_SECRET || undefined,
+  resendKey: () => process.env.RESEND_API_KEY || undefined,
+  emailFrom: () => process.env.EMAIL_FROM || 'Digital Shaadi Cards <onboarding@resend.dev>',
+  // EMAIL_API_BASE is for automated tests against a stand-in server; leave it unset otherwise.
+  emailApiBase: () => process.env.EMAIL_API_BASE || 'https://api.resend.com',
   chromePath: () => process.env.CHROME_EXECUTABLE_PATH || undefined,
   videoMusicUrl: () => process.env.VIDEO_MUSIC_URL || undefined,
   notifyWebhookUrl: () => process.env.NOTIFY_WEBHOOK_URL || undefined,

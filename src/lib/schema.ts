@@ -113,7 +113,8 @@ export const contactSchema = z.object({
     .string()
     .transform((v) => v.replace(/[^\d]/g, '').replace(/^(91|0)(?=\d{10}$)/, ''))
     .refine((v) => /^[6-9]\d{9}$/.test(v), 'Enter a valid 10-digit mobile number'),
-  email: z.string().trim().email('Enter a valid email').max(120).optional().or(z.literal('').transform(() => undefined)),
+  /** Required: it is the customer's login and where their download link is sent. */
+  email: z.string().trim().toLowerCase().min(1, 'Enter your email').email('Enter a valid email').max(120),
 });
 export type Contact = z.infer<typeof contactSchema>;
 
