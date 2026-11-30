@@ -10,7 +10,7 @@ import { fetchCashfreeOrder, rupeesToPaise } from '@/lib/cashfree';
 import { getOrder, getProject, isUuid, type OrderRow } from '@/lib/db';
 import { env } from '@/lib/env';
 import { canAccessOrder } from '@/lib/order-access';
-import { correctionsLeft, downloadLinks, fulfilOrder, getVersions, isExpired, kickVideo, markOrderPaid, purchaseEventId, videoNeedsKick } from '@/lib/orders';
+import { correctionsLeft, downloadLinks, fulfilOrder, getVersions, isExpired, kickVideo, markOrderPaid, orderProgress, purchaseEventId, videoNeedsKick } from '@/lib/orders';
 import { formatInr, PRINT_SAMPLE_KIT, RETENTION_DAYS, TIERS, type TierId } from '@/lib/pricing';
 import { daysUntil, formatDate, primaryCity, primaryWeddingDate } from '@/lib/schema';
 import { templateOrDefault } from '@/lib/templates/registry';
@@ -131,7 +131,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
       <PurchasePixel orderId={order.id} eventId={purchaseEventId(order.id)} value={order.amount_paise / 100} product={order.product} />
-      {(preparing || awaitingVideo) && <AutoRefresh everyMs={preparing ? 4000 : videoOnItsWay ? 8000 : 30000} />}
+      {(preparing || awaitingVideo) && <AutoRefresh orderId={order.id} progress={orderProgress(order)} everyMs={preparing ? 4000 : videoOnItsWay ? 8000 : 30000} />}
 
       <div className="text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Payment received · {formatInr(order.amount_paise)}</p>

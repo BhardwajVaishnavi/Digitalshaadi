@@ -6,13 +6,42 @@ import { pixel } from '@/lib/client-tracking';
 import { STATE_NAMES } from '@/lib/business';
 import { openCashfreeCheckout } from '@/lib/pay-client';
 
-/** Re-fetch the server-rendered order page every few seconds while files are being prepared. */
-export function AutoRefresh({ everyMs = 4000 }: { everyMs?: number }) {
+/**
+ * Keep the order page current while files are being prepared.
+ *
+ * Every few seconds, ask the server for the order's progress. When it no longer matches the
+ * progress this page was drawn from, re-fetch the page in place (router.refresh). That normally
+ * swaps this component out with the new page. If the page is still the old one a few checks
+ * later (an in-place refresh can occasionally be dropped), reload it fully, so a customer is
+ * never left looking at "Preparing" after their files are ready.
+ */
+export function AutoRefresh({ orderId, progress, everyMs = 4000 }: { orderId: string; progress: string; everyMs?: number }) {
   const router = useRouter();
   useEffect(() => {
-    const timer = setInterval(() => router.refresh(), everyMs);
+    let behind = 0;
+    let busy = false;
+    const timer = setInterval(async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        const res = await fetch(`/order/${orderId}/status`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const { progress: now } = (await res.json()) as { progress?: string };
+        if (!now || now === progress) {
+          behind = 0;
+          return;
+        }
+        behind += 1;
+        if (behind >= 3) window.location.reload();
+        else router.refresh();
+      } catch {
+        /* offline for a moment: try again on the next tick */
+      } finally {
+        busy = false;
+      }
+    }, everyMs);
     return () => clearInterval(timer);
-  }, [router, everyMs]);
+  }, [router, orderId, progress, everyMs]);
   return null;
 }
 

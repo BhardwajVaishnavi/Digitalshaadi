@@ -228,6 +228,14 @@ export async function handVideoToTeam(orderId: string, why: string): Promise<voi
   await notifyTeam('🎬 Automatic video failed — please make this one by hand', [`Order ${orderId}`, why, `${env.appUrl()}/admin`]);
 }
 
+/**
+ * A short string that changes whenever what the order page shows about the files would change
+ * (payment, fulfilment, video, number of files). The page compares it with the one it was drawn from.
+ */
+export function orderProgress(order: Pick<OrderRow, 'status' | 'fulfilment' | 'video_status' | 'deliverables'>): string {
+  return [order.status, order.fulfilment, order.video_status ?? '', order.deliverables?.length ?? 0].join('/');
+}
+
 /** Does this order's video need (another) push? Used by the order page while the customer waits. */
 export function videoNeedsKick(order: OrderRow): boolean {
   if (!AUTO_VIDEO || order.fulfilment !== 'VIDEO_PENDING') return false;
