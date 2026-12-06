@@ -24,6 +24,7 @@ and the text as editable text in matching fonts (Devanagari, Gurmukhi and Urdu i
 6. `read-design` on the new design (fields `design_metadata`, `design_content`, `thumbnails`) and check
    that every line came through as text:
    `node tools/canva-textcheck.cjs designs/<NN-slug>/out/<fn>.qa.json @<file>` (write the design_content to a file first; quotes in the text break a shell argument)
+   The check fails on a missing line and on a line read letter by letter (`spacing`: "U d a i p u r").
    If a line is missing, look at the thumbnail: the separation sometimes paints a small, low-luminance
    line out of the art and drops it (the S01 sangeet's 30 px gold hashtag, twice). Retrying the same image
    gives the same result; enlarge or strengthen that line in the card (34 px or more for a lone short
@@ -32,6 +33,23 @@ and the text as editable text in matching fonts (Devanagari, Gurmukhi and Urdu i
    (edits need the user's approval before they are saved).
 7. `move-item-to-folder` into the function's folder (below). Also file the uploaded source image into
    the folder's `_sources` subfolder, or leave it in Uploads.
+
+## Limits and known misreadings (December 2026)
+
+- **AI allowance.** Layer separation is Canva's Magic Layers, which draws on the account's monthly AI
+  allowance (it resets on the subscription renewal date). Once the allowance is used up it keeps working
+  with short pauses: `separate-image-layers` then answers `{"status":"failed","failure":{"code":
+  "quota_cooldown"}}`. Wait a minute or two and call it again with the same asset id (no new upload).
+  Run imports one at a time, never in parallel.
+- **Wide tracking.** Short lines tracked wider than about 0.16em are read letter by letter
+  ("U d a i p u r", once with a dotless "ı"), which leaves stray spaces in the editable text. Keep
+  tracking at 0.16em or less on lines that must import as text.
+- **Visarga.** The visarga in नमः (U+0903) can come back as an ASCII colon (नम:). The text check reports
+  it as missing. Retrying gives the same result, and small changes to the line only shuffle which
+  characters are misread. Keep the import if every other line is right, and record the character in
+  canva.json under `fix_in_canva`: it is put right in Canva only with the user's approval.
+- **Dropped lines.** A separation can drop a line it read correctly before (the S01 wedding's parents
+  line, once, after an unrelated change at the top of the card). That is why every import is checked.
 
 ## Folders
 
@@ -59,4 +77,5 @@ person who wants one in Canva uploads the MP4 in the Canva app (Uploads, Upload 
 ## Import log
 
 Every import is recorded in `designs/<NN-slug>/canva.json`:
-`{ "<fn>": { "design_id", "edit_url", "asset_id", "title", "text_ok": true, "notes" } }`.
+`{ "<fn>": { "design_id", "edit_url", "asset_id", "folder", "title", "text_ok": true, "notes",
+"replaced": [<superseded design ids>], "fix_in_canva": [<characters Canva misread, if any>] } }`.

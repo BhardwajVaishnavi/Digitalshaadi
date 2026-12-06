@@ -59,10 +59,17 @@ You write the English lines; the facts come from the slate.
   "request the honour of your presence" for a church ceremony; "with the blessings of" for grandparents).
 - **Length**: at most about 34 characters per line, and at most about twelve lines on a card. Long
   addresses belong in the WhatsApp message, not on the card.
-- **Typography of the words**: real apostrophes and quotes (’ “ ”), en dashes for ranges, lining figures
-  in every date and time (`font-variant-numeric: lining-nums`), true small caps, a beautiful ampersand.
-  Dates as the slate writes them ("Saturday, 13 February 2027"); times as words where they read well
-  ("7:30 in the evening", "from 7 pm").
+- **Typography of the words**: real apostrophes and quotes (’ “ ”, so D’Souza, never D'Souza), en dashes
+  for ranges, lining figures in every date and time (`font-variant-numeric: lining-nums`), real small
+  caps from an SC cut such as Cormorant SC (never `font-variant-caps`: see STUDIO.md, Typography), a
+  beautiful ampersand. Dates as the slate writes them ("Saturday, 27 February 2027"); times as words
+  where they read well ("7:30 in the evening", "from 7 pm"). A ceremony takes "at" ("Pheras at 9:30",
+  "Nikah after Asr prayers"); "onwards" is only for a party or a meal ("8:00 in the evening onwards").
+- **Tradition details** (`research/notes/culture-type.md` has the exact Unicode): use the slate's
+  invocation exactly, once, at the top. Sikh cards: ੴ alone unless the slate gives more (the Sikh
+  guidelines ask couples not to print Gurbani in Gurmukhi on invitations). Muslim cards: the Bismillah
+  as typed text (never an image of it, never ornament), 786 only if the slate has it, and no figurative
+  art. A closing family line (दर्शनाभिलाषी, "With best compliments from") only when the slate gives it.
 
 ## The cards
 
@@ -86,9 +93,14 @@ Lessons from the pilot, so you do not repeat them:
 - Foil on a straight horizontal or vertical rule needs `box: {x, y, w, h}` or it paints nothing.
 - Cormorant's old-style figures read badly ("11" as "II", "10:00" as "io:oo"): lining figures for numbers.
 - Several SVG layers share one document: prefix every id (`Craft.defs({prefix: 'art-', …})`).
-- Small caps are seen at about 0.72 of their CSS size: set them at 32 px or more.
-- Devanagari, Bengali, Gurmukhi, Tamil and other Indian scripts need 1.4–1.7 line-height and a face
-  designed for the script; check the shaping in a zoomed crop (matras, conjuncts, nukta, tippi).
+- The pilot's first small caps were `font-variant-caps`, which Google Fonts fonts can only fake; they are
+  now Cormorant SC in mixed case. Small caps are seen at about 0.72 of their CSS size: set them at
+  32 px or more.
+- The pilot's Hindi line was letter-spaced by .02em: never track Indic or Arabic text, and give every
+  non-Latin run its own `lang` (the pilot's invocation is `lang="sa"`).
+- Indian scripts need their own line-height (1.5–1.6 Devanagari, Gurmukhi, Bengali, Gujarati; 1.6–1.7
+  South Indian scripts; 2.0+ Naskh, 2.2+ Nastaliq) and a face designed for the script; check the
+  shaping in a zoomed crop (matras, conjuncts, nukta, tippi).
 
 ## Render, look, repeat
 

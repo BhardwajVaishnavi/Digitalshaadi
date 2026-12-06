@@ -116,7 +116,11 @@ for (const file of htmlFiles) {
   const families = new Set();
   for (const m of src.matchAll(/fonts\.googleapis\.com\/css2\?([^"'\s>]+)/g))
     for (const f of m[1].split('&')) if (f.startsWith('family=')) families.add(decodeURIComponent(f.slice(7).split(':')[0]).replace(/\+/g, ' '));
-  if (families.size > 3) c.problems.push(`loads ${families.size} font families (${[...families].join(', ')}): at most three per card`);
+  // a family's own small-caps cut is the same design: Cormorant SC beside Cormorant Garamond, Alegreya SC beside Alegreya
+  const superfamily = (f) => (/^Cormorant\b/.test(f) ? 'Cormorant' : f.replace(/ SC$/, ''));
+  const supers = new Set([...families].map(superfamily));
+  if (supers.size > 3) c.problems.push(`loads ${supers.size} font families (${[...families].join(', ')}): at most three per card (a family's SC cut counts with the family)`);
+  if (/font-variant(?:-caps)?\s*:\s*(?:all-)?(?:small|petite)-caps/.test(src)) c.problems.push("uses font-variant small caps, which the browser fakes (Google Fonts serves no smcp or c2sc): use the family's SC cut, e.g. Cormorant SC, in mixed case");
   if (!/display=block/.test(src) && families.size) c.warnings.push('the Google Fonts link has no display=block (text may render in a fallback font)');
   if (meta.fonts) for (const f of families) if (!meta.fonts.includes(f)) c.warnings.push(`font "${f}" is not listed in design.json fonts`);
   const r = spawnSync('node', [path.join(__dirname, 'render-card.cjs'), path.join(DIR, file), '--out', OUT, '--quiet', ...(args.includes('--no-pdf') ? ['--no-pdf'] : [])],

@@ -58,10 +58,26 @@ async function main() {
           // the size the eye sees: small caps are drawn at about the x-height
           const sc = cs.fontVariantCaps || '';
           const txt = (e.innerText || e.textContent || '').trim();
-          const smallCaps = sc.includes('all-small-caps') || sc.includes('all-petite-caps') ||
+          // a true small-caps cut (Cormorant SC, Alegreya SC): lowercase letters are drawn as small caps
+          const scFace = / SC$/.test(fam) && cs.textTransform !== 'uppercase' && /[a-z]/.test(txt);
+          const smallCaps = scFace || sc.includes('all-small-caps') || sc.includes('all-petite-caps') ||
             ((sc.includes('small-caps') || sc.includes('petite-caps')) && cs.textTransform !== 'uppercase' && /[a-z]/.test(txt) && !/[A-Z]{2}/.test(txt));
+          const fauxCaps = sc !== '' && sc !== 'normal';
+          // scripts that join or stack (Indic, Arabic) must never be letter-spaced, and need their own lang (and dir)
+          const JOIN = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\u0900-\u0DFF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+          const ARABIC = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+          let tracked = false, untagged = false, ltrArabic = false;
+          const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+          for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+            if (!JOIN.test(n.data)) continue;
+            const pe = n.parentElement, pcs = getComputedStyle(pe);
+            if (pcs.letterSpacing !== 'normal' && Math.abs(parseFloat(pcs.letterSpacing)) > 0.05) tracked = true;
+            const lang = (pe.closest('[lang]') || { getAttribute: () => '' }).getAttribute('lang') || '';
+            if (!lang || /^en\b/i.test(lang)) untagged = true;
+            if (ARABIC.test(n.data) && pcs.direction !== 'rtl') ltrArabic = true;
+          }
           return {
-            role: e.dataset.role || '', text: txt.slice(0, 90), smallCaps,
+            role: e.dataset.role || '', text: txt.slice(0, 90), smallCaps, fauxCaps, tracked, untagged, ltrArabic,
             x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height),
             color: cs.color, fontSize: parseFloat(cs.fontSize), family: fam,
             fontLoaded: generic.has(fam.toLowerCase()) ? false : loaded.has(fam.toLowerCase()),
@@ -118,6 +134,10 @@ async function main() {
       else if (t.seenSize < 22) problems.push(`${t.role || t.text}: ${sizeNote} is too small for a phone (min 24px; small caps need 32px+)`);
       else if (t.seenSize < 26) warnings.push(`${t.role || t.text}: ${sizeNote} is small on a phone`);
       if (!t.fontLoaded) problems.push(`${t.role || t.text}: font "${t.family}" did not load (fallback font shown)`);
+      if (t.fauxCaps) problems.push(`${t.role || t.text}: font-variant-caps fakes small caps (Google Fonts serves no smcp or c2sc): use the family's SC cut, e.g. Cormorant SC, in mixed case`);
+      if (t.tracked) problems.push(`${t.role || t.text}: Indic or Arabic text is letter-spaced (it breaks the headline bar and the joins): letter-spacing 0`);
+      if (t.untagged) warnings.push(`${t.role || t.text}: non-Latin text without its own lang attribute (shaping depends on it: lang="hi", "mr", "pa", "ur", "bn", "ta"...)`);
+      if (t.ltrArabic) warnings.push(`${t.role || t.text}: Arabic-script text without dir="rtl"`);
       if (t.x < SAFE || t.y < SAFE || t.x + t.w > W - SAFE || t.y + t.h > H - SAFE) warnings.push(`${t.role || t.text}: within ${SAFE}px of the card edge (keep text margins of ${SAFE}px or more)`);
       if (t.clipped) problems.push(`${t.role || t.text}: text is clipped`);
     }

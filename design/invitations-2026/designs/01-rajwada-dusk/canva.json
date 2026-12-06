@@ -1,59 +1,77 @@
 {
  "wedding": {
-  "design_id": "DAHc9T2wwkQ",
-  "edit_url": "https://canva.link/gi3wxul6wvdqf6w",
-  "asset_id": "MAHc9fS3fu4",
+  "design_id": "DAHc9RGeoAk",
+  "edit_url": "https://canva.link/95q5h81ufblw77g",
+  "asset_id": "MAHc9am-B1Y",
   "folder": "WEDDING",
   "title": "S01 Rajwada Dusk · Wedding",
-  "text_ok": true,
-  "notes": "all 11 lines live, Devanagari invocation included. Re-imported after the times were set in lining figures.",
+  "text_ok": false,
+  "notes": "Re-imported for the Cormorant SC small caps and the 27 February 2027 date. Every line is live text, but Canva read the visarga in नमः as a colon. A second import with a larger invocation read it the same way and also dropped the parents line (DAHc9qTHGHY, in Replaced), so the card keeps the 32 px invocation that matches this import.",
+  "fix_in_canva": [
+   "invocation: नम: should be नमः (the colon is U+003A; the visarga is U+0903)"
+  ],
   "replaced": [
-   "DAHc9CbCSVI"
+   "DAHc9CbCSVI",
+   "DAHc9T2wwkQ",
+   "DAHc9qTHGHY"
   ]
  },
  "haldi": {
-  "design_id": "DAHc9FuPVpI",
-  "edit_url": "https://www.canva.com/d/pIlh4HNlHXeqW7D",
-  "asset_id": "MAHc9J6muZk",
+  "design_id": "DAHc9hPU16o",
+  "edit_url": "https://canva.link/ywq7cbj1btkhwtx",
+  "asset_id": "MAHc9n6L5I4",
   "folder": "HALDI",
   "title": "S01 Rajwada Dusk · Haldi",
   "text_ok": true,
-  "notes": ""
+  "notes": "Re-imported for the Cormorant SC small caps and the 25 February 2027 date. At 0.24em tracking the city came back as 'U d a i p u r' (DAHc9UVq_bc, in Replaced); it is now 0.16em.",
+  "replaced": [
+   "DAHc9FuPVpI",
+   "DAHc9UVq_bc"
+  ]
  },
  "mehendi": {
-  "design_id": "DAHc9ZkPa9U",
-  "edit_url": "https://canva.link/fvxoejruxinnpt8",
-  "asset_id": "MAHc9fIcPro",
+  "design_id": "DAHc9iapYBE",
+  "edit_url": "https://canva.link/ktb0iasdhex1kqf",
+  "asset_id": "MAHc9g8dQaY",
   "folder": "MEHENDI",
   "title": "S01 Rajwada Dusk · Mehendi",
   "text_ok": true,
-  "notes": "Re-imported after the times were set in lining figures.",
+  "notes": "Re-imported for the Cormorant SC small caps and the 25 February 2027 date. At 0.24em tracking the city came back as 'U d a ı p u r' with a dotless i (DAHc9Vm2y3U, in Replaced); it is now 0.16em.",
   "replaced": [
-   "DAHc9KzS-Hs"
+   "DAHc9KzS-Hs",
+   "DAHc9ZkPa9U",
+   "DAHc9Vm2y3U"
   ]
  },
  "sangeet": {
-  "design_id": "DAHc9QNTmm8",
-  "edit_url": "https://canva.link/mskixvliz5a286f",
-  "asset_id": "MAHc9ZO6sJk",
+  "design_id": "DAHc9os9Y5M",
+  "edit_url": "https://canva.link/h842cwv0jxnpk2y",
+  "asset_id": "MAHc9ikaAfo",
   "folder": "SANGEET",
   "title": "S01 Rajwada Dusk · Sangeet",
   "text_ok": true,
-  "notes": "two imports of the 30 px gold hashtag dropped it (DAHc9KYmR2o, DAHc9Mv7NuA, moved to 'zz Replaced imports'); at 34 px it came through Re-imported after the times were set in lining figures.",
+  "notes": "Re-imported for the Cormorant SC small caps and the 26 February 2027 date (city now at 0.16em tracking). Earlier: two imports of the 30 px gold hashtag dropped it (DAHc9KYmR2o, DAHc9Mv7NuA); at 34 px it comes through.",
   "replaced": [
-   "DAHc9CcjxZs"
+   "DAHc9KYmR2o",
+   "DAHc9Mv7NuA",
+   "DAHc9CcjxZs",
+   "DAHc9QNTmm8",
+   "DAHc9YcpOuA"
   ]
  },
  "reception": {
-  "design_id": "DAHc9cApCSM",
-  "edit_url": "https://canva.link/kjyhdgf7y90o2bb",
-  "asset_id": "MAHc9Upee0U",
+  "design_id": "DAHc9tVW7o0",
+  "edit_url": "https://canva.link/187arg2cuz803rs",
+  "asset_id": "MAHc9vrGE_c",
   "folder": "RECEPTION",
   "title": "S01 Rajwada Dusk · Reception",
   "text_ok": true,
-  "notes": "re-imported after the hashtag went from 30 to 34 px to match the sangeet (old import DAHc9PPHvy8 in 'zz Replaced imports') Re-imported after the times were set in lining figures.",
+  "notes": "Re-imported for the Cormorant SC small caps and the 28 February 2027 date (city now at 0.16em tracking). The first try waited out a Canva AI-allowance pause (quota_cooldown).",
   "replaced": [
-   "DAHc9Fv_MFU"
+   "DAHc9PPHvy8",
+   "DAHc9Fv_MFU",
+   "DAHc9cApCSM",
+   "DAHc9TgsN0s"
   ]
  }
 }

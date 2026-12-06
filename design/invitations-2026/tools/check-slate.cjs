@@ -45,7 +45,7 @@ const WINDOWS = [
   { t: 'CHRISTIAN', a: '2027-11-28', b: '2027-12-24', what: 'Advent 2027' },
 ];
 const S01 = { id: 'S01', title: 'Rajwada Dusk', slug: 'rajwada-dusk', site_style: 'ROYAL', tradition: 'HINDU',
-  fonts: { display: 'Pinyon Script', text: 'Cormorant Garamond', indic: 'Tiro Devanagari Hindi', script: 'Pinyon Script' },
+  fonts: { display: 'Pinyon Script', text: 'Cormorant Garamond', indic: 'Tiro Devanagari Hindi', sc: 'Cormorant SC', script: 'Pinyon Script' },
   film: { preset: 'yaman-sitar', transition: 'arch' }, people: { bride: { first: 'Ananya' }, groom: { first: 'Vihaan' } },
   hashtag: '#AnanyaWedsVihaan', palette: { paper: '#f3ead8', ink: '#6e1a2b' }, signature_device: 'jharokha arch window' };
 
@@ -105,10 +105,12 @@ for (const [s, n] of Object.entries(styles)) if (n > 6) warnings.push(`site styl
 const families = new Map();   // family -> [ids]
 for (const d of all) {
   const f = d.fonts || {};
-  const set = [...new Set([f.display, f.text, f.indic].filter(Boolean))];
+  const set = [...new Set([f.display, f.text, f.indic, f.sc].filter(Boolean))];
+  // a family's own small-caps cut is the same design (Cormorant SC beside Cormorant Garamond)
+  const supers = new Set(set.map((x) => (/^Cormorant\b/.test(x) ? 'Cormorant' : x.replace(/ SC$/, ''))));
   if (d !== S01) {
     if (!f.display || !f.text) P(d.id, 'fonts needs display and text families');
-    if (set.length > 3) P(d.id, `uses ${set.length} font families (at most 3)`);
+    if (supers.size > 3) P(d.id, `uses ${supers.size} font families (at most 3; a family's SC cut counts with it)`);
     if (f.script && !set.includes(f.script)) P(d.id, `fonts.script "${f.script}" must be one of the design's families`);
     uniq('pair', `${f.display}+${f.text}`, d.id);
   }

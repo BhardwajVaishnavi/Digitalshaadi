@@ -93,8 +93,10 @@ Rules:
   pair of birds, a far skyline) at other depths.
 - **Several SVG layers share one document**, so ids must be unique across them: give each layer's
   `Craft.defs` its own `prefix` (`Craft.defs({prefix: 'art-', paper: {...}})` makes `art-paper`).
-- **Fonts** come from Google Fonts (every family there is also in Canva, which keeps the Canva import
-  faithful). Use `display=block` and at most three families per card (one may be a non-Latin script face).
+- **Fonts** come from Google Fonts. They are open-licensed (OFL), so a family that Canva's own library
+  lacks can be uploaded to the Canva Brand Kit, which keeps the Canva import faithful. Use `display=block`
+  and at most three families per card (one may be a non-Latin script face; a family's own small-caps cut,
+  such as Cormorant SC beside Cormorant Garamond, counts as the same family).
 - **Images** are local files in `assets/` only (no remote URLs). Prepare crops at the size used
   (≤ 2160 px on the long side, JPEG quality ~85, PNG only when transparency is needed). A suite may also
   keep one shared motif script in `assets/` (e.g. `assets/motifs.js`, loaded by every card) so the five
@@ -150,18 +152,35 @@ details (`sharp(...).extract(...)`). A design is judged by eye; the QA only catc
   display serif; details 30–44 px; nothing below 26 px; small caps/uppercase lines 28–40 px with
   0.12–0.3em letter-spacing. Line length for body lines ≤ 34 characters.
 - Scripts only for names or a single headline word. Never set whole sentences or capitals in a script.
-- Pair one script or display face with one text serif or sans. Use true italics and real small caps
-  (or `font-variant-caps`) rather than faking them.
+- Pair one script or display face with one text serif or sans. Use true italics and real small caps.
+- **Small caps**: Google Fonts serves its files without the small-caps features (`smcp`, `c2sc`, and also
+  `onum`, `swsh`, `salt` and the stylistic sets), so `font-variant-caps` only shrinks the capitals:
+  lighter and narrower than real small caps, a known amateur tell (render-card reports it as a problem).
+  Use the family's SC cut (Cormorant SC, Alegreya SC, Alegreya Sans SC, Playfair Display SC, Spectral SC)
+  and type the words in mixed case: capitals stay capitals and lowercase letters become small caps
+  ("Kesar Bagh Palace", "Saturday, 27 February 2027"). Its figures are cap height, which suits a
+  mixed-case date. For a line in all small caps, use tracked capitals at a smaller size instead.
 - Figures: dates and times are read at a glance on a phone, so use **lining figures**
   (`font-variant-numeric: lining-nums`). Old-style figures are only for running lowercase text, and never
   in Cormorant: its old-style 1 is an x-height stroke, so "11 FEBRUARY" reads "II FEBRUARY" and "10:00"
-  reads "io:oo". Inside all-small-caps, `lining-nums` gives figures that match the small caps.
+  reads "io:oo". `oldstyle-nums` does nothing with Google Fonts (they carry no `onum`): without
+  `lining-nums` you get the font's default figures, which in Cormorant Garamond are old-style. Prata's
+  "1" reads as "l" and Marcellus's "0" as "O": keep both away from dates.
 - Proper punctuation: ’ “ ” – — ·, and a beautiful ampersand (many serifs have one in italic).
 - A lone short line (a hashtag, a city under a venue) needs 34 px or more: below that it is hard to read
   on a phone, and Canva's layer separation can paint it out of the art instead of making it text.
 - Devanagari, Gurmukhi, Urdu (Nastaliq/Naskh), Tamil, Telugu, Bengali: use a face designed for the
-  script, give it 1.4–1.7 line-height so matras and descenders are not clipped, and check the shaping
-  in a zoomed crop. Never mix a Latin script face with Devanagari letters.
+  script and check the shaping in a zoomed crop (matras, conjuncts, nukta, tippi). Never mix a Latin
+  script face with Devanagari letters.
+  - Line-height: 1.5–1.6 for Devanagari, Gurmukhi, Bengali and Gujarati; 1.6–1.7 for Tamil, Telugu,
+    Kannada and Malayalam; 2.0 or more for Naskh with harakat; 2.2 or more for Nastaliq.
+  - **Never letter-space** these scripts: tracking breaks the headline bar (shirorekha) and the Arabic
+    joins (render-card reports it as a problem). Put any tracking on the Latin lines only.
+  - Give every non-Latin run its own `lang` (and `dir="rtl"` for Urdu and Arabic) and its own font, and
+    test the font with the tag it gets: shaping depends on it. Martel under `lang="mr"` turns श्री into
+    शरी, so set Marathi in Tiro Devanagari Marathi (Canva cannot set `lang`, and this font has the
+    Marathi forms by default). Kurale breaks Devanagari in every language. ੴ on a Hindi card needs a
+    Gurmukhi face (Tiro Gurmukhi), and the Bismillah on an English card needs Amiri.
 - Align to an axis. Centred layouts need optical (not mathematical) centring and a strong vertical
   rhythm; left-aligned layouts need a clear grid. Keep outer margins ≥ 80 px.
 
