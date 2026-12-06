@@ -71,6 +71,9 @@ main{padding-block:12px 40px}
 .save{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:14px;min-height:36px}
 .save[hidden]{display:none}
 .status{font-size:13px;color:var(--soft);min-height:1.2em}
+.msgbox{margin-top:10px}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Poppins,system-ui,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:8px 0 10px;max-width:60ch}
+.msgbox .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px;padding-top:28px}
 .empty{padding:40px 0;color:var(--soft)}
 footer{border-top:1px solid var(--line);padding-block:32px 48px;font-size:14px;color:var(--soft)}
@@ -169,10 +172,11 @@ const designHtml = (d) => {
   const credits = (d.credits || []).map((k) => esc(k)).join('; ');
   const sents = String(d.concept || '').split(/(?<=[.!?])\s+(?=[A-Z“"])/);
   const lead = sents.slice(0, 2).join(' '), more = sents.slice(2).join(' ');
+  const msg = d.message ? `<details class="msgbox"><summary>The WhatsApp message that goes with the film</summary><pre class="msg">${esc(d.message)}</pre><div class="row"><button type="button" class="save" data-copy>Copy the message</button><span class="status" data-copied></span></div></details>` : '';
   return `<article class="design" id="${esc(d.slug)}"><div class="dhead"><span class="no">${esc(d.id)}</span><h2>${esc(d.title)}</h2></div>
   <p class="meta">${esc([d.community, d.styleLabel, d.kindLabel].filter(Boolean).join(' · '))}</p>
   <div class="spread" style="--n:${d.cards.length + films.length}"><div class="cards">${all.filter((c) => c.d === d).map((c) => tile(c, c.headline)).join('')}</div>${film}</div>
-  <div class="about"><div><p>${esc(lead)}</p>${more ? `<details><summary>The full concept</summary><p>${esc(more)}</p></details>` : ''}</div><div class="links">${canva ? `<div>Open in Canva</div><div class="row">${canva}</div>` : ''}${saves ? `<div class="row">${saves}</div>` : ''}${credits ? `<div>Art: ${credits}</div>` : ''}<div class="status" data-status></div></div></div></article>`;
+  <div class="about"><div><p>${esc(lead)}</p>${more ? `<details><summary>The full concept</summary><p>${esc(more)}</p></details>` : ''}${msg}</div><div class="links">${canva ? `<div>Open in Canva</div><div class="row">${canva}</div>` : ''}${saves ? `<div class="row">${saves}</div>` : ''}${credits ? `<div>Art: ${credits}</div>` : ''}<div class="status" data-status></div></div></div></article>`;
 };
 const render = () => {
   $('v-design').setAttribute('aria-pressed', state.view === 'design');
@@ -241,7 +245,14 @@ const save = async (src, name, statusEl) => {
   }
 };
 $('lbsave').onclick = () => { const c = order[at]; save(c.img, c.name, $('lbstatus')); };
-$('list').addEventListener('click', (e) => {
+$('list').addEventListener('click', async (e) => {
+  const cp = e.target.closest('[data-copy]');
+  if (cp) {
+    const box = cp.closest('.msgbox'), pre = box.querySelector('.msg'), out = box.querySelector('[data-copied]');
+    try { await navigator.clipboard.writeText(pre.textContent); out.textContent = 'Copied.'; }
+    catch { const r = document.createRange(); r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); out.textContent = 'Selected: copy it with Ctrl+C, or long-press on a phone.'; }
+    return;
+  }
   const b = e.target.closest('[data-save]');
   if (b) save(b.dataset.save, b.dataset.name, b.closest('.links').querySelector('[data-status]'));
 });

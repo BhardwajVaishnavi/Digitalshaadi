@@ -1,7 +1,8 @@
 // Build the review gallery (one web page for the team) from the rendered designs and their films.
 //   node design/invitations-2026/tools/make-gallery.cjs <out-dir> [--no-films]
 // Writes <out-dir>/index.html (tools/gallery.html with the collection's data), cards/<folder>/<card>.jpg (1080x1920)
-// and <card>-t.jpg (a thumbnail), films/<folder>.mp4 (the WhatsApp cut) and films/<folder>.jpg (its poster). Prints the
+// and <card>-t.jpg (a thumbnail), films/<folder>.mp4 (the WhatsApp cut) and films/<folder>.jpg (its poster), and shows each film's
+// WhatsApp message (films/<folder>/whatsapp-message.txt) beside it, with a button to copy it. Prints the
 // files with their sizes, grouped into batches of at most 60 MB for publishing.
 const fs = require('fs');
 const path = require('path');
@@ -66,13 +67,16 @@ const length = (file) => {
           name: `${meta.slug}-${file}${tag}.mp4`, length: length(mp4) });
       }
     }
+    // the message a family sends with the WhatsApp copy (written beside the film: films/<folder>/whatsapp-message.txt)
+    const msgFile = path.join(IV, 'films', folder, 'whatsapp-message.txt');
+    const message = !args.includes('--no-films') && fs.existsSync(msgFile) ? fs.readFileSync(msgFile, 'utf8').trim() : '';
     const companion = (meta.cards || []).map((c) => c.function).find((f) => f === 'ENGAGEMENT' || f === 'SAVE_THE_DATE');
     designs.push({
       id: s.id || '', folder, slug: meta.slug, title: meta.title, concept: meta.concept || '',
       community: s.community || meta.region || '', tradition: s.tradition || (Array.isArray(meta.traditions) ? meta.traditions[0] : 'UNIVERSAL'),
       styleLabel: STYLE[meta.style] || '', kindLabel: meta.kind === 'suite' ? KIND.suite : KIND[companion] || '',
       credits: (meta.credits || []).map((k) => `${k.title || 'museum piece'}, ${k.museum || ''} (${/cc0/i.test(String(k.license_value)) || k.license_value === true ? 'CC0' : 'public domain'})`),
-      cards, films,
+      cards, films, message,
     });
   }
   const json = JSON.stringify({ designs }).replace(/</g, '\\u003c');

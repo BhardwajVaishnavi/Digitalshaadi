@@ -1542,7 +1542,10 @@ from.
 ### 6.9 Delivery
 
 The MP4s (master and WhatsApp copy) and the poster go to Ayush with the gallery page; the WhatsApp copy is the one
-families send. A person who wants a film in Canva uploads it in the Canva app and moves it into
+families send. With it goes `films/<folder>/whatsapp-message.txt`, the message a family sends beside the film: the
+invocation, the hosts' invitation sentence, every function's date, time, venue and dress code exactly as on its card,
+and the hashtag, in WhatsApp's own formatting and under 1,000 characters (the film review writes and checks it; the
+gallery page shows it beside the film with a copy button). A person who wants a film in Canva uploads it in the Canva app and moves it into
 `07 E-invite videos`. Each film's music settings (preset, tonic, seed) are saved in its `film.json` and its beat grid
 in `beats.json`; with the design's museum credits and font list, they make up the design's production log.
 
