@@ -43,10 +43,18 @@ DigitalShaadi Invitations · Season 2026-27
   04 Sangeet
   05 Reception
   06 Engagement & Save the Date
-  07 E-invite videos    the MP4 films (uploaded as video assets)
+  07 E-invite videos    for the films, uploaded by hand (see below)
   zz Replaced imports (safe to delete)
 ```
 Folder ids are in `tools/canva-folders.json`.
+
+## Films
+
+Canva's upload for agents takes images and documents but rejects video ("Unsupported file format" for
+MP4, MOV and WebM, tested December 2026), and its other video tools either generate video with AI (never
+used here) or import only Claude Motion projects. So the films are delivered with the gallery page, and a
+person who wants one in Canva uploads the MP4 in the Canva app (Uploads, Upload files) and moves it into
+`07 E-invite videos`.
 
 ## Import log
 
