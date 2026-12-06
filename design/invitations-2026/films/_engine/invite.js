@@ -9,7 +9,7 @@
 // Scenes: "open"  the wedding card's art settles and its blessing, hosts and names are revealed;
 //         "card"  one function's card, every line revealed in reading order, then held to be read;
 //         "close" the couple's names and date on the wedding card, then a slow settle.
-// Motion is quiet on purpose: the art breathes (depth parallax, a slow push-in), text arrives in
+// Motion is quiet on purpose: holds are still (only the opening and the close settle a touch), text arrives in
 // groups, scene changes land on the bar line with the music's accent.
 
 const W = 1080, H = 1920;
@@ -243,13 +243,13 @@ export async function run() {
     g.globalAlpha = 1;
     g.fillStyle = style.paper || '#f4ecdc';
     g.fillRect(0, 0, W, H);
-    // camera: open settles from a close view; cards push in slowly; close pulls back
+    // camera: a hold is still (brief 6.5: no drift or breathing across text; 6.8: no Ken Burns on every scene).
+    // Frame 0 is a composed poster that settles a touch while the opening's lines arrive, then holds; the cards
+    // never move (the transition brings each one in); the close pulls back a touch and holds the last frame.
     let zoom, fy = 0.46;
-    // frame 0 is a composed poster, so the opening only settles a touch; cards push in gently and the text
-    // stays readable; the close settles to a still, held last frame
-    if (sc.scene === 'open') zoom = lerp(1.03, 1.0, E.inOutSine(prog(local, 0, len)));
+    if (sc.scene === 'open') zoom = lerp(1.03, 1.0, E.inOutSine(prog(local, 0, Math.min(0.6 * len, 5))));
     else if (sc.scene === 'close') zoom = film.close_full ? 1.0 : lerp(1.025, 1.0, E.outCubic(prog(u, -1, 5)));   // a one-card cut's close continues the held frame
-    else zoom = lerp(1.0, 1.025, E.inOutSine(prog(local, -transLen, len)));
+    else zoom = 1.0;
     // The card is one printed object: every layer shares the camera, and depth adds only a whisper of
     // separation (style.parallax, 0 = none) so ornaments drawn to touch the frame stay touching it.
     const PAR = style.parallax ?? 0.25;
