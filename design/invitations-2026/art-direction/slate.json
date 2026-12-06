@@ -1,0 +1,4084 @@
+{
+ "version": 1,
+ "designs": [
+  {
+   "id": "S02",
+   "folder": "02-kalava-knot",
+   "slug": "kalava-knot",
+   "title": "Kalava Knot",
+   "kind": "suite",
+   "from_proposals": [
+    "cd-a-01"
+   ],
+   "tradition": "HINDU",
+   "community": "North Indian Hindu, Hindi belt (Bihar and Uttar Pradesh)",
+   "region": "Patna, Bihar (works for Lucknow, Kanpur and Delhi NCR families)",
+   "site_style": "TRADITIONAL",
+   "concept": "DRAFT: The red-and-saffron kalava tied at every Hindi-belt puja is the only ornament: one twisted cord frames each card and ties the knot of that function (gathbandhan for the pheras, a wrist wind for Haldi, a braid for Mehendi, a ghungroo string for Mahila Sangeet, a bow with latkans for the Aashirwad Samaroh), so the suite reads as one thread.",
+   "signature_device": "A twisted red-and-saffron kalava cord framing each card that ties a different knot per function: gathbandhan, wrist wind, braid, ghungroo string, bow with latkans",
+   "craft_system": "DRAFT: The cord is one constructed ply unit (two strands, constant S-twist, 12 px wide) repeated along an SVG path; every knot crossing is drawn over and under from a photographed reference; flat inks, no gradients, 0.4 px paper grain; a calm centre of at least 70% x 60% for the type.",
+   "palette": {
+    "paper": "#f7efe1",
+    "ink": "#5e1a1d",
+    "accent": "#e59a2f",
+    "others": [
+     "#b3261e",
+     "#b8913a"
+    ],
+    "per_function": {
+     "haldi": {
+      "ground": "#f2c24f",
+      "ink": "#5a200c",
+      "accent": "#b3261e"
+     },
+     "mehendi": {
+      "ground": "#434e24",
+      "ink": "#f6eedc",
+      "accent": "#e59a2f"
+     },
+     "sangeet": {
+      "ground": "#1f2a44",
+      "ink": "#f3e9d6",
+      "accent": "#b8913a"
+     },
+     "reception": {
+      "ground": "#5a1b2b",
+      "ink": "#f1e3c8",
+      "accent": "#b8913a"
+     }
+    },
+    "notes": "Cord: kalava red #b3261e and saffron #e59a2f; brass ghungroo #b8913a. The wedding card is ivory cotton."
+   },
+   "fonts": {
+    "display": "Bodoni Moda",
+    "text": "Bodoni Moda",
+    "indic": "Rozha One",
+    "sc": null,
+    "script": null,
+    "notes": "Bodoni Moda italic for the names (opsz 96, 120 px) and, with font-optical-sizing auto, for the Latin details at 34-40 px so the hairlines thicken at text size. Every Devanagari line is Rozha One at 70 px or more (its floor), the invocation included; there is no small Hindi text, so cd-a-01's Martel (no lnum) is dropped and the suite uses two families. Devanagari line-height 1.55."
+   },
+   "art_source": {
+    "kind": "vector",
+    "museum": [],
+    "notes": "Cord, knots, ghungroo and latkans drawn by hand in SVG from photographed references; no museum art."
+   },
+   "film": {
+    "treatment": "Quiet print (brief T4): the cord, its knot and the ground are complete at frame 0 and never move; the text arrives by group (blessing, hosts, names, details) and a short cord-segment divider draws outward from its centre (role divider); the functions follow in the order the family holds them and fade into each other on the bar line. Parallax 0.",
+    "preset": "bhupali-santoor",
+    "tonic": "E",
+    "seed": 7,
+    "transition": "fade",
+    "arch": null,
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "haldi": "none",
+     "mehendi": "none",
+     "sangeet": "none",
+     "reception": "none",
+     "close": "none"
+    },
+    "order": [
+     "mehendi",
+     "sangeet",
+     "haldi",
+     "wedding",
+     "reception"
+    ],
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "grain": 0.03,
+    "engine_work": "Central decision, not for the designer: the knot tightening once after the names land and the latkans swaying (the stretch film in cd-a-01)."
+   },
+   "people": {
+    "bride": {
+     "first": "Pragya",
+     "last": "Sinha",
+     "full": "Pragya Sinha"
+    },
+    "groom": {
+     "first": "Saurabh",
+     "last": "Srivastava",
+     "full": "Saurabh Srivastava"
+    },
+    "bride_parents": "Smt. Kavita & Shri Ranjeet Sinha",
+    "groom_parents": "Smt. Anita & Shri Pramod Srivastava",
+    "blessings": "With the blessings of Smt. Shanti Devi & Late Shri Ramnandan Sinha"
+   },
+   "hashtag": "#PragyaWedsSaurabh",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "Shubh Vivah",
+     "mood": "Ivory cotton, kumkum-brown type, the gathbandhan knot under the names: formal, warm, made for the elders."
+    },
+    {
+     "file": "haldi.html",
+     "function": "HALDI",
+     "headline": "Haldi",
+     "mood": "Turmeric ground, the cord wound five times like a wrist kalava: sunny and homely."
+    },
+    {
+     "file": "mehendi.html",
+     "function": "MEHENDI",
+     "headline": "Mehendi",
+     "mood": "Henna-olive ground, the cord braided into three strands with tassels: playful and leafy."
+    },
+    {
+     "file": "sangeet.html",
+     "function": "SANGEET",
+     "headline": "Mahila Sangeet",
+     "mood": "Indigo night, five brass ghungroo strung on the saffron cord: the women's dholak evening, rhythmic, never glitzy."
+    },
+    {
+     "file": "reception.html",
+     "function": "RECEPTION",
+     "headline": "Aashirwad Samaroh",
+     "mood": "Merlot ground, champagne type, one bow and two latkans, the most white space: an evening of blessings."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2028-01-21",
+     "date_line": "Friday, 21 January 2028",
+     "time_line": "Baraat arrives at 7:30 pm · Pheras at 11:15 pm",
+     "venue": "Kesariya Vatika Marriage Lawns",
+     "address": "Bailey Road, Patna, Bihar"
+    },
+    {
+     "card": "haldi",
+     "iso": "2028-01-20",
+     "date_line": "Thursday, 20 January 2028",
+     "time_line": "10:30 in the morning · Brunch to follow",
+     "venue": "Sinha Niwas, the aangan",
+     "address": "Patliputra Colony, Patna, Bihar",
+     "notes": "Dress code: yellow"
+    },
+    {
+     "card": "mehendi",
+     "iso": "2028-01-18",
+     "date_line": "Tuesday, 18 January 2028",
+     "time_line": "From 3 in the afternoon · Hi-tea",
+     "venue": "Sinha Niwas",
+     "address": "Patliputra Colony, Patna, Bihar",
+     "notes": "Dress code: colourful"
+    },
+    {
+     "card": "sangeet",
+     "iso": "2028-01-19",
+     "date_line": "Wednesday, 19 January 2028",
+     "time_line": "From 7 in the evening · Dinner to follow",
+     "venue": "Sinha Niwas, the courtyard",
+     "address": "Patliputra Colony, Patna, Bihar",
+     "notes": "Dholak and the family's own songs"
+    },
+    {
+     "card": "reception",
+     "iso": "2028-01-22",
+     "date_line": "Saturday, 22 January 2028",
+     "time_line": "From 7:30 in the evening",
+     "venue": "Amaltas Banquet Hall",
+     "address": "Boring Road, Patna, Bihar",
+     "notes": "Hosted by the Srivastava family"
+    }
+   ],
+   "script_lines": [
+    {
+     "card": "wedding",
+     "role": "invocation",
+     "script": "Devanagari",
+     "lang": "sa",
+     "text": "॥ श्री गणेशाय नमः ॥",
+     "transliteration": "Shri Ganeshaya Namah",
+     "meaning": "Salutations to Lord Ganesha",
+     "source": "copy-deck.json invocations[0] (culture-type.md §2.1, hindu-ganesh)"
+    },
+    {
+     "card": "wedding",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "शुभ विवाह",
+     "transliteration": "Shubh Vivah",
+     "meaning": "auspicious wedding",
+     "source": "copy-deck.json functions.WEDDING.hi.headline"
+    },
+    {
+     "card": "haldi",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "हल्दी",
+     "transliteration": "Haldi",
+     "meaning": "the turmeric ceremony",
+     "source": "copy-deck.json functions.HALDI.hi.headline"
+    },
+    {
+     "card": "mehendi",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "मेहंदी",
+     "transliteration": "Mehendi",
+     "meaning": "the henna ceremony",
+     "source": "copy-deck.json functions.MEHENDI.hi.headline"
+    },
+    {
+     "card": "sangeet",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "महिला संगीत",
+     "transliteration": "Mahila Sangeet",
+     "meaning": "the women's music evening",
+     "source": "copy-deck.json functions.SANGEET.hi.alternatives.headline[1] (culture-type.md §3.6, UP and Rajasthan)"
+    },
+    {
+     "card": "reception",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "आशीर्वाद समारोह",
+     "transliteration": "Aashirwad Samaroh",
+     "meaning": "the blessing ceremony (reception)",
+     "source": "copy-deck.json functions.RECEPTION.hi.headline"
+    }
+   ],
+   "references": [
+    "cd-a-01 Kalava Knot (base, whole)",
+    "market.md §11.3: ornament from named traditions, a calm centre of at least 70% x 60%",
+    "pin-wedding.md §8.9: suite colour-coding, one layout with the ground changing",
+    "video.md §11: motion clichés to avoid"
+   ],
+   "why_not_ai": "DRAFT: Image models cannot keep a rope's twist direction or ply count constant, and they merge knot crossings into noodles; here every ply is the same constructed unit on an exact path and every crossing is drawn, and the Devanagari is live Rozha One, not painted letters.",
+   "risks": "DRAFT: The knot topology must match a real reef or gathbandhan knot (build it from a photograph); the cord stays at least 10 px wide for the 390 px phone read; the kalava is a puja thread, so the suite is tagged HINDU only; Bihar and UP families may also want Tilak or Matkor cards (offer them as extra cards in the same system).",
+   "reception_before_wedding": false
+  },
+  {
+   "id": "S03",
+   "folder": "03-lal-mejhe",
+   "slug": "lal-mejhe",
+   "title": "Lal Mejhe",
+   "kind": "suite",
+   "from_proposals": [
+    "cd-b-01",
+    "cd-a-02"
+   ],
+   "tradition": "HINDU",
+   "community": "Bengali Hindu",
+   "region": "Kolkata and West Bengal (and the Bengali diaspora)",
+   "site_style": "ILLUSTRATED",
+   "concept": "DRAFT: A Kolkata house on its wedding days: each card is a polished red-oxide floor (lal mejhe) with that morning's finger-drawn alpana, and the floor changes with the function (red, turmeric, green, black, white marble); the prajapati butterfly, emblem of the god of marriage, carries the per-function motif in its wings (grafted from cd-a-02).",
+   "signature_device": "Finger-drawn alpana in one rice-paste stroke with a tapered entry and pooled lift, on flat oxide floors above a black skirting band; the prajapati butterfly's wings change filling per function",
+   "craft_system": "DRAFT: Each alpana motif is one SVG stroke with a variable-width taper (2 px entry to 9 px, a pooled dot where the finger lifts), drawn freehand on no visible grid and never mirrored by code; floors are flat colour with a 3% trowel texture and a 120 px black skirting band; vocabulary limited to lotus, dhaner shish, conch, paired fish and the prajapati.",
+   "palette": {
+    "paper": "#8b2a1e",
+    "ink": "#f7efe2",
+    "accent": "#f0cf7a",
+    "others": [
+     "#1d1b19",
+     "#f1eee8"
+    ],
+    "per_function": {
+     "haldi": {
+      "ground": "#d29a38",
+      "ink": "#24140a",
+      "accent": "#8b2a1e"
+     },
+     "mehendi": {
+      "ground": "#34523c",
+      "ink": "#f5eedf",
+      "accent": "#f0cf7a"
+     },
+     "sangeet": {
+      "ground": "#211f1c",
+      "ink": "#efe7d7",
+      "accent": "#d9b866"
+     },
+     "reception": {
+      "ground": "#f1eee8",
+      "ink": "#3a1512",
+      "accent": "#a3271c"
+     }
+    },
+    "notes": "Red oxide floor, rice-paste white, pale gold for the Sangeet conch; the Bou Bhaat card inverts to white marble with alta-red alpana. Fallback Sangeet floor #1d2b25 if the family avoids black."
+   },
+   "fonts": {
+    "display": "Fraunces",
+    "text": "Tiro Bangla",
+    "indic": "Galada",
+    "sc": null,
+    "script": null,
+    "notes": "Fraunces (SOFT 50, opsz 144) for the names at 120 px and, at its text optical size, for the English details; Tiro Bangla for the Bengali text lines (Tagore line, programme words, the closing courtesy) at 40-44 px, line-height 1.6; Galada only for the one-to-three-word Bengali headlines at 150 px. Three families."
+   },
+   "art_source": {
+    "kind": "vector",
+    "museum": [],
+    "notes": "Alpana strokes, butterfly and floors drawn by hand in SVG; no museum art."
+   },
+   "film": {
+    "treatment": "Alpana floors (brief T5): floor and alpana are complete at frame 0 and never move; the names and the Bengali headline ink in left to right, the details fade up and the paddy-loop divider draws outward; the house changes floor between functions through the sixteen-lobe rosette wipe, its double rule set in rice-paste white (gold #f7efe2 over the red floor) so it reads as one more ring of alpana. Parallax 0.",
+    "preset": "khamaj-bansuri",
+    "tonic": "G",
+    "seed": 23,
+    "transition": "mandala",
+    "arch": null,
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "haldi": "none",
+     "mehendi": "none",
+     "sangeet": "none",
+     "reception": "none",
+     "close": "none"
+    },
+    "order": [
+     "mehendi",
+     "sangeet",
+     "haldi",
+     "wedding",
+     "reception"
+    ],
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "grain": 0.035,
+    "gold": "#f7efe2",
+    "paper": "#8b2a1e",
+    "engine_work": "Central decision, not for the designer: the alpana drawing itself once at an uneven hand speed (cd-a-02, brief T5 stroke draw-on); a short shankha and ulu cue recorded from real sources (brief 6.7)."
+   },
+   "people": {
+    "bride": {
+     "first": "Srijita",
+     "last": "Basu",
+     "full": "Srijita Basu"
+    },
+    "groom": {
+     "first": "Anirban",
+     "last": "Ghosh",
+     "full": "Anirban Ghosh"
+    },
+    "bride_parents": "Smt. Mitali & Shri Prabir Basu",
+    "groom_parents": "Smt. Sharmila & Shri Tapas Ghosh"
+   },
+   "hashtag": "#SrijitaWedsAnirban",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "Shubho Bibaho",
+     "mood": "Morning after the alpana: red floor, white line, the full prajapati; formal and warm."
+    },
+    {
+     "file": "haldi.html",
+     "function": "HALDI",
+     "headline": "Gaye Holud",
+     "mood": "Yellow oxide like turmeric paste, quick paddy strokes, fish in the butterfly's wings: bright and wet."
+    },
+    {
+     "file": "mehendi.html",
+     "function": "MEHENDI",
+     "headline": "Mehendi",
+     "mood": "Green floor, one creeper winding in from the corner: a relaxed afternoon."
+    },
+    {
+     "file": "sangeet.html",
+     "function": "SANGEET",
+     "headline": "Sangeet Sondhya",
+     "mood": "Black oxide night, conch spirals in pale gold and a line of Tagore: songs inside the house."
+    },
+    {
+     "file": "reception.html",
+     "function": "RECEPTION",
+     "headline": "Bou Bhaat",
+     "mood": "White marble, alta-red alpana and a pair of fish: the new bride at home."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2027-02-12",
+     "date_line": "Friday, 12 February 2027",
+     "time_line": "Lagna at 8:42 pm · Shubho Drishti and Sampradan follow",
+     "venue": "Shonar Tori Banquets",
+     "address": "Southern Avenue, Kolkata",
+     "notes": "Lagna time from the family's panjika (draft)"
+    },
+    {
+     "card": "haldi",
+     "iso": "2027-02-12",
+     "date_line": "Friday, 12 February 2027",
+     "time_line": "7:30 in the morning",
+     "venue": "Basu Bari",
+     "address": "Ballygunge Place, Kolkata",
+     "notes": "Family and close friends; wear yellow"
+    },
+    {
+     "card": "mehendi",
+     "iso": "2027-02-10",
+     "date_line": "Wednesday, 10 February 2027",
+     "time_line": "From 4 in the afternoon",
+     "venue": "Basu Bari",
+     "address": "Ballygunge Place, Kolkata"
+    },
+    {
+     "card": "sangeet",
+     "iso": "2027-02-11",
+     "date_line": "Thursday, 11 February 2027",
+     "time_line": "From 7 in the evening · Dinner to follow",
+     "venue": "Basu Bari, the roof",
+     "address": "Ballygunge Place, Kolkata",
+     "notes": "An evening of Rabindrasangeet and dance"
+    },
+    {
+     "card": "reception",
+     "iso": "2027-02-14",
+     "date_line": "Sunday, 14 February 2027",
+     "time_line": "Bou Bhaat from 7:30 in the evening · Preetibhoj",
+     "venue": "Anandadhara Community Hall",
+     "address": "Behala, Kolkata",
+     "notes": "Hosted by the Ghosh family"
+    }
+   ],
+   "script_lines": [
+    {
+     "card": "wedding",
+     "role": "invocation",
+     "script": "Bengali",
+     "lang": "bn",
+     "text": "ওঁ প্রজাপতয়ে নমঃ",
+     "transliteration": "Om Prajapataye Namah",
+     "meaning": "Om, salutations to Prajapati, the god of marriage",
+     "source": "copy-deck.json invocations[8] (culture-type.md §2.2, Bengal)"
+    },
+    {
+     "card": "wedding",
+     "role": "title",
+     "script": "Bengali",
+     "lang": "bn",
+     "text": "শুভ বিবাহ",
+     "transliteration": "Shubho Bibaho",
+     "meaning": "auspicious wedding",
+     "source": "copy-deck.json functions.WEDDING.bn.headline"
+    },
+    {
+     "card": "wedding",
+     "role": "bride",
+     "script": "Bengali",
+     "lang": "bn",
+     "text": "কল্যাণীয়া",
+     "transliteration": "Kalyaniya",
+     "meaning": "the blessed one (honorific before the bride's name)",
+     "source": "culture-type.md §3.1 (Bengali honorifics)"
+    },
+    {
+     "card": "wedding",
+     "role": "groom",
+     "script": "Bengali",
+     "lang": "bn",
+     "text": "কল্যাণীয়",
+     "transliteration": "Kalyaniyo",
+     "meaning": "the blessed one (honorific before the groom's name)",
+     "source": "culture-type.md §3.1 (Bengali honorifics)"
+    },
+    {
+     "card": "wedding",
+     "role": "note",
+     "script": "Bengali",
+     "lang": "bn",
+     "text": "শুভদৃষ্টি",
+     "transliteration": "Shubho Drishti",
+     "meaning": "the first auspicious look (programme word)",
+     "source": "culture-type.md §3.7 (Bengali)"
+    },
+    {
+     "card": "wedding",
+     "role": "note",
+     "script": "Bengali",
+     "lang": "bn",
+     "text": "পত্র দ্বারা নিমন্ত্রণের ত্রুটি মার্জনীয়।",
+     "transliteration": "Potro dara nimontroner truti marjoniyo",
+     "meaning": "Please forgive us for inviting you by letter",
+     "source": "culture-type.md §3.7 (Bengali card ending)"
+    },
+    {
+     "card": "haldi",
+     "role": "title",
+     "script": "Bengali",
+     "lang": "bn",
+     "text": "গায়ে হলুদ",
+     "transliteration": "Gaye Holud",
+     "meaning": "turmeric on the body (the haldi ceremony)",
+     "source": "copy-deck.json functions.HALDI.bn.headline"
+    },
+    {
+     "card": "sangeet",
+     "role": "subtitle",
+     "script": "Bengali",
+     "lang": "bn",
+     "text": "তুমি রবে নীরবে হৃদয়ে মম",
+     "transliteration": "Tumi robe nirobe hridoye momo",
+     "meaning": "You will stay, silently, in my heart (Rabindranath Tagore)",
+     "source": "copy-deck.json invocations[44] (culture-type.md §2.7, Bengali couples)"
+    },
+    {
+     "card": "reception",
+     "role": "title",
+     "script": "Bengali",
+     "lang": "bn",
+     "text": "বৌভাত",
+     "transliteration": "Bou Bhaat",
+     "meaning": "the bride's rice: the groom's family's feast",
+     "source": "copy-deck.json functions.RECEPTION.bn.headline"
+    },
+    {
+     "card": "reception",
+     "role": "subtitle",
+     "script": "Bengali",
+     "lang": "bn",
+     "text": "প্রীতিভোজ",
+     "transliteration": "Preetibhoj",
+     "meaning": "the feast of affection",
+     "source": "copy-deck.json functions.RECEPTION.bn.lines[1]"
+    }
+   ],
+   "references": [
+    "cd-b-01 Lal Mejhe (base: floors, finger-drawn line, palette, type, film)",
+    "cd-a-02 Prajapati Alpana (graft: the prajapati butterfly whose wings change per function; the ILLUSTRATED label)",
+    "pin-wedding.md §8.3: ritual geometry drawn by its rule",
+    "market.md §6, Bengali row: Gaye Holud, Biye, Bou Bhaat; red and white"
+   ],
+   "why_not_ai": "DRAFT: Generators draw alpana as symmetrical mandala clip-art with even strokes and gold glints; here each line has a finger's taper and pooled exit, enters off-centre from the paper's edge, never crosses itself, and lies on flat oxide floors: no gloss, no 3D, no bride, no gold dust.",
+   "risks": "DRAFT: Some families avoid black on wedding stationery (Sangeet fallback #1d2b25); Galada is for one-to-three-word headlines only; check the candrabindu of ওঁ and every conjunct at 400% before sign-off; no swastika and no Lakshmi footprints in the alpana; Mehendi and Sangeet are newer additions for Bengali families (Aiburobhat can replace the Sangeet card on request).",
+   "reception_before_wedding": false
+  },
+  {
+   "id": "S04",
+   "folder": "04-nanis-phulkari",
+   "slug": "nanis-phulkari",
+   "title": "Nani’s Phulkari",
+   "kind": "suite",
+   "from_proposals": [
+    "cd-b-03",
+    "cd-a-03"
+   ],
+   "tradition": "SIKH",
+   "community": "Punjabi Sikh",
+   "region": "Ludhiana and Jalandhar, Punjab (and Delhi and the diaspora)",
+   "site_style": "TRADITIONAL",
+   "concept": "DRAFT: The grandmother's phulkari, the cloth a Punjabi bride is wrapped in, as a keepsake: each card shows a real nineteenth-century phulkari (Cleveland CC0) tacked onto a plain ground with a kesri thread, ੴ alone at the top of the Anand Karaj card and the Anand Karaj in the morning; from cd-a-03, a drawn bagh diamond on the Anand Karaj card and the gaagar of diyas on the Jaggo card.",
+   "signature_device": "A photographed nineteenth-century phulkari panel tacked onto the card with a visible kesri running stitch, cropped to keep the offset seam and the one nazar break",
+   "craft_system": "DRAFT: Museum photographs at or below native resolution, cropped (never redrawn or mirrored) to keep the seam, the slipped lattice and the nazar break; the tacking stitch is an SVG dashed path with uneven dashes (9-14 px) and knotted ends; flat grounds with a 2% khaddar weave; the Jaggo gaagar is a small hand-drawn vector object.",
+   "palette": {
+    "paper": "#29324a",
+    "ink": "#f3ead7",
+    "accent": "#e4a03c",
+    "others": [
+     "#b5432a",
+     "#ebe2cc"
+    ],
+    "per_function": {
+     "haldi": {
+      "ground": "#ebe2cc",
+      "ink": "#4b1712",
+      "accent": "#c98a1f"
+     },
+     "mehendi": {
+      "ground": "#2d4630",
+      "ink": "#f2e9d6",
+      "accent": "#e4a03c"
+     },
+     "sangeet": {
+      "ground": "#1b1e2b",
+      "ink": "#efe5d1",
+      "accent": "#e4a03c"
+     },
+     "reception": {
+      "ground": "#6b1b1a",
+      "ink": "#f6ecda",
+      "accent": "#e4a03c"
+     }
+    },
+    "notes": "Surmai (kohl-blue) ground for the Anand Karaj; kesri thread #e4a03c; the haldi card sits on undyed khaddar."
+   },
+   "fonts": {
+    "display": "Alegreya SC",
+    "text": "Alegreya",
+    "indic": "Tiro Gurmukhi",
+    "sc": "Alegreya SC",
+    "script": null,
+    "notes": "Alegreya SC for names and labels (true small caps, 96 px names), Alegreya with lnum for dates and details; Tiro Gurmukhi for ੴ (alone, 56 px) and the Gurmukhi lines at 40-44 px, line-height 1.55. Two families."
+   },
+   "art_source": {
+    "kind": "mixed",
+    "museum": [
+     {
+      "catalog_id": "cleveland:119762",
+      "use": "Anand Karaj card: crop (392,420)-(1412,1100) keeping the nazar diamond and the offset seam; Jaggo card: a tall strip (392,40)-(512,1905) of the triangle border; Maiyan card: (52,450)-(388,1250). Levels only, no recolouring."
+     },
+     {
+      "catalog_id": "cleveland:107844",
+      "use": "Mehndi card: crop (1000,900)-(2000,1500) of the golden floss rows; Reception: the wide lattice band (600,1350)-(2800,1800) with its saw-tooth end. Levels only."
+     }
+    ],
+    "notes": "The kesri tacking stitch, the bagh diamond on the Anand Karaj card (drawn as rows of stitches, so the self-embroidering film of cd-a-03 stays possible if the engine work is approved) and the Jaggo gaagar with diyas are drawn by hand."
+   },
+   "film": {
+    "treatment": "A keepsake, already stitched (brief T4): the tacked panel is on the card at frame 0 and never moves; ੴ fades up first, whole, and is never animated otherwise; the names and the Gurmukhi headline ink in left to right, a kesri stitch divider draws outward, the details fade up; each function opens inside a cusped arch whose double rule is the kesri thread on surmai. Instrumental folk only, never Gurbani or a shabad melody. Parallax 0.",
+    "preset": "pahadi-bansuri",
+    "tonic": "D",
+    "seed": 37,
+    "transition": "arch",
+    "arch": "cusped",
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "haldi": "none",
+     "mehendi": "none",
+     "sangeet": "none",
+     "reception": "none",
+     "close": "none"
+    },
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "grain": 0.03,
+    "gold": "#e4a03c",
+    "paper": "#29324a",
+    "engine_work": "Central decision, not for the designer: one bagh diamond embroidering itself row by row on the Anand Karaj card and the Jaggo diyas flickering (the stretch film in cd-a-03)."
+   },
+   "people": {
+    "bride": {
+     "first": "Gurleen",
+     "last": "Dhillon",
+     "full": "Gurleen Kaur Dhillon"
+    },
+    "groom": {
+     "first": "Harkirat",
+     "last": "Bajwa",
+     "full": "Harkirat Singh Bajwa"
+    },
+    "bride_parents": "Sardarni Rajwinder Kaur & Sardar Jaspal Singh Dhillon",
+    "groom_parents": "Sardarni Paramjit Kaur & Sardar Kulwinder Singh Bajwa"
+   },
+   "hashtag": "#GurleenDaHarkirat",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "Anand Karaj",
+     "mood": "Morning at the gurdwara: surmai ground, cream lattice, kesri stitch; quiet and devout, no ornament but the textile."
+    },
+    {
+     "file": "haldi.html",
+     "function": "HALDI",
+     "headline": "Maiyan",
+     "mood": "Undyed khaddar and the golden bagh: Maiyan, oil-and-turmeric warmth."
+    },
+    {
+     "file": "mehendi.html",
+     "function": "MEHENDI",
+     "headline": "Mehndi",
+     "mood": "Deep green and golden floss rows: an afternoon of boliyan and henna."
+    },
+    {
+     "file": "sangeet.html",
+     "function": "SANGEET",
+     "headline": "Jaggo",
+     "mood": "Night: a tall triangle border like a lit procession route, and the gaagar of diyas: Jaggo, loud but drawn calm."
+    },
+    {
+     "file": "reception.html",
+     "function": "RECEPTION",
+     "headline": "Reception",
+     "mood": "Madder red and the wide lattice with its saw-tooth end: celebration, formal."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2027-11-21",
+     "date_line": "Sunday, 21 November 2027",
+     "time_line": "Milni 8:30 am · Anand Karaj 9:30 am",
+     "venue": "Gurdwara Singh Sabha",
+     "address": "Model Town Extension, Ludhiana",
+     "notes": "Langar to follow · Please cover your head in the Gurdwara Sahib"
+    },
+    {
+     "card": "haldi",
+     "iso": "2027-11-18",
+     "date_line": "Thursday, 18 November 2027",
+     "time_line": "11 in the morning",
+     "venue": "The Dhillon home",
+     "address": "Model Town, Ludhiana",
+     "notes": "Wear yellow"
+    },
+    {
+     "card": "mehendi",
+     "iso": "2027-11-19",
+     "date_line": "Friday, 19 November 2027",
+     "time_line": "From 4 in the afternoon",
+     "venue": "The Dhillon home, the lawn",
+     "address": "Model Town, Ludhiana"
+    },
+    {
+     "card": "sangeet",
+     "iso": "2027-11-20",
+     "date_line": "Saturday, 20 November 2027",
+     "time_line": "From 9 at night",
+     "venue": "The Dhillon home, then through the lanes",
+     "address": "Model Town, Ludhiana",
+     "notes": "The Jaggo sets out from the house with the decorated gaagar"
+    },
+    {
+     "card": "reception",
+     "iso": "2027-11-22",
+     "date_line": "Monday, 22 November 2027",
+     "time_line": "From 7:30 in the evening",
+     "venue": "Bagh-e-Punjab Banquet Lawns",
+     "address": "GT Road, Jalandhar",
+     "notes": "Hosted by the Bajwa family"
+    }
+   ],
+   "script_lines": [
+    {
+     "card": "wedding",
+     "role": "invocation",
+     "script": "Gurmukhi",
+     "lang": "pa",
+     "text": "ੴ",
+     "transliteration": "Ik Onkar",
+     "meaning": "One Creator",
+     "source": "copy-deck.json invocations[17] (culture-type.md §2.4, recommended default)"
+    },
+    {
+     "card": "wedding",
+     "role": "subtitle",
+     "script": "Gurmukhi",
+     "lang": "pa",
+     "text": "ਵਾਹਿਗੁਰੂ ਜੀ ਦੀ ਅਪਾਰ ਕਿਰਪਾ ਨਾਲ",
+     "transliteration": "Waheguru ji di apaar kirpa naal",
+     "meaning": "By the boundless grace of Waheguru",
+     "source": "copy-deck.json functions.ANAND_KARAJ.pa.lines[1] (culture-type.md §3.9)"
+    },
+    {
+     "card": "wedding",
+     "role": "title",
+     "script": "Gurmukhi",
+     "lang": "pa",
+     "text": "ਆਨੰਦ ਕਾਰਜ",
+     "transliteration": "Anand Karaj",
+     "meaning": "the ceremony of bliss",
+     "source": "copy-deck.json functions.ANAND_KARAJ.pa.headline"
+    },
+    {
+     "card": "wedding",
+     "role": "time",
+     "script": "Gurmukhi",
+     "lang": "pa",
+     "text": "ਮਿਲਣੀ: ਸਵੇਰੇ 8:30 ਵਜੇ · ਆਨੰਦ ਕਾਰਜ: ਸਵੇਰੇ 9:30 ਵਜੇ",
+     "transliteration": "Milni: savere 8:30 vaje · Anand Karaj: savere 9:30 vaje",
+     "meaning": "Milni at 8:30 am · Anand Karaj at 9:30 am",
+     "source": "copy-deck.json functions.ANAND_KARAJ.pa.lines[6]"
+    },
+    {
+     "card": "wedding",
+     "role": "invite",
+     "script": "Gurmukhi",
+     "lang": "pa",
+     "text": "ਆਪ ਜੀ ਨੂੰ ਪਰਿਵਾਰ ਸਮੇਤ ਹਾਰਦਿਕ ਸੱਦਾ ਹੈ",
+     "transliteration": "Aap ji nu parivar samet hardik sadda hai",
+     "meaning": "You and your family are warmly invited",
+     "source": "copy-deck.json functions.ANAND_KARAJ.pa.lines[8]"
+    },
+    {
+     "card": "wedding",
+     "role": "note",
+     "script": "Gurmukhi",
+     "lang": "pa",
+     "text": "ਲੰਗਰ ਉਪਰੰਤ",
+     "transliteration": "Langar uprant",
+     "meaning": "Langar follows",
+     "source": "copy-deck.json functions.ANAND_KARAJ.pa.lines[9]"
+    },
+    {
+     "card": "haldi",
+     "role": "title",
+     "script": "Gurmukhi",
+     "lang": "pa",
+     "text": "ਮਾਈਆਂ",
+     "transliteration": "Maiyan",
+     "meaning": "the turmeric-paste ceremony",
+     "source": "copy-deck.json functions.HALDI.pa.headline (culture-type.md §3.4)"
+    },
+    {
+     "card": "mehendi",
+     "role": "title",
+     "script": "Gurmukhi",
+     "lang": "pa",
+     "text": "ਮਹਿੰਦੀ",
+     "transliteration": "Mehndi",
+     "meaning": "the henna ceremony",
+     "source": "copy-deck.json functions.MEHENDI.pa.headline"
+    },
+    {
+     "card": "sangeet",
+     "role": "title",
+     "script": "Gurmukhi",
+     "lang": "pa",
+     "text": "ਜਾਗੋ",
+     "transliteration": "Jaggo",
+     "meaning": "wake up: the night procession with the lit gaagar",
+     "source": "copy-deck.json functions.SANGEET.pa.headline (culture-type.md §3.6)"
+    }
+   ],
+   "references": [
+    "cd-b-03 Nani’s Phulkari (base: tacked museum panel, kesri stitch, palette, type, arch film)",
+    "cd-a-03 Phulkari Bagh (graft: the bagh diamond on the Anand Karaj card, the Jaggo gaagar; its self-embroidering film is held as central engine work)",
+    "research/museum/catalog.json: cleveland:119762 and cleveland:107844 (CC0)",
+    "market.md §6, Punjabi / Sikh row; culture-type.md §2.4 and §3.9"
+   ],
+   "why_not_ai": "DRAFT: The embroidery is a photograph of a real nineteenth-century shawl, shown below native resolution with its seam, slipped lattice and nazar break; a generator produces a perfect, symmetrical \"phulkari pattern\". The stitch has irregular dashes and knotted ends, and nothing glows.",
+   "risks": "DRAFT: Never depict the Gurus, Sri Harmandir Sahib or the Khanda as decoration; ੴ typed, alone, once, at the top of the Anand Karaj card only (the function cards carry none); no Gurbani on the cards; ਆਨੰਦ ਕਾਰਜ follows the copy deck (ਅਨੰਦ ਕਾਰਜ is also common: ask the family); no muhurat language anywhere (the date is simply a Sunday); crop between motifs, never through the nazar break.",
+   "reception_before_wedding": false
+  },
+  {
+   "id": "S05",
+   "folder": "05-bidri-inlay",
+   "slug": "bidri-inlay",
+   "title": "Bidri Inlay",
+   "kind": "suite",
+   "from_proposals": [
+    "cd-a-04",
+    "cd-b-04"
+   ],
+   "tradition": "MUSLIM",
+   "community": "Deccani and Hyderabadi Muslim (Urdu-reading families)",
+   "region": "Hyderabad, Telangana (adaptable for Bidar and Lucknow families)",
+   "site_style": "ROYAL",
+   "concept": "DRAFT: Bidriware, the Deccan's own craft of silver inlaid into blackened metal, gives a Hyderabadi Nikah suite that is aniconic, exact and dark: one constructed girih star per card, its inlay metal changing per function (silver for the Nikah, brass for Manjha, green patina for Mehndi, copper for Dholki, silver and pearl for the Walima), with the text held in a ruled rectangular cartouche (grafted from cd-b-04).",
+   "signature_device": "A constructed twelve-fold girih star inlaid in silver on blackened gunmetal, its inlay metal changing per function, with the text held in a ruled rectangular cartouche",
+   "craft_system": "DRAFT: The star is built by compass-and-ruler construction in SVG (twelve-fold, from a 24-gon) with every strand passing over and under; inlay is flat metal colour with a 1 px darker engraved edge on a gunmetal ground with a 2% hammered texture; the cartouche is a 3 px inlaid double rule; nothing glows and nothing is gradient-lit.",
+   "palette": {
+    "paper": "#1e1d21",
+    "ink": "#ece8e0",
+    "accent": "#c9ccd1",
+    "others": [
+     "#c9a45c",
+     "#b87333",
+     "#e8e4da"
+    ],
+    "per_function": {
+     "haldi": {
+      "ground": "#1e1d21",
+      "ink": "#f3e6bf",
+      "accent": "#c9a45c"
+     },
+     "mehendi": {
+      "ground": "#173a2e",
+      "ink": "#ece8e0",
+      "accent": "#c9ccd1"
+     },
+     "sangeet": {
+      "ground": "#231e1d",
+      "ink": "#f1e4d8",
+      "accent": "#b87333"
+     },
+     "reception": {
+      "ground": "#26242a",
+      "ink": "#f2eee6",
+      "accent": "#e8e4da"
+     }
+    },
+    "notes": "Gunmetal black ground; the inlay metal is the per-function change: silver, brass, silver on green patina, copper, silver with pearl."
+   },
+   "fonts": {
+    "display": "Marcellus",
+    "text": "Amiri",
+    "indic": "Noto Nastaliq Urdu",
+    "sc": null,
+    "script": null,
+    "notes": "Marcellus for the Latin names and tracked capital labels only (never figures: its zero reads as O); Amiri for the typed Bismillah (Naskh, 40 px, line-height 2.0) and for every Latin detail with lining figures; Noto Nastaliq Urdu for the Urdu lines at 44-52 px, line-height 2.2. Three families."
+   },
+   "art_source": {
+    "kind": "vector",
+    "museum": [],
+    "notes": "Girih star, cartouche and inlay drawn by construction in SVG; no figurative art, no museum art."
+   },
+   "film": {
+    "treatment": "Girih construct (brief T6): the star and its inlay are complete at frame 0, and the typed Bismillah fades up first, whole, and is never animated otherwise; the Latin names and headline ink in left to right, every Urdu line fades up whole (the Urdu headlines carry the subtitle role, so nothing in Urdu is wiped left to right) and a silver divider draws outward; each function opens inside a pointed Deccani arch ruled in silver (from cd-b-04). The daf-only and quiet versions are rendered automatically: leave beds out. Parallax 0.",
+    "preset": "hijaz-qanun",
+    "tonic": "D",
+    "seed": 47,
+    "transition": "arch",
+    "arch": "pointed",
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "haldi": "none",
+     "mehendi": "none",
+     "sangeet": "none",
+     "reception": "none",
+     "close": "none"
+    },
+    "order": [
+     "sangeet",
+     "haldi",
+     "mehendi",
+     "wedding",
+     "reception"
+    ],
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "grain": 0.02,
+    "gold": "#c9ccd1",
+    "paper": "#1e1d21",
+    "engine_work": "Central decision, not for the designer: hairline construction lines fading as the silver settles, one slow light pass along the inlay (cd-a-04), and a right-to-left ink reveal so Urdu headlines could take the title role."
+   },
+   "people": {
+    "bride": {
+     "first": "Areeba",
+     "last": "Hussaini",
+     "full": "Areeba Hussaini"
+    },
+    "groom": {
+     "first": "Adnan",
+     "last": "Quadri",
+     "full": "Syed Adnan Quadri"
+    },
+    "bride_parents": "Mohtarma Shabana & Janab Syed Mujtaba Hussaini",
+    "groom_parents": "Mohtarma Farhana & Janab Syed Iqbal Quadri"
+   },
+   "hashtag": "#AreebaWedsAdnan",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "Nikah",
+     "mood": "Silver on black under the typed Bismillah: solemn, the stillest card, both families named in full."
+    },
+    {
+     "file": "haldi.html",
+     "function": "HALDI",
+     "headline": "Manjha",
+     "mood": "Brass inlay on gunmetal: the Manjha, intimate and homely."
+    },
+    {
+     "file": "mehendi.html",
+     "function": "MEHENDI",
+     "headline": "Mehndi",
+     "mood": "Silver vines on a deep green patina: the ladies' evening, lush but sober."
+    },
+    {
+     "file": "sangeet.html",
+     "function": "SANGEET",
+     "headline": "Dholki",
+     "mood": "Copper inlay: warm and rhythmic for the Dholki night."
+    },
+    {
+     "file": "reception.html",
+     "function": "RECEPTION",
+     "headline": "Dawat-e-Walima",
+     "mood": "Silver and pearl: the Walima dinner, grand and generous."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2027-12-18",
+     "date_line": "Saturday, 18 December 2027",
+     "time_line": "Nikah after Asr prayers, 4:30 pm · Dinner after Maghrib",
+     "venue": "Gulshan-e-Deccan Function Hall",
+     "address": "Tolichowki, Hyderabad",
+     "notes": "Prayer-relative time confirmed with the family"
+    },
+    {
+     "card": "haldi",
+     "iso": "2027-12-15",
+     "date_line": "Wednesday, 15 December 2027",
+     "time_line": "After Maghrib prayers, 6:30 pm",
+     "venue": "The Hussaini residence",
+     "address": "Road No. 12, Banjara Hills, Hyderabad",
+     "notes": "Ladies and family"
+    },
+    {
+     "card": "mehendi",
+     "iso": "2027-12-16",
+     "date_line": "Thursday, 16 December 2027",
+     "time_line": "After Isha prayers, 8:30 pm",
+     "venue": "The Hussaini residence, the courtyard",
+     "address": "Road No. 12, Banjara Hills, Hyderabad"
+    },
+    {
+     "card": "sangeet",
+     "iso": "2027-12-14",
+     "date_line": "Tuesday, 14 December 2027",
+     "time_line": "From 8 at night",
+     "venue": "The Hussaini residence",
+     "address": "Road No. 12, Banjara Hills, Hyderabad",
+     "notes": "Dholak songs; dinner"
+    },
+    {
+     "card": "reception",
+     "iso": "2027-12-19",
+     "date_line": "Sunday, 19 December 2027",
+     "time_line": "From 8 at night",
+     "venue": "Zafraan Gardens",
+     "address": "Shaikpet, Hyderabad",
+     "notes": "Hosted by the Quadri family"
+    }
+   ],
+   "script_lines": [
+    {
+     "card": "wedding",
+     "role": "invocation",
+     "script": "Arabic",
+     "lang": "ar",
+     "text": "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+     "transliteration": "Bismillah ir-Rahman ir-Rahim",
+     "meaning": "In the name of God, the Most Gracious, the Most Merciful",
+     "source": "copy-deck.json invocations[23] (culture-type.md §2.5; set in Amiri)"
+    },
+    {
+     "card": "wedding",
+     "role": "invocation",
+     "script": "Urdu",
+     "lang": "ur",
+     "text": "بفضلِ تعالیٰ",
+     "transliteration": "Ba-fazl-e-Ta'ala",
+     "meaning": "By the grace of the Almighty",
+     "source": "copy-deck.json invocations[30]"
+    },
+    {
+     "card": "wedding",
+     "role": "subtitle",
+     "script": "Urdu",
+     "lang": "ur",
+     "text": "دعوتِ نکاح",
+     "transliteration": "Dawat-e-Nikah",
+     "meaning": "invitation to the Nikah",
+     "source": "copy-deck.json functions.NIKAH.ur.headline"
+    },
+    {
+     "card": "wedding",
+     "role": "time",
+     "script": "Urdu",
+     "lang": "ur",
+     "text": "بعد نمازِ عصر",
+     "transliteration": "Baad Namaz-e-Asr",
+     "meaning": "after the Asr prayer",
+     "source": "copy-deck.json functions.NIKAH.ur.lines[4] (culture-type.md §3.8)"
+    },
+    {
+     "card": "wedding",
+     "role": "compliments",
+     "script": "Urdu",
+     "lang": "ur",
+     "text": "دعاؤں کے طالب",
+     "transliteration": "Duaon ke talib",
+     "meaning": "seekers of your prayers (the family line follows in Latin)",
+     "source": "copy-deck.json functions.NIKAH.ur.lines[8] (culture-type.md §3.1)"
+    },
+    {
+     "card": "mehendi",
+     "role": "subtitle",
+     "script": "Urdu",
+     "lang": "ur",
+     "text": "رسمِ حنا",
+     "transliteration": "Rasm-e-Hina",
+     "meaning": "the henna ceremony",
+     "source": "copy-deck.json functions.MEHENDI.ur.headline (culture-type.md §3.5)"
+    },
+    {
+     "card": "reception",
+     "role": "invocation",
+     "script": "Arabic",
+     "lang": "ar",
+     "text": "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+     "transliteration": "Bismillah ir-Rahman ir-Rahim",
+     "meaning": "In the name of God, the Most Gracious, the Most Merciful",
+     "source": "copy-deck.json functions.WALIMA.ur.lines[0]"
+    },
+    {
+     "card": "reception",
+     "role": "subtitle",
+     "script": "Urdu",
+     "lang": "ur",
+     "text": "دعوتِ ولیمہ",
+     "transliteration": "Dawat-e-Walima",
+     "meaning": "the Walima feast",
+     "source": "copy-deck.json functions.WALIMA.ur.headline (culture-type.md §3.8)"
+    },
+    {
+     "card": "reception",
+     "role": "time",
+     "script": "Urdu",
+     "lang": "ur",
+     "text": "بوقت آٹھ بجے شب",
+     "transliteration": "Ba-waqt aath baje shab",
+     "meaning": "at eight at night",
+     "source": "copy-deck.json functions.WALIMA.ur.lines[4] (culture-type.md §3.8)"
+    },
+    {
+     "card": "reception",
+     "role": "hosts",
+     "script": "Urdu",
+     "lang": "ur",
+     "text": "منجانب",
+     "transliteration": "Minjanib",
+     "meaning": "from (the host family, named in Latin)",
+     "source": "copy-deck.json functions.WALIMA.ur.lines[7] (culture-type.md §3.1)"
+    }
+   ],
+   "references": [
+    "cd-a-04 Bidri Inlay (base: girih star, gunmetal, metal per function, type, hijaz film)",
+    "cd-b-04 Parchin Kari (graft: the rectangular cartouche that holds the text, Urdu lines that fade up instead of wiping, the Dawat-e-Walima headline, hijaz tonic and seed)",
+    "culture-type.md §2.5 and §3.8 (Bismillah in Amiri, prayer-relative times, Walima)",
+    "brief 6.5 and 6.7: a Muslim film takes no particles here, and its daf-only and quiet versions are rendered automatically (leave beds out)"
+   ],
+   "why_not_ai": "DRAFT: Generators cannot hold a twelve-fold girih's interlace or keep inlay widths equal, and they paint Arabic as pseudo-letters; this star is constructed, every strand crosses correctly, and the Bismillah and Urdu are typed in Amiri and Noto Nastaliq Urdu.",
+   "risks": "DRAFT: Typed Bismillah only (never the ﷽ ligature, never as ornament); no figures or birds; no particles; the daf-only and quiet films are rendered automatically (leave beds out of the film block); the Urdu headlines carry the subtitle role so the engine fades them up instead of wiping them left to right; prayer times confirmed with the family; Hyderabadi families may prefer Sanchaq to Dholki (spelling to verify with a native reader); Nastaliq needs line-height 2.2 or it collides.",
+   "reception_before_wedding": false
+  },
+  {
+   "id": "S06",
+   "folder": "06-kanchi-korvai",
+   "slug": "kanchi-korvai",
+   "title": "Kanchi Korvai",
+   "kind": "suite",
+   "from_proposals": [
+    "cd-b-02",
+    "cd-a-05"
+   ],
+   "tradition": "HINDU",
+   "community": "Tamil Hindu",
+   "region": "Chennai and Kanchipuram, Tamil Nadu (and the Tamil diaspora)",
+   "site_style": "ROYAL",
+   "concept": "DRAFT: The Kanchipuram silk korvai, where the border is woven separately and interlocked with the body, as a five-card Tamil suite: each card is a silk body and a contrasting border joined by temple-tooth interlocks, in real Kanchi colour pairs; from cd-a-05 the muhurtham time sits in its own block and the haldi card is the Mangala Snanam.",
+   "signature_device": "An asymmetric korvai: a wide contrast band down the left edge joined to the body by interlocking temple teeth, its zari laid as paired hairlines",
+   "craft_system": "DRAFT: Flat silk colours with a 2% twill texture; zari is always two 1.5 px lines 4 px apart, never a single gold stroke; the teeth follow a real korvai profile, 18 per card height; a thin double line on the opposite edge; the right 70% stays calm for type.",
+   "palette": {
+    "paper": "#7a1b25",
+    "ink": "#f6ebd5",
+    "accent": "#d1aa55",
+    "others": [
+     "#3f8f4a",
+     "#d6a73c"
+    ],
+    "per_function": {
+     "haldi": {
+      "ground": "#dca52b",
+      "ink": "#3e0c12",
+      "accent": "#7a1b25"
+     },
+     "mehendi": {
+      "ground": "#225428",
+      "ink": "#f4ead3",
+      "accent": "#c2185b"
+     },
+     "sangeet": {
+      "ground": "#0f4c52",
+      "ink": "#f1e8d4",
+      "accent": "#d1aa55"
+     },
+     "reception": {
+      "ground": "#5a2350",
+      "ink": "#f5ead6",
+      "accent": "#d6a73c"
+     }
+    },
+    "notes": "Real Kanchi pairs: arakku body with parrot-green korvai; mustard with arakku; bottle green with rani; peacock blue with vadamalli; vadamalli with mambazham."
+   },
+   "fonts": {
+    "display": "Bodoni Moda",
+    "text": "Tiro Tamil",
+    "indic": "Tiro Tamil",
+    "sc": null,
+    "script": null,
+    "notes": "Bodoni Moda for the Latin names only (130 px, opsz 96: the hairline is the zari); Tiro Tamil for the Tamil lines (line-height 1.65) and, through its Latin with lnum, for the English details at 36-40 px. Two families."
+   },
+   "art_source": {
+    "kind": "vector",
+    "museum": [],
+    "notes": "Silk bodies, korvai teeth and paired zari drawn in SVG; no lamps, gopurams or deities."
+   },
+   "film": {
+    "treatment": "Zari in lamplight (brief T1): the silk is complete at frame 0 and never moves; the names are set as foil and catch one pass of light as they ink in (shimmer 0.3, the collection's only foil-names film); the Tamil headline inks in, the muhurtham block arrives with the details; fades between functions, which run in the Tamil order: Mehendi and Kutcheri, the Varaverpu on the eve, the Mangala Snanam at dawn, then the Muhurtham. Parallax 0.",
+    "preset": "mohanam-veena",
+    "tonic": "C",
+    "seed": 31,
+    "transition": "fade",
+    "arch": null,
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "haldi": "none",
+     "mehendi": "none",
+     "sangeet": "none",
+     "reception": "none",
+     "close": "none"
+    },
+    "order": [
+     "mehendi",
+     "sangeet",
+     "reception",
+     "haldi",
+     "wedding"
+    ],
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0.3,
+    "grain": 0.02,
+    "engine_work": "Central decision, not for the designer: a getti-melam swell in the score as the muhurtham block arrives (cd-a-05; a music decision)."
+   },
+   "people": {
+    "bride": {
+     "first": "Janani",
+     "last": "Venkatesan",
+     "full": "V. Janani"
+    },
+    "groom": {
+     "first": "Aravind",
+     "last": "Krishnan",
+     "full": "K. Aravind"
+    },
+    "bride_parents": "Tmt. V. Uma & Thiru. S. Venkatesan",
+    "groom_parents": "Tmt. K. Kalyani & Thiru. R. Krishnan"
+   },
+   "hashtag": "#JananiWedsAravind",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "Muhurtham",
+     "mood": "Temple morning: arakku silk, parrot-green korvai, paired zari, the muhurtham in its own block; formal and unhurried."
+    },
+    {
+     "file": "haldi.html",
+     "function": "HALDI",
+     "headline": "Mangala Snanam",
+     "mood": "Mustard body with an arakku border: Mangala Snanam at dawn, oil and turmeric, family only."
+    },
+    {
+     "file": "mehendi.html",
+     "function": "MEHENDI",
+     "headline": "Mehendi",
+     "mood": "Bottle green with a rani border: the women of the family, chatter and henna."
+    },
+    {
+     "file": "sangeet.html",
+     "function": "SANGEET",
+     "headline": "Kutcheri",
+     "mood": "Peacock-blue body with a vadamalli border: the card as a concert programme for the veena kutcheri."
+    },
+    {
+     "file": "reception.html",
+     "function": "RECEPTION",
+     "headline": "Varaverpu",
+     "mood": "Vadamalli body with a mambazham border: the formal welcome on the eve of the muhurtham."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2027-11-05",
+     "date_line": "Friday, 5 November 2027",
+     "time_line": "Muhurtham 9.00 to 10.30 am · Lunch to follow",
+     "venue": "Thirumagal Kalyana Mandapam",
+     "address": "T. Nagar, Chennai",
+     "notes": "Breakfast from 7:30 am; muhurtham window from the family's panchangam (draft)"
+    },
+    {
+     "card": "haldi",
+     "iso": "2027-11-05",
+     "date_line": "Friday, 5 November 2027",
+     "time_line": "6:00 in the morning",
+     "venue": "Thirumagal Kalyana Mandapam",
+     "address": "T. Nagar, Chennai",
+     "notes": "For the family, before the muhurtham"
+    },
+    {
+     "card": "mehendi",
+     "iso": "2027-11-03",
+     "date_line": "Wednesday, 3 November 2027",
+     "time_line": "From 3:30 in the afternoon",
+     "venue": "The Venkatesan home",
+     "address": "R. A. Puram, Chennai"
+    },
+    {
+     "card": "sangeet",
+     "iso": "2027-11-03",
+     "date_line": "Wednesday, 3 November 2027",
+     "time_line": "Veena kutcheri at 6:30 pm · Dinner to follow",
+     "venue": "Kalaivani Hall",
+     "address": "Alwarpet, Chennai"
+    },
+    {
+     "card": "reception",
+     "iso": "2027-11-04",
+     "date_line": "Thursday, 4 November 2027",
+     "time_line": "Janavasam 5:30 pm · Varaverpu from 6:30 pm",
+     "venue": "Thirumagal Kalyana Mandapam",
+     "address": "T. Nagar, Chennai",
+     "notes": "The reception on the eve of the muhurtham, as Tamil families hold it"
+    }
+   ],
+   "script_lines": [
+    {
+     "card": "wedding",
+     "role": "invocation",
+     "script": "Tamil",
+     "lang": "ta",
+     "text": "உ",
+     "transliteration": "U (pillaiyar suzhi)",
+     "meaning": "the auspicious first mark, for Ganesha",
+     "source": "copy-deck.json invocations[9] (culture-type.md §2.2)"
+    },
+    {
+     "card": "wedding",
+     "role": "title",
+     "script": "Tamil",
+     "lang": "ta",
+     "text": "திருமண அழைப்பிதழ்",
+     "transliteration": "Thirumana Azhaippithazh",
+     "meaning": "wedding invitation",
+     "source": "copy-deck.json functions.WEDDING.ta.headline"
+    },
+    {
+     "card": "wedding",
+     "role": "bride",
+     "script": "Tamil",
+     "lang": "ta",
+     "text": "திருவளர்செல்வி",
+     "transliteration": "Thiruvalarselvi",
+     "meaning": "honorific before the bride's name",
+     "source": "culture-type.md §3.1 (Tamil honorifics)"
+    },
+    {
+     "card": "wedding",
+     "role": "groom",
+     "script": "Tamil",
+     "lang": "ta",
+     "text": "திருநிறைச்செல்வன்",
+     "transliteration": "Thiruniraichelvan",
+     "meaning": "honorific before the groom's name",
+     "source": "culture-type.md §3.1 (Tamil honorifics)"
+    },
+    {
+     "card": "wedding",
+     "role": "subtitle",
+     "script": "Tamil",
+     "lang": "ta",
+     "text": "சுப முகூர்த்தம்",
+     "transliteration": "Subha Muhurtham",
+     "meaning": "the auspicious hour",
+     "source": "copy-deck.json functions.PHERAS.ta.lines[0]"
+    },
+    {
+     "card": "wedding",
+     "role": "time",
+     "script": "Tamil",
+     "lang": "ta",
+     "text": "காலை 9.00 மணி முதல் 10.30 மணி வரை",
+     "transliteration": "Kaalai 9.00 mani mudhal 10.30 mani varai",
+     "meaning": "from 9.00 to 10.30 in the morning",
+     "source": "copy-deck.json functions.PHERAS.ta.lines[1] (culture-type.md §3.7)"
+    },
+    {
+     "card": "reception",
+     "role": "title",
+     "script": "Tamil",
+     "lang": "ta",
+     "text": "வரவேற்பு",
+     "transliteration": "Varaverpu",
+     "meaning": "reception, welcome",
+     "source": "copy-deck.json functions.RECEPTION.ta.headline"
+    }
+   ],
+   "references": [
+    "cd-b-02 Kanchi Korvai (base: korvai device, colour pairs, type, film)",
+    "cd-a-05 Kolam & Kaavi (graft: the muhurtham time in its own block, Mangala Snanam as the haldi name; its getti-melam swell is held as a central music decision)",
+    "culture-type.md §3.4 and §3.7 (Mangala Snanam; Tamil muhurtham window)",
+    "market.md §6, Tamil row"
+   ],
+   "why_not_ai": "DRAFT: Generated \"temple border\" silk is a gold-glow band; here the zari is always a pair of hairlines, the korvai teeth follow a real profile, the colour pairs are real Kanchi pairs, and the Tamil is live Tiro Tamil.",
+   "risks": "DRAFT: Colour pairs must stay real Kanchi pairs; the muhurtham window and the Janavasam time come from the family's panchangam; Mangala Snanam is a dawn, family-only card; check Tiro Tamil's pulli and the spacing in சுப முகூர்த்தம் at 400%; shimmer 0.3 only on the names.",
+   "reception_before_wedding": true
+  },
+  {
+   "id": "S07",
+   "folder": "07-panetar-gharchola",
+   "slug": "panetar-gharchola",
+   "title": "Panetar & Gharchola",
+   "kind": "suite",
+   "from_proposals": [
+    "cd-b-05",
+    "cd-a-06"
+   ],
+   "tradition": "HINDU",
+   "community": "Gujarati Hindu",
+   "region": "Ahmedabad and Vadodara, Gujarat (and Mumbai and the diaspora)",
+   "site_style": "TRADITIONAL",
+   "concept": "DRAFT: A Gujarati bride wears the white Panetar with its red border and has the red Gharchola with its zari grid draped over it; the suite lays one cloth over the other, the Panetar panel carrying the text like a kankotri and the Gharchola grid changing colour per function, with the hast melap time in its own block (from cd-a-06).",
+   "signature_device": "A white Panetar panel with a red edge laid over a Gharchola zari grid whose squares hold counted bandhani dot patterns",
+   "craft_system": "DRAFT: The grid is a 9 x 16 lattice of 2 px gold double lines; each cell holds one counted bandhani pattern (ekdali, trikunti, chaubundi, satbundi) as dots on an exact 6 px pitch with 10% size jitter, no figures; the Panetar panel is flat white with a 24 px red border and a 1 px shadow.",
+   "palette": {
+    "paper": "#f3eee3",
+    "ink": "#3b0e0f",
+    "accent": "#b21f1f",
+    "others": [
+     "#c9a23f",
+     "#8a1418"
+    ],
+    "per_function": {
+     "haldi": {
+      "ground": "#f6e7b8",
+      "ink": "#3b1d0b",
+      "accent": "#d9921c"
+     },
+     "mehendi": {
+      "ground": "#eef0e2",
+      "ink": "#1f3a22",
+      "accent": "#2f6b35"
+     },
+     "sangeet": {
+      "ground": "#f3eee3",
+      "ink": "#1f2c55",
+      "accent": "#26346b"
+     },
+     "reception": {
+      "ground": "#f3eee3",
+      "ink": "#4a1028",
+      "accent": "#6b1b2e"
+     }
+    },
+    "notes": "Ground = the Panetar panel that carries the text; accent = the Gharchola grid colour for that function (red, turmeric, green, indigo with mirror dots, maroon with gold dots)."
+   },
+   "fonts": {
+    "display": "Shrikhand",
+    "text": "Rasa",
+    "indic": "Shrikhand",
+    "sc": null,
+    "script": null,
+    "notes": "Shrikhand for the Gujarati and Latin headlines (190 px, line-height 1.5): its Latin follows its Gujarati, like the painted headers of a kankotri; Rasa for names, the ritual programme and every figure (lining). Two families."
+   },
+   "art_source": {
+    "kind": "vector",
+    "museum": [],
+    "notes": "Panetar panel, zari grid and bandhani dots constructed in SVG; no museum art, no figures."
+   },
+   "film": {
+    "treatment": "Cloth over cloth (brief T4): panel and grid are complete at frame 0 and never move; the Gujarati headline and the names ink in, the ritual times fade up as a list and a zari divider draws outward; each function opens inside the ring wipe, ruled in zari gold on cream, like a garba circle closing. Parallax 0.",
+    "preset": "kafi-dholak",
+    "tonic": "A",
+    "seed": 52,
+    "transition": "mandala",
+    "arch": null,
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "haldi": "none",
+     "mehendi": "none",
+     "sangeet": "none",
+     "reception": "none",
+     "close": "none"
+    },
+    "order": [
+     "mehendi",
+     "haldi",
+     "sangeet",
+     "wedding",
+     "reception"
+    ],
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "grain": 0.02,
+    "gold": "#c9a23f",
+    "paper": "#f3eee3",
+    "engine_work": "Central decision, not for the designer: the bandhani dots opening cell by cell like tied resist untied (the stretch film in cd-a-06)."
+   },
+   "people": {
+    "bride": {
+     "first": "Nirali",
+     "last": "Desai",
+     "full": "Nirali Desai"
+    },
+    "groom": {
+     "first": "Maulik",
+     "last": "Trivedi",
+     "full": "Maulik Trivedi"
+    },
+    "bride_parents": "Smt. Bhavnaben & Shri Hiteshbhai Desai",
+    "groom_parents": "Smt. Falguniben & Shri Kamleshbhai Trivedi"
+   },
+   "hashtag": "#MaulikNiNirali",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "Shubh Lagna",
+     "mood": "Red-and-zari grid under the white Panetar, the ritual programme listed like a kankotri: the most formal card."
+    },
+    {
+     "file": "haldi.html",
+     "function": "HALDI",
+     "headline": "Pithi",
+     "mood": "Turmeric grid, red dots and a haldi-washed panel: Pithi morning, sunny and messy."
+    },
+    {
+     "file": "mehendi.html",
+     "function": "MEHENDI",
+     "headline": "Mehndi",
+     "mood": "Green grid with white and yellow dots: a relaxed afternoon of songs."
+    },
+    {
+     "file": "sangeet.html",
+     "function": "SANGEET",
+     "headline": "Garba",
+     "mood": "Indigo grid with mirror dots: a night of garba circles."
+    },
+    {
+     "file": "reception.html",
+     "function": "RECEPTION",
+     "headline": "Sneh Milan",
+     "mood": "Maroon grid with gold dots: Sneh Milan, the formal dinner."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2027-01-31",
+     "date_line": "Sunday, 31 January 2027",
+     "time_line": "Jaan aagman 5:00 pm · Hast Melap 7:21 pm · Bhojan from 8:30 pm",
+     "venue": "Kesariya Party Plot",
+     "address": "Sindhu Bhavan Road, Ahmedabad",
+     "notes": "Ganesh Sthapan and Mandap Muhurat on Friday 29 January at home (programme on the card); times from the family's panchang (draft)"
+    },
+    {
+     "card": "haldi",
+     "iso": "2027-01-29",
+     "date_line": "Friday, 29 January 2027",
+     "time_line": "9:30 in the morning",
+     "venue": "The Desai home",
+     "address": "Satellite, Ahmedabad",
+     "notes": "Wear yellow"
+    },
+    {
+     "card": "mehendi",
+     "iso": "2027-01-27",
+     "date_line": "Wednesday, 27 January 2027",
+     "time_line": "From 3 in the afternoon",
+     "venue": "The Desai home",
+     "address": "Satellite, Ahmedabad"
+    },
+    {
+     "card": "sangeet",
+     "iso": "2027-01-30",
+     "date_line": "Saturday, 30 January 2027",
+     "time_line": "Raas-Garba from 8:30 at night · Dinner",
+     "venue": "Kesariya Party Plot",
+     "address": "Sindhu Bhavan Road, Ahmedabad",
+     "notes": "Dress code: chaniya choli and kediyu"
+    },
+    {
+     "card": "reception",
+     "iso": "2027-02-01",
+     "date_line": "Monday, 1 February 2027",
+     "time_line": "From 7:30 in the evening",
+     "venue": "Shreeji Banquet Hall",
+     "address": "Alkapuri, Vadodara",
+     "notes": "Hosted by the Trivedi family"
+    }
+   ],
+   "script_lines": [
+    {
+     "card": "wedding",
+     "role": "invocation",
+     "script": "Gujarati",
+     "lang": "gu",
+     "text": "॥ શ્રી ગણેશાય નમઃ ॥",
+     "transliteration": "Shri Ganeshaya Namah",
+     "meaning": "Salutations to Lord Ganesha",
+     "source": "copy-deck.json invocations[7] (culture-type.md §2.2, Gujarat)"
+    },
+    {
+     "card": "wedding",
+     "role": "title",
+     "script": "Gujarati",
+     "lang": "gu",
+     "text": "શુભ લગ્ન",
+     "transliteration": "Shubh Lagna",
+     "meaning": "auspicious wedding",
+     "source": "copy-deck.json functions.WEDDING.gu.headline"
+    },
+    {
+     "card": "wedding",
+     "role": "note",
+     "script": "Gujarati",
+     "lang": "gu",
+     "text": "ગણેશ સ્થાપન",
+     "transliteration": "Ganesh Sthapan",
+     "meaning": "installing Ganesha (programme)",
+     "source": "copy-deck.json functions.WEDDING.gu.note"
+    },
+    {
+     "card": "wedding",
+     "role": "note",
+     "script": "Gujarati",
+     "lang": "gu",
+     "text": "મંડપ મુહૂર્ત",
+     "transliteration": "Mandap Muhurat",
+     "meaning": "raising the wedding canopy (programme)",
+     "source": "copy-deck.json functions.WEDDING.gu.note"
+    },
+    {
+     "card": "wedding",
+     "role": "note",
+     "script": "Gujarati",
+     "lang": "gu",
+     "text": "જાન આગમન",
+     "transliteration": "Jaan Aagman",
+     "meaning": "arrival of the groom's party (programme)",
+     "source": "copy-deck.json functions.WEDDING.gu.note"
+    },
+    {
+     "card": "wedding",
+     "role": "note",
+     "script": "Gujarati",
+     "lang": "gu",
+     "text": "હસ્તમેળાપ",
+     "transliteration": "Hast Melap",
+     "meaning": "the joining of hands (programme)",
+     "source": "copy-deck.json functions.WEDDING.gu.note"
+    },
+    {
+     "card": "wedding",
+     "role": "note",
+     "script": "Gujarati",
+     "lang": "gu",
+     "text": "ભોજન સમારંભ",
+     "transliteration": "Bhojan Samarambh",
+     "meaning": "the wedding meal (programme)",
+     "source": "copy-deck.json functions.WEDDING.gu.note"
+    },
+    {
+     "card": "haldi",
+     "role": "title",
+     "script": "Gujarati",
+     "lang": "gu",
+     "text": "પીઠી",
+     "transliteration": "Pithi",
+     "meaning": "the turmeric ceremony",
+     "source": "copy-deck.json functions.HALDI.gu.headline"
+    },
+    {
+     "card": "reception",
+     "role": "title",
+     "script": "Gujarati",
+     "lang": "gu",
+     "text": "સ્નેહ મિલન",
+     "transliteration": "Sneh Milan",
+     "meaning": "a gathering of affection (the reception)",
+     "source": "culture-type.md §3.9 (regional reception names); copy-deck.json functions.WEDDING.gu.note"
+    }
+   ],
+   "references": [
+    "cd-b-05 Panetar & Gharchola (base: panel over grid, counted bandhani, palette, type, garba-ring film)",
+    "cd-a-06 Gharchola Grid (graft: the hast melap time block; its untying-dots film is held as central engine work)",
+    "market.md §6, Gujarati row (kankotri, Pithi, Garba)",
+    "culture-type.md §3.7 (Gujarati card wording and programme words)"
+   ],
+   "why_not_ai": "DRAFT: Generated bandhani is random speckle and generated grids drift; here every cell is a named counted pattern on an exact pitch inside an exact zari lattice, and the Gujarati is live Shrikhand and Rasa.",
+   "risks": "DRAFT: Dots and grid only, no elephants or dancers; Shrikhand only for headlines; programme times from the family; check ગ્ન and હસ્તમેળાપ shaping in Rasa; Mehndi and Garba headlines stay in Latin until a native reader supplies the Gujarati.",
+   "reception_before_wedding": false
+  },
+  {
+   "id": "S08",
+   "folder": "08-sanjhi-cutwork",
+   "slug": "sanjhi-cutwork",
+   "title": "Sanjhi Cutwork",
+   "kind": "suite",
+   "from_proposals": [
+    "cd-b-06"
+   ],
+   "tradition": "HINDU",
+   "community": "North Indian Hindu, Braj Vaishnav families",
+   "region": "Mathura and Vrindavan, Uttar Pradesh, and Delhi NCR",
+   "site_style": "FLORAL",
+   "concept": "DRAFT: Sanjhi, the Braj craft of cutting paper stencils with scissors, made into a suite: one white cut sheet lies over a sindoor, turmeric, henna, indigo or aubergine underlay, and each card is a garden of Braj (kadamb, marigold, creepers, a cut full moon, a row of diyas), never a figure.",
+   "signature_device": "One continuous scissor-cut sheet with an asymmetric flowering grove, lying a paper's thickness above a flat coloured underlay that shows only through the cuts",
+   "craft_system": "DRAFT: The cut sheet is one SVG path in which every positive shape is bridged to the next (a script checks that the sheet stays in one piece); cuts keep the slight unevenness of scissor work (no perfect circles); a 1-2 px honest shadow (1 px offset, 12% opacity) separates sheet and underlay; underlays are flat colour.",
+   "palette": {
+    "paper": "#f3f1ea",
+    "ink": "#3a120e",
+    "accent": "#b5281f",
+    "others": [
+     "#e0a526",
+     "#5d6b2f",
+     "#1f2a44",
+     "#4a2340"
+    ],
+    "per_function": {
+     "haldi": {
+      "ground": "#f3f1ea",
+      "ink": "#3a1d0a",
+      "accent": "#e0a526"
+     },
+     "mehendi": {
+      "ground": "#f3f1ea",
+      "ink": "#2c3317",
+      "accent": "#5d6b2f"
+     },
+     "sangeet": {
+      "ground": "#f3f1ea",
+      "ink": "#1f2a44",
+      "accent": "#1f2a44"
+     },
+     "reception": {
+      "ground": "#f3f1ea",
+      "ink": "#4a2340",
+      "accent": "#4a2340"
+     }
+    },
+    "notes": "Ground = the white cut sheet that carries the text; accent = the underlay seen through the cuts (sindoor, turmeric, henna, night indigo, aubergine)."
+   },
+   "fonts": {
+    "display": "Libre Caslon Display",
+    "text": "Libre Caslon Text",
+    "indic": "Rozha One",
+    "sc": null,
+    "script": null,
+    "notes": "Rozha One for the Devanagari headlines at 150 px and the invocation at 70 px (its floor; cd-b-06 had 52 px); Libre Caslon Display for the names at 130 px; Libre Caslon Text for details with lining figures at 34-38 px. Devanagari line-height 1.55. Three families."
+   },
+   "art_source": {
+    "kind": "vector",
+    "museum": [],
+    "notes": "The cut sheet and its grove are drawn by hand as one SVG path; no museum art."
+   },
+   "film": {
+    "treatment": "Two planes of paper (brief T4; pin-wedding 8.7): underlay and cut sheet are separate layers, complete at frame 0, and a whisper of parallax (0.2, the sheet at depth 1) keeps the cut sheet a paper's thickness above its colour, the only movement in the art; the names and the Devanagari headline ink in, the details fade up; fades between functions. No petals: the flowers are cut paper.",
+    "preset": "bhupali-santoor",
+    "tonic": "F",
+    "seed": 61,
+    "transition": "fade",
+    "arch": null,
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "haldi": "none",
+     "mehendi": "none",
+     "sangeet": "none",
+     "reception": "none",
+     "close": "none"
+    },
+    "order": [
+     "mehendi",
+     "haldi",
+     "sangeet",
+     "wedding",
+     "reception"
+    ],
+    "parallax": 0.2,
+    "vignette": 0,
+    "shimmer": 0,
+    "grain": 0.025,
+    "engine_work": "Central decision, not for the designer: a raking light crossing the sheet so the cut edges throw moving hairline shadows."
+   },
+   "people": {
+    "bride": {
+     "first": "Vrinda",
+     "last": "Goyal",
+     "full": "Vrinda Goyal"
+    },
+    "groom": {
+     "first": "Keshav",
+     "last": "Bansal",
+     "full": "Keshav Bansal"
+    },
+    "bride_parents": "Smt. Rashmi & Shri Manoj Goyal",
+    "groom_parents": "Smt. Seema & Shri Vinod Bansal"
+   },
+   "hashtag": "#VrindaWedsKeshav",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "Shubh Vivah",
+     "mood": "White cut sheet over sindoor red: a grove in bloom; formal and bright."
+    },
+    {
+     "file": "haldi.html",
+     "function": "HALDI",
+     "headline": "Haldi",
+     "mood": "Over turmeric: marigold bushes and a pond; sunny and quick."
+    },
+    {
+     "file": "mehendi.html",
+     "function": "MEHENDI",
+     "headline": "Mehendi",
+     "mood": "Over henna green: creepers and parrots; an afternoon garden."
+    },
+    {
+     "file": "sangeet.html",
+     "function": "SANGEET",
+     "headline": "Sangeet Sandhya",
+     "mood": "Over night indigo: the grove at night under a cut full moon; music."
+    },
+    {
+     "file": "reception.html",
+     "function": "RECEPTION",
+     "headline": "Pritibhoj",
+     "mood": "Over aubergine: the grove with a row of cut diyas; the evening feast."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2027-04-23",
+     "date_line": "Friday, 23 April 2027",
+     "time_line": "Baraat arrives at 7 pm · Pheras at 10:40 pm",
+     "venue": "Kadamb Vatika Lawns",
+     "address": "Mathura-Vrindavan Marg, Vrindavan"
+    },
+    {
+     "card": "haldi",
+     "iso": "2027-04-22",
+     "date_line": "Thursday, 22 April 2027",
+     "time_line": "10:30 in the morning · Brunch to follow",
+     "venue": "Goyal Niwas",
+     "address": "Krishna Nagar, Mathura",
+     "notes": "Wear yellow"
+    },
+    {
+     "card": "mehendi",
+     "iso": "2027-04-21",
+     "date_line": "Wednesday, 21 April 2027",
+     "time_line": "From 3 in the afternoon · Hi-tea",
+     "venue": "Goyal Niwas, the garden",
+     "address": "Krishna Nagar, Mathura"
+    },
+    {
+     "card": "sangeet",
+     "iso": "2027-04-22",
+     "date_line": "Thursday, 22 April 2027",
+     "time_line": "From 7:30 in the evening · Dinner",
+     "venue": "Kadamb Vatika Lawns",
+     "address": "Mathura-Vrindavan Marg, Vrindavan",
+     "notes": "Dress code: Indo-western"
+    },
+    {
+     "card": "reception",
+     "iso": "2027-04-24",
+     "date_line": "Saturday, 24 April 2027",
+     "time_line": "From 7:30 in the evening",
+     "venue": "Kesar Kunj Banquets",
+     "address": "Pitampura, Delhi",
+     "notes": "Hosted by the Bansal family"
+    }
+   ],
+   "script_lines": [
+    {
+     "card": "wedding",
+     "role": "invocation",
+     "script": "Devanagari",
+     "lang": "sa",
+     "text": "॥ श्री गणेशाय नमः ॥",
+     "transliteration": "Shri Ganeshaya Namah",
+     "meaning": "Salutations to Lord Ganesha",
+     "source": "copy-deck.json invocations[0] (culture-type.md §2.1, hindu-ganesh)"
+    },
+    {
+     "card": "wedding",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "शुभ विवाह",
+     "transliteration": "Shubh Vivah",
+     "meaning": "auspicious wedding",
+     "source": "copy-deck.json functions.WEDDING.hi.headline"
+    },
+    {
+     "card": "haldi",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "हल्दी",
+     "transliteration": "Haldi",
+     "meaning": "the turmeric ceremony",
+     "source": "copy-deck.json functions.HALDI.hi.headline"
+    },
+    {
+     "card": "mehendi",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "मेहंदी",
+     "transliteration": "Mehendi",
+     "meaning": "the henna ceremony",
+     "source": "copy-deck.json functions.MEHENDI.hi.headline"
+    },
+    {
+     "card": "sangeet",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "संगीत संध्या",
+     "transliteration": "Sangeet Sandhya",
+     "meaning": "an evening of music",
+     "source": "copy-deck.json functions.SANGEET.hi.headline (cd-b-06's standalone संगीत is not in the deck)"
+    },
+    {
+     "card": "reception",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "प्रीतिभोज",
+     "transliteration": "Pritibhoj",
+     "meaning": "the feast of affection (reception)",
+     "source": "copy-deck.json functions.RECEPTION.hi.alternatives.headline[2]"
+    }
+   ],
+   "references": [
+    "cd-b-06 Sanjhi Cutwork (base, whole; style relabelled FLORAL)",
+    "pin-wedding.md §8.7: cut-paper planes",
+    "market.md §11.3: ornament from named traditions",
+    "culture-type.md §3.6-3.7 (Hindi function names)"
+   ],
+   "why_not_ai": "DRAFT: Generated \"paper cut\" art floats unconnected shapes with fake depth; this is one sheet that would hold together if lifted, with scissor-uneven edges and a true 1-2 px shadow over a flat underlay.",
+   "risks": "DRAFT: Sanjhi is made in Vrindavan temples during the Shraddh fortnight: use only its paper-cutting technique and garden vocabulary, never Krishna figures or the Pitru Paksha context; the sheet must stay in one piece (run the bridge check); keep the parrots small; Rozha One never below 70 px.",
+   "reception_before_wedding": false
+  },
+  {
+   "id": "S09",
+   "folder": "09-kinkhab-swatchbook",
+   "slug": "kinkhab-swatchbook",
+   "title": "Kinkhab Swatchbook",
+   "kind": "suite",
+   "from_proposals": [
+    "cd-b-07"
+   ],
+   "tradition": "HINDU",
+   "community": "North Indian Hindu with a Banarasi trousseau",
+   "region": "Varanasi and Purvanchal, Uttar Pradesh",
+   "site_style": "ROYAL",
+   "concept": "DRAFT: A Banarasi trousseau starts at the weaver's sample book: each card is a page with one real brocade swatch (Cleveland and Met CC0) tipped onto a plain board, and the text is set like the page's label, so the grandest suite in the collection is also the quietest.",
+   "signature_device": "A pinked-edge swatch of real brocade tipped onto a plain board with two linen hinge tapes, set just off square like a weaver's sample-book page",
+   "craft_system": "DRAFT: Museum images cropped to swatch size at or below native resolution, levels-only correction; the pinked edge is an SVG zigzag mask (6 px teeth); two linen hinge tapes with a 1 px shadow; 0.6-1.2 degree rotation; boards are flat colours with a 2% paper grain.",
+   "palette": {
+    "paper": "#e3e0d8",
+    "ink": "#2b1416",
+    "accent": "#8a1832",
+    "others": [
+     "#b48a3c",
+     "#efe9dd"
+    ],
+    "per_function": {
+     "haldi": {
+      "ground": "#24324f",
+      "ink": "#f3e7cf",
+      "accent": "#d9a441"
+     },
+     "mehendi": {
+      "ground": "#ecd6d0",
+      "ink": "#2b2224",
+      "accent": "#2f5a3b"
+     },
+     "sangeet": {
+      "ground": "#262629",
+      "ink": "#efe6d6",
+      "accent": "#3b6f8f"
+     },
+     "reception": {
+      "ground": "#efe9dd",
+      "ink": "#3a1420",
+      "accent": "#a0275e"
+     }
+    },
+    "notes": "Boards: stone grey (wedding), indigo (haldi), blush (mehendi), charcoal (sangeet), ivory (reception); the swatch supplies the colour."
+   },
+   "fonts": {
+    "display": "Eczar",
+    "text": "EB Garamond",
+    "indic": "Eczar",
+    "sc": null,
+    "script": null,
+    "notes": "Eczar SemiBold for the names (120 px) and the Devanagari headlines (150 px, line-height 1.55): its Latin and Devanagari share one brushed edge; EB Garamond for the catalogue-voice details (lining figures; it has no SC cut, so no small caps). Two families."
+   },
+   "art_source": {
+    "kind": "museum",
+    "museum": [
+     {
+      "catalog_id": "cleveland:107863",
+      "use": "Wedding swatch: crimson ground with gold flowering plants, crop (1100,330)-(2300,1530), pinked edge, levels only."
+     },
+     {
+      "catalog_id": "cleveland:108090",
+      "use": "Haldi swatch: saffron and ivory butas, crop inside the cloth (no museum backdrop), levels only."
+     },
+     {
+      "catalog_id": "met:698602",
+      "use": "Mehendi swatch: bottle-green silk with pink bouquets, square crop, levels only."
+     },
+     {
+      "catalog_id": "cleveland:108099",
+      "use": "Sangeet swatch: peacock-blue brocade with cream and red florals, crop inside the cloth (no black backdrop), levels only."
+     },
+     {
+      "catalog_id": "cleveland:108171",
+      "use": "Reception swatch: magenta fans and scales, square crop, levels only."
+     }
+    ],
+    "notes": "Pinked edges, hinge tapes, boards and labels are drawn; the brocade is never redrawn, recoloured or upscaled."
+   },
+   "film": {
+    "treatment": "Turning the swatch book (brief T1): each function is a page with its swatch lying on it, complete at frame 0; the names and the Devanagari headline ink in, the details fade up, and the pages change by a fade; nothing sparkles and nothing floats. Parallax 0.",
+    "preset": "yaman-sitar",
+    "tonic": "E",
+    "seed": 79,
+    "transition": "fade",
+    "arch": null,
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "haldi": "none",
+     "mehendi": "none",
+     "sangeet": "none",
+     "reception": "none",
+     "close": "none"
+    },
+    "order": [
+     "mehendi",
+     "sangeet",
+     "haldi",
+     "wedding",
+     "reception"
+    ],
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "grain": 0.02
+   },
+   "people": {
+    "bride": {
+     "first": "Ishita",
+     "last": "Rai",
+     "full": "Ishita Rai"
+    },
+    "groom": {
+     "first": "Utkarsh",
+     "last": "Tripathi",
+     "full": "Utkarsh Tripathi"
+    },
+    "bride_parents": "Smt. Sunanda & Shri Rakesh Rai",
+    "groom_parents": "Smt. Archana & Shri Devendra Tripathi"
+   },
+   "hashtag": "#IshitaWedsUtkarsh",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "Shubh Vivah",
+     "mood": "Crimson silk with gold plants on a stone-grey board: the grandest page."
+    },
+    {
+     "file": "haldi.html",
+     "function": "HALDI",
+     "headline": "Haldi",
+     "mood": "Saffron-and-ivory brocade on an indigo board: warm and bright."
+    },
+    {
+     "file": "mehendi.html",
+     "function": "MEHENDI",
+     "headline": "Mehendi",
+     "mood": "Bottle-green silk with pink bouquets on a blush board: a garden afternoon."
+    },
+    {
+     "file": "sangeet.html",
+     "function": "SANGEET",
+     "headline": "Sangeet Sandhya",
+     "mood": "Peacock-blue brocade on a charcoal board: evening music."
+    },
+    {
+     "file": "reception.html",
+     "function": "RECEPTION",
+     "headline": "Swagat Samaroh",
+     "mood": "Magenta fans and scales on an ivory board: the welcome evening."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2027-12-12",
+     "date_line": "Sunday, 12 December 2027",
+     "time_line": "Baraat arrives at 7 pm · Pheras at 10:30 pm",
+     "venue": "Kashi Vatika Lawns",
+     "address": "Sigra, Varanasi"
+    },
+    {
+     "card": "haldi",
+     "iso": "2027-12-11",
+     "date_line": "Saturday, 11 December 2027",
+     "time_line": "11 in the morning · Lunch to follow",
+     "venue": "Rai Niwas",
+     "address": "Mahmoorganj, Varanasi",
+     "notes": "Wear yellow"
+    },
+    {
+     "card": "mehendi",
+     "iso": "2027-12-09",
+     "date_line": "Thursday, 9 December 2027",
+     "time_line": "From 3 in the afternoon · Hi-tea",
+     "venue": "Rai Niwas",
+     "address": "Mahmoorganj, Varanasi"
+    },
+    {
+     "card": "sangeet",
+     "iso": "2027-12-10",
+     "date_line": "Friday, 10 December 2027",
+     "time_line": "From 7:30 in the evening · Dinner",
+     "venue": "Kashi Vatika Lawns",
+     "address": "Sigra, Varanasi",
+     "notes": "Dress code: Banarasi or Indo-western"
+    },
+    {
+     "card": "reception",
+     "iso": "2027-12-13",
+     "date_line": "Monday, 13 December 2027",
+     "time_line": "From 7:30 in the evening",
+     "venue": "Amrapali Banquets",
+     "address": "Sarnath Road, Varanasi",
+     "notes": "Hosted by the Tripathi family"
+    }
+   ],
+   "script_lines": [
+    {
+     "card": "wedding",
+     "role": "invocation",
+     "script": "Devanagari",
+     "lang": "sa",
+     "text": "॥ श्री गणेशाय नमः ॥",
+     "transliteration": "Shri Ganeshaya Namah",
+     "meaning": "Salutations to Lord Ganesha",
+     "source": "copy-deck.json invocations[0] (culture-type.md §2.1, hindu-ganesh)"
+    },
+    {
+     "card": "wedding",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "शुभ विवाह",
+     "transliteration": "Shubh Vivah",
+     "meaning": "auspicious wedding",
+     "source": "copy-deck.json functions.WEDDING.hi.headline (replaces cd-b-07's शुभ परिणय, which the deck does not carry)"
+    },
+    {
+     "card": "wedding",
+     "role": "compliments",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "दर्शनाभिलाषी",
+     "transliteration": "Darshanabhilashi",
+     "meaning": "those who long to see you (the family line follows in Latin)",
+     "source": "copy-deck.json functions.WEDDING.hi.alternatives.sectionHeads[0] (culture-type.md §3.1)"
+    },
+    {
+     "card": "haldi",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "हल्दी",
+     "transliteration": "Haldi",
+     "meaning": "the turmeric ceremony",
+     "source": "copy-deck.json functions.HALDI.hi.headline"
+    },
+    {
+     "card": "mehendi",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "मेहंदी",
+     "transliteration": "Mehendi",
+     "meaning": "the henna ceremony",
+     "source": "copy-deck.json functions.MEHENDI.hi.headline"
+    },
+    {
+     "card": "sangeet",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "संगीत संध्या",
+     "transliteration": "Sangeet Sandhya",
+     "meaning": "an evening of music",
+     "source": "copy-deck.json functions.SANGEET.hi.headline"
+    },
+    {
+     "card": "reception",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "स्वागत समारोह",
+     "transliteration": "Swagat Samaroh",
+     "meaning": "the welcome ceremony (reception)",
+     "source": "copy-deck.json functions.RECEPTION.hi.alternatives.headline[1]"
+    }
+   ],
+   "references": [
+    "cd-b-07 Kinkhab Swatchbook (base, whole)",
+    "research/museum/catalog.json: cleveland:107863, cleveland:108090, met:698602, cleveland:108099, cleveland:108171 (CC0)",
+    "brief §2 P9: museum art at native size",
+    "market.md §6: Banarasi trousseau families"
+   ],
+   "why_not_ai": "DRAFT: Generated brocade is a shiny repeat with melted motifs; these are photographs of real eighteenth- and nineteenth-century silks with their slubs and broken threads, shown no larger than captured, on a page with real paper logic (pinking, hinge tapes, a slight tilt).",
+   "risks": "DRAFT: Never upscale a swatch; keep the tilt under 1.2 degrees; crop inside the cloth (two photos have a black museum backdrop); credit lines on the website page; EB Garamond has no small caps.",
+   "reception_before_wedding": false
+  },
+  {
+   "id": "S10",
+   "folder": "10-marine-drive-deco",
+   "slug": "marine-drive-deco",
+   "title": "Marine Drive Deco",
+   "kind": "suite",
+   "from_proposals": [
+    "cd-b-08",
+    "cd-a-08"
+   ],
+   "tradition": "UNIVERSAL",
+   "community": "Cosmopolitan city couples of any faith, inter-community and NRI",
+   "region": "Mumbai (Marine Drive and Churchgate)",
+   "site_style": "MODERN",
+   "concept": "DRAFT: Marine Drive's 1930s Art Deco fronts drawn flat as an elevation: a pastel plaster wall carries the text, a brass ship-rail rule crowns it and a terrazzo band grounds it; from cd-a-08 each function re-times the building (noon on the terrace for Haldi, a verandah for Mehendi, lit portholes for the Sangeet, a dusk sea line for the Reception).",
+   "signature_device": "A flat Bombay-Deco front elevation: pastel plaster wall, brass ship-rail rule above and a terrazzo band with brass strips below, re-lit per function",
+   "craft_system": "DRAFT: Elevation in flat colour with 1 px brass lines and no perspective; terrazzo chips are angular polygons in three sieve sizes placed by a seeded scatter with a minimum gap, between 3 px brass divider strips; per-function details (portholes, sea line, palm shadow) are drawn, never glowing.",
+   "palette": {
+    "paper": "#efd3cf",
+    "ink": "#1d1b1e",
+    "accent": "#8a5a26",
+    "others": [
+     "#c9a25a",
+     "#9c8f86",
+     "#e9e4dc"
+    ],
+    "per_function": {
+     "haldi": {
+      "ground": "#f2e2a0",
+      "ink": "#1d1b1e",
+      "accent": "#8a5a26"
+     },
+     "mehendi": {
+      "ground": "#cfe2d2",
+      "ink": "#1d1b1e",
+      "accent": "#8a5a26"
+     },
+     "sangeet": {
+      "ground": "#1d2a48",
+      "ink": "#f1e9d8",
+      "accent": "#c9a25a"
+     },
+     "reception": {
+      "ground": "#c8d1da",
+      "ink": "#1d1b1e",
+      "accent": "#8a5a26"
+     }
+    },
+    "notes": "Rose, lemon, mint, ink-blue and sea-grey plaster; brass #c9a25a on the night card."
+   },
+   "fonts": {
+    "display": "Limelight",
+    "text": "Jost",
+    "indic": null,
+    "sc": null,
+    "script": null,
+    "notes": "Limelight for names and function words (110 px), never for small figures; Jost for details, tracked capitals at 0.12-0.2 em and lining figures. Two families; cd-b-08's optional Khand line is dropped (not audited)."
+   },
+   "art_source": {
+    "kind": "vector",
+    "museum": [],
+    "notes": "Elevation, rail, terrazzo and per-function details drawn in SVG."
+   },
+   "film": {
+    "treatment": "Editorial elevation (brief T3): the building is complete at frame 0 and only type moves; dividers draw out like the incised grooves in the terrazzo; each function is the same facade at another hour, so the colour changes with each fade. Parallax 0.",
+    "preset": "charukeshi-santoor",
+    "tonic": "Bb",
+    "seed": 88,
+    "transition": "fade",
+    "arch": null,
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "haldi": "none",
+     "mehendi": "none",
+     "sangeet": "none",
+     "reception": "none",
+     "close": "none"
+    },
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "grain": 0.02,
+    "engine_work": "Central decision, not for the designer: the portholes lighting one by one on the Sangeet card and the small caps settling their tracking (the stretch film in cd-a-08)."
+   },
+   "people": {
+    "bride": {
+     "first": "Zenobia",
+     "last": "Mistry",
+     "full": "Zenobia Mistry"
+    },
+    "groom": {
+     "first": "Neil",
+     "last": "Advani",
+     "full": "Neil Advani"
+    },
+    "bride_parents": "Mrs. Delnaz & Mr. Farokh Mistry",
+    "groom_parents": "Mrs. Kavita & Mr. Haresh Advani"
+   },
+   "hashtag": "#ZenobiaWedsNeil",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "The Wedding",
+     "mood": "Rose plaster, brass rail, grey-red terrazzo: city glamour, restrained."
+    },
+    {
+     "file": "haldi.html",
+     "function": "HALDI",
+     "headline": "Haldi",
+     "mood": "Lemon plaster and a high noon: a sunny terrace morning."
+    },
+    {
+     "file": "mehendi.html",
+     "function": "MEHENDI",
+     "headline": "Mehendi",
+     "mood": "Mint plaster and palm shadows: an afternoon on the verandah."
+    },
+    {
+     "file": "sangeet.html",
+     "function": "SANGEET",
+     "headline": "Sangeet",
+     "mood": "Ink-blue night plaster, lit portholes, brass catching the light: the party."
+    },
+    {
+     "file": "reception.html",
+     "function": "RECEPTION",
+     "headline": "Reception",
+     "mood": "Sea-grey plaster, white terrazzo and a dusk sea line: the sea-facing hall."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2028-02-12",
+     "date_line": "Saturday, 12 February 2028",
+     "time_line": "Ceremony at 6:30 pm · Dinner to follow",
+     "venue": "The Seaface Lawns",
+     "address": "Marine Drive, Mumbai"
+    },
+    {
+     "card": "haldi",
+     "iso": "2028-02-09",
+     "date_line": "Wednesday, 9 February 2028",
+     "time_line": "11 in the morning · Brunch",
+     "venue": "Sea Breeze Court, the terrace",
+     "address": "Marine Drive, Mumbai",
+     "notes": "Wear yellow"
+    },
+    {
+     "card": "mehendi",
+     "iso": "2028-02-10",
+     "date_line": "Thursday, 10 February 2028",
+     "time_line": "From 3 in the afternoon · Hi-tea",
+     "venue": "Sea Breeze Court, the verandah",
+     "address": "Marine Drive, Mumbai"
+    },
+    {
+     "card": "sangeet",
+     "iso": "2028-02-11",
+     "date_line": "Friday, 11 February 2028",
+     "time_line": "From 8 at night",
+     "venue": "Neptune Hall",
+     "address": "Churchgate, Mumbai",
+     "notes": "Dress code: Deco glamour"
+    },
+    {
+     "card": "reception",
+     "iso": "2028-02-13",
+     "date_line": "Sunday, 13 February 2028",
+     "time_line": "From 8 at night",
+     "venue": "The Sapphire Room",
+     "address": "Worli Sea Face, Mumbai"
+    }
+   ],
+   "script_lines": [],
+   "references": [
+    "cd-b-08 Marine Drive Deco (base: elevation, rail, terrazzo, palette, type, film)",
+    "cd-a-08 Bombay Deco (graft: re-timing the building per function: noon, garden, lit portholes, dusk sea line)",
+    "video.md T3 Editorial Type",
+    "market.md: modern and inter-community couples"
+   ],
+   "why_not_ai": "DRAFT: Generated \"art deco\" is gold Gatsby fans and glow; this is a flat survey drawing of a real Bombay type (ship rails, portholes, terrazzo with brass strips) with chips placed by rule.",
+   "risks": "DRAFT: Keep it flat (no 3D or perspective); keep the motifs Bombay's, not generic Gatsby; Limelight only above 48 px; any Indian-script line added later needs a third, audited family.",
+   "reception_before_wedding": false
+  },
+  {
+   "id": "D11",
+   "folder": "11-shagun-thaal",
+   "slug": "shagun-thaal",
+   "title": "Shagun Thaal",
+   "kind": "single",
+   "from_proposals": [
+    "cd-a-09"
+   ],
+   "tradition": "HINDU",
+   "community": "Punjabi Hindu",
+   "region": "Delhi NCR",
+   "site_style": "ILLUSTRATED",
+   "concept": "DRAFT: The Punjabi Roka is a tray: dry fruit, mithai, a red chunni, a coconut, a silver coin; the wedding is the chooda and kalire. Each card is that tray seen from above in cut paper, cropped by a corner of the card the way it sits on the family's table.",
+   "signature_device": "A top-down cut-paper still life of the ritual tray (shagun thaal for the Roka, chooda and kalire for the wedding), cropped by a corner of the card",
+   "craft_system": "DRAFT: Five to seven cut-paper layers with 1 px offset shadows and slightly irregular hand-cut edges, flat colours only; about 40% of the tray falls off the card; the type sits in a calm field opposite the tray.",
+   "palette": {
+    "paper": "#8e1b2c",
+    "ink": "#f6e9d6",
+    "accent": "#d4af5a",
+    "others": [
+     "#f1e6d2",
+     "#c7c9cc",
+     "#c21e3a",
+     "#7fa36b"
+    ],
+    "per_function": {
+     "engagement": {
+      "ground": "#f3d6d8",
+      "ink": "#5a1631",
+      "accent": "#e9a23b"
+     }
+    },
+    "notes": "Bridal red for the wedding (chooda ivory #f1e6d2, gota gold #d4af5a); soft pink for the Roka with a silver thaal #c7c9cc."
+   },
+   "fonts": {
+    "display": "DM Serif Display",
+    "text": "Figtree",
+    "indic": "Yatra One",
+    "sc": null,
+    "script": null,
+    "notes": "Yatra One for रोका and शुभ विवाह (150-170 px, line-height 1.5): hand-painted signage warmth; DM Serif Display for the names (110 px); Figtree for details with lining figures. Three families."
+   },
+   "art_source": {
+    "kind": "vector",
+    "museum": [],
+    "notes": "Tray, mithai, chunni, coconut, chooda and kalire cut by hand as SVG layers from photographed references."
+   },
+   "film": {
+    "treatment": "Cut paper (brief T4): the tray is complete at frame 0; its cut-paper layers sit at two depths with a whisper of parallax (0.2), the only movement in the art; the Roka card comes first, then the wedding, as in life; a gota-scallop divider draws outward and the text arrives by group; fades.",
+    "preset": "kafi-dholak",
+    "tonic": "G",
+    "seed": 113,
+    "transition": "fade",
+    "arch": null,
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "engagement": "none",
+     "close": "none"
+    },
+    "parallax": 0.2,
+    "vignette": 0,
+    "shimmer": 0,
+    "grain": 0.03,
+    "engine_work": "Central decision, not for the designer: the objects settling onto the thaal one by one, stepped on twos (the stretch film in cd-a-09)."
+   },
+   "people": {
+    "bride": {
+     "first": "Mehak",
+     "last": "Arora",
+     "full": "Mehak Arora"
+    },
+    "groom": {
+     "first": "Sahil",
+     "last": "Bhatia",
+     "full": "Sahil Bhatia"
+    },
+    "bride_parents": "Mrs. Rajni & Mr. Vipin Arora",
+    "groom_parents": "Mrs. Monika & Mr. Ashwani Bhatia"
+   },
+   "hashtag": "#MehakWedsSahil",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "Shubh Vivah",
+     "mood": "Bridal red with the chooda and kalire tray: celebratory and family-proud."
+    },
+    {
+     "file": "engagement.html",
+     "function": "ENGAGEMENT",
+     "headline": "Roka",
+     "mood": "Soft pink with the shagun thaal: baat pakki, sent on WhatsApp the same evening."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2027-05-09",
+     "date_line": "Sunday, 9 May 2027",
+     "time_line": "Baraat at 8 pm · Pheras at 11:30 pm",
+     "venue": "Gulmohar Greens Farmhouse",
+     "address": "Chhattarpur, New Delhi"
+    },
+    {
+     "card": "engagement",
+     "iso": "2027-02-03",
+     "date_line": "Wednesday, 3 February 2027",
+     "time_line": "12:30 in the afternoon · Lunch to follow",
+     "venue": "The Arora home",
+     "address": "Rajouri Garden, New Delhi",
+     "notes": "Family only"
+    }
+   ],
+   "script_lines": [
+    {
+     "card": "wedding",
+     "role": "invocation",
+     "script": "Devanagari",
+     "lang": "sa",
+     "text": "॥ श्री गणेशाय नमः ॥",
+     "transliteration": "Shri Ganeshaya Namah",
+     "meaning": "Salutations to Lord Ganesha",
+     "source": "copy-deck.json invocations[0] (culture-type.md §2.1, hindu-ganesh)"
+    },
+    {
+     "card": "wedding",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "शुभ विवाह",
+     "transliteration": "Shubh Vivah",
+     "meaning": "auspicious wedding",
+     "source": "copy-deck.json functions.WEDDING.hi.headline"
+    },
+    {
+     "card": "engagement",
+     "role": "invocation",
+     "script": "Devanagari",
+     "lang": "sa",
+     "text": "॥ श्री गणेशाय नमः ॥",
+     "transliteration": "Shri Ganeshaya Namah",
+     "meaning": "Salutations to Lord Ganesha",
+     "source": "copy-deck.json functions.ROKA.hi.lines[0]"
+    },
+    {
+     "card": "engagement",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "रोका",
+     "transliteration": "Roka",
+     "meaning": "the Roka (the families' first promise)",
+     "source": "copy-deck.json functions.ROKA.hi.headline (culture-type.md §3.3)"
+    },
+    {
+     "card": "engagement",
+     "role": "note",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "रस्म के बाद भोजन",
+     "transliteration": "Rasm ke baad bhojan",
+     "meaning": "a meal after the ceremony",
+     "source": "copy-deck.json functions.ROKA.hi.slots.extras[0] (culture-type.md §3.3)"
+    }
+   ],
+   "references": [
+    "cd-a-09 Shagun Thaal (base, whole)",
+    "pin-other-functions.md §11.4: cut-paper objects and their motion",
+    "culture-type.md §3.3: Roka wording (lunch after the ritual)"
+   ],
+   "why_not_ai": "DRAFT: Generators pile glossy props into motif soup; here a handful of real ritual objects are cut as flat paper layers with hand-cut edges and true 1 px shadows, cropped like a photograph from above.",
+   "risks": "DRAFT: Keep the objects few and correct (kalire from a real reference); no deity on the tray; Yatra One only for the two Devanagari headlines.",
+   "reception_before_wedding": false
+  },
+  {
+   "id": "D12",
+   "folder": "12-kasavu-and-cross",
+   "slug": "kasavu-and-cross",
+   "title": "Kasavu & Cross",
+   "kind": "single",
+   "from_proposals": [
+    "cd-a-10"
+   ],
+   "tradition": "CHRISTIAN",
+   "community": "Kerala Syrian Christian (Syro-Malabar, Orthodox, Marthoma)",
+   "region": "Kottayam and Changanassery, Kerala (and the Gulf and US diaspora)",
+   "site_style": "MINIMAL",
+   "concept": "DRAFT: A kasavu-white card with a real white-and-gold sari border across its foot and a single-line Nasrani cross on a lotus as the only emblem: church-formal, luminous and calm, with the house names under the parents as Kerala families write them.",
+   "signature_device": "A photographed white-and-gold kasavu sari border across the foot, with a single-line Nasrani cross on a lotus as the only emblem",
+   "craft_system": "DRAFT: The border is a museum photograph (Met CC0) cropped to its gold band at or below native resolution, levels only; the cross on the lotus is one 3 px monoline path drawn by hand; everything else is white space and type; flat warm-white ground with a 1.5% cotton texture.",
+   "palette": {
+    "paper": "#f4efe2",
+    "ink": "#3b3326",
+    "accent": "#b8913a",
+    "others": [
+     "#8e6a2e",
+     "#e6decb",
+     "#e9d5c3"
+    ],
+    "per_function": {
+     "engagement": {
+      "ground": "#f4efe2",
+      "ink": "#3b3326",
+      "accent": "#b8913a"
+     }
+    },
+    "notes": "Kasavu white and zari gold; the betrothal card adds sandal #e9d5c3 touches and keeps one border only."
+   },
+   "fonts": {
+    "display": "Gilda Display",
+    "text": "Forum",
+    "indic": "Noto Serif Malayalam",
+    "sc": null,
+    "script": null,
+    "notes": "Noto Serif Malayalam for വിവാഹം and മനസ്സമ്മതം (140 px, line-height 1.65; atomic chillus present); Gilda Display for the names (100 px); Forum for the capital lines (HOLY MATRIMONY) and details. Three families."
+   },
+   "art_source": {
+    "kind": "mixed",
+    "museum": [
+     {
+      "catalog_id": "met:86139",
+      "use": "The gold leaf-buti border band, crop (84,930)-(2016,1457) of the 2100 px image, across the foot of both cards; on the wedding card a thinner slice of the same band also runs at the head (repeated, never mirrored). Levels only."
+     }
+    ],
+    "notes": "The Nasrani cross on a lotus is drawn by hand as a single line."
+   },
+   "film": {
+    "treatment": "Paper and light (brief T8): white on white with one gold accent; the card is still, a gold hairline divider draws outward and the text arrives by group, the Manasammatham card first and then the wedding; fades. Parallax 0.",
+    "preset": "bilawal-chimes",
+    "tonic": "D",
+    "seed": 127,
+    "transition": "fade",
+    "arch": null,
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "engagement": "none",
+     "close": "none"
+    },
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "grain": 0.015,
+    "engine_work": "Central decision, not for the designer: a window-light shape with mullion shadows crossing the kasavu band over 6-8 s (the stretch film in cd-a-10)."
+   },
+   "people": {
+    "bride": {
+     "first": "Aleena",
+     "last": "Cherian",
+     "full": "Aleena Mariam Cherian"
+    },
+    "groom": {
+     "first": "Abin",
+     "last": "Kuruvilla",
+     "full": "Abin George Kuruvilla"
+    },
+    "bride_parents": "Mr. Cherian Thomas & Mrs. Susan Cherian, Kalarickal House, Kottayam",
+    "groom_parents": "Mr. George Kuruvilla & Mrs. Leela George, Pallathussery House, Changanassery"
+   },
+   "hashtag": "#AleenaWedsAbin",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "Holy Matrimony",
+     "mood": "Two kasavu borders and the cross: church-formal, luminous, calm."
+    },
+    {
+     "file": "engagement.html",
+     "function": "ENGAGEMENT",
+     "headline": "Manasammatham",
+     "mood": "One border and sandal touches: an intimate parish betrothal with the house names."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2027-10-16",
+     "date_line": "Saturday, 16 October 2027",
+     "time_line": "Holy Matrimony at 11 am · Reception at 12:30 pm in the parish hall",
+     "venue": "St. Sebastian's Church",
+     "address": "Changanassery, Kottayam, Kerala"
+    },
+    {
+     "card": "engagement",
+     "iso": "2027-09-11",
+     "date_line": "Saturday, 11 September 2027",
+     "time_line": "Holy Qurbana at 10:30 am · Manasammatham to follow",
+     "venue": "St. Mary's Church",
+     "address": "Thiruvathukkal, Kottayam, Kerala",
+     "notes": "After the Ettu Nombu fast (1-8 September); the banns are read on the three Sundays that follow"
+    }
+   ],
+   "script_lines": [
+    {
+     "card": "wedding",
+     "role": "title",
+     "script": "Malayalam",
+     "lang": "ml",
+     "text": "വിവാഹം",
+     "transliteration": "Vivaham",
+     "meaning": "wedding",
+     "source": "copy-deck.json functions.WEDDING.ml.headline"
+    },
+    {
+     "card": "wedding",
+     "role": "subtitle",
+     "script": "Malayalam",
+     "lang": "ml",
+     "text": "മിന്നുകെട്ട്",
+     "transliteration": "Minnukettu",
+     "meaning": "the tying of the minnu",
+     "source": "culture-type.md §2.6 (Kerala Christian)"
+    },
+    {
+     "card": "wedding",
+     "role": "invite",
+     "script": "Malayalam",
+     "lang": "ml",
+     "text": "ഏവരെയും സാദരം ക്ഷണിക്കുന്നു",
+     "transliteration": "Evareyum saadaram kshanikkunnu",
+     "meaning": "Everyone is respectfully invited",
+     "source": "copy-deck.json functions.WEDDING.ml.lines[2]"
+    },
+    {
+     "card": "engagement",
+     "role": "title",
+     "script": "Malayalam",
+     "lang": "ml",
+     "text": "മനസ്സമ്മതം",
+     "transliteration": "Manasammatham",
+     "meaning": "the betrothal (the couple's consent in church)",
+     "source": "culture-type.md §2.6 (Kerala Christian)"
+    }
+   ],
+   "references": [
+    "cd-a-10 Kasavu & Cross (base, whole)",
+    "research/museum/catalog.json: met:86139 (CC0)",
+    "culture-type.md §2.6 and §3.7 (Kerala Christian wording, house names)"
+   ],
+   "why_not_ai": "DRAFT: The zari is a photograph of a real nineteenth-century sari border, not a generated gold gradient; the cross is one hand-drawn line; the Malayalam is live Noto Serif Malayalam with correct chillus.",
+   "risks": "DRAFT: The cross must be the Nasrani (St Thomas) form on a lotus, not a Latin crucifix; confirm the denomination's wording (Holy Qurbana, Holy Matrimony); never upscale the border; house names on separate lines under the parents.",
+   "reception_before_wedding": false
+  },
+  {
+   "id": "D13",
+   "folder": "13-paithani-shot-silk",
+   "slug": "paithani-shot-silk",
+   "title": "Paithani Shot Silk",
+   "kind": "single",
+   "from_proposals": [
+    "cd-b-09",
+    "cd-a-11"
+   ],
+   "tradition": "HINDU",
+   "community": "Marathi Hindu",
+   "region": "Pune and Mumbai, Maharashtra (and Nashik)",
+   "site_style": "ROYAL",
+   "concept": "DRAFT: The Paithani, the Marathi bride's heirloom sari: a plain shot-silk body carries the text and a tapestry-woven pallu runs across the foot, drawn on a true weave grid so the bangdi mor and the asawali creeper step along the weft; from cd-a-11, a narali (coconut-tooth) edge on the pallu (its loom weave-up film is held as central engine work).",
+   "signature_device": "A Paithani pallu drawn on a true weave grid so the bangdi mor and asawali creeper step along the weft in visible picks, under a plain shot-silk body",
+   "craft_system": "DRAFT: The pallu is built on a 6 px pick grid (every curve is a staircase of picks), zari as flat gold, motifs from real Paithani (bangdi mor, munia, asawali, narali edge); the body is two-colour shot silk as a flat colour with a 3% cross-weave; nothing is smoothed.",
+   "palette": {
+    "paper": "#24502f",
+    "ink": "#f6ead1",
+    "accent": "#e0b04c",
+    "others": [
+     "#b0245e",
+     "#1d5a8a",
+     "#4c9a3c",
+     "#5c1f45"
+    ],
+    "per_function": {
+     "engagement": {
+      "ground": "#5c1f45",
+      "ink": "#f6e8d0",
+      "accent": "#e0b04c"
+     }
+    },
+    "notes": "Hirva (green) shot silk for the wedding, rani shot with purple for the Sakharpuda; zari #e0b04c; peacock blue and parrot green in the pallu."
+   },
+   "fonts": {
+    "display": "Yeseva One",
+    "text": "Tiro Devanagari Marathi",
+    "indic": "Tiro Devanagari Marathi",
+    "sc": null,
+    "script": null,
+    "notes": "Tiro Devanagari Marathi draws the Marathi forms of ल and श and sets the Marathi lines (line-height 1.55) and the English details; Yeseva One for the names (120 px). Two families."
+   },
+   "art_source": {
+    "kind": "vector",
+    "museum": [],
+    "notes": "Pallu, weave grid and shot-silk body drawn in SVG on the pick grid."
+   },
+   "film": {
+    "treatment": "Silk in daylight (brief T1): body and pallu are one cloth, complete at frame 0, and never move; the names and the Marathi headline ink in, a narali-triangle divider draws outward, the muhurt line arrives last; the Sakharpuda card first, then the wedding; fades. Parallax 0.",
+    "preset": "charukeshi-santoor",
+    "tonic": "E",
+    "seed": 91,
+    "transition": "fade",
+    "arch": null,
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "engagement": "none",
+     "close": "none"
+    },
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "grain": 0.02,
+    "engine_work": "Central decision, not for the designer: the shot-silk body turning between its two colours (cd-b-09) and the bangdi mor weaving up pick by pick on the wedding card (cd-a-11)."
+   },
+   "people": {
+    "bride": {
+     "first": "Ketaki",
+     "last": "Joshi",
+     "full": "Ketaki Joshi"
+    },
+    "groom": {
+     "first": "Omkar",
+     "last": "Patwardhan",
+     "full": "Omkar Patwardhan"
+    },
+    "bride_parents": "Sau. Vaishali & Shri. Sunil Joshi",
+    "groom_parents": "Sau. Manisha & Shri. Shrikant Patwardhan"
+   },
+   "hashtag": "#KetakiWedsOmkar",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "Shubhvivah",
+     "mood": "Green shot silk with a gold-and-rani pallu: auspicious, rich and calm; the muhurt time is the main detail."
+    },
+    {
+     "file": "engagement.html",
+     "function": "ENGAGEMENT",
+     "headline": "Sakharpuda",
+     "mood": "Rani shot silk and a narrower pallu: the first sari; lighter and quicker to read."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2027-05-22",
+     "date_line": "Saturday, 22 May 2027",
+     "time_line": "Shubhmuhurt 11:35 am · Lunch to follow",
+     "venue": "Shubhada Mangal Karyalaya",
+     "address": "Erandwane, Pune"
+    },
+    {
+     "card": "engagement",
+     "iso": "2027-03-14",
+     "date_line": "Sunday, 14 March 2027",
+     "time_line": "11 in the morning · Lunch to follow",
+     "venue": "Swanand Mangal Karyalaya",
+     "address": "Karve Road, Pune"
+    }
+   ],
+   "script_lines": [
+    {
+     "card": "wedding",
+     "role": "invocation",
+     "script": "Devanagari",
+     "lang": "mr",
+     "text": "॥ श्री गणेश प्रसन्न ॥",
+     "transliteration": "Shri Ganesh Prasanna",
+     "meaning": "May Lord Ganesha be pleased",
+     "source": "copy-deck.json invocations[6] (culture-type.md §2.2, Maharashtra)"
+    },
+    {
+     "card": "wedding",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "mr",
+     "text": "शुभविवाह",
+     "transliteration": "Shubhvivah",
+     "meaning": "auspicious wedding (one word, as Marathi cards set it)",
+     "source": "copy-deck.json functions.WEDDING.mr.headline"
+    },
+    {
+     "card": "wedding",
+     "role": "bride",
+     "script": "Devanagari",
+     "lang": "mr",
+     "text": "चि. सौ. कां.",
+     "transliteration": "Chi. Sau. Kan.",
+     "meaning": "honorific before the bride's name",
+     "source": "culture-type.md §3.1 (Marathi honorifics)"
+    },
+    {
+     "card": "wedding",
+     "role": "groom",
+     "script": "Devanagari",
+     "lang": "mr",
+     "text": "चि.",
+     "transliteration": "Chi.",
+     "meaning": "honorific before the groom's name (Chiranjeev)",
+     "source": "culture-type.md §3.1 (Marathi honorifics)"
+    },
+    {
+     "card": "wedding",
+     "role": "time",
+     "script": "Devanagari",
+     "lang": "mr",
+     "text": "शुभमुहूर्त: सकाळी ११ वा. ३५ मि.",
+     "transliteration": "Shubhmuhurt: sakali 11 va. 35 mi.",
+     "meaning": "The auspicious hour: 11:35 in the morning",
+     "source": "copy-deck.json functions.WEDDING.mr.lines[7] (culture-type.md §3.7)"
+    },
+    {
+     "card": "engagement",
+     "role": "invocation",
+     "script": "Devanagari",
+     "lang": "mr",
+     "text": "॥ श्री गणेश प्रसन्न ॥",
+     "transliteration": "Shri Ganesh Prasanna",
+     "meaning": "May Lord Ganesha be pleased",
+     "source": "copy-deck.json invocations[6]"
+    }
+   ],
+   "references": [
+    "cd-b-09 Paithani Shot Silk (base: weave-grid pallu, shot-silk body, palette, type)",
+    "cd-a-11 Paithani Pallu (graft: the narali edge; the loom weave-up film is held as central engine work)",
+    "culture-type.md §2.2, §3.1, §3.7 (Marathi invocation, honorifics, muhurt line)",
+    "market.md §6, Marathi row"
+   ],
+   "why_not_ai": "DRAFT: Generated peacocks are smooth, glossy and anatomically vague; this peacock is a tapestry motif built pick by pick on a weave grid, as the loom makes it, and the Marathi is live text with Marathi letterforms.",
+   "risks": "DRAFT: The bangdi mor is a woven motif, so keep it stylised and in the pallu only; muhurt time from the family; never set Marathi in Martel (it drops the reph with lang mr); Sakharpuda headline stays Latin until a native reader adds साखरपुडा to the deck.",
+   "reception_before_wedding": false
+  },
+  {
+   "id": "D14",
+   "folder": "14-kalam-and-madder",
+   "slug": "kalam-and-madder",
+   "title": "Kalam & Madder",
+   "kind": "single",
+   "from_proposals": [
+    "cd-b-10",
+    "cd-a-14"
+   ],
+   "tradition": "HINDU",
+   "community": "Telugu Hindu",
+   "region": "Coastal Andhra Pradesh (Vijayawada) and Hyderabad",
+   "site_style": "FLORAL",
+   "concept": "DRAFT: Machilipatnam and Srikalahasti kalamkari, drawn with the kalam pen in iron black and dyed with madder: every rule on the card is the kalam's double outline, framing a hand-masked crop of a real eighteenth-century palampore tree (the flowering crown for the wedding, the mound and trunk for the engagement); from cd-a-14, a cream text panel edged with the double line and the Shubhalekha name.",
+   "signature_device": "The kalam double outline: every rule a pair of hand-wobbled iron-black lines with a madder channel between, framing a masked crop of a real palampore tree",
+   "craft_system": "DRAFT: Every rule is two SVG paths with a seeded 0.6-1.2 px wobble and a 5 px madder channel between them; the palampore crop is a Met CC0 photograph at or below native resolution, masked by hand along the branch edges; the text panel is flat cream #f3e8d2.",
+   "palette": {
+    "paper": "#e3c9a0",
+    "ink": "#2a1f1a",
+    "accent": "#93362a",
+    "others": [
+     "#2d3b5a",
+     "#c9963f",
+     "#6b4a2b",
+     "#f3e8d2"
+    ],
+    "per_function": {
+     "engagement": {
+      "ground": "#e3c9a0",
+      "ink": "#2a1f1a",
+      "accent": "#2d3b5a"
+     }
+    },
+    "notes": "Cotton sampled from the palampore (re-sample at build, within 3 levels); iron black, madder, indigo for the engagement's second line."
+   },
+   "fonts": {
+    "display": "IM Fell French Canon",
+    "text": "Sorts Mill Goudy",
+    "indic": "Ramaraja",
+    "sc": "IM Fell French Canon SC",
+    "script": null,
+    "notes": "Ramaraja for the Telugu lines (classical forms, conjuncts and the danda in చి॥ audited; 44 px+, line-height 1.65) replaces cd-b-10's Suravaram, which the brief bans; IM Fell French Canon for the names (inky edge) with its SC cut for labels; every figure in Sorts Mill Goudy with lnum (IM Fell figures are not lining). Three families."
+   },
+   "art_source": {
+    "kind": "mixed",
+    "museum": [
+     {
+      "catalog_id": "met:446817",
+      "use": "Wedding: the flowering crown, crop (480,430)-(2420,1650); engagement: the mound and trunk, crop (480,2350)-(2420,3480). Hand-masked along branch edges, levels only; the small birds in the crown stay as painted (Hindu card)."
+     }
+    ],
+    "notes": "The double kalam rules, corner knots and the text panel are drawn by hand."
+   },
+   "film": {
+    "treatment": "Painted cotton (brief T2): the tree is complete at frame 0 and never moves; the kalam dividers draw out from their centres, so the double line appearing is the design's gesture; the details soak in from a slight blur like dye into cotton (text_blur 4); a few leaves fall from the painted crown on the wedding card only; the Nischitartham card first. Parallax 0.",
+    "preset": "hamsadhwani-veena",
+    "tonic": "G",
+    "seed": 103,
+    "transition": "fade",
+    "arch": null,
+    "particles": {
+     "open": "none",
+     "wedding": "leaf",
+     "engagement": "none",
+     "close": "none"
+    },
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "text_blur": 4,
+    "grain": 0.025,
+    "engine_work": "Central decision, not for the designer: the kalam double lines tracing themselves around the panel, iron line first and madder after (cd-b-10, cd-a-14)."
+   },
+   "people": {
+    "bride": {
+     "first": "Bhavya",
+     "last": "Kandukuri",
+     "full": "Kandukuri Bhavya"
+    },
+    "groom": {
+     "first": "Phanindra",
+     "last": "Vemuri",
+     "full": "Vemuri Phanindra"
+    },
+    "bride_parents": "Smt. Padmavathi & Sri Kandukuri Ramesh Babu",
+    "groom_parents": "Smt. Sujatha & Sri Vemuri Venkata Rao"
+   },
+   "hashtag": "#BhavyaWedsPhanindra",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "Shubhalekha",
+     "mood": "The palampore's flowering crown on cotton: abundant, warm madder; the jeelakarra bellam time is the key detail."
+    },
+    {
+     "file": "engagement.html",
+     "function": "ENGAGEMENT",
+     "headline": "Nischitartham",
+     "mood": "The mound and trunk at the foot and an indigo second line: quieter, a promise."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2027-03-10",
+     "date_line": "Wednesday, 10 March 2027",
+     "time_line": "Jeelakarra Bellam at 10:32 am · Lunch to follow",
+     "venue": "Sri Satya Convention Centre",
+     "address": "Gunadala, Vijayawada, Andhra Pradesh",
+     "notes": "Muhurtham time from the family's panchangam (draft)"
+    },
+    {
+     "card": "engagement",
+     "iso": "2027-02-10",
+     "date_line": "Wednesday, 10 February 2027",
+     "time_line": "7 in the evening · Dinner to follow",
+     "venue": "Sri Kanaka Durga Function Hall",
+     "address": "Benz Circle, Vijayawada, Andhra Pradesh"
+    }
+   ],
+   "script_lines": [
+    {
+     "card": "wedding",
+     "role": "invocation",
+     "script": "Telugu",
+     "lang": "te",
+     "text": "శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు",
+     "transliteration": "Srirastu Subhamastu Avighnamastu",
+     "meaning": "May there be prosperity, auspiciousness and no obstacles",
+     "source": "copy-deck.json invocations[11] (culture-type.md §2.2, Andhra and Telangana)"
+    },
+    {
+     "card": "wedding",
+     "role": "title",
+     "script": "Telugu",
+     "lang": "te",
+     "text": "శుభలేఖ",
+     "transliteration": "Shubhalekha",
+     "meaning": "the auspicious letter (wedding invitation)",
+     "source": "copy-deck.json functions.WEDDING.te.headline"
+    },
+    {
+     "card": "wedding",
+     "role": "bride",
+     "script": "Telugu",
+     "lang": "te",
+     "text": "చి॥ల॥సౌ॥",
+     "transliteration": "Chi. La. Sau.",
+     "meaning": "honorific before the bride's name",
+     "source": "culture-type.md §3.1 (Telugu honorifics)"
+    },
+    {
+     "card": "wedding",
+     "role": "groom",
+     "script": "Telugu",
+     "lang": "te",
+     "text": "చి॥",
+     "transliteration": "Chi.",
+     "meaning": "honorific before the groom's name (Chiranjeevi)",
+     "source": "culture-type.md §3.1 (Telugu honorifics)"
+    },
+    {
+     "card": "wedding",
+     "role": "subtitle",
+     "script": "Telugu",
+     "lang": "te",
+     "text": "సుముహూర్తం",
+     "transliteration": "Sumuhurtham",
+     "meaning": "the auspicious moment",
+     "source": "copy-deck.json functions.PHERAS.te.headline"
+    },
+    {
+     "card": "wedding",
+     "role": "time",
+     "script": "Telugu",
+     "lang": "te",
+     "text": "జీలకర్ర బెల్లం: ఉదయం 10.32 గంటలకు",
+     "transliteration": "Jeelakarra bellam: udayam 10.32 gantalaku",
+     "meaning": "Cumin and jaggery: at 10.32 in the morning",
+     "source": "copy-deck.json functions.PHERAS.te.lines[1] (culture-type.md §3.7)"
+    },
+    {
+     "card": "engagement",
+     "role": "invocation",
+     "script": "Telugu",
+     "lang": "te",
+     "text": "శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు",
+     "transliteration": "Srirastu Subhamastu Avighnamastu",
+     "meaning": "May there be prosperity, auspiciousness and no obstacles",
+     "source": "copy-deck.json invocations[11]"
+    }
+   ],
+   "references": [
+    "cd-b-10 Kalam & Madder (base: double kalam outline, palampore crops, palette, type, film)",
+    "cd-a-14 Kalamkari Canopy (graft: the Shubhalekha headline, Ramaraja for Telugu, the cream panel edged with the double line)",
+    "research/museum/catalog.json: met:446817 (CC0)",
+    "culture-type.md §3.7: Telugu muhurtham to the minute"
+   ],
+   "why_not_ai": "DRAFT: Generated \"tree of life\" is a symmetric glow; this is a real palampore, painted and mordant-dyed around 1700, masked by hand, and every rule wobbles like a kalam line because it is drawn as two lines with a dyed channel.",
+   "risks": "DRAFT: Never upscale the palampore; keep the crown crop free of the outer border's animals; Ramaraja is a display face, so Telugu text lines stay at 44 px or more; the Nischitartham headline stays Latin until నిశ్చితార్థం is in the deck.",
+   "reception_before_wedding": false
+  },
+  {
+   "id": "D15",
+   "folder": "15-two-scripts",
+   "slug": "two-scripts",
+   "title": "Two Scripts",
+   "kind": "single",
+   "from_proposals": [
+    "cd-b-11"
+   ],
+   "tradition": "UNIVERSAL",
+   "community": "Inter-community couple: a Tamil family and a Malayali family",
+   "region": "Coimbatore and Palakkad (Tamil Nadu and Kerala border)",
+   "site_style": "MINIMAL",
+   "concept": "DRAFT: A type-specimen sheet for two families: the word both languages share for the wedding's moment, Shubha Muhurtham, set in Tamil and in Malayalam at matched weights on one hairline baseline grid, so the two scripts meet as equals on one page.",
+   "signature_device": "A bilingual type-specimen grid: one shared word set in Tamil and Malayalam at matched weights on a hairline baseline grid with corner crop marks",
+   "craft_system": "DRAFT: A 12-column grid with a 24 px baseline drawn as 0.5 px hairlines in the accent; corner crop marks and a registration target as on a foundry specimen; one ink for all type (pine) and one accent for the grid; Arima at three weights; no ornament at all.",
+   "palette": {
+    "paper": "#f5f5f1",
+    "ink": "#1b4a3c",
+    "accent": "#c4572a",
+    "others": [
+     "#9bb5a9",
+     "#e8b49a"
+    ],
+    "per_function": {
+     "engagement": {
+      "ground": "#eef2ef",
+      "ink": "#1b4a3c",
+      "accent": "#c4572a"
+     }
+    },
+    "notes": "Specimen white with pine ink and a terracotta grid; cd-b-11's indigo-and-vermilion two-plate print is dropped so it does not repeat Two Inks (D17)."
+   },
+   "fonts": {
+    "display": "Arima",
+    "text": "Arima",
+    "indic": "Arima",
+    "sc": null,
+    "script": null,
+    "notes": "Arima is one family drawn for Tamil, Malayalam and Latin, so the two scripts are matched by their designer: specimen words at 180 px (Tamil and Malayalam on the same baseline, line-height 1.7), names at 96 px, details at 36 px with lining figures. One family."
+   },
+   "art_source": {
+    "kind": "type",
+    "museum": [],
+    "notes": "Type, hairline grid and crop marks only."
+   },
+   "film": {
+    "treatment": "Proof sheet (brief T3): grid, hairlines and crop marks are printed at frame 0 and never move; the Tamil word inks in left to right, then the Malayalam word, then the names; the details fade up; the engagement card first; fades. Parallax 0.",
+    "preset": "mohanam-veena",
+    "tonic": "F",
+    "seed": 117,
+    "transition": "fade",
+    "arch": null,
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "engagement": "none",
+     "close": "none"
+    },
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "grain": 0.01
+   },
+   "people": {
+    "bride": {
+     "first": "Keerthana",
+     "last": "Sundaram",
+     "full": "Keerthana Sundaram"
+    },
+    "groom": {
+     "first": "Nikhil",
+     "last": "Pillai",
+     "full": "Nikhil Pillai"
+    },
+    "bride_parents": "Tmt. S. Revathi & Thiru. N. Sundaram",
+    "groom_parents": "Mrs. Sreelatha & Mr. Gopakumar Pillai, Thekkedath House, Palakkad"
+   },
+   "hashtag": "#KeerthanaWedsNikhil",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "Shubha Muhurtham",
+     "mood": "One word in two scripts on one grid: calm, intelligent, warm in its pine ink."
+    },
+    {
+     "file": "engagement.html",
+     "function": "ENGAGEMENT",
+     "headline": "Nischayathartham",
+     "mood": "Fewer lines, more air: the promise, in two scripts."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2027-12-09",
+     "date_line": "Thursday, 9 December 2027",
+     "time_line": "Muhurtham 9.00 to 10.30 am · Lunch to follow",
+     "venue": "Sri Valli Kalyana Mandapam",
+     "address": "R. S. Puram, Coimbatore"
+    },
+    {
+     "card": "engagement",
+     "iso": "2027-10-20",
+     "date_line": "Wednesday, 20 October 2027",
+     "time_line": "Nischayathartham at 6:30 pm · Dinner to follow",
+     "venue": "The Sundaram home",
+     "address": "Race Course, Coimbatore"
+    }
+   ],
+   "script_lines": [
+    {
+     "card": "wedding",
+     "role": "title",
+     "script": "Tamil",
+     "lang": "ta",
+     "text": "சுப முகூர்த்தம்",
+     "transliteration": "Subha Muhurtham",
+     "meaning": "the auspicious hour (Tamil)",
+     "source": "copy-deck.json functions.PHERAS.ta.lines[0]"
+    },
+    {
+     "card": "wedding",
+     "role": "title",
+     "script": "Malayalam",
+     "lang": "ml",
+     "text": "ശുഭമുഹൂർത്തം",
+     "transliteration": "Shubhamuhoortham",
+     "meaning": "the auspicious hour (Malayalam)",
+     "source": "copy-deck.json functions.WEDDING.ml.lines[1] (the label before the colon)"
+    },
+    {
+     "card": "wedding",
+     "role": "subtitle",
+     "script": "Tamil",
+     "lang": "ta",
+     "text": "திருமண அழைப்பிதழ்",
+     "transliteration": "Thirumana Azhaippithazh",
+     "meaning": "wedding invitation",
+     "source": "copy-deck.json functions.WEDDING.ta.headline"
+    },
+    {
+     "card": "wedding",
+     "role": "subtitle",
+     "script": "Malayalam",
+     "lang": "ml",
+     "text": "വിവാഹം",
+     "transliteration": "Vivaham",
+     "meaning": "wedding",
+     "source": "copy-deck.json functions.WEDDING.ml.headline"
+    },
+    {
+     "card": "wedding",
+     "role": "time",
+     "script": "Tamil",
+     "lang": "ta",
+     "text": "காலை 9.00 மணி முதல் 10.30 மணி வரை",
+     "transliteration": "Kaalai 9.00 mani mudhal 10.30 mani varai",
+     "meaning": "from 9.00 to 10.30 in the morning",
+     "source": "copy-deck.json functions.PHERAS.ta.lines[1]"
+    },
+    {
+     "card": "engagement",
+     "role": "title",
+     "script": "Tamil",
+     "lang": "ta",
+     "text": "நிச்சயதார்த்தம்",
+     "transliteration": "Nichayathartham",
+     "meaning": "the engagement",
+     "source": "culture-type.md §3.3 (Tamil)"
+    },
+    {
+     "card": "engagement",
+     "role": "invite",
+     "script": "Malayalam",
+     "lang": "ml",
+     "text": "ഏവരെയും സാദരം ക്ഷണിക്കുന്നു",
+     "transliteration": "Evareyum saadaram kshanikkunnu",
+     "meaning": "Everyone is respectfully invited",
+     "source": "copy-deck.json functions.WEDDING.ml.lines[2]"
+    }
+   ],
+   "references": [
+    "cd-b-11 Two Scripts (base, whole; hero word changed, two-plate print dropped)",
+    "video.md T3 Editorial Type",
+    "culture-type.md §3.3 and §3.7"
+   ],
+   "why_not_ai": "DRAFT: Generators cannot set Tamil or Malayalam at all (they draw pseudo-letters); the card is nothing but correctly shaped live type on an exact grid, which is the opposite of a generated image.",
+   "risks": "DRAFT: Native proofreading of both scripts; check Arima's atomic chillu (ർ) in ശുഭമുഹൂർത്തം; the deck does not yet carry கல்யாணம், കല്യാണം or a Malayalam engagement word, so the engagement pairs the Tamil title with a Malayalam invitation line until it does; the date suits both regions' muhurat lists (9 Dec 2027 is a Tamil and a Kerala consensus date).",
+   "reception_before_wedding": false
+  },
+  {
+   "id": "D16",
+   "folder": "16-postmark-edition",
+   "slug": "postmark-edition",
+   "title": "Postmark Edition",
+   "kind": "single",
+   "from_proposals": [
+    "cd-a-12"
+   ],
+   "tradition": "UNIVERSAL",
+   "community": "Destination-wedding couples and NRI families of any faith",
+   "region": "Jaisalmer, Rajasthan (the vignette and postmark change per destination)",
+   "site_style": "MINIMAL",
+   "concept": "DRAFT: A destination wedding announced as a commemorative stamp issue: the save-the-date is one oversized perforated stamp with an engraved vignette of the place, cancelled by a postmark ring that names the city and year; the wedding card is a sheetlet of four event stamps for the weekend.",
+   "signature_device": "An oversized perforated commemorative stamp with an engraved destination vignette, cancelled by a postmark ring carrying the city and year",
+   "craft_system": "DRAFT: The vignette is drawn as engraving: parallel hatching lines (0.8 px, 3 px pitch) that swell and thin to model dunes and the fort, in one ink; perforations are true circles on a 14 px pitch with torn tooth ends; the postmark is a slightly uneven double ring with a 4% ink-starved texture.",
+   "palette": {
+    "paper": "#1e2b42",
+    "ink": "#f3ebdd",
+    "accent": "#c2452d",
+    "others": [
+     "#f8f4ea",
+     "#3b2f4a",
+     "#3e7c74",
+     "#efe9dd"
+    ],
+    "per_function": {
+     "save-the-date": {
+      "ground": "#efe9dd",
+      "ink": "#23395b",
+      "accent": "#c2452d"
+     }
+    },
+    "notes": "Night-blue wedding card with stamp paper #f8f4ea; stone-paper save-the-date with engraving blue #23395b and a vermilion stamp frame."
+   },
+   "fonts": {
+    "display": "Gloock",
+    "text": "Outfit",
+    "indic": null,
+    "sc": null,
+    "script": null,
+    "notes": "Gloock for names and the big date (banknote-and-stamp contrast, lining figures); Outfit for details, the postmark ring text and labels. Two families."
+   },
+   "art_source": {
+    "kind": "vector",
+    "museum": [],
+    "notes": "Stamp, perforations, engraved Jaisalmer vignette (dunes and fort) and postmark drawn by hand."
+   },
+   "film": {
+    "treatment": "Editorial (brief T3): the stamps and the postmark are on the card at frame 0 and never move; the killer-bar divider draws outward and the lines arrive by group; the film is the wedding card alone and the save-the-date gets its own short cut. Parallax 0.",
+    "preset": "pahadi-bansuri",
+    "tonic": "Bb",
+    "seed": 139,
+    "transition": "fade",
+    "arch": null,
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "save-the-date": "none",
+     "close": "none"
+    },
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "grain": 0.02,
+    "engine_work": "Central decision, not for the designer: the postmark landing once at 1 s with a little ink spread and a soft thud (the stretch film in cd-a-12)."
+   },
+   "people": {
+    "bride": {
+     "first": "Rhea",
+     "last": "Sachdev",
+     "full": "Rhea Sachdev"
+    },
+    "groom": {
+     "first": "Aman",
+     "last": "Grover",
+     "full": "Aman Grover"
+    },
+    "bride_parents": "Mrs. Shalini & Mr. Rajiv Sachdev",
+    "groom_parents": "Mrs. Poonam & Mr. Deepak Grover"
+   },
+   "hashtag": "#RheaWedsAman",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "The Wedding Weekend",
+     "mood": "Night-blue card with a sheetlet of four event stamps: organised and adventurous, the weekend at a glance."
+    },
+    {
+     "file": "save-the-date.html",
+     "function": "SAVE_THE_DATE",
+     "headline": "Save the Date",
+     "mood": "Stone paper, one big tilted stamp, a Jaisalmer postmark and a large date: playful and collectable."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2028-02-05",
+     "date_line": "Saturday, 5 February 2028",
+     "time_line": "Pheras at sunset, 6:15 pm · Dinner under the stars",
+     "venue": "Sonar Dunes Camp",
+     "address": "Sam Road, Jaisalmer, Rajasthan",
+     "notes": "The sheetlet: Mehendi on 3 February, Sangeet on 4 February, the wedding on 5 February, farewell brunch on 6 February 2028"
+    },
+    {
+     "card": "save-the-date",
+     "iso": "2028-02-05",
+     "date_line": "Saturday, 5 February 2028",
+     "time_line": "Invitation to follow",
+     "venue": "Jaisalmer",
+     "address": "Rajasthan"
+    }
+   ],
+   "script_lines": [],
+   "references": [
+    "cd-a-12 Postmark Edition (base, whole)",
+    "market.md: destination weddings and NRI families",
+    "pin-other-functions.md: save-the-date formats"
+   ],
+   "why_not_ai": "DRAFT: Generated \"vintage stamps\" have mushy hatching and random perforations; here the engraving is real line work on a fixed pitch, perforations are a true row, and the postmark is set in live type.",
+   "risks": "DRAFT: The vignette must be drawn for each destination (no stock silhouettes); never imitate a real India Post stamp, denomination or emblem (no ashoka lion, no \"India Post\" lettering); keep the stamp's face value out.",
+   "reception_before_wedding": false
+  },
+  {
+   "id": "D17",
+   "folder": "17-two-inks",
+   "slug": "two-inks",
+   "title": "Two Inks",
+   "kind": "single",
+   "from_proposals": [
+    "cd-a-13"
+   ],
+   "tradition": "UNIVERSAL",
+   "community": "Interfaith couple: a Hindu family and a Mangalorean Catholic family",
+   "region": "Lucknow (the wedding) and Mangaluru",
+   "site_style": "MODERN",
+   "concept": "DRAFT: Two families, two inks: each family is a disc printed in its own colour (the bride's vermilion, the groom's indigo), and where the discs overprint a third colour appears, plum, and that is where the date sits; Kabir's couplet on the two and a half letters of love is the only verse.",
+   "signature_device": "Two overlapping discs printed in two inks, one per family, whose overprint makes a third colour where the date sits",
+   "craft_system": "DRAFT: Two flat discs in multiply blend so the overlap is a true overprint, with a fixed 1 px misregistration; no gradients; type is the rest of the design; the wedding overlaps deeply (lens 360 px), the save-the-date barely (lens 140 px).",
+   "palette": {
+    "paper": "#f3f0e8",
+    "ink": "#2b3a8c",
+    "accent": "#5b2a55",
+    "others": [
+     "#e0452b"
+    ],
+    "per_function": {
+     "save-the-date": {
+      "ground": "#f3f0e8",
+      "ink": "#2b3a8c",
+      "accent": "#e0452b"
+     }
+    },
+    "notes": "Indigo (groom's family) and vermilion (bride's family) overprint to plum; alternative pairs: turmeric and teal, rani and green."
+   },
+   "fonts": {
+    "display": "Anek Devanagari",
+    "text": "Anek Devanagari",
+    "indic": "Anek Devanagari",
+    "sc": null,
+    "script": null,
+    "notes": "One family: Anek Devanagari's width axis sets the date wide in the lens, the names semi-condensed, and the Kabir lines at 44 px (line-height 1.55) in the same design as the Latin. cd-a-13's Anek Tamil is dropped (no danda; on the avoid list) because this couple does not need Tamil."
+   },
+   "art_source": {
+    "kind": "type",
+    "museum": [],
+    "notes": "Two discs and type only."
+   },
+   "film": {
+    "treatment": "Two inks (brief T3): the two discs are printed at frame 0 and never move (geometry: parallax 0, no breathing lens); a two-colour rule divider draws outward and the lines arrive one by one; the film is the wedding card alone and the save-the-date gets its own cut.",
+    "preset": "yaman-sitar",
+    "tonic": "G",
+    "seed": 143,
+    "transition": "fade",
+    "arch": null,
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "save-the-date": "none",
+     "close": "none"
+    },
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "grain": 0.015,
+    "engine_work": "Central decision, not for the designer: the discs sliding in from the two edges and stopping exactly in register (the stretch film in cd-a-13)."
+   },
+   "people": {
+    "bride": {
+     "first": "Shruti",
+     "last": "Saxena",
+     "full": "Shruti Saxena"
+    },
+    "groom": {
+     "first": "Melvin",
+     "last": "D'Souza",
+     "full": "Melvin D'Souza"
+    },
+    "bride_parents": "Mrs. Nandini & Mr. Alok Saxena",
+    "groom_parents": "Mrs. Flavia & Mr. Wilfred D'Souza"
+   },
+   "hashtag": "#ShrutiWedsMelvin",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "Shubh Vivah · Wedding",
+     "mood": "Discs overlapping deeply around a plum lens: union, confident, modern."
+    },
+    {
+     "file": "save-the-date.html",
+     "function": "SAVE_THE_DATE",
+     "headline": "Save the Date",
+     "mood": "Discs just touching: two families about to meet."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2027-11-20",
+     "date_line": "Saturday, 20 November 2027",
+     "time_line": "Ceremony at 6:30 pm · Dinner to follow",
+     "venue": "Neelkamal Lawns",
+     "address": "Gomti Nagar Extension, Lucknow",
+     "notes": "Together with their families; no religious invocation"
+    },
+    {
+     "card": "save-the-date",
+     "iso": "2027-11-20",
+     "date_line": "Saturday, 20 November 2027",
+     "time_line": "Invitation to follow",
+     "venue": "Lucknow",
+     "address": "Uttar Pradesh"
+    }
+   ],
+   "script_lines": [
+    {
+     "card": "wedding",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "शुभ विवाह",
+     "transliteration": "Shubh Vivah",
+     "meaning": "auspicious wedding (printed in the bride's family's ink)",
+     "source": "copy-deck.json functions.WEDDING.hi.headline"
+    },
+    {
+     "card": "wedding",
+     "role": "note",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "पोथी पढ़ि पढ़ि जग मुआ, पंडित भया न कोय ।",
+     "transliteration": "Pothi padhi padhi jag mua, pandit bhaya na koy",
+     "meaning": "The world died reading books, and no one became wise (Kabir, first line)",
+     "source": "copy-deck.json invocations[43] (culture-type.md §2.7, Kabir for interfaith cards)"
+    },
+    {
+     "card": "wedding",
+     "role": "note",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "ढाई आखर प्रेम का, पढ़े सो पंडित होय ॥",
+     "transliteration": "Dhai aakhar prem ka, padhe so pandit hoy",
+     "meaning": "Whoever reads the two and a half letters of love is wise (Kabir, second line)",
+     "source": "copy-deck.json invocations[43] (culture-type.md §2.7)"
+    },
+    {
+     "card": "save-the-date",
+     "role": "subtitle",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "ढाई आखर प्रेम का, पढ़े सो पंडित होय ॥",
+     "transliteration": "Dhai aakhar prem ka, padhe so pandit hoy",
+     "meaning": "Whoever reads the two and a half letters of love is wise (Kabir)",
+     "source": "copy-deck.json invocations[43] (culture-type.md §2.7)"
+    }
+   ],
+   "references": [
+    "cd-a-13 Two Inks (base, whole; set for a Hindu-Catholic couple, Devanagari only)",
+    "culture-type.md §2.7: Kabir for interfaith cards; \"Together with their families\"",
+    "video.md T3 Editorial Type"
+   ],
+   "why_not_ai": "DRAFT: Nothing here is an image: two flat discs that overprint as real inks do and correctly shaped live Devanagari; generators can neither shape Hindi nor resist decorating the overlap.",
+   "risks": "DRAFT: Keep it faith-neutral (no Ganesh line, no cross); the ink assignment per family is the family's choice; Kabir is set as two lines with the danda and double danda; if the Catholic family wants Konkani, it must come from a native writer.",
+   "reception_before_wedding": false
+  },
+  {
+   "id": "D18",
+   "folder": "18-godhuli-bela",
+   "slug": "godhuli-bela",
+   "title": "Godhuli Bela",
+   "kind": "single",
+   "from_proposals": [
+    "cd-b-12"
+   ],
+   "tradition": "HINDU",
+   "community": "Marwari and Rajasthani Vaishnav Hindu",
+   "region": "Bikaner, Jodhpur and Nathdwara, Rajasthan",
+   "site_style": "ILLUSTRATED",
+   "concept": "DRAFT: Godhuli bela, the cow-dust hour at dusk, is the muhurat many Rajasthani families choose; the card is a frieze of gold-leaf and silver cows coming home, cropped from a real Nathdwara pichhwai so that only the cows walk across, under the family's evening pheras time.",
+   "signature_device": "A frieze of gold-leaf and silver cows cropped from a real pichhwai so only cows walk across the card, extended with flat colour sampled from its ground",
+   "craft_system": "DRAFT: The Met CC0 pichhwai is cropped between animals (never through one) and below native resolution, levels only; the frieze is extended at the sides with flat indigo sampled from the painting's own ground; the painting's floral border strip edges the card; no deities and no gopis appear.",
+   "palette": {
+    "paper": "#1b1f2d",
+    "ink": "#f0e4c7",
+    "accent": "#c99b4f",
+    "others": [
+     "#8e9095",
+     "#b58a55",
+     "#e8e1d0"
+    ],
+    "per_function": {
+     "save-the-date": {
+      "ground": "#1b1f2d",
+      "ink": "#f0e4c7",
+      "accent": "#b58a55"
+     }
+    },
+    "notes": "Pichhwai indigo, cow-white, gold leaf; godhuli ochre on the save-the-date."
+   },
+   "fonts": {
+    "display": "Gilda Display",
+    "text": "Vesper Libre",
+    "indic": "Vesper Libre",
+    "sc": null,
+    "script": null,
+    "notes": "Gilda Display for the names and every figure (lining); Vesper Libre for the Devanagari (line-height 1.55) and Latin words only, since its figures are not lining. Two families."
+   },
+   "art_source": {
+    "kind": "mixed",
+    "museum": [
+     {
+      "catalog_id": "met:65576",
+      "use": "The cows-and-calves frieze, crop (1000,1960)-(2840,2800), cut between animals; the floral border strip, crop (600,225)-(3250,410), as the card's top edge. Levels only; side extensions in flat colour sampled from the ground."
+     }
+    ],
+    "notes": "Flat colour extensions and rules are drawn; nothing of the painting is redrawn; no dust, haze or particles (the hour is in the cows and the light, not in floating specks)."
+   },
+   "film": {
+    "treatment": "Gilded light (brief T1): the herd is still at frame 0 and stays still; the names and the Devanagari headline ink in and the details fade up; no particles (the dust of the hour as particles reads as floating gold, brief 6.8); the film is the wedding card alone and the save-the-date gets its own cut. Parallax 0.",
+    "preset": "pahadi-bansuri",
+    "tonic": "A",
+    "seed": 131,
+    "transition": "fade",
+    "arch": null,
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "save-the-date": "none",
+     "close": "none"
+    },
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "grain": 0.02,
+    "engine_work": "Central decision, not for the designer: a low band of evening light moving across the gold-leaf cows over a foil mask (brief T1)."
+   },
+   "people": {
+    "bride": {
+     "first": "Megha",
+     "last": "Rathi",
+     "full": "Megha Rathi"
+    },
+    "groom": {
+     "first": "Ankit",
+     "last": "Daga",
+     "full": "Ankit Daga"
+    },
+    "bride_parents": "Smt. Sarita & Shri Pawan Rathi",
+    "groom_parents": "Smt. Manju & Shri Suresh Daga"
+   },
+   "hashtag": "#MeghaWedsAnkit",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "Shubh Vivah",
+     "mood": "Deep indigo, a gold border and the herd below: dusk, devotion, warmth; formal."
+    },
+    {
+     "file": "save-the-date.html",
+     "function": "SAVE_THE_DATE",
+     "headline": "Save the Date",
+     "mood": "The herd alone and a big date: quiet, a promise of the evening."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2027-05-23",
+     "date_line": "Sunday, 23 May 2027",
+     "time_line": "Pheras at godhuli, 6:55 pm · Dinner to follow",
+     "venue": "Ratan Bagh Haveli",
+     "address": "Junagarh Road, Bikaner, Rajasthan",
+     "notes": "Muhurat time from the family's panchang (draft)"
+    },
+    {
+     "card": "save-the-date",
+     "iso": "2027-05-23",
+     "date_line": "Sunday, 23 May 2027",
+     "time_line": "Invitation to follow",
+     "venue": "Bikaner",
+     "address": "Rajasthan"
+    }
+   ],
+   "script_lines": [
+    {
+     "card": "wedding",
+     "role": "invocation",
+     "script": "Devanagari",
+     "lang": "sa",
+     "text": "॥ श्री गणेशाय नमः ॥",
+     "transliteration": "Shri Ganeshaya Namah",
+     "meaning": "Salutations to Lord Ganesha",
+     "source": "copy-deck.json invocations[0] (culture-type.md §2.1, hindu-ganesh)"
+    },
+    {
+     "card": "wedding",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "शुभ विवाह",
+     "transliteration": "Shubh Vivah",
+     "meaning": "auspicious wedding",
+     "source": "copy-deck.json functions.WEDDING.hi.headline"
+    },
+    {
+     "card": "save-the-date",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "शुभ विवाह की तिथि",
+     "transliteration": "Shubh vivah ki tithi",
+     "meaning": "the date of the wedding",
+     "source": "copy-deck.json functions.SAVE_THE_DATE.hi.alternatives.headline[1]"
+    }
+   ],
+   "references": [
+    "cd-b-12 Godhuli Bela (base, whole)",
+    "research/museum/catalog.json: met:65576 Pichhwai for the Festival of Cows (CC0)",
+    "brief §2 P9 and A11: museum art at native size; no deities or people drawn"
+   ],
+   "why_not_ai": "DRAFT: The cows are a late-eighteenth-century Nathdwara painting with real gold and silver leaf, cropped, not generated; generators draw cows with the wrong number of legs and melt the herd together.",
+   "risks": "DRAFT: The pichhwai shows Krishna and gopis outside the crop: keep every crop to cows and the floral border only; check at 100% that no hand or hoof of a figure enters; credit line on the website page.",
+   "reception_before_wedding": false
+  },
+  {
+   "id": "D19",
+   "folder": "19-calendar-leaf",
+   "slug": "calendar-leaf",
+   "title": "Calendar Leaf",
+   "kind": "single",
+   "from_proposals": [
+    "cd-b-13"
+   ],
+   "tradition": "UNIVERSAL",
+   "community": "Any Indian couple (set here for a Hindi-speaking family; the weekday follows the family's language)",
+   "region": "Kanpur, Uttar Pradesh (works anywhere)",
+   "site_style": "MODERN",
+   "concept": "DRAFT: The tear-off day calendar that hangs in every Indian kitchen, with the wedding as the red-letter day: one giant red numeral, the weekday in English and Devanagari, the details printed like the leaf's small notes, and the torn stubs of the days before stacked above it.",
+   "signature_device": "A single tear-off day-calendar leaf: one giant red numeral, the weekday in English and Devanagari, a perforated top under two staples and torn stubs above",
+   "craft_system": "DRAFT: Newsprint-flat leaf on a grey chipboard ground; the numeral is Big Shoulders Display Black at 520-900 px in holiday red; the perforation is a row of 3 px holes; the torn stubs have hand-drawn tear edges; two staples drawn as 2 px metal shapes; no texture beyond a 2% newsprint grain.",
+   "palette": {
+    "paper": "#f3f1eb",
+    "ink": "#151515",
+    "accent": "#c71f1c",
+    "others": [
+     "#8a8985",
+     "#c9c6bd",
+     "#1f3f8a"
+    ],
+    "per_function": {
+     "save-the-date": {
+      "ground": "#f3f1eb",
+      "ink": "#151515",
+      "accent": "#c71f1c"
+     }
+    },
+    "notes": "Calendar newsprint, press black, holiday red; chipboard grey board and a blue month band."
+   },
+   "fonts": {
+    "display": "Big Shoulders Display",
+    "text": "Hind",
+    "indic": "Hind",
+    "sc": null,
+    "script": null,
+    "notes": "Big Shoulders Display for the numeral and month (condensed, lining); Hind for the Devanagari weekday and the leaf's small print (line-height 1.55). Two families."
+   },
+   "art_source": {
+    "kind": "vector",
+    "museum": [],
+    "notes": "Leaf, stubs, staples and board drawn in SVG."
+   },
+   "film": {
+    "treatment": "A red-letter day (brief T3): the leaf is complete at frame 0 and the numeral never moves, counts or flips; the names ink in, the weekday lines and the small print arrive line by line; the film is the wedding card alone and the save-the-date gets its own cut. Parallax 0.",
+    "preset": "kafi-dholak",
+    "tonic": "C",
+    "seed": 149,
+    "transition": "fade",
+    "arch": null,
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "save-the-date": "none",
+     "close": "none"
+    },
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "grain": 0.02,
+    "engine_work": "Central decision, not for the designer: the torn stubs above the leaf stirring once in a draught."
+   },
+   "people": {
+    "bride": {
+     "first": "Tanvi",
+     "last": "Gupta",
+     "full": "Tanvi Gupta"
+    },
+    "groom": {
+     "first": "Gaurav",
+     "last": "Dubey",
+     "full": "Gaurav Dubey"
+    },
+    "bride_parents": "Smt. Sangeeta & Shri Ashok Gupta",
+    "groom_parents": "Smt. Mamta & Shri Ramesh Dubey"
+   },
+   "hashtag": "#TanviWedsGaurav",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "13 · Shubh Vivah",
+     "mood": "The day everyone has marked: its details printed like the leaf's notes; affectionate and practical."
+    },
+    {
+     "file": "save-the-date.html",
+     "function": "SAVE_THE_DATE",
+     "headline": "13 · Save the Date",
+     "mood": "One red numeral and the weekday: read in a second, a little funny, very Indian."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2027-06-13",
+     "date_line": "Sunday, 13 June 2027",
+     "time_line": "Baraat arrives at 8 pm · Pheras at 11 pm",
+     "venue": "Shree Ram Vatika",
+     "address": "Civil Lines, Kanpur, Uttar Pradesh"
+    },
+    {
+     "card": "save-the-date",
+     "iso": "2027-06-13",
+     "date_line": "Sunday, 13 June 2027",
+     "time_line": "Invitation to follow",
+     "venue": "Kanpur",
+     "address": "Uttar Pradesh"
+    }
+   ],
+   "script_lines": [
+    {
+     "card": "wedding",
+     "role": "day",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "रविवार",
+     "transliteration": "Ravivar",
+     "meaning": "Sunday",
+     "source": "copy-deck.json functions.ROKA.hi.lines[4] (the weekday word; 13 June 2027 is a Sunday)"
+    },
+    {
+     "card": "wedding",
+     "role": "title",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "शुभ विवाह",
+     "transliteration": "Shubh Vivah",
+     "meaning": "auspicious wedding (the leaf's festival line)",
+     "source": "copy-deck.json functions.WEDDING.hi.headline"
+    },
+    {
+     "card": "save-the-date",
+     "role": "day",
+     "script": "Devanagari",
+     "lang": "hi",
+     "text": "रविवार",
+     "transliteration": "Ravivar",
+     "meaning": "Sunday",
+     "source": "copy-deck.json functions.ROKA.hi.lines[4] (the weekday word)"
+    }
+   ],
+   "references": [
+    "cd-b-13 Calendar Leaf (base, whole)",
+    "video.md T3 Editorial Type with a printed object",
+    "brief §2 A16: the weekday comes from the date, never typed by hand"
+   ],
+   "why_not_ai": "DRAFT: An everyday printed object reproduced with its real print logic (perforations, staples, newsprint, a calendar numeral face); generators cannot keep the numeral, weekday and date consistent.",
+   "risks": "DRAFT: The weekday must be computed from the date in both scripts (रविवार for 13 June 2027); keep the leaf generic (no real calendar brand or almanac logo); the joke must not tip into clip-art.",
+   "reception_before_wedding": false
+  },
+  {
+   "id": "D20",
+   "folder": "20-goan-azulejo",
+   "slug": "goan-azulejo",
+   "title": "Goan Azulejo",
+   "kind": "single",
+   "from_proposals": [
+    "cd-b-14"
+   ],
+   "tradition": "CHRISTIAN",
+   "community": "Goan Catholic",
+   "region": "Bardez, North Goa (and Mumbai, the Gulf and the diaspora)",
+   "site_style": "MINIMAL",
+   "concept": "DRAFT: The hand-painted azulejo nameplates on Goan houses: the couple's names are painted on a small panel of cobalt tiles set into a lime-washed wall above a laterite plinth, with a small plain cross on the top tile; the save-the-date is one tile with the date.",
+   "signature_device": "A hand-painted cobalt azulejo nameplate of square tiles with grout lines, set into a lime-washed wall above a laterite plinth, a small plain cross on the top tile",
+   "craft_system": "DRAFT: Tiles on a 180 px module with 4 px grout; the painted border turns its corners properly (corner tiles drawn separately); cobalt line work with a brush-like width change and two wash tones, no gloss highlights; lime wall flat with a 2% trowel texture; laterite plinth flat with a few drawn pores.",
+   "palette": {
+    "paper": "#f1efe9",
+    "ink": "#1b2d5a",
+    "accent": "#2051a3",
+    "others": [
+     "#7f9bcd",
+     "#a0533a",
+     "#d5d1c8"
+    ],
+    "per_function": {
+     "save-the-date": {
+      "ground": "#f4f3ee",
+      "ink": "#1b2d5a",
+      "accent": "#2051a3"
+     }
+    },
+    "notes": "Lime wash, cobalt line and wash, pale cobalt, laterite, grout grey."
+   },
+   "fonts": {
+    "display": "Gloock",
+    "text": "Crimson Pro",
+    "indic": null,
+    "sc": null,
+    "script": null,
+    "notes": "Gloock for the names painted on the tiles (110 px) and the save-the-date figure; Crimson Pro for the Mass and reception details like a missal, with lining figures. Two families."
+   },
+   "art_source": {
+    "kind": "vector",
+    "museum": [],
+    "notes": "Tiles, painted border, cross, wall and plinth drawn by hand in SVG."
+   },
+   "film": {
+    "treatment": "Paper and light, in cobalt (brief T8): the tile panel is set at frame 0 and never moves; the names ink in and the details come up from a 4 px blur to sharp (text_blur 4); the round-arch wipe, ruled in cobalt, is the arch of a Goan church door; the film is the wedding card alone and the save-the-date gets its own cut. Parallax 0.",
+    "preset": "bilawal-chimes",
+    "tonic": "F",
+    "seed": 163,
+    "transition": "arch",
+    "arch": "round",
+    "particles": {
+     "open": "none",
+     "wedding": "none",
+     "save-the-date": "none",
+     "close": "none"
+    },
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "text_blur": 4,
+    "grain": 0.02,
+    "engine_work": "Central decision, not for the designer: morning light crossing the lime wall."
+   },
+   "people": {
+    "bride": {
+     "first": "Leanne",
+     "last": "Fernandes",
+     "full": "Leanne Fernandes"
+    },
+    "groom": {
+     "first": "Craig",
+     "last": "Menezes",
+     "full": "Craig Menezes"
+    },
+    "bride_parents": "Mrs. Lavina & Mr. Agnelo Fernandes",
+    "groom_parents": "Mrs. Conceição & Mr. Savio Menezes"
+   },
+   "hashtag": "#LeanneWedsCraig",
+   "cards": [
+    {
+     "file": "wedding.html",
+     "function": "WEDDING",
+     "headline": "Nuptial Mass",
+     "mood": "A Goan Saturday afternoon: white lime, cobalt tiles, a church bell; formal and joyful."
+    },
+    {
+     "file": "save-the-date.html",
+     "function": "SAVE_THE_DATE",
+     "headline": "Save the Date",
+     "mood": "One tile, one date: bright, simple, a little nostalgic."
+    }
+   ],
+   "events": [
+    {
+     "card": "wedding",
+     "iso": "2028-01-08",
+     "date_line": "Saturday, 8 January 2028",
+     "time_line": "Nuptial Mass at 4 pm · Reception at 7:30 pm",
+     "venue": "Church of Our Lady of Hope",
+     "address": "Siolim, Bardez, Goa",
+     "notes": "Reception in the Fernandes family garden, Siolim"
+    },
+    {
+     "card": "save-the-date",
+     "iso": "2028-01-08",
+     "date_line": "Saturday, 8 January 2028",
+     "time_line": "Invitation to follow",
+     "venue": "Siolim",
+     "address": "Goa"
+    }
+   ],
+   "script_lines": [],
+   "references": [
+    "cd-b-14 Goan Azulejo (base, whole)",
+    "culture-type.md §2.6: Catholic \"Nuptial Mass\"",
+    "video.md T8 Paper & Light"
+   ],
+   "why_not_ai": "DRAFT: Generated azulejos are glossy Portuguese repeats; this is a Goan nameplate with grout, corner tiles that turn the border properly and brushed cobalt line work, and the names are live type.",
+   "risks": "DRAFT: Keep the cross small and plain; no saints or figures on the tiles; a Romi Konkani line (Latin script) only if a Goan speaker proofreads it; avoid the Portuguese-souvenir look (no blue-and-white repeat wallpaper).",
+   "reception_before_wedding": false
+  }
+ ]
+}
