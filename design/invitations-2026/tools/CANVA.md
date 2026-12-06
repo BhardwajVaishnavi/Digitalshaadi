@@ -23,7 +23,7 @@ and the text as editable text in matching fonts (Devanagari, Gurmukhi and Urdu i
    until it completes. It returns the new design's id and edit URL.
 6. `read-design` on the new design (fields `design_metadata`, `design_content`, `thumbnails`) and check
    that every line came through as text:
-   `node tools/canva-textcheck.cjs designs/<NN-slug>/out/<fn>.qa.json '<design_content>'`
+   `node tools/canva-textcheck.cjs designs/<NN-slug>/out/<fn>.qa.json @<file>` (write the design_content to a file first; quotes in the text break a shell argument)
    If a line is missing, look at the thumbnail: the separation sometimes paints a small, low-luminance
    line out of the art and drops it (the S01 sangeet's 30 px gold hashtag, twice). Retrying the same image
    gives the same result; enlarge or strengthen that line in the card (34 px or more for a lone short
