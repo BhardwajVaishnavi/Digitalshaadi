@@ -104,16 +104,41 @@ Lessons from the pilot, so you do not repeat them:
   South Indian scripts; 2.0+ Naskh, 2.2+ Nastaliq) and a face designed for the script; check the
   shaping in a zoomed crop (matras, conjuncts, nukta, tippi).
 
+## The film
+
+The film is rendered centrally from your cards; you set its `film` block in `design.json` from the slate
+and check it with a contact sheet. `research/brief.md` section 6 is the standard (A25 and P25 are its
+checklist items). In short:
+
+- **Text sizes that survive the film** (brief 6.4), on every card: date, time and venue in Latin at 40 px
+  or more; the same in an Indian script at 44 px or more; Urdu in Nastaliq at 48 px or more (line-height
+  2.2 or more); names at 96–160 px (a script face at 110 px or more); rules 3 px, foil rules 5 px. Keep
+  essential text inside x 72–1008 and y 144–1700, and the names and date inside y 600–1300.
+- **The film block** (brief 6.5): set `particles` for every scene. Particles go on two scenes at most, each
+  with a cause drawn on that card (petals from a drawn toran or plant, leaves from a drawn tree); never
+  `flakes` or `dust` (they read as floating gold); a Muslim design takes `leaf` or `none`; nothing that the
+  family would not throw (no rose petals at a Nikah, jasmine or none at a church wedding). `vignette` stays
+  0. `parallax` is 0 for architecture, geometry and textiles, 0.25 at most elsewhere. `shimmer` (0.3) only
+  on one design whose names are foil. Never `transition: "doors"`. Set `order` only when this community
+  holds its functions in another order (for example a reception before the wedding).
+- **What the film holds** (brief 6.3): a suite's film runs open → its functions → close (45–65 s); a single
+  with an engagement card runs open → engagement → wedding → close (25–35 s); a single with a save-the-date
+  has the wedding card alone as its main film (the engine leaves the save-the-date out), and the
+  save-the-date gets its own short cut (`--cut save-the-date`, below).
+- `make-film.cjs` prints a warning for every film-block rule a design breaks: fix them all.
+
 ## Render, look, repeat
 
 ```bash
 node design/invitations-2026/tools/render-design.cjs design/invitations-2026/designs/<folder> [--only wedding] [--no-pdf]
 node design/invitations-2026/films/make-film.cjs design/invitations-2026/designs/<folder> --contact-only
+node design/invitations-2026/films/make-film.cjs design/invitations-2026/designs/<folder> --cut save-the-date --contact-only   # D16-D20
 ```
 
 The first writes `out/sheet.png`, `out/sheet-phone.png`, every card's `.full.png`, `.art.png`,
 `.phone.png` and `out/check.json`; it must end with 0 problems. The second writes
-`films/<folder>/out/contact.png`, one frame per second of the film. Look at every render with the Read
+`films/<folder>/out/contact.png`, one frame per second of the film; the third (singles with a save-the-date)
+writes `films/<folder>-save-the-date/out/contact.png`. Look at every render with the Read
 tool, and at zoomed crops (with sharp: `require('/home/user/Digitalshaadi/node_modules/sharp')`)
 of the ornament, the hero lettering, every small line and every non-Latin line. Write crops and scratch
 files outside the design folder (for example `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/<ID>/`).

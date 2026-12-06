@@ -186,7 +186,8 @@ function hexA(hex, a) {
 export async function run() {
   const film = await getJSON('film.json');
   const grid = await getJSON('beats.json');
-  const style = { transition: 'arch', arch: 'pointed', particles: {}, gold: '#c9a45c', grain: 0.035, vignette: 0.1, ...(film.style || {}) };
+  // no vignette by default: darkened corners are a lens effect that paper does not have (research brief A2)
+  const style = { transition: 'arch', arch: 'pointed', particles: {}, gold: '#c9a45c', grain: 0.035, vignette: 0, ...(film.style || {}) };
   const beat = grid.period;
   const DURATION = Number(film.duration || grid.duration);
 
@@ -246,7 +247,7 @@ export async function run() {
     // frame 0 is a composed poster, so the opening only settles a touch; cards push in gently and the text
     // stays readable; the close settles to a still, held last frame
     if (sc.scene === 'open') zoom = lerp(1.03, 1.0, E.inOutSine(prog(local, 0, len)));
-    else if (sc.scene === 'close') zoom = lerp(1.025, 1.0, E.outCubic(prog(u, -1, 5)));
+    else if (sc.scene === 'close') zoom = film.close_full ? 1.0 : lerp(1.025, 1.0, E.outCubic(prog(u, -1, 5)));   // a one-card cut's close continues the held frame
     else zoom = lerp(1.0, 1.025, E.inOutSine(prog(local, -transLen, len)));
     // The card is one printed object: every layer shares the camera, and depth adds only a whisper of
     // separation (style.parallax, 0 = none) so ornaments drawn to touch the frame stay touching it.
@@ -290,10 +291,12 @@ export async function run() {
     const card = sc.cardData;
     let items = card.text;
     // the opening is the poster: the couple's names and the date are there from frame 0, then the
-    // blessing, the hosts' lines and the parents arrive around them
-    if (sc.scene === 'open') items = items.filter((x) => x.group <= 3 || x.role === 'date');
+    // blessing, the hosts' lines and the parents arrive around them (film.open_full, for a one-card cut
+    // such as the save-the-date: every line arrives, details last)
+    if (sc.scene === 'open' && !film.open_full) items = items.filter((x) => x.group <= 3 || x.role === 'date');
     // the close is a quiet sign-off: the couple (or the title), the date and the hashtag; parentage and
-    // subtitles stay with the full card
+    // subtitles stay with the full card (film.close_full: the whole card, still, as the opening left it)
+    if (sc.scene === 'close' && film.close_full) return (sc._plan = items.map((x) => ({ x, at: -1e9, dur: 1, poster: true })));
     if (sc.scene === 'close') items = items.filter((x) => (x.group === 3 && x.role !== 'parents' && x.role !== 'subtitle') || x.role === 'date' || x.role === 'hashtag');
     const pace = sc.scene === 'open' ? { start: 0.7, gap: 1.35, stagger: 0.35, names: 0.55 } :
       sc.scene === 'close' ? { start: 0.35, gap: 0.6, stagger: 0.2, names: 0.4 } :
@@ -483,7 +486,8 @@ export async function run() {
     const sc = scenes[k];
     const nx = scenes[k + 1];
     const tIn = nx ? nx.t0 - transLen : Infinity;
-    if (nx && t >= tIn) {
+    // a one-card cut runs straight on into its close: the same card, already complete, so no transition
+    if (nx && t >= tIn && !(film.close_full && nx.scene === 'close')) {
       const ga = bufA.getContext('2d'), gb = bufB.getContext('2d');
       drawCard(ga, sc, t);
       drawCard(gb, nx, t);
@@ -500,10 +504,11 @@ export async function run() {
   if (!RENDER) preview(main, DURATION);
 }
 
-// Defaults stay flat and physical (petals, leaves, foil flakes); a design overrides them per scene or
-// function in design.json film.particles, e.g. jasmine for a Christian wedding, none for a Nikah.
-const DEFAULT_PARTICLES = { open: 'none', close: 'none', haldi: 'marigold', mehendi: 'leaf', sangeet: 'flakes', wedding: 'rose',
-  reception: 'flakes', engagement: 'flakes', roka: 'marigold', 'save-the-date': 'none', cocktail: 'flakes' };
+// Nothing floats unless the design asks for it in design.json film.particles: the research brief (6.5) allows
+// particles on at most two scenes, each with a cause drawn on the card (petals from a drawn plant or toran,
+// leaves from a drawn tree), and bans floating gold (flakes, dust) and petal showers.
+const DEFAULT_PARTICLES = { open: 'none', close: 'none', haldi: 'none', mehendi: 'none', sangeet: 'none', wedding: 'none',
+  reception: 'none', engagement: 'none', roka: 'none', 'save-the-date': 'none', cocktail: 'none' };
 
 // A minimal player for looking at a film in a browser (not used when rendering).
 function preview(cv, dur) {

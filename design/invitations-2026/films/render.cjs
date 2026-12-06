@@ -1,6 +1,7 @@
 // Render an invitation film (films/<film>/) to MP4: frames from window.seek(t), the score mastered
-// to -16 LUFS / -2 dBTP, a 1080x1920 master and a 720x1280 copy for WhatsApp (H.264 Main without
-// B-frames, which every Android player takes; BT.709 colour, tagged, so reds and golds do not shift).
+// to -16 LUFS / -3 dBTP, a 1080x1920 master and a 720x1280 copy for WhatsApp (H.264 Main without
+// B-frames, which every Android player takes; BT.709 colour, tagged, so reds and golds do not shift;
+// a keyframe every 2 s; the WhatsApp copy kept at 16 MB or less, which WhatsApp sends without recompressing).
 //
 //   node design/invitations-2026/films/render.cjs <film-dir>                full render
 //   node design/invitations-2026/films/render.cjs <film-dir> --contact      a sheet of stills (every 0.5 beat by default: --every s)
@@ -103,7 +104,7 @@ function ff(argv) {
     const silent = path.join(OUT, `${slug}.video.mp4`);
     const enc = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
       '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', ...BT709,
-      '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-profile:v', 'main', '-bf', '0', '-movflags', '+faststart', silent],
+      '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-profile:v', 'main', '-bf', '0', '-g', String(2 * FPS), '-movflags', '+faststart', silent],
     { stdio: ['pipe', 'inherit', 'inherit'] });
     const done = new Promise((res, rej) => enc.on('close', (c) => (c === 0 ? res() : rej(new Error(`ffmpeg exited ${c}`)))));
     const ready = new Map();
@@ -143,9 +144,21 @@ function ff(argv) {
       const mastered = path.join(OUT, 'music-master.wav');
       ff(['-i', music, '-af', `${ln},aresample=48000`, '-ar', '48000', mastered]);
       ff(['-i', silent, '-i', mastered, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', final]);
-      ff(['-i', silent, '-i', mastered, '-map', '0:v', '-map', '1:a', '-vf', 'scale=720:1280:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt709,format=yuv420p', ...BT709,
-        '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-profile:v', 'main', '-bf', '0', '-maxrate', '3M', '-bufsize', '6M',
-        '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', small]);
+      const SMALL_V = ['-vf', 'scale=720:1280:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt709,format=yuv420p', ...BT709,
+        '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'main', '-bf', '0', '-g', String(2 * FPS)];
+      const SMALL_A = ['-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', small];
+      ff(['-i', silent, '-i', mastered, '-map', '0:v', '-map', '1:a', ...SMALL_V, '-crf', '24', '-maxrate', '3M', '-bufsize', '6M', ...SMALL_A]);
+      // a busy design (dense pattern, grain) can pass 16 MB at CRF 24: then two passes at the bitrate that fits
+      // (16 MB = 128,000 kbit; about 123,000 kbit after the container, less 128 kbit/s of audio)
+      if (fs.statSync(small).size > 16e6) {
+        const kbps = Math.max(500, Math.floor(123000 / (f1 - f0) * FPS - 128));
+        const log = path.join(OUT, 'x264-2pass');
+        ff(['-i', silent, '-map', '0:v', ...SMALL_V, '-b:v', `${kbps}k`, '-pass', '1', '-passlogfile', log, '-an', '-f', 'null', '-']);
+        ff(['-i', silent, '-i', mastered, '-map', '0:v', '-map', '1:a', ...SMALL_V, '-b:v', `${kbps}k`, '-maxrate', `${Math.round(kbps * 1.5)}k`,
+          '-bufsize', `${kbps * 2}k`, '-pass', '2', '-passlogfile', log, ...SMALL_A]);
+        for (const f of fs.readdirSync(OUT)) if (f.startsWith('x264-2pass')) fs.unlinkSync(path.join(OUT, f));
+        console.log(`  WhatsApp copy re-encoded in two passes at ${kbps} kbit/s to stay under 16 MB`);
+      }
       fs.unlinkSync(silent);
       fs.unlinkSync(mastered);
     } else {
