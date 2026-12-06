@@ -469,3 +469,319 @@ Each item is explained in full under its finding below.
   - D19: 16 May, in its risks.
   - Each is to be confirmed on a second list before a family uses it.
 - **Engine items.** S09 and D15 still have none. The review noted this, but its fix did not ask for any.
+
+## Fix round 1 · 6 December 2026 · the verifier's open items
+
+**Source**
+- `notes/slate-verify.md`, round 1: one must (V1), five shoulds (V2–V6) and seven coulds (V7–V13).
+
+**Files**
+- `slate.json`: 15 fields in eight designs (S02, S05, S06, D13, D14, D15, D16, D19). sha1 `85b610b5e159ba6d158cbfb1bd372b2bd1ee2d00` before, `5555f16b5e8a066bf3abee8719fd82d9f8e59321` after.
+- `SLATE.md`: regenerated with `tools/slate-to-md.cjs`, not edited by hand.
+- Nothing is committed.
+
+**Checker**
+- Command: `node tools/check-slate.cjs`, with the Google Fonts lookups.
+- Result: ok, with no problems and one warning: "D14: ink #f3e8d2 on paper #93362a is 6.2:1 (aim for 7:1 for small text)". It is the same deliberate warning as before and is already answered in `warning_answers`. This round did not touch D14's palette.
+- The collection counts are unchanged: ROYAL 5, TRADITIONAL 3, ILLUSTRATED 3, FLORAL 2, MODERN 3, MINIMAL 4; every preset used 1–3 times; Cormorant on S01 and D12; four museum designs; 16 prominent Indic designs; four warm light papers.
+
+**How the numbers were checked**
+- Every width and vertical budget in this round's edits was measured again in Chromium with the live Google Fonts, not copied from the verifier. The widths match the verifier's to 0.1 px.
+- The scripts and their outputs are in the session scratchpad, under `slate-verify-fix-r1/` (`widths.cjs`, `vstack.cjs`).
+- Where the date's line box ends:
+
+  | Card | Stated settings | Tight | Usual | Loose |
+  |---|---|---|---|---|
+  | D14 wedding | y 1255 | y 1199 | y 1333 | y 1428 |
+  | S05 Nikah | y 1244 | y 1188 | y 1314 | y 1407 |
+  | S02 Aashirwad Samaroh, stacked | y 1119 | y 1087 | y 1179 | y 1241 |
+  | S07 wedding, hosts on one line | y 1013 | y 973 | y 1077 | y 1150 |
+  | S07 wedding, hosts broken | y 1061 | y 1021 | y 1129 | y 1206 |
+  | D15 wedding | y 892 | y 868 | y 934 | y 977 |
+
+  - Stated: Latin at line-height 1.2, names at 1.0, the text 16 px under the panel or rule, 8 px between groups.
+  - Tight: the same, with no padding and no gaps.
+  - Usual: 1.3 and 1.1, 24 px and 12 px. Loose: 1.4 and 1.15, 40 px and 20 px.
+  - Script lines keep their own line-heights: Telugu 1.65, Nastaliq 2.2, Devanagari 1.55, Gujarati 1.5, Tamil and Malayalam 1.7.
+  - S02, S07 and D15 start at a stated y (150, 290 and 144), so only their line-heights and gaps vary.
+
+### Declined or changed from the verifier's fix
+
+1. **V13 (S07), declined.** Breaking the host line takes the wedding card from thirteen rows to fourteen. See V13 below.
+2. **V4 (S05), applied on a narrower ground.** Brief 6.4's 3 px is for rules beside the text, and it lets ornament hairlines stay at about 1.2 px. The fix holds on A25 instead, because a committed film item animates these lines.
+3. **V8 (S05), one reconciliation.** The cartouche's "40 px inner margin" now applies at the sides and the foot, so it no longer contradicts "16 px below the top rule".
+4. **V6 (D16), one clarification.** "Slightly off-centre" now says the postmark lands off-centre on its stamp, and the rings are concentric, as cd-a-12 has them.
+
+### Must
+
+- **V1 · D15 · the colophon at 32 px.** Fixed with the verifier's full fix.
+  - `fonts.notes`: the ladder is 120 / 110 / 44 / 40 px (with V12). The colophon is at 40 px on 48 px leading (six baselines of the 8 px grid), in the two 444 px columns:
+
+    | Column | Lines, with widths at 40 px |
+    |---|---|
+    | Left, x 72–516 | Thiru. N. Sundaram & (390) / Tmt. S. Revathi (261) / Coimbatore (206) |
+    | Right, x 564–1008 | Mr. Gopakumar Pillai & (417) / Mrs. Sreelatha (261) / Thekkedath House, (340) / Palakkad (165) |
+
+  - "Thekkedath House, Palakkad" is 514 px at 40 px, so it breaks after the comma.
+  - `concept`: the right column breaks the same way, "both at 40 px on 48 px leading and ending by y 1700".
+  - Risk (5) is rewritten:
+    - the left column is three lines and the right four;
+    - both hang from one baseline, and the last row ends by y 1700;
+    - the colophon never goes under 40 px: its house name and cities are place lines, which brief 6.4 sets at 40 px for the film, and short lines under 34 px drop out in Canva.
+  - "Thirteen rows" in the concept and in risk (7) is now true: nine rows in the specimen column and the colophon's four. Risk (7) now says so.
+  - Why 40 px and not the 34 px minimum:
+    - With V12's 44 px rung, 34 px would be a fifth size on the ladder (M1).
+    - 40 px is M1's rung for hosts.
+    - D12-2 set its blessing at 40 px for the same reason.
+
+### Should
+
+- **V2 · S02 · the Aashirwad Samaroh title and names.** Fixed.
+  - `concept`: "आशीर्वाद over समारोह, on two lines at 150 px (506 and 420 px; on one line the title is 958 px, wider than the 840 px column), line-height 1.55", then "“Saurabh” over “& Pragya” in Bodoni Moda italic at 140 px (517 and 596 px; on one line 1148 px)". The date ends near y 1180.
+  - `fonts.notes`: both stacks, the other three titles' widths (270, 291 and 735 px) and "breaking at the space".
+  - The script line आशीर्वाद समारोह is unchanged: the space becomes the line break, so no character changes.
+  - Measured with the title from y 150: the date ends at y 1087–1241 and the names sit at y 759–1165 across the four settings, all inside y 600–1300. "Saurabh" over "& Pragya" has 30 px of clear space between the word boxes even at line-height 1.0.
+- **V3 · S05 · the construction circle.** Fixed. `craft_system` reads "a 320 px circle (300 px if the date slips) divided into twelve". Centred at y 400, the circle spans y 240–560: 16 px under the Bismillah's line (y 224) and 24 px above the cartouche's top rule (y 584).
+- **V4 · S05 · 1.5 px construction lines in the film.** Fixed, with the reason narrowed.
+  - `craft_system`: "(3 px silver lines at 40% opacity, never finer, because the film shows them)".
+  - `film.engine_work`: the committed item names the same lines, which "fade from there to nothing as the silver settles".
+  - `film.treatment` said "in silver hairline". It now says "as 3 px silver lines at 40% opacity", so the three fields agree.
+  - On the reason:
+    - Brief 6.4 asks 3 px for rules beside the text, and lets ornament hairlines stay at about 1.2 px.
+    - These lines are different: the committed film item animates them, at 9.5–10.4:1 on the gunmetal. A 1.5 px line is about 0.66 px at 480p and would boil as it fades (A25).
+    - At 40%, the silver over the gunmetal composites to #626367 on #1e1d21 (2.79:1) and #67676d on #26242a (2.73:1): seen, but quieter than the inlay.
+  - The 1.5 px incised lines that flank each band stay. They are ornament hairlines inside 6.4's allowance, and nothing animates them.
+- **V5 · D14 · the wedding card's vertical budget.** Fixed.
+  - `craft_system` now gives the settings: Latin at line-height 1.2, the stacked names at 1.0, Telugu at 1.65, the text 16 px below the panel's top, and 8 px between groups (the invocation with శుభలేఖ, hosts, invitation, names, parents, the date).
+  - At those settings the names fall near y 870–1090 and the date ends near y 1255 (measured). Usual settings end at y 1333.
+  - If the render still ends below y 1300: shorten the crown panel and raise the text panel by the overrun; never shrink the type.
+  - Risk (7) is rewritten to match. It keeps "never enlarge the crown or the names".
+  - IM Fell French Canon's stacked names are safe at line-height 1.0: the descender of "Bhavya" and the ascenders of "with Phanindra" leave 10 px clear.
+- **V6 · D16 · the postmark's geometry.** Fixed.
+  - `craft_system`:
+    - two concentric rings: the outer 260 px across and 4 px wide; the inner 3 px wide on a 236 px circle, about 6 px inside the outer;
+    - JAISALMER (about 214 px) centred on the horizontal diameter, its corners about 8 px clear of the inner ring;
+    - 2028 under it;
+    - for a longer city name, grow the postmark, never make the type smaller.
+  - `concept`: "a 260 px postmark reading JAISALMER across its centre and 2028 under it".
+  - The geometry, measured:
+
+    | Item | Value |
+    |---|---|
+    | JAISALMER's ink in Outfit SemiBold at 40 px | 213.9 × 30 px (cap height 29 px) |
+    | Its corners, centred on the diameter | 108.0 px from the centre |
+    | The inner ring's inner edge | 116.5 px: 8.5 px clear |
+    | The gap between the rings | 6.5 px (the outer ring's inner edge at 126 px, the inner ring's outer edge at 119.5 px) |
+    | 2028 (ink 90.6 px wide), one 48 px line lower | its far corners 77.6 px from the centre |
+
+### Could
+
+- **V7 · S05 · a 1 px gap in the wire.** Applied. "One deliberate 3 px gap in the wire per card".
+- **V8 · S05 · the Nikah's vertical plan.** Applied.
+  - `craft_system` gives the settings: Latin at line-height 1.2, the names at 1.0 and the Urdu at 2.2, the text 16 px below the rule, and 8 px between groups (title, hosts, invitation, names, parents, then "Insha’Allah" with the date).
+  - The names fall near y 936–1036 and the date ends near y 1244 (measured). Usual settings end at y 1314.
+  - The 300 px fallback for the star stays.
+  - The cartouche's 40 px inner margin is now "at the sides and the foot". See the list above.
+- **V9 · D13 · "the same 6 px grid".** Applied. "built cell by cell on a 6 px pick grid".
+- **V10 · D19 · two end lines.** Applied. The concept now says "by y 1680", as the event note does.
+- **V11 · S06 · the Varaverpu title.** Applied. `fonts.notes` reads "about 701 px, inside the 708 px column with 7 px to spare: measure it in the build". Measured: 701 px advance; its ink is about 679 px.
+- **V12 · D15 · Indian-script lines at 40 px.** Applied.
+  - The Malayalam welcome ഏവരെയും സാദരം ക്ഷണിക്കുന്നു (697 px) and the opt-in உ are at 44 px.
+  - This is the ladder's Indian-script rung, as brief 6.4 sets Indian-script details.
+  - Changed in `fonts.notes` and in two places in `concept`.
+- **V13 · S07 · a 38-character host line.** Declined.
+  - The verifier's condition holds. With the break the date ends at y 1021–1206 across the settings, and the names move from y 608–848 to y 656–896 (stated settings).
+  - But the break takes the wedding card from thirteen rows to fourteen:
+    - PRODUCTION allows "at most about twelve lines";
+    - the slate holds this card at thirteen, with "nothing is added" (risk 8);
+    - the design review treated fourteen lines as a fault and merged D20 down to twelve.
+  - It would trade one written limit (about 34 characters) for another (about twelve lines), so it is not clearly better, which a could needs.
+  - The line fits: 600 px in the 672 px field, in Rasa italic at 40 px.
+  - Honorifics were not shortened to save the characters. That would be a culture change outside these findings: culture-type.md §4.1's Gujarati sample has bare -ben/-bhai, but the culture review passed the parents' names as written ("The parents carry the -ben and -bhai forms", part 2).
+
+### Left open after this fix round
+
+- **S07's host line (V13): the art director's choice.** If the symmetric parents' blocks are wanted, break it as "Smt. Bhavnaben & / Shri Hiteshbhai Desai" and change "thirteen lines" to fourteen in the concept and risk (8). The budget allows it.
+- **The other 38-character lines.** These are:
+  - S07's and S09's "invite you to their daughter’s wedding" (550 px in S07's 672 px field);
+  - S10's and D17's time lines.
+
+  Measure them in the build, as the verifier asks.
+- **Noticed in passing; not slate changes:**
+  - D15: the specimen words at 120 px and line-height 1.7 take 408 px. From y 144, the names start near y 552 unless one 48 px ruled row separates them. Risk (7) already asks for the names inside y 600–1300.
+  - S02's wedding card: "Pragya" over "Saurabh" cannot be set solid. At line-height 1.0 the word boxes overlap by 4 px: Pragya's descenders are 37 px and Saurabh's ascenders 107 px, in a 140 px pitch. The gathbandhan tied between them gives that room. Do not copy the reception's 1.0.
+- **The central team's items.** The Canva menu, the D17-1 research note, the build measurements and the dates offered but not taken are unchanged from `slate-verify.md`.
+
+## Fix round 2 · 6 December 2026 · the verifier's round-2 open items
+
+**Source**
+- `notes/slate-verify.md`, round 2: three shoulds (R2-1 to R2-3) and seven coulds (R2-4 to R2-10). There was no must.
+
+**Files**
+- `slate.json`: 23 fields in seven designs (S03, S04, D12, D13, D14, D16, D17). sha1 `5555f16b5e8a066bf3abee8719fd82d9f8e59321` before, `eb91cbc4a9628f199cfeb6b51e52a7aca0c03d20` after.
+- `SLATE.md`: regenerated with `tools/slate-to-md.cjs`, not edited by hand. It matches a fresh regeneration byte for byte (sha1 `d3ad0b5c4ebdb4769a56006cd3ac097639c418ab`).
+- Nothing is committed.
+
+**Checker**
+- Command: `node tools/check-slate.cjs`, with the Google Fonts lookups. Every family resolved, and no lookup failed.
+- Result: ok, with no problems and one warning: "D14: ink #f3e8d2 on paper #93362a is 6.2:1 (aim for 7:1 for small text)".
+  - It is the same deliberate warning as before, already answered in `warning_answers`.
+  - This round changed D14's rule and grid, not its palette. The smallest type on the panel is still 40 px, so the answer holds.
+- The collection counts are unchanged:
+  - styles: ROYAL 5, TRADITIONAL 3, ILLUSTRATED 3, FLORAL 2, MODERN 3, MINIMAL 4;
+  - every preset used 1–3 times;
+  - Cormorant on S01 and D12;
+  - four museum designs, 16 prominent Indic designs and four warm light papers.
+
+**How the numbers were checked**
+- Every stack and position in this round's edits was measured again in Chromium with the live Google Fonts, not copied from the verifier.
+- Where the settings match the verifier's, so do the results: S03 600 / 1235, D13 603 / 872, D12 612 / 999 and S04 747 / 1235.
+- The scripts and their outputs are in the session scratchpad, under `slate-fix-r2/` (`stack.cjs`, `d17.cjs`, `apply.cjs`).
+- Script lines keep their own line-heights: Telugu 1.65, Bengali 1.6, Gurmukhi and Devanagari 1.55, Malayalam 1.65.
+- A divider sets its own clear space in place of the group gap.
+
+  | Card | Start and settings | Names | Divider or bars | Date ends | Last line ends |
+  |---|---|---|---|---|---|
+  | D12 wedding | blessing from y 264; Latin 1.3, names 1.1, 12 px | y 612–744 | y 928–931 | y 999 | y 1127 |
+  | D12 wedding | the same start at 1.2, 1.0, 8 px (not used) | y 576–696 | y 864–867 | y 931 | y 1043 |
+  | D12 Manasammatham | blessing from y 264; 1.3, 1.1, 12 px | y 718–824 | y 840–843 | y 911 | y 1091 |
+  | D14 wedding | text from y 451; 1.2, 1.0, 8 px | y 885–1105 | — | y 1270 | y 1382 |
+  | D14 wedding | text from y 451; 1.3, 1.1, 12 px | y 913–1155 | — | y 1340 | y 1468 |
+  | S04 Anand Karaj | ੴ from y 356; 1.2, 1.0, 8 px; 96 px of air | y 747–987 | — | y 1235 | y 1395 (diamond to y 1499) |
+  | S04 Anand Karaj | ੴ from y 356; 1.3, 1.1, 12 px; 96 px of air | y 771–1034 | — | y 1298 | y 1478 |
+  | S04 Anand Karaj | ੴ from y 356; 1.3, 1.1, 12 px; 64 px of air | y 739–1002 | — | y 1234 | y 1414 |
+  | S03 wedding | invocation from y 194; 1.2, 1.0, 8 px | y 600–1070 | — | y 1235 | y 1347 |
+  | S03 wedding | invocation from y 194; 1.3, 1.1, 12 px | y 628–1124 | — | y 1310 | y 1438 |
+  | S03 wedding | with the paddy-loop divider (not taken) | y 600–1070 | y 1182–1214 | y 1275 | y 1387 |
+  | D13 wedding | column from y 235; 1.2, 1.0, 8 px | y 603–707 | — | y 872 | y 984 |
+  | D13 wedding | column from y 235; 1.3, 1.1, 12 px | y 631–746 | — | y 931 | y 1059 |
+  | D16 wedding | weekend line from y 510; 1.2, 1.0, 8 px; 53 px bars | y 979–1099 | y 574–627 | y 1155 | y 1315 |
+  | D16 wedding | weekend line from y 510; 1.3, 1.1, 12 px | y 1021–1153 | y 578–631 | y 1217 | y 1397 |
+  | D17 wedding | names' ink at y 1100–1185; 1.2, 1.0, 8 px | box y 1102–1222 | y 1306–1309 | in the lens | y 1613 |
+  | D17 wedding | the same ink; 1.3, 1.1, 12 px | box y 1096–1228 | y 1321–1324 | in the lens | y 1658 |
+
+### Declined or changed from the verifier's fix
+
+Nothing is declined. Six items differ from the verifier's wording. Each is explained in full under its finding below.
+
+1. **R2-1 (D12): where the divider goes on the Manasammatham.** "Between the last family line and the date" works on the wedding card only. On the Manasammatham the families come before the invitation and the names. There the rule goes "just above the date", between "Aleena & Abin" and the date.
+2. **R2-2 (D14): what the re-check found.** With the 13–15 px rule inside the panel's edge, "16 px below the panel's top" would leave 1–3 px between the rule and the first line box. The text now starts 16 px inside the rule at its widest (y 451), and the budget moves down 15 px.
+3. **R2-3 (S04): one addition, and the alternative left out.** The solid diamond is "kept as its own path", so the film can reveal it with the rows. The denser alternative (a 6 px pitch in golds 5% apart) is not written in, so the slate gives one instruction.
+4. **R2-4 (D14) and R2-5 (S03): the first option in both.** Both films drop the divider. Neither card gains one.
+5. **R2-9 (D16): "8 px apart" read as 8 px clear.** The bars are on an 11 px pitch. An 8 px pitch with 3 px bars would break S7's 10 px floor.
+6. **R2-10 (D12): one clarification.** The 90 px cross now includes its lotus. The verifier's numbers assume the lotus ends by y 240.
+
+### Should
+
+- **R2-1 · D12 · the "hairline" divider.** Fixed.
+  - `craft_system` now reads: "one gold divider … The divider is a 3 px #b8913a rule, 120 px long, centred on the column just above the date with 16 px clear above and below: on the wedding card between “Pallathussery House, Changanassery” and “Saturday, 16 October 2027”, on the Manasammatham between “Aleena & Abin” and “Saturday, 11 September 2027”; it is set in the text layer as a divider, so the film draws it outward and the site art drops it."
+  - "Hairline" is now "divider" in the other four fields:
+    - `film.treatment`: "a gold divider draws outward";
+    - `palette.notes`: "the kara, the cross, the lotus and the divider only";
+    - `art_source.notes`: "the one gold divider (a 3 px rule in the text layer)";
+    - `why_not_ai`: "the kara, the cross and the divider only".
+  - No "hairline" is left in D12.
+  - Measured at R2-10's settings:
+    - wedding card: the divider at y 928–931, the date ending at y 999;
+    - Manasammatham: the divider at y 840–843, the date ending at y 911.
+  - At Latin 1.2 the wedding card's date would end at y 931. The verifier's y 923 starts the blessing 8 px higher, at y 256.
+  - D12 is one of the four films that S1 lets keep an outward-drawn divider.
+
+- **R2-2 · D14 · the double kalam rule's 2 px lines.** Fixed.
+  - `craft_system`: "each 3–4 px wide (the kalam’s pressure varying along the line, never under 3 px), so the rule is 13–15 px across".
+  - What the re-check of the 16 px found:
+    - The rule lies inside the panel's edge (y 420–435 at the top). Measured from the panel's top, 16 px would put the first line box 1–3 px from the rule's inner line.
+    - The invocation's ink starts 5.8 px into its 72.6 px line box (Ramaraja at 44 px, line-height 1.65). The visible gap would therefore be about 7–9 px.
+  - The grid now reads: "The text panel’s double rule lies inside its edge (on the wedding card, y 420–435 at the top), and the text starts 16 px inside the rule at its widest (y 451), which leaves about 22 px between the rule and the invocation’s ink; the panel ends 16 px under the last line, inside the rule."
+  - The budget moves down 15 px:
+    - At the stated settings, the names fall near y 885–1105 and the date ends near y 1270. At the usual settings the date ends near y 1340.
+    - The panel now runs to about y 1415, because the last line ends at y 1382.
+    - The overrun rule stands, and now says "never shrink the type or thin the rule".
+  - Risk (7) is rewritten with the same numbers.
+  - Between the crown's frame and the panel's top rule there are 23–38 px of cotton. The figure depends on whether the crown's rule sits outside the crop's edge or over it. The slate does not fix that, and either works.
+
+- **R2-3 · S04 · the bagh diamond's darn rows.** Fixed.
+  - `craft_system` now reads: "the bagh diamond (96 px, the Anand Karaj card’s closing mark: a solid #E3A73A diamond, kept as its own path, with its darn rows laid over it as 3 px #F2C46B floats on a 10 px pitch, nine rows, each row a separate path in stitching order so the film can stitch it; nothing in it repeats finer than 10 px)".
+  - Nine rows on a 10 px pitch span 83 px of the 96 px diamond. The rows at the tips are about 16 px long.
+  - `art_source.notes` and the committed `film.engine_work` item name the same nine 3 px rows, so the three fields agree.
+  - Each row is 1.3 px at 480p.
+  - The two golds are 1.31:1 apart. That no longer matters, because the period is at S7's floor.
+  - SLATE.md prints only the film's treatment, preset, transition and particles, not `film.engine_work`. The engine-work change is therefore in slate.json only.
+
+### Could
+
+- **R2-4 · D14 · a divider the cards do not have.** Applied, the first option.
+  - `film.treatment` now reads: "the double kalam rule is on the card at frame 0 with the panels (its tracing round the panel is the central team’s decision, cd-b-10)".
+  - Why not the second option: after R2-2 the date ends near y 1270. A 160 px divider under శుభలేఖ would push it to about y 1292, 8 px from the limit.
+  - Three films now draw a divider outward: D12, D16 and D17. S1 allows four.
+
+- **R2-5 · S03 · the wedding column.** Applied, the first option.
+  - The grid in `craft_system` now reads: "Wedding card: the invocation’s top near y 194, Latin at line-height 1.2, the names at 1.0 with the 210 px prajapati between them, Bengali at 1.6 and 8 px between groups, so the names begin near y 600 and the date ends near y 1235 (measured; usual settings, Latin 1.3, names 1.1 and 12 px, end it near y 1310)".
+  - Risk (6) is rewritten to the same settings:
+    - The old clause ("the date ended near y 1245 … moves up") is gone.
+    - It now also says "add no … divider".
+  - `film.treatment` drops "under a paddy-loop divider". Three reasons:
+    - The divider would end the date near y 1275 at the stated settings and near y 1346 at the usual ones.
+    - The engine draws every `divider` outward. That would make a fifth divider film, and S1 allows four.
+    - Risk (6) holds this card at twelve lines with nothing added.
+
+- **R2-6 · D13 · the column start and the zari line.** Applied.
+  - Risk (5) now reads: "start the column near y 235, so that at Latin line-height 1.2, the names at 1.0 and 8 px between groups the names begin near y 600 and the date ends near y 870 (y 631 and y 931 at 1.3, 1.1 and 12 px), above y 1300 and clear of the pallu". It names the settings because the verifier's numbers depend on them.
+  - `craft_system` now reads: "the one zari line is 3 px and 120 px long, woven into the cloth layer outside the text block, centred on the column 32 px above the narali edge, so it stays still in the film and stays out of the text zone in the site’s text-free art". The grid now gives the column's start, pointing to risk (5).
+  - Where the line lands:
+    - The pallu starts at y 1344, so the line sits near y 1290–1310, depending on how tall the narali teeth are.
+    - That is about 230–330 px below the last line of text (y 984–1059).
+    - It stays outside the text zone even when the site pack widens the zone to 45% of the card's height.
+  - The line no longer divides any text, so it is called "the zari line":
+    - in the ornament vocabulary, `palette.notes` and `art_source.notes`;
+    - `film.treatment` now reads "ink in over the still cloth".
+  - Risk (7)'s "a triangle divider" stays, because it forbids one.
+  - D13 still has no outward-drawn divider, as S1 asked.
+
+- **R2-7 · S04 · the Anand Karaj budget.** Applied.
+  - `craft_system` now reads: "with ੴ 16 px under the band at the head of the text (its line box from y 356, at line-height 1.55), Latin at line-height 1.2, the names at 1.0, 8 px between groups and a name-height (96 px) of air above and below the names, so the names fall near y 747–987 and the date ends near y 1235 (measured); if the date ends below y 1300, take air from round the names (down to 64 px), never the type". The reference to "the old 374 px panel" is gone.
+  - Risk (3) gives the same settings, with the numbers for the usual settings.
+  - Those numbers are 8 px above the verifier's: y 1298 and y 1234, against y 1306 and y 1242. ੴ is now fixed at y 356, while the verifier's usual settings added a 24 px pad under the band.
+
+- **R2-8 · D17 · "Melvin" and the rule.** Applied.
+  - `concept` now reads: "“Melvin” starting on the lens and running onto the indigo".
+  - Measured in Anek Devanagari Medium at 120 px:
+    - The ink is 759.9 px wide, in 780.7 px of room (x 150.7–931.4).
+    - "Shruti" ends at x 453–474, left of the lens (x 475–481 at that height).
+    - The "&" sits at x 490–583, on the lens.
+    - "Melvin" starts at x 594–614, and its M crosses the lens's right edge (x 665–683).
+  - `craft_system` now reads: "One 3 px two-colour rule is the only divider, on the wedding card alone: 240 px long, centred at x 540 (vermilion x 420–540 butted to indigo x 540–660), 24 px clear under “invite you to their wedding” and 24 px above the families’ two columns, set in the text layer as a divider so the film draws it outward and the site art drops it; the venue line then ends near y 1615 at Latin line-height 1.2 (near y 1660 at 1.3), inside y 1700".
+  - "On the wedding card alone" only states what the save-the-date's concept already implies, since it lists no rule.
+  - The venue's end is given because the rule adds about 40 px to a column that ends near PRODUCTION's y 1700.
+
+- **R2-9 · D16 · the killer-bar divider.** Applied.
+  - `craft_system` now reads: "On the wedding card the divider is five 3 px wavy killer bars on an 11 px pitch (8 px clear between bars), 240 px long and ranged left at x 72, their waves in step, about 6 px from crest to trough on a 40 px wavelength, so the block is about 53 px tall; it sits between the weekend line and “The Wedding Weekend” with 16 px clear above and below, set in the text layer as a divider so the film draws it outward and the site art drops it."
+  - The wave is given so that the block has a definite height. A 40 px wavelength is well above S7's floor.
+  - To confirm the names, the column needed a start and settings, which the slate did not give. They are now written: "With the weekend line 40 px under the sheetlet (from y 510), Latin at line-height 1.2, the names at 1.0 and 8 px between groups, the bars fall at y 574–627, the names near y 980–1100 and the date ends near y 1155".
+  - Measured, the names sit at y 979–1099, as the concept says. At the usual settings they move to y 1021–1153, still inside y 600–1300.
+
+- **R2-10 · D12 · the grid's settings.** Applied.
+  - The grid in `craft_system` now reads: "the cross on its lotus at y 150–240 and the blessing line 24 px under the lotus (its line box from y 264); Latin at line-height 1.3, the names at 1.1 and 12 px between groups, so the wedding card’s names begin near y 612 and its date ends near y 999 with the divider, and the Manasammatham’s names sit near y 718–824 and its date ends near y 911 (measured; Latin at 1.2 with the names at 1.0 and 8 px gaps would start the wedding card’s names at y 576, above y 600)".
+  - The cross sentence now reads "90 px tall from the head of the cross to the foot of the lotus".
+    - Before, it called the cross alone 90 px tall, standing on a lotus, while the grid gave it y 150–240.
+    - The verifier's numbers and these both assume the lotus ends by y 240.
+
+### Left open after this fix round
+
+- **D16's save-the-date bars.** On that card the five bars "end at the stamp's edge", but their pitch is not given. Build them as the wedding card's bars (3 px on an 11 px pitch), cut at the stamp's edge.
+- **SLATE.md does not print `film.engine_work`.** Readers of SLATE.md alone miss every committed engine item, including this round's S04 change. Fixing that means changing `tools/slate-to-md.cjs`, which is outside this task.
+- **The central team's items.** They are unchanged from round 2 of `slate-verify.md`:
+  - the Canva font menu;
+  - the D17-1 research note;
+  - the build measurements;
+  - the dates offered but not taken;
+  - the travel of S08's raking light;
+  - the locks for S02's latkan strands.
+
+## After verify round 3: the three open coulds, applied by the lead
+
+The verifier passed the slate with three coulds open (slate-verify.md, round 3). All three were cheap and clearly right, so they are applied in `slate.json` and `SLATE.md` was regenerated (`tools/slate-to-md.cjs`); `tools/check-slate.cjs` still reports ok, 0 problems (one answered warning, D14's 6.2:1 panel contrast).
+
+- **S03, fonts.notes.** “Sangeet Sondhya” is now set on two lines, “Sangeet” over “Sondhya” (400 and 445 px at 130 px, breaking at the space), so it centres in the bare floor clear of the alpana instead of needing the floor bare from x 140 to x 1008 for an 867 px line. “Anirban” is 410 px in the named Fraunces 144pt Soft cut (402 px was the cut without SOFT).
+- **D16, craft_system.** The save-the-date's killer bars now have their own spec in the brief, not only in this file's “Left open”: the wedding card's five 3 px wavy bars on an 11 px pitch, waves in step, about 6 px crest to trough on a 40 px wavelength, running out from the postmark ring and cut at the stamp's edge.
+- **D14, fonts.notes.** Sorts Mill Goudy's figures are old-style by default: the details now say lnum, and that with lnum the 4 and the 7 still dip 6–8% below the baseline (about 3 px at 44 px).
