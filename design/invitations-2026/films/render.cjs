@@ -1,0 +1,157 @@
+// Render an invitation film (films/<film>/) to MP4: frames from window.seek(t), the score mastered
+// to -14 LUFS / -1.5 dBTP, a 1080x1920 master and a 720x1280 copy small enough for WhatsApp.
+//
+//   node design/invitations-2026/films/render.cjs <film-dir>                full render
+//   node design/invitations-2026/films/render.cjs <film-dir> --contact      a sheet of stills (every 0.5 beat by default: --every s)
+//   node design/invitations-2026/films/render.cjs <film-dir> --at 1.5,7.2  full-size stills
+//   flags: --fps 30  --workers 4  --range a:b (seconds, video only)  --no-audio
+//
+// Writes <film>/out/: <slug>.mp4, <slug>-whatsapp.mp4, poster.jpg, contact.png, stills/
+const { chromium } = require('playwright');
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { spawn, spawnSync } = require('child_process');
+const sharp = require(path.resolve(__dirname, '../../../node_modules/sharp'));
+
+const ROOT = path.resolve(__dirname, '..');            // design/invitations-2026: cards, studio/lib and films
+const args = process.argv.slice(2);
+const opt = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : d; };
+const flag = (n) => args.includes(`--${n}`);
+const FILM = path.resolve(args[0] || '');
+if (!args[0] || !fs.existsSync(path.join(FILM, 'film.json'))) { console.error('usage: render.cjs <film-dir> [--contact|--at t,..|--range a:b] [--fps 30] [--workers 4]'); process.exit(1); }
+if (!FILM.startsWith(ROOT)) { console.error(`the film must live under ${ROOT}`); process.exit(1); }
+const FPS = Number(opt('fps', 30));
+const WORKERS = Number(opt('workers', 4));
+const OUT = path.join(FILM, 'out');
+fs.mkdirSync(OUT, { recursive: true });
+const cfg = JSON.parse(fs.readFileSync(path.join(FILM, 'film.json'), 'utf8'));
+const slug = cfg.slug || path.basename(FILM);
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg',
+  '.wav': 'audio/wav', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+
+function serve() {
+  const server = http.createServer((req, res) => {
+    const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+    if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'Content-Type': MIME[path.extname(p).toLowerCase()] || 'application/octet-stream' });
+    fs.createReadStream(p).pipe(res);
+  });
+  return new Promise((r) => server.listen(0, '127.0.0.1', () => r(server)));
+}
+function ff(argv) {
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...argv], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  if (r.status !== 0) throw new Error(`ffmpeg failed: ${r.stderr}`);
+  return r;
+}
+
+(async () => {
+  const server = await serve();
+  const url = `http://127.0.0.1:${server.address().port}/${path.relative(ROOT, FILM).split(path.sep).join('/')}/index.html?render=1&fps=${FPS}`;
+  const browser = await chromium.launch();
+  const open = async () => {
+    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+    page.on('pageerror', (e) => console.error('[page]', e.message));
+    page.on('console', (m) => { if (m.type() === 'error') console.error('[console]', m.text()); });
+    await page.goto(url);
+    await page.waitForFunction(() => window.filmReady === true, null, { timeout: 120000 });
+    return page;
+  };
+  const shot = async (page, t, type = 'jpeg') => {
+    await page.evaluate((t) => window.seek(t), t);
+    return page.screenshot({ type, ...(type === 'jpeg' ? { quality: 94 } : {}), clip: { x: 0, y: 0, width: 1080, height: 1920 } });
+  };
+  try {
+    const first = await open();
+    const DUR = await first.evaluate(() => window.DURATION);
+    const scenes = await first.evaluate(() => window.SCENES);
+
+    if (flag('contact')) {
+      const every = Number(opt('every', 0.5));
+      const times = [];
+      for (let t = 0; t < DUR; t += every) times.push(+t.toFixed(3));
+      const cells = [];
+      for (const t of times) {
+        const buf = await shot(first, t);
+        cells.push(await sharp(buf).resize(216, 384).composite([{ input: Buffer.from(`<svg width="216" height="22"><rect width="216" height="22" fill="black" fill-opacity="0.55"/><text x="6" y="16" font-family="monospace" font-size="14" fill="white">${t.toFixed(2)}s</text></svg>`), top: 0, left: 0 }]).png().toBuffer());
+      }
+      const cols = 10, rows = Math.ceil(cells.length / cols);
+      await sharp({ create: { width: cols * 216, height: rows * 384, channels: 3, background: '#222' } })
+        .composite(cells.map((input, i) => ({ input, left: (i % cols) * 216, top: Math.floor(i / cols) * 384 })))
+        .png().toFile(path.join(OUT, 'contact.png'));
+      console.log(JSON.stringify({ contact: path.join(OUT, 'contact.png'), frames: cells.length, duration: DUR, scenes }));
+      return;
+    }
+    if (opt('at')) {
+      fs.mkdirSync(path.join(OUT, 'stills'), { recursive: true });
+      for (const t of opt('at').split(',').map(Number)) {
+        const f = path.join(OUT, 'stills', `t${t.toFixed(2)}.png`);
+        fs.writeFileSync(f, await shot(first, t, 'png'));
+        console.log(f);
+      }
+      return;
+    }
+
+    // ---- full render: frames in order into ffmpeg
+    const [a, b] = (opt('range') || `0:${DUR}`).split(':').map(Number);
+    const f0 = Math.round(a * FPS), f1 = Math.round(b * FPS);
+    const pages = [first, ...(await Promise.all(Array.from({ length: WORKERS - 1 }, open)))];
+    const silent = path.join(OUT, `${slug}.video.mp4`);
+    const enc = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
+      '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-movflags', '+faststart', silent],
+    { stdio: ['pipe', 'inherit', 'inherit'] });
+    const done = new Promise((res, rej) => enc.on('close', (c) => (c === 0 ? res() : rej(new Error(`ffmpeg exited ${c}`)))));
+    const ready = new Map();
+    let next = f0, write = f0;
+    const t0 = Date.now();
+    const LEAD = WORKERS * 3;
+    const flush = async () => {
+      while (ready.has(write)) {
+        const buf = ready.get(write);
+        ready.delete(write);
+        if (!enc.stdin.write(buf)) await new Promise((r) => enc.stdin.once('drain', r));
+        write++;
+        if ((write - f0) % 60 === 0) process.stdout.write(`\r  ${write - f0}/${f1 - f0} frames  ${((write - f0) / ((Date.now() - t0) / 1000)).toFixed(1)} fps`);
+      }
+    };
+    await Promise.all(pages.map(async (page) => {
+      while (next < f1) {
+        while (next - write > LEAD) await new Promise((r) => setTimeout(r, 5));
+        const f = next++;
+        ready.set(f, await shot(page, f / FPS));
+        await flush();
+      }
+    }));
+    await flush();
+    enc.stdin.end();
+    await done;
+    process.stdout.write('\n');
+
+    // ---- audio: master the score and mux
+    const music = path.join(FILM, 'audio', 'music.wav');
+    const final = path.join(OUT, `${slug}.mp4`);
+    const small = path.join(OUT, `${slug}-whatsapp.mp4`);
+    if (!flag('no-audio') && !opt('range') && fs.existsSync(music)) {
+      const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', music, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], { encoding: 'utf8' });
+      const m = JSON.parse(r.stderr.slice(r.stderr.lastIndexOf('{'), r.stderr.lastIndexOf('}') + 1));
+      const ln = `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
+      const mastered = path.join(OUT, 'music-master.wav');
+      ff(['-i', music, '-af', `${ln},aresample=48000`, '-ar', '48000', mastered]);
+      ff(['-i', silent, '-i', mastered, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', final]);
+      ff(['-i', silent, '-i', mastered, '-map', '0:v', '-map', '1:a', '-vf', 'scale=720:1280:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '24',
+        '-pix_fmt', 'yuv420p', '-profile:v', 'main', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', small]);
+      fs.unlinkSync(silent);
+      fs.unlinkSync(mastered);
+    } else {
+      fs.renameSync(silent, final);
+    }
+    // poster: the opening once the names are in (or film.json "poster")
+    const pt = cfg.poster ?? (scenes[1] ? scenes[1].t0 - 0.9 : DUR / 3);
+    fs.writeFileSync(path.join(OUT, 'poster.jpg'), await sharp(await shot(first, pt, 'png')).jpeg({ quality: 88 }).toBuffer());
+    const size = (f) => (fs.existsSync(f) ? `${(fs.statSync(f).size / 1e6).toFixed(1)} MB` : null);
+    console.log(JSON.stringify({ film: slug, duration: DUR, frames: f1 - f0, seconds: Math.round((Date.now() - t0) / 1000), mp4: final, size: size(final), whatsapp: size(small) }));
+  } finally {
+    await browser.close();
+    server.close();
+  }
+})().catch((e) => { console.error(e.stack || e.message); process.exit(1); });

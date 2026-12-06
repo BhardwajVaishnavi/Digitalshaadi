@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;width:1080px;height:1920px;background:#efe5d3}</style>
+<script src="../lib/craft.js"></script></head><body>
+<svg id="s" width="1080" height="1920" style="position:absolute;inset:0"></svg>
+<script>
+const C = Craft;
+let out = `<defs>${C.defs({ paper: { seed: 4 }, grain: {}, ink: {}, foil: {}, wash: { color: '#e0a526' } })}</defs>
+<rect width="1080" height="1920" fill="#efe5d3" filter="url(#paper)"/>`;
+const types = ['round', 'pointed', 'ogee', 'cusped'];
+types.forEach((t, i) => {
+  const box = { x: 70 + (i % 2) * 500, y: 80 + Math.floor(i / 2) * 640, w: 440, h: 580, spring: t === 'round' ? 220 : 300 };
+  out += `<path d="${C.arch(t, box)}" fill="none" stroke="url(#foil)" stroke-width="5" filter="url(#ink)"/>`;
+  out += `<path d="${C.inset(t, box, 22)}" fill="none" stroke="#7a2430" stroke-width="2" filter="url(#ink)"/>`;
+});
+// grain on a flat shape (ink that stops looking like vector)
+out += `<g filter="url(#grain)"><circle cx="300" cy="1560" r="150" fill="#b3242b"/></g>`;
+// a watercolour wash
+out += `<g filter="url(#wash)"><ellipse cx="780" cy="1560" rx="190" ry="140" fill="#000"/></g>`;
+// a polar rosette of petals with misregistered second colour
+const petal = '<path d="M0 0 C 18 -30 18 -70 0 -100 C -18 -70 -18 -30 0 0 Z"/>';
+out += `<g fill="#1f5f5b" filter="url(#ink)">${C.polar(12, 540, 1560, petal)}</g>`;
+out += `<g fill="#d6bb7a" opacity=".8">${C.misregister(C.polar(12, 540, 1560, '<circle cx="0" cy="-60" r="9"/>', { offset: 15 }), 2, -1.5)}</g>`;
+out += `<g fill="#7a2430">${C.dots({ x: 40, y: 1340, w: 1000, h: 520 }, 22, 4)}</g>`;
+document.getElementById('s').innerHTML = out;
+</script></body></html>

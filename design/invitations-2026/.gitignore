@@ -1,0 +1,14 @@
+# Renders are rebuilt from the HTML sources with tools/render-card.cjs
+designs/*/out/
+studio/demo/out/
+*.full.png
+*.art.png
+*.phone.png
+*.qa.json
+films/_test/
+films/*/cards/
+films/*/out/
+films/*/audio/
+films/*/beats.json
+films/*/index.html
+__pycache__/

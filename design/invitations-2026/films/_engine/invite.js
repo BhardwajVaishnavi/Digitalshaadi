@@ -1,0 +1,485 @@
+// Invitation film engine. A film is a pure function of time: window.seek(t) paints frame t, so
+// render.cjs can screenshot frames in any order and get the same pixels every time.
+//
+// A film folder holds:
+//   film.json   title, duration, timeline (scenes in bars), style (transition, arch, particles, colours)
+//   beats.json  the music's grid from _music/score.py (bar times, one section per scene)
+//   cards/<name>/layers.json + PNGs   each card split into art layers and text images (tools/export-layers.cjs)
+//
+// Scenes: "open"  the wedding card's art settles and its blessing, hosts and names are revealed;
+//         "card"  one function's card, every line revealed in reading order, then held to be read;
+//         "close" the couple's names and date on the wedding card, then a slow settle.
+// Motion is quiet on purpose: the art breathes (depth parallax, a slow push-in), text arrives in
+// groups, scene changes land on the bar line with the music's accent.
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search);
+const RENDER = params.get('render') === '1';
+
+// ------------------------------------------------------------------ math
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const E = {
+  outCubic: (x) => 1 - (1 - x) ** 3,
+  inOutCubic: (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2),
+  outQuint: (x) => 1 - (1 - x) ** 5,
+  inOutSine: (x) => -(Math.cos(Math.PI * x) - 1) / 2,
+  outBack: (x, s = 1.4) => 1 + (s + 1) * (x - 1) ** 3 + s * (x - 1) ** 2,
+  inCubic: (x) => x * x * x,
+};
+function mulberry32(a) {
+  return function () {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// ------------------------------------------------------------------ loading
+const getJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
+async function img(src) {
+  const im = new Image();
+  im.src = src;
+  try { await im.decode(); } catch (e) { console.error(`image failed: ${src}`); return null; }
+  return im;
+}
+const ROLE_GROUP = {
+  invocation: 1, blessing: 1,
+  hosts: 2, invite: 2, compliments: 2,
+  names: 3, bride: 3, groom: 3, connector: 3, title: 3, subtitle: 3,
+  date: 4, day: 4, time: 4, venue: 4, address: 4, dress: 4, rsvp: 4, kids: 4, hashtag: 4, note: 4,
+};
+const NAME_ROLES = new Set(['names', 'bride', 'groom']);
+async function loadCard(dir) {
+  const meta = await getJSON(`${dir}/layers.json`);
+  const layers = await Promise.all(meta.layers.map(async (l) => ({ ...l, img: await img(`${dir}/${l.file}`) })));
+  if (meta.rest) layers.push({ id: 'rest', depth: 1, img: await img(`${dir}/${meta.rest}`) });
+  const text = await Promise.all(meta.text.map(async (t, i) => ({
+    ...t, i, group: t.group || ROLE_GROUP[t.role] || 4, img: await img(`${dir}/${t.file}`),
+  })));
+  text.sort((a, b) => a.group - b.group || a.y - b.y);
+  return { dir, layers: layers.filter((l) => l.img), text: text.filter((t) => t.img) };
+}
+
+// ------------------------------------------------------------------ canvases
+function canvas(w = W, h = H) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  return c;
+}
+let scratch = canvas(64, 64);
+function scratchFor(w, h) {
+  if (scratch.width < w || scratch.height < h) scratch = canvas(Math.max(w, scratch.width), Math.max(h, scratch.height));
+  const g = scratch.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.globalCompositeOperation = 'source-over';
+  g.globalAlpha = 1;
+  g.filter = 'none';
+  g.clearRect(0, 0, w + 2, h + 2);
+  return g;
+}
+
+// ------------------------------------------------------------------ particles
+// Each kind is a list of seeded particles whose position is a closed-form function of time.
+function makeParticles(kind, seed, n) {
+  const r = mulberry32(seed);
+  return Array.from({ length: n }, () => ({
+    x: r() * W, y: r() * (H + 300) - 150, sp: 0.6 + r() * 0.8, ph: r() * Math.PI * 2, rot: r() * Math.PI * 2,
+    spin: (r() - 0.5) * 2.2, size: 0.6 + r() * 0.8, hue: r(), tw: 0.5 + r() * 1.5, sway: 20 + r() * 60, edge: r(),
+  }));
+}
+const PALETTES = {
+  marigold: [['#f6a21a', '#e27a0c'], ['#ffc43a', '#f29a12'], ['#f9d65c', '#e8a51c']],
+  rose: [['#c8384f', '#8f1d33'], ['#e0697a', '#b23a52'], ['#f2b8bd', '#d98390']],
+  leaf: [['#6f8f3a', '#41602a'], ['#8aa84a', '#58752f'], ['#a7b86a', '#6f8640']],
+  jasmine: [['#fffaf0', '#e9dfc8'], ['#fdf5e6', '#e3d6bc']],
+};
+function petal(ctx, p, x, y, s, a, colors, shape) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(a);
+  ctx.scale(Math.max(0.38, Math.abs(Math.cos(a * 1.3 + p.ph))), 1);   // tumbling in 3-D
+  const [c1, c2] = colors;
+  const g = ctx.createLinearGradient(0, -s, 0, s);
+  g.addColorStop(0, c1); g.addColorStop(1, c2);
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  if (shape === 'leaf') {
+    ctx.moveTo(0, -s * 1.3);
+    ctx.quadraticCurveTo(s * 0.75, 0, 0, s * 1.3);
+    ctx.quadraticCurveTo(-s * 0.75, 0, 0, -s * 1.3);
+  } else {
+    ctx.moveTo(0, -s);
+    ctx.bezierCurveTo(s * 0.9, -s * 0.9, s * 0.8, s * 0.6, 0, s);
+    ctx.bezierCurveTo(-s * 0.8, s * 0.6, -s * 0.9, -s * 0.9, 0, -s);
+  }
+  ctx.fill();
+  if (shape === 'leaf') {
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, -s * 1.1); ctx.lineTo(0, s * 1.1); ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawParticles(ctx, kind, t, list, alpha = 1, gold = '#d8b56a', style_scale = 1) {
+  if (!kind || kind === 'none' || alpha <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  if (kind === 'marigold' || kind === 'rose' || kind === 'leaf' || kind === 'jasmine') {
+    const pal = PALETTES[kind];
+    for (const p of list) {
+      const fall = 70 * p.sp;                       // px per second
+      const y = ((p.y + fall * t) % (H + 300) + H + 300) % (H + 300) - 150;
+      // keep most of them near the edges, where the ornament is, not over the reading area
+      const bias = p.edge < 0.5 ? p.x * 0.28 : W - (W - p.x) * 0.28;
+      const x = (p.edge < 0.75 ? bias : p.x) + Math.sin(t * 0.7 * p.tw + p.ph) * p.sway;
+      const a = p.rot + t * p.spin;
+      const s = (kind === 'leaf' ? 17 : kind === 'jasmine' ? 12 : 16) * p.size * (style_scale || 1);
+      petal(ctx, p, x, y, s, a, pal[Math.floor(p.hue * pal.length)], kind === 'leaf' ? 'leaf' : 'petal');
+    }
+  } else if (kind === 'sparkle' || kind === 'dust') {
+    for (const p of list) {
+      const rise = kind === 'dust' ? 14 * p.sp : 0;
+      const y = ((p.y - rise * t) % (H + 300) + H + 300) % (H + 300) - 150;
+      const x = p.x + Math.sin(t * 0.4 * p.tw + p.ph) * (kind === 'dust' ? p.sway * 0.4 : 3);
+      const tw = kind === 'sparkle' ? Math.max(0, Math.sin(t * 1.6 * p.tw + p.ph)) ** 6 : 0.35 + 0.35 * Math.sin(t * p.tw + p.ph);
+      if (tw < 0.02) continue;
+      const s = (kind === 'sparkle' ? 7 : 2.6) * p.size;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, s * 3);
+      g.addColorStop(0, `rgba(255,248,225,${0.9 * tw})`);
+      g.addColorStop(0.25, hexA(gold, 0.55 * tw));
+      g.addColorStop(1, hexA(gold, 0));
+      ctx.fillStyle = g;
+      ctx.fillRect(x - s * 3, y - s * 3, s * 6, s * 6);
+      if (kind === 'sparkle') {   // a four-point glint
+        ctx.strokeStyle = `rgba(255,250,235,${0.75 * tw})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(x - s * 2.2, y); ctx.lineTo(x + s * 2.2, y);
+        ctx.moveTo(x, y - s * 2.2); ctx.lineTo(x, y + s * 2.2);
+        ctx.stroke();
+      }
+    }
+  }
+  ctx.restore();
+}
+function hexA(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+
+// ------------------------------------------------------------------ the film
+export async function run() {
+  const film = await getJSON('film.json');
+  const grid = await getJSON('beats.json');
+  const style = { transition: 'arch', arch: 'pointed', particles: {}, gold: '#c9a45c', grain: 0.035, vignette: 0.1, ...(film.style || {}) };
+  const beat = grid.period;
+  const DURATION = Number(film.duration || grid.duration);
+
+  // cards
+  const names = new Set(film.timeline.map((s) => s.card || (s.scene === 'card' ? null : (film.open_card || 'wedding'))).filter(Boolean));
+  names.add(film.open_card || 'wedding');
+  if (film.close_card) names.add(film.close_card);
+  const cards = {};
+  await Promise.all([...names].map(async (n) => { cards[n] = await loadCard(`cards/${n}`); }));
+
+  // scenes on the grid (beats.json sections are in timeline order)
+  const scenes = film.timeline.map((s, i) => {
+    const sec = grid.sections[i];
+    const t0 = sec.t, t1 = i + 1 < grid.sections.length ? grid.sections[i + 1].t : DURATION;
+    const card = s.card || (s.scene === 'open' ? (film.open_card || 'wedding') : s.scene === 'close' ? (film.close_card || film.open_card || 'wedding') : null);
+    const fn = s.card || card;
+    const parts = s.particles ?? style.particles[s.scene] ?? style.particles[fn] ?? DEFAULT_PARTICLES[s.scene === 'card' ? fn : s.scene] ?? 'dust';
+    return { ...s, i, t0, t1, card, cardData: cards[card], particles: parts, list: makeParticles(parts, 1000 + i * 77, parts === 'dust' ? 40 : parts === 'sparkle' ? 30 : 13) };
+  });
+  const transLen = (style.transition_beats || 1.25) * beat;
+
+  // grain tiles (seeded), cycled per frame
+  const grain = [0, 1, 2, 3].map((k) => {
+    const c = canvas(256, 256), g = c.getContext('2d');
+    const d = g.createImageData(256, 256), r = mulberry32(31 + k);
+    for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (r() - 0.5) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    g.putImageData(d, 0, 0);
+    return c;
+  });
+
+  const main = document.getElementById('film');
+  main.width = W; main.height = H;
+  const ctx = main.getContext('2d', { alpha: false });
+  const bufA = canvas(), bufB = canvas();
+  const fps = Number(params.get('fps') || 30);
+
+  function sceneAt(t) {
+    let k = 0;
+    for (let i = 0; i < scenes.length; i++) if (t >= scenes[i].t0) k = i;
+    return k;
+  }
+
+  // ---- one card, fully composed, into ctx
+  function drawCard(g, sc, t) {
+    const card = sc.cardData;
+    const local = t - sc.t0;                       // seconds into the scene (negative while it transitions in)
+    const len = sc.t1 - sc.t0;
+    const u = local / beat;                        // beats into the scene
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalAlpha = 1;
+    g.fillStyle = style.paper || '#f4ecdc';
+    g.fillRect(0, 0, W, H);
+    // camera: open settles from a close view; cards push in slowly; close pulls back
+    let zoom, fy = 0.46;
+    if (sc.scene === 'open') zoom = lerp(1.075, 1.0, E.inOutCubic(prog(u, -0.5, 5.5)));
+    else if (sc.scene === 'close') zoom = lerp(1.035, 1.0, E.outCubic(prog(u, -1, 6)));
+    else zoom = lerp(1.0, 1.035, E.inOutSine(prog(local, -transLen, len)));
+    const layerXf = (depth) => {
+      const par = 1 + depth * 0.32;                // deeper layers move more
+      const z = 1 + (zoom - 1) * par + depth * 0.008;
+      const dx = Math.sin(t * 0.31 + depth * 1.7) * 2.2 * depth;
+      const dy = Math.cos(t * 0.27 + depth * 0.9) * 2.6 * depth;
+      return { z, dx, dy };
+    };
+    // layers
+    for (const L of card.layers) {
+      const d = L.depth || 0;
+      const { z, dx, dy } = layerXf(d);
+      let a = 1, rise = 0, extra = 0;
+      if (sc.scene === 'open' && d > 0) {          // ornament settles in, back to front
+        const k = E.outCubic(prog(u, 0.1 + 0.45 * d, 1.9 + 0.45 * d));
+        a = lerp(0.55, 1, k);
+        rise = (1 - k) * 18 * d;
+        extra = (1 - k) * 0.02 * d;
+      }
+      g.save();
+      g.globalAlpha = a;
+      g.translate(W / 2 + dx, H * fy + dy + rise);
+      g.scale(z + extra, z + extra);
+      g.translate(-W / 2, -H * fy);
+      g.drawImage(L.img, 0, 0, W, H);
+      g.restore();
+    }
+    // particles between the art and the text
+    const pa = sc.scene === 'open' ? prog(u, 0.5, 3) : 1;
+    drawParticles(g, sc.particles, t, sc.list, pa * (style.particle_alpha ?? 0.9), style.gold, style.particle_size ?? 1);
+    // text
+    const tx = layerXf(1.3);
+    g.translate(W / 2 + tx.dx * 0.4, H * fy + tx.dy * 0.4);
+    g.scale(tx.z, tx.z);
+    g.translate(-W / 2, -H * fy);
+    drawText(g, sc, u);
+    g.restore();
+  }
+
+  // Which lines a scene shows, and when each starts (in beats from the scene's start).
+  function textPlan(sc) {
+    if (sc._plan) return sc._plan;
+    const card = sc.cardData;
+    let items = card.text;
+    if (sc.scene === 'open') items = items.filter((x) => x.group <= 3);
+    if (sc.scene === 'close') items = items.filter((x) => x.group === 3 || x.role === 'date' || x.role === 'hashtag');
+    const pace = sc.scene === 'open' ? { start: 0.7, gap: 1.35, stagger: 0.35, names: 0.55 } :
+      sc.scene === 'close' ? { start: 0.35, gap: 0.6, stagger: 0.2, names: 0.4 } :
+        { start: 0.15, gap: 0.42, stagger: 0.12, names: 0.22 };
+    const groups = [...new Set(items.map((x) => x.group))].sort();
+    let at = pace.start;
+    const plan = [];
+    for (const gnum of groups) {
+      const gi = items.filter((x) => x.group === gnum);
+      gi.forEach((x, k) => {
+        const isName = NAME_ROLES.has(x.role);
+        plan.push({ x, at: at + k * (isName ? pace.names : pace.stagger), dur: isName ? (sc.scene === 'card' ? 0.9 : 1.6) : (sc.scene === 'card' ? 0.6 : 1.0) });
+      });
+      const last = plan[plan.length - 1];
+      at = Math.max(at + pace.gap, last.at + (NAME_ROLES.has(last.x.role) ? 0.6 : 0.25));
+    }
+    sc._plan = plan;
+    return plan;
+  }
+
+  function drawText(g, sc, u) {
+    for (const { x, at, dur } of textPlan(sc)) {
+      const p = prog(u, at, at + dur);
+      if (p <= 0) continue;
+      if (NAME_ROLES.has(x.role) || (x.role === 'title' && sc.scene === 'card')) inkReveal(g, x, p, u - at - dur);
+      else fadeUp(g, x, p);
+    }
+  }
+  function fadeUp(g, x, p) {
+    const k = E.outCubic(p);
+    g.save();
+    g.globalAlpha = clamp(p * 1.6);
+    const blur = (1 - k) * 5;
+    if (blur > 0.3) g.filter = `blur(${blur.toFixed(2)}px)`;
+    g.drawImage(x.img, x.x, x.y + (1 - k) * 16, x.w, x.h);
+    g.restore();
+  }
+  // A soft-edged wipe left to right, as if written, then a pass of light across the letters.
+  function inkReveal(g, x, p, after) {
+    const s = scratchFor(x.w, x.h);
+    s.drawImage(x.img, 0, 0, x.w, x.h);
+    const k = E.inOutSine(p);
+    const soft = x.w * 0.22;
+    const edge = lerp(-soft, x.w + soft, k);
+    s.globalCompositeOperation = 'destination-in';
+    const m = s.createLinearGradient(edge - soft, 0, edge + soft * 0.2, 0);
+    m.addColorStop(0, 'rgba(0,0,0,1)');
+    m.addColorStop(1, 'rgba(0,0,0,0)');
+    s.fillStyle = m;
+    s.fillRect(0, 0, x.w, x.h);
+    // shimmer: one band of light after the reveal
+    const sh = prog(after, 0.0, 1.4);
+    if (sh > 0 && sh < 1) {
+      s.globalCompositeOperation = 'source-atop';
+      const bx = lerp(-x.w * 0.4, x.w * 1.4, E.inOutSine(sh));
+      const band = s.createLinearGradient(bx - x.w * 0.18, 0, bx + x.w * 0.18, x.h);
+      band.addColorStop(0, 'rgba(255,248,228,0)');
+      band.addColorStop(0.5, `rgba(255,248,228,${style.shimmer ?? 0.55})`);
+      band.addColorStop(1, 'rgba(255,248,228,0)');
+      s.fillStyle = band;
+      s.fillRect(0, 0, x.w, x.h);
+    }
+    g.save();
+    g.globalAlpha = clamp(p * 3);
+    const z = lerp(1.025, 1, E.outCubic(p));
+    g.translate(x.x + x.w / 2, x.y + x.h / 2);
+    g.scale(z, z);
+    g.drawImage(scratch, 0, 0, x.w, x.h, -x.w / 2, -x.h / 2, x.w, x.h);
+    g.restore();
+  }
+
+  // ---- transitions: prev and next are full frames; p goes 0 -> 1
+  function transition(kind, p, prev, next) {
+    const e = E.inOutCubic(p);
+    if (kind === 'fade') {
+      ctx.drawImage(prev, 0, 0);
+      ctx.save();
+      ctx.globalAlpha = E.inOutSine(p);
+      const z = lerp(1.04, 1, e);
+      ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+      ctx.drawImage(next, 0, 0);
+      ctx.restore();
+      return;
+    }
+    if (kind === 'doors') {
+      ctx.drawImage(next, 0, 0);
+      const open = E.inOutCubic(p);
+      for (const side of [0, 1]) {
+        ctx.save();
+        const sx = side ? W / 2 : 0;
+        ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+        ctx.translate(side ? W : 0, 0);           // hinge on the outer edge
+        ctx.scale(1 - open * 0.9, 1);
+        ctx.translate(side ? -W : 0, 0);
+        ctx.drawImage(prev, sx, 0, W / 2, H, sx, 0, W / 2, H);
+        // the door turns away from the light: darker towards its free edge, and a bright lip on that edge
+        const edge = side ? W / 2 : W / 2;
+        const sh = ctx.createLinearGradient(side ? W : 0, 0, edge, 0);
+        sh.addColorStop(0, 'rgba(30,15,5,0)');
+        sh.addColorStop(1, `rgba(30,15,5,${0.22 * open})`);
+        ctx.fillStyle = sh;
+        ctx.fillRect(sx, 0, W / 2, H);
+        ctx.fillStyle = hexA(style.gold, 0.85);
+        ctx.fillRect(side ? W / 2 : W / 2 - 4, 0, 4, H);
+        ctx.restore();
+      }
+      return;
+    }
+    // arch (default) / mandala: the next card opens inside a growing shape with a fine gold edge
+    ctx.drawImage(prev, 0, 0);
+    let path;
+    if (kind === 'mandala') {
+      const r = lerp(30, Math.hypot(W, H) * 0.62, e);
+      path = new Path2D();
+      const lobes = 16;
+      for (let i = 0; i <= 360; i++) {
+        const a = (i / 360) * Math.PI * 2;
+        const rr = r * (1 + 0.035 * Math.cos(a * lobes));
+        const px = W / 2 + Math.cos(a) * rr, py = H * 0.5 + Math.sin(a) * rr;
+        if (i) path.lineTo(px, py); else path.moveTo(px, py);
+      }
+      path.closePath();
+    } else {
+      const w = 120 * Math.pow((W * 2.2) / 120, E.inOutSine(p)), h = w * 1.75;
+      const box = { x: W / 2 - w / 2, y: H * 0.58 - h * 0.42, w, h, spring: w * 0.62, lobes: 5 };
+      path = new Path2D(window.Craft.arch(style.arch || 'pointed', box));
+    }
+    ctx.save();
+    ctx.clip(path);
+    ctx.drawImage(next, 0, 0);
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle = hexA(style.gold, 0.9 * (1 - E.inCubic(p)));
+    ctx.lineWidth = 5;
+    ctx.shadowColor = hexA(style.gold, 0.5);
+    ctx.shadowBlur = 18;
+    ctx.stroke(path);
+    ctx.restore();
+  }
+
+  function post(t) {
+    // a whisper of print grain so flat colour never bands, and a soft vignette
+    if (style.grain > 0) {
+      ctx.save();
+      ctx.globalAlpha = style.grain;
+      ctx.globalCompositeOperation = 'overlay';
+      ctx.fillStyle = ctx.createPattern(grain[Math.floor(t * fps) % 4], 'repeat');
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+    if (style.vignette > 0) {
+      const v = ctx.createRadialGradient(W / 2, H * 0.48, H * 0.28, W / 2, H * 0.5, H * 0.78);
+      v.addColorStop(0, 'rgba(0,0,0,0)');
+      v.addColorStop(1, `rgba(20,12,6,${style.vignette})`);
+      ctx.fillStyle = v;
+      ctx.fillRect(0, 0, W, H);
+    }
+    // the last moment settles to the paper colour
+    const out = prog(t, DURATION - 0.9, DURATION - 0.05);
+    if (out > 0) {
+      ctx.fillStyle = hexA(style.paper || '#f4ecdc', E.inOutSine(out));
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  window.seek = (t) => {
+    const k = sceneAt(t);
+    const sc = scenes[k];
+    const nx = scenes[k + 1];
+    const tIn = nx ? nx.t0 - transLen : Infinity;
+    if (nx && t >= tIn) {
+      const ga = bufA.getContext('2d'), gb = bufB.getContext('2d');
+      drawCard(ga, sc, t);
+      drawCard(gb, nx, t);
+      transition(nx.transition || style.transition, prog(t, tIn, nx.t0), bufA, bufB);
+    } else {
+      drawCard(ctx, sc, t);
+    }
+    post(t);
+  };
+  window.DURATION = DURATION;
+  window.SCENES = scenes.map((s) => ({ scene: s.scene, card: s.card, t0: s.t0, t1: s.t1 }));
+  window.filmReady = true;
+  window.seek(Number(params.get('t') || 0));
+  if (!RENDER) preview(main, DURATION);
+}
+
+const DEFAULT_PARTICLES = { open: 'dust', close: 'dust', haldi: 'marigold', mehendi: 'leaf', sangeet: 'sparkle', wedding: 'rose',
+  reception: 'sparkle', engagement: 'sparkle', roka: 'marigold', 'save-the-date': 'dust', cocktail: 'sparkle' };
+
+// A minimal player for looking at a film in a browser (not used when rendering).
+function preview(cv, dur) {
+  const audio = new Audio('audio/music.wav');
+  let playing = false;
+  const loop = () => { if (!playing) return; window.seek(audio.currentTime % dur); requestAnimationFrame(loop); };
+  addEventListener('keydown', (e) => {
+    if (e.code === 'Space') { playing = !playing; if (playing) { audio.play(); loop(); } else audio.pause(); }
+    if (e.code === 'ArrowRight') { audio.currentTime += 1 / 30; window.seek(audio.currentTime); }
+    if (e.code === 'ArrowLeft') { audio.currentTime -= 1 / 30; window.seek(audio.currentTime); }
+  });
+  cv.addEventListener('click', (e) => {
+    const r = cv.getBoundingClientRect();
+    audio.currentTime = ((e.clientX - r.left) / r.width) * dur;
+    window.seek(audio.currentTime);
+  });
+}
