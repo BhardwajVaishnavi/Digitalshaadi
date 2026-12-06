@@ -129,6 +129,16 @@ checklist items). In short:
   courtyard fountain and no music (`-quiet`), from the same picture, so the family can choose. This is automatic: leave
   `beds` out of the film block.
 - `make-film.cjs` prints a warning for every film-block rule a design breaks: fix them all.
+- **Engine hooks.** Where your slate entry's `film.engine_work` says "Committed, built centrally", the
+  effect is added to the engine after your design is verified, from layers you prepare now, named exactly
+  as the entry names them. Each is a top-level `.layer` element with that `id` (export-layers renders every
+  `.layer` on its own), and the still card is the finished state: the effect ends on what the card shows.
+  Strokes or rows that draw or stitch themselves on (S03's alpana, S04's bagh diamond) are an inline
+  `<svg>` in their own `.layer`, each stroke or row its own `<path>` carrying `data-step="1"`, `"2"`, …
+  in drawing order (a stroke drawn as several paths shares one number). Something the film shows and the
+  still card does not (S05's construction lines) is a `.layer` with the attribute `data-film-only`,
+  hidden on the card by its own CSS (`[data-film-only]{display:none}`). List the hook layers and their
+  ids in the film section of your notes. "Central decision" items need nothing from you.
 
 ## Render, look, repeat
 
