@@ -1,17 +1,18 @@
 {
  "wedding": {
-  "design_id": "DAHc-RPwBnM",
-  "edit_url": "https://canva.link/a1mkzrx72rco2ko",
-  "asset_id": "MAHc-bReIS4",
+  "design_id": "DAHc_RhHBiw",
+  "edit_url": "https://canva.link/xzbr2ehs2zmw85h",
+  "asset_id": "MAHc_UOTZcc",
   "folder": "WEDDING",
   "title": "S01 Rajwada Dusk · Wedding",
   "text_ok": true,
-  "notes": "Re-imported after the 6 December 2026 revision against the research brief (art-direction/notes/S01-fixes.md): the wall is printed in reverse, a flat sindoor with its line work knocked out to the ivory sheet and Sanganeri butis stamped in ivory and antique gold (C3); the column is twelve lines (C7, C9, C12, C16, C17): the hosts in roman 34, 'request the honour of your presence', 'with' between the names, the parents at 34 px, the date in Cormorant SC 40 at .12em, one time line 'Baraat at 7 pm · Pheras at 9:30 pm' and the venue 'Kesar Bagh Palace, Udaipur' in roman 40 (Lake Pichola Road moves to the WhatsApp message); and the Sanskrit invocation is re-encoded at 34 px (it was 32), with नमः ending in the visarga U+0903 (C11). Text check: every line is live text. The parents line ('son of Mrs. Meenakshi & Mr. Arvind Rathore'), which the earlier 34 px import DAHc9qTHGHY dropped, came through as text, and this time Canva kept the visarga (नमः, U+0903), so nothing needs fixing in Canva. Seen on the thumbnail, not a text-check failure: Canva's editable text sets the figures of the date and times old-style, where the card has lining figures (C8). The card was not changed for the import.",
+  "notes": "Re-imported after the film review (FW1, art-direction/notes/S01-film-verify.md and S01-film-fixes.md) moved the connector 'with' 8 px up (top 911 to 903), so that the film writes the couple in reading order (Ananya, 'with', Vihaan); nothing else on the card changed. Text check: every line is live text, the connector included, and on the thumbnail it sits about 8 px higher than in the previous import DAHc-RPwBnM, as on the card. The invocation came through exactly as on the card, नमः with the visarga U+0903, and the parents line ('son of Mrs. Meenakshi & Mr. Arvind Rathore') came through as text, so nothing needs fixing in Canva. Seen on the thumbnail, not a text-check failure: Canva's editable text sets the figures of the date and times old-style, where the card has lining figures (C8). The card was not changed for the import.",
   "replaced": [
    "DAHc9CbCSVI",
    "DAHc9T2wwkQ",
    "DAHc9qTHGHY",
-   "DAHc9RGeoAk"
+   "DAHc9RGeoAk",
+   "DAHc-RPwBnM"
   ],
   "fix_in_canva": []
  },
