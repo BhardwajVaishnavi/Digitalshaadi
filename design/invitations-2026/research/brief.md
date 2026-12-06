@@ -1461,9 +1461,9 @@ printed-looking page, so this brief sets the card rule one step lower and holds 
 | Urdu in Nastaliq | 48 px or more, line-height 2.2 or more |
 | Other details, labels and small caps | as P21: 30 px, small caps 32 px |
 | Names | 96–160 px (script faces 110 px or more) |
-| Rules and hairlines | 3 px; foil rules 5 px |
+| Rules beside the text (dividers, frames around the text) | 3 px; foil rules 5 px. Hairlines inside the ornament may stay finer (about 1.2 px, as P6 asks), because the film shows the art whole and no line of text depends on them |
 
-The pilot sets its date at 37 px and its venue and address at 32–33 px: raise them when S01 is next revised.
+The pilot now holds this rule (revised 6 December 2026): date and details at 40 px, rules beside the text at 3 px, ornament hairlines at 1.15 px.
 
 Keep essential text inside x 72–1008 and y 144–1700 (the WhatsApp viewer's bars and the sender's caption), and names
 and date inside y 600–1300 so they survive square and 3:4 previews (both are inferences in `video.md` §9.3). A Status

@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>Rajwada Dusk · Sangeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cormorant+SC:wght@600&family=Pinyon+Script&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Cormorant+SC:wght@600&family=Pinyon+Script&display=block" rel="stylesheet">
 <script src="../../studio/lib/craft.js"></script>
 <script src="assets/rajwada.js"></script>
 <style>
@@ -10,10 +10,10 @@
   #card{position:relative;width:1080px;height:1920px;overflow:hidden}
   .layer{position:absolute;inset:0}
   .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--ink);
-      font-family:'Cormorant Garamond',serif;font-weight:500;font-size:36px;line-height:1.2;
+      font-family:'Cormorant Garamond',serif;font-weight:500;font-size:40px;line-height:1.2;
       font-kerning:normal;font-variant-ligatures:common-ligatures}
   .sc{font-family:'Cormorant SC',serif;font-weight:600;letter-spacing:.12em;font-variant-numeric:lining-nums}
-  .it{font-style:italic}
+  .it{font-style:italic;font-size:34px}
   .script{font-family:'Pinyon Script',cursive;font-weight:400;font-size:204px;line-height:1.1;color:var(--hero)}
   [data-role="date"],[data-role="time"],[data-role="day"]{font-variant-numeric:lining-nums}
 </style></head><body>
@@ -21,77 +21,64 @@
   <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
   <svg class="layer" id="jharokha" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
   <svg class="layer" id="foil" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
-  <svg class="layer" id="lamp" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
-  <svg class="layer" id="lanterns" data-depth="2" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
   <svg class="layer" id="eave" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
 
-  <div class="tx sc" data-role="names" data-group="3" style="top:604px;font-size:36px;letter-spacing:.16em;color:var(--gold)">Ananya &amp; Vihaan</div>
+  <div class="tx sc" data-role="names" data-group="3" style="top:604px;color:var(--gold)">Ananya &amp; Vihaan</div>
   <div class="tx script" data-role="title" data-group="3" style="top:686px">Sangeet</div>
-  <div class="tx it" data-role="note" data-group="4" style="top:960px;font-size:37px;line-height:1.3">Join us for an evening of<br>songs, dholak and dancing</div>
+  <div class="tx it" data-role="note" data-group="4" style="top:960px;line-height:1.3">An evening of music and dance<br>around the dholak</div>
   <div class="tx" data-role="divider" data-group="4" style="top:1094px"></div>
-  <div class="tx sc" data-role="date" data-group="4" style="top:1158px;font-size:38px">Friday, 26 February 2027</div>
-  <div class="tx" data-role="time" data-group="4" style="top:1220px">7:30 in the evening</div>
-  <div class="tx" data-role="venue" data-group="4" style="top:1292px">Durbar Hall, Kesar Bagh Palace</div>
-  <div class="tx sc" data-role="address" data-group="4" style="top:1340px;font-size:33px;letter-spacing:.16em">Udaipur</div>
-  <div class="tx" data-role="hashtag" data-group="4" style="top:1458px;font-size:34px;letter-spacing:.04em;color:var(--gold)">#AnanyaWedsVihaan</div>
+  <div class="tx sc" data-role="date" data-group="4" style="top:1160px">Friday, 26 February 2027</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1216px">7:30 pm</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1290px">Durbar Hall, Kesar Bagh Palace</div>
+  <div class="tx sc" data-role="address" data-group="4" style="top:1338px">Udaipur</div>
+  <div class="tx it" data-role="dress" data-group="4" style="top:1450px">Dress code: Indo-western</div>
+  <div class="tx" data-role="hashtag" data-group="4" style="top:1504px;font-size:34px;color:var(--gold)">#AnanyaWedsVihaan</div>
 </main>
 <script>
 (function () {
-  const C = Craft, P = { paper: '#22284a', field: '#1a1f3c', line: '#c98b78', gold: '#d4a95e', goldDeep: '#a97d3c', lit: '#e9b36a', rose: '#e7a58e' };
+  // Five inks: indigo sheet, deeper indigo wall, rose for every line and the title, gold for the light, cream type.
+  const C = Craft, P = { paper: '#22284a', field: '#1a1f3c', rose: '#e2b4a2', gold: '#d4ae68' };
   const LW = RD.LW;
   document.getElementById('bg').innerHTML = RD.paper(P.paper, 24, '#d9cdb8', 0.05);
+  const tooth = { seed: 24, tint: '#d9cdb8', strength: 0.05 };
 
-  // the jharokha in two plates: wall, arch and balcony here; the dome and chhajja on top of the lanterns
+  // the jharokha in two plates: wall, arch and balcony here; the dome and chhajja (with the lights) above
   const J = RD.jharokhaBody();
-  // lit jaali: warm light behind each panel, the lattice printed over it in the wall colour
+  // lit jaali: light behind each panel, the lattice printed over it in the wall colour
   const lit = RD._panels.map((b) => `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"/>`).join('');
   document.getElementById('jharokha').innerHTML =
-    `<defs>${RD.defs('j', 34, { grain: 0.12 })}</defs>` +
-    `<g fill="${P.field}" filter="url(#j-grain)">${C.misregister(J.field, 1.2, -0.9)}</g>` +
-    `<g fill="${P.lit}" filter="url(#j-grain)">${lit}</g>` +
-    `<g fill="none" stroke="${P.field}" stroke-width="3.2">${RD._panels.map((b, i) => RD.jaali(b, 13, 'jl' + i)).join('')}</g>` +
-    `<g fill="none" stroke="${P.line}" stroke-width="${LW.rule}" stroke-linejoin="round">${J.line}</g>` +
-    `<g fill="none" stroke="${P.line}" stroke-width="${LW.hair}" stroke-linejoin="round">${J.hair}</g>` +
-    `<g fill="${P.line}">${J.solid}</g>`;
-  const T = RD.jharokhaTop();
+    `<defs>${RD.defs('j', 34, { tooth })}</defs>` +
+    `<g filter="url(#j-grain)"><g fill="${P.field}" filter="url(#j-tooth)">${C.misregister(J.field, 1.2, -0.9)}</g></g>` +
+    `<g fill="${P.gold}" filter="url(#j-grain)">${lit}</g>` +
+    `<g fill="none" stroke="${P.field}" stroke-width="${LW.rule}">${RD._panels.map((b, i) => RD.jaali(b, 13, 'jl' + i)).join('')}</g>` +
+    `<g fill="none" stroke="${P.rose}" stroke-width="${LW.rule}" stroke-linejoin="round">${J.line}</g>` +
+    `<g fill="none" stroke="${P.rose}" stroke-width="${LW.hair}" stroke-linejoin="round">${J.hair}${J.arch}</g>` +
+    `<g fill="${P.rose}">${J.solid}</g>`;
+
+  // String lights, as Udaipur's palaces are lit on a wedding night: a row along the chhajja's face, hung from its
+  // hairline, and a string over each dome. Flat printed bulbs on small caps, no glow.
+  const T = RD.jharokhaTop(), G = RD.G, e = G.eave, d = G.dome;
+  const open = (path) => path.replace(/\s*Z\s*$/, '');
+  const strings = [
+    RD.bulbs(`M${e.x0 + 26} ${e.top + 9} H${e.x1 - 26}`, { side: 1 }),
+    RD.bulbs(open(RD.domeD(d.cx, d.base, d.w, d.h)), { side: -1, skip: (x, y) => Math.abs(x - d.cx) < 18 && y < d.base - d.h * 0.8 }),
+  ];
+  for (const cx of [e.x0 + 78, e.x1 - 78]) {
+    const c = RD.chhatri(cx, e.top, 0.92).dome;
+    strings.push(RD.bulbs(open(RD.domeD(c.cx, c.base, c.w, c.h)), { side: -1, skip: (x, y) => Math.abs(x - c.cx) < 10 && y < c.base - c.h * 0.75 }));
+  }
   document.getElementById('eave').innerHTML =
-    `<defs>${RD.defs('e', 44, { grain: 0.12 })}</defs>` +
-    `<g fill="${P.field}" filter="url(#e-grain)">${C.misregister(T.field, 1.2, -0.9)}</g>` +
-    `<g fill="none" stroke="${P.line}" stroke-width="${LW.rule}" stroke-linejoin="round">${T.line}</g>` +
-    `<g fill="none" stroke="${P.line}" stroke-width="${LW.hair}" stroke-linejoin="round">${T.hair}</g>` +
-    `<g fill="${P.line}">${T.solid}</g>`;
+    `<defs>${RD.defs('e', 44, { tooth })}${RD.defs('b', 45)}</defs>` +
+    `<g filter="url(#e-grain)"><g fill="${P.field}" filter="url(#e-tooth)">${C.misregister(T.field, 1.2, -0.9)}</g></g>` +
+    `<g fill="none" stroke="${P.rose}" stroke-width="${LW.rule}" stroke-linejoin="round">${T.line}</g>` +
+    `<g fill="none" stroke="${P.rose}" stroke-width="${LW.hair}" stroke-linejoin="round">${T.hair}</g>` +
+    `<g fill="${P.rose}">${T.solid}${strings.map((s) => s.caps).join('')}</g>` +
+    `<g fill="${P.gold}" filter="url(#b-grain)">${strings.map((s) => s.bulbs).join('')}</g>`;
 
   document.getElementById('foil').innerHTML =
-    `<defs>${RD.defs('f', 54, { grain: 0.12, foil: RD.foilStops })}</defs>` +
+    `<defs>${RD.defs('f', 54, { grain: RD.GRAIN_FOIL, foil: RD.foilStops })}</defs>` +
     `<g filter="url(#f-grain)"><path d="${RD.archD(0, true)}" fill="none" stroke="url(#f-foil)" stroke-width="${LW.foil}"/></g>`;
-
-  // kandil lanterns. The lamp hangs from the arch's crown, in the wall's plane (depth 1). The four side
-  // lanterns hang from under the chhajja, nearer the eye (depth 2): their cords start behind the eave
-  // band (y 330, the band is 312-344), so the film's parallax slides them under it instead of off it.
-  const lanterns = (hang, prefix, seed) => {
-    let cords = '', bodies = '', wins = '', deep = '', tassels = '', bands = '';
-    for (const [x, top, y, s] of hang) {
-      const L = RD.lantern(s);
-      cords += `<path d="M${x} ${top} V${y}"/>`;
-      const T = `transform="translate(${x} ${y})"`;
-      bodies += `<path ${T} d="${L.body}"/>`;
-      deep += `<g ${T}><path d="${L.cap}"/><path d="${L.collar}"/><path d="${L.base}"/><path d="${L.drop}"/></g>`;
-      tassels += `<g ${T}>${L.ring}<path d="${L.tassel}"/></g>`;
-      bands += `<path ${T} d="${L.bands}"/>`;
-      wins += `<path ${T} d="${L.win}"/>`;
-    }
-    return `<defs>${RD.defs(prefix, seed, { grain: 0.16 })}</defs>` +
-      `<g fill="none" stroke="${P.line}" stroke-width="${LW.hair}">${cords}</g>` +
-      `<g fill="none" stroke="${P.goldDeep}" stroke-width="1.6" stroke-linecap="round">${tassels}</g>` +
-      `<g filter="url(#${prefix}-grain)"><g fill="${P.gold}">${bodies}</g><g fill="${P.goldDeep}">${deep}</g>` +
-      `<g fill="none" stroke="${P.goldDeep}" stroke-width="1.4">${bands}</g>` +
-      `<g fill="${P.rose}">${C.misregister(wins, 0.8, -0.6)}</g></g>`;
-  };
-  document.getElementById('lamp').innerHTML = lanterns([[540, 392, 414, 1.08]], 'p', 63);
-  const side = [];
-  for (const [x, y, s] of [[226, 414, 0.94], [356, 360, 0.8]]) side.push([x, 330, y, s], [1080 - x, 330, y, s]);
-  document.getElementById('lanterns').innerHTML = lanterns(side, 'l', 64);
-  document.querySelector('.tx[data-role="divider"]').innerHTML = RD.dividerSVG({ ink: P.line, fill: P.gold });
+  document.querySelector('.tx[data-role="divider"]').innerHTML = RD.dividerSVG({ ink: P.rose, fill: P.gold });
   window.ready = Promise.resolve();
 })();
 </script>

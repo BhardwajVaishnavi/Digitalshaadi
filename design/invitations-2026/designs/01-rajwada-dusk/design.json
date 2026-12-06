@@ -2,7 +2,7 @@
  "slug": "rajwada-dusk",
  "title": "Rajwada Dusk",
  "kind": "suite",
- "concept": "A Mewar lake-palace jharokha at dusk, printed rather than painted. Every card is the same balcony window: an ogee arch under a ribbed chhatri dome and two corner kiosks, with a three-panel jaali parapet on stepped brackets. It is drawn once in a single stroke family (2.4 px rule, 1.15 px hairline, 7 px double-rule gap) and printed in a different colourway for each function, as if one plate set had been run five times on handmade cotton paper. The colour field is its own flat plate, misregistered about a pixel against the line work, and the only metallic is the foil rule on the arch. Each function puts one thing in or around the window: Sanganeri two-impression butis for the wedding, a marigold toran for the Haldi, henna line-work (scalloped edging, keri and a crown drop) for the Mehendi, kandil lanterns and a lit jaali for the Sangeet, and the lake palace under a crescent moon for the Reception. The references are used as principles, not copied: the proportions of Udaipur's palace jharokhas, the spacing and stamp-to-stamp variation of Sanganeri block prints, and letterpress restraint (flat inks, grain inside shapes, no gradient except the narrow foil swing). It does not read as AI-made because it is built from constructed geometry with deliberate, consistent weights. Each card holds one idea and leaves generous empty paper inside the arch. The text uses real small caps, lining figures in every date and time, old-style figures only in running text, and a true italic ampersand. Its only imperfections are those of print (grain, misregistration, stamp jitter), never painterly noise, and there are no glows, sparkles, people or drawn deities.",
+ "concept": "A Mewar lake-palace jharokha at dusk, printed rather than painted. Every card is the same balcony window: an ogee arch under a ribbed chhatri dome and two corner kiosks, with a three-panel jaali parapet on stepped brackets. It is drawn once in a single stroke family (2.4 px rule, 1.15 px hairline, 7 px double-rule gap, 3 px rules beside the type) and printed in a different colourway for each function, as if one plate set had been run five times on handmade cotton paper. The colour field is its own flat plate, misregistered about a pixel against the line work and carrying the paper’s own tooth, and the only metallic is the foil rule on the arch. The wedding prints the wall in reverse, a solid of sindoor with its lines knocked out to the ivory sheet, and stamps Sanganeri two-impression butis on it in ivory and antique gold. Each function then puts one thing in or around the window: a toran of marigolds and mango leaves for the Haldi; henna drawn in one line weight and dots (scalloped edging, two keri and a crown drop) for the Mehendi; string lights along the chhajja and over the domes, above a lit jaali, for the Sangeet; and Jag Niwas on still water, its lamps reflected between the ripples, for the Reception (there is no moon: on 28 February 2027 it rises after midnight). The references are used as principles, not copied: the proportions of Udaipur’s palace jharokhas, the spacing and stamp-to-stamp variation of Sanganeri block prints, the grammar of Rajasthani henna, and letterpress restraint (flat inks, grain inside shapes, no gradient except the narrow foil swing). It does not read as AI-made because it is built from constructed geometry with deliberate, consistent weights; each card holds one idea in four or five inks and leaves generous empty paper inside the arch. The text uses real small caps, lining figures in every date and time and three sizes a card. Its only imperfections are those of print (grain, tooth, misregistration, stamp jitter), never painterly noise, and there are no glows, sparkles, people or drawn deities.",
  "style": "ROYAL",
  "traditions": [
   "HINDU"
@@ -19,18 +19,25 @@
   "ink": "#6e1a2b",
   "accent": "#b48a46",
   "others": [
-   "#c98b78",
-   "#e9d1bc",
-   "#a8604f",
+   "#a3201b",
+   "#f7ecd3",
    "#efc96c",
+   "#43592a",
    "#e5761f",
-   "#5f7a3a",
-   "#55632a",
-   "#c2366b",
+   "#c0267f",
+   "#d9d6b0",
+   "#46521f",
+   "#a82a5a",
    "#22284a",
+   "#1a1f3c",
+   "#efe4cf",
    "#d4ae68",
+   "#e2b4a2",
    "#4e1322",
-   "#ecd7ab"
+   "#43101d",
+   "#f1e4d0",
+   "#dfa894",
+   "#e3b977"
   ]
  },
  "cards": [
@@ -47,7 +54,13 @@
      "ink": "#5a1522",
      "soft": "#8b4a3e",
      "accent": "#6e1a2b",
-     "accent2": "#e9d1bc"
+     "accent2": "#a3201b"
+    },
+    "textZone": {
+     "x": 20,
+     "y": 29,
+     "w": 60,
+     "h": 50
     }
    }
   },
@@ -61,9 +74,9 @@
     "align": "center",
     "backdrop": "none",
     "palette": {
-     "ink": "#6e1a2b",
+     "ink": "#43592a",
      "soft": "#8a4b26",
-     "accent": "#b04d17",
+     "accent": "#b0236f",
      "accent2": "#efc96c"
     }
    }
@@ -80,7 +93,7 @@
     "palette": {
      "ink": "#46521f",
      "soft": "#a82a5a",
-     "accent": "#55632a",
+     "accent": "#46521f",
      "accent2": "#d9d6b0"
     }
    }
@@ -114,7 +127,7 @@
     "palette": {
      "ink": "#f1e4d0",
      "soft": "#dfa894",
-     "accent": "#f3ead8",
+     "accent": "#f1e4d0",
      "accent2": "#43101d"
     }
    }
@@ -129,10 +142,16 @@
   "paper": "#f3ead8",
   "gold": "#b48a46",
   "particles": {
-   "wedding": "rose",
-   "sangeet": "flakes",
-   "reception": "none"
-  }
+   "open": "none",
+   "haldi": "none",
+   "mehendi": "none",
+   "sangeet": "none",
+   "wedding": "none",
+   "reception": "none",
+   "close": "none"
+  },
+  "parallax": 0,
+  "vignette": 0
  },
  "credits": []
 }

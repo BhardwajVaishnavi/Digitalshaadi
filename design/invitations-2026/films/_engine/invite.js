@@ -52,6 +52,7 @@ const ROLE_GROUP = {
   divider: 4, date: 4, day: 4, time: 4, venue: 4, address: 4, dress: 4, rsvp: 4, kids: 4, hashtag: 4, note: 4,
 };
 const NAME_ROLES = new Set(['names', 'bride', 'groom']);
+const OPEN_DETAILS = new Set(['date', 'day', 'time', 'venue', 'address', 'divider']);   // the opening's when and where
 async function loadCard(dir) {
   const meta = await getJSON(`${dir}/layers.json`);
   const layers = await Promise.all(meta.layers.map(async (l) => ({ ...l, img: await img(`${dir}/${l.file}`) })));
@@ -291,9 +292,11 @@ export async function run() {
     const card = sc.cardData;
     let items = card.text;
     // the opening is the poster: the couple's names and the date are there from frame 0, then the
-    // blessing, the hosts' lines and the parents arrive around them (film.open_full, for a one-card cut
-    // such as the save-the-date: every line arrives, details last)
-    if (sc.scene === 'open' && !film.open_full) items = items.filter((x) => x.group <= 3 || x.role === 'date');
+    // blessing, the hosts' lines and the parents arrive around them, and then the when and where (time,
+    // venue, city), so the names, date and venue read in the first 10 s (brief 6.3); dress codes, notes
+    // and hashtags wait for the card's own scene (film.open_full, for a one-card cut such as the
+    // save-the-date: every line arrives, details last)
+    if (sc.scene === 'open' && !film.open_full) items = items.filter((x) => x.group <= 3 || OPEN_DETAILS.has(x.role));
     // the close is a quiet sign-off: the couple (or the title), the date and the hashtag; parentage and
     // subtitles stay with the full card (film.close_full: the whole card, still, as the opening left it)
     if (sc.scene === 'close' && film.close_full) return (sc._plan = items.map((x) => ({ x, at: -1e9, dur: 1, poster: true })));

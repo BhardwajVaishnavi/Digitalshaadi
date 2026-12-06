@@ -260,8 +260,10 @@ Each card must work alone and must look like part of the set.
 
 `site` describes how the website should draw its own text on the text-free art (see
 `docs/template-packs.md` in the repo: `lettering` is script | serif | playful | royal | bold,
-`emphasis` is names | event, `backdrop` is none | soft | panel; `palette.ink/soft/accent/accent2` are the
-site's text colours, each at least 4.5:1 against the art inside the text zone). The text zone is
+`emphasis` is names | event, `backdrop` is none | soft | panel; `palette.ink/soft/accent` are the
+site's text colours, each at least 4.5:1 against the art inside the text zone, and `palette.accent2` is not a
+text colour: the website fills its couple-photo placeholder with it, so pick a quiet colour from the card's
+own art, such as its wall or paper tint). The text zone is
 measured automatically from where your text sits; the site pack widens it to the importer's minimum
 (55×45% of the card, or 50×30% for event-led cards) and says so, so keep that area clear of busy art.
 

@@ -6,7 +6,9 @@
 // becomes a scene for its function. The art is the text-free render (<fn>.art.png, from
 // render-card.cjs); the text zone is where the card's own text sits (<fn>.qa.json), widened if
 // needed to the importer's minimum and kept on the card; text colours and lettering come from
-// each card's "site" block in design.json. Then run:
+// each card's "site" block in design.json. A card whose art crowds the top or sides of its own text
+// zone (an arch head, a narrow window) sets "site": {"textZone": {"x", "y", "w", "h"}} in percent:
+// the website sets its first line at the zone's top, which the card's own text may not reach. Then run:
 //   npm run templates:import -- <out-pack-dir> --dry-run
 const fs = require('fs');
 const path = require('path');
@@ -23,8 +25,12 @@ const FN = { wedding: 'WEDDING', haldi: 'HALDI', mehendi: 'MEHENDI', sangeet: 'S
   engagement: 'ENGAGEMENT', roka: 'ROKA', 'save-the-date': 'SAVE_THE_DATE', cocktail: 'SANGEET' };
 const STYLES = new Set(['ROYAL', 'FLORAL', 'MINIMAL', 'TRADITIONAL', 'MODERN', 'PHOTO', 'ILLUSTRATED']);
 
-function zone(qa, emphasis, note) {
-  let z = qa.textZone ? { ...qa.textZone } : { x: 14, y: 16, w: 72, h: 68 };
+function zone(qa, site, note) {
+  const emphasis = site.emphasis;
+  const own = site.textZone;
+  if (own && !['x', 'y', 'w', 'h'].every((k) => Number.isFinite(own[k]))) throw new Error(`site.textZone needs numeric x, y, w, h: ${JSON.stringify(own)}`);
+  let z = own ? { ...own } : qa.textZone ? { ...qa.textZone } : { x: 14, y: 16, w: 72, h: 68 };
+  if (own) note(`text zone set by design.json: ${z.w}x${z.h}% at ${z.x},${z.y} (the render measured ${qa.textZone ? `${qa.textZone.w}x${qa.textZone.h}% at ${qa.textZone.x},${qa.textZone.y}` : 'none'})`);
   const was = { ...z };
   const minW = emphasis === 'event' ? 50 : 55, minH = emphasis === 'event' ? 30 : 45;
   const grow = (pos, size, min) => {
@@ -56,7 +62,7 @@ for (const dir of dirs) {
       functions: [FN[fn] || (c.function || 'OTHER').toUpperCase()],
       background: file,
       palette: site.palette,
-      textZone: zone(qa, site.emphasis, (m) => report.push(`${meta.slug}: ${fn}: ${m}`)),
+      textZone: zone(qa, site, (m) => report.push(`${meta.slug}: ${fn}: ${m}`)),
       lettering: site.lettering || 'script',
       emphasis: site.emphasis || (fn === 'wedding' ? 'names' : 'event'),
       align: site.align || 'center',

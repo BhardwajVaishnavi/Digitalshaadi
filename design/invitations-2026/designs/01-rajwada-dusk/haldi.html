@@ -1,19 +1,19 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>Rajwada Dusk · Haldi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cormorant+SC:wght@600&family=Pinyon+Script&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Cormorant+SC:wght@600&family=Pinyon+Script&display=block" rel="stylesheet">
 <script src="../../studio/lib/craft.js"></script>
 <script src="assets/rajwada.js"></script>
 <style>
-  :root{ --paper:#f7ecd3; --ink:#6e1a2b; --hero:#b04d17; }
+  :root{ --paper:#f7ecd3; --ink:#43592a; --hero:#c0267f; }
   html,body{margin:0;width:1080px;height:1920px;background:var(--paper)}
   #card{position:relative;width:1080px;height:1920px;overflow:hidden}
   .layer{position:absolute;inset:0}
   .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--ink);
-      font-family:'Cormorant Garamond',serif;font-weight:500;font-size:36px;line-height:1.2;
+      font-family:'Cormorant Garamond',serif;font-weight:500;font-size:40px;line-height:1.2;
       font-kerning:normal;font-variant-ligatures:common-ligatures}
   .sc{font-family:'Cormorant SC',serif;font-weight:600;letter-spacing:.12em;font-variant-numeric:lining-nums}
-  .it{font-style:italic}
+  .it{font-style:italic;font-size:34px}
   .script{font-family:'Pinyon Script',cursive;font-weight:400;font-size:212px;line-height:1.1;color:var(--hero)}
   [data-role="date"],[data-role="time"],[data-role="day"]{font-variant-numeric:lining-nums}
 </style></head><body>
@@ -24,48 +24,50 @@
   <svg class="layer" id="toran" data-depth="2" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
   <svg class="layer" id="eave" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
 
-  <div class="tx sc" data-role="names" data-group="3" style="top:604px;font-size:36px;letter-spacing:.16em">Ananya &amp; Vihaan</div>
+  <div class="tx sc" data-role="names" data-group="3" style="top:604px">Ananya &amp; Vihaan</div>
   <div class="tx script" data-role="title" data-group="3" style="top:690px">Haldi</div>
-  <div class="tx it" data-role="note" data-group="4" style="top:960px;font-size:37px;line-height:1.3">Join us for a morning of<br>turmeric, marigolds and laughter</div>
+  <div class="tx it" data-role="note" data-group="4" style="top:960px;line-height:1.3">Join us to bless the couple<br>with turmeric and marigolds</div>
   <div class="tx" data-role="divider" data-group="4" style="top:1094px"></div>
-  <div class="tx sc" data-role="date" data-group="4" style="top:1158px;font-size:38px">Thursday, 25 February 2027</div>
-  <div class="tx" data-role="time" data-group="4" style="top:1220px;font-variant-numeric:lining-nums">10:00 in the morning</div>
-  <div class="tx" data-role="venue" data-group="4" style="top:1292px">Courtyard, Kesar Bagh Palace</div>
-  <div class="tx sc" data-role="address" data-group="4" style="top:1340px;font-size:33px;letter-spacing:.16em">Udaipur</div>
-  <div class="tx it" data-role="dress" data-group="4" style="top:1432px;font-size:34px">Dress: shades of yellow</div>
+  <div class="tx sc" data-role="date" data-group="4" style="top:1160px">Thursday, 25 February 2027</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1216px">10 am</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1290px">The Courtyard, Kesar Bagh Palace</div>
+  <div class="tx sc" data-role="address" data-group="4" style="top:1338px">Udaipur</div>
+  <div class="tx it" data-role="dress" data-group="4" style="top:1450px">Dress code: Shades of yellow</div>
 </main>
 <script>
 (function () {
-  const C = Craft, P = { paper: '#f7ecd3', field: '#efc96c', ink: '#6e1a2b', orange: '#e5761f', orangeEye: '#c4511a',
-    yellow: '#e9a822', yellowEye: '#d27c16', leaf: '#5f7a3a', vein: '#43592a', petal: '#e5761f' };
+  // Five inks: cream sheet, turmeric wall, leaf green for every line and the type, marigold orange, rani for the title.
+  const C = Craft, P = { paper: '#f7ecd3', field: '#efc96c', green: '#43592a', orange: '#e5761f', rani: '#c0267f' };
   const LW = RD.LW;
   document.getElementById('bg').innerHTML = RD.paper(P.paper, 22);
 
   // the jharokha in two plates: the wall, arch and balcony here; the dome and chhajja on top of the toran
-  const ink = (J, p, seed) => `<defs>${RD.defs(p, seed, { grain: 0.16 })}</defs>` +
-    `<g fill="${P.field}" filter="url(#${p}-grain)">${C.misregister(J.field, 1.2, -0.9)}</g>` +
-    `<g fill="none" stroke="${P.ink}" stroke-width="${LW.rule}" stroke-linejoin="round">${J.line}</g>` +
-    `<g fill="none" stroke="${P.ink}" stroke-width="${LW.hair}" stroke-linejoin="round">${J.hair}</g>` +
-    `<g fill="${P.ink}">${J.solid}</g>`;
+  const ink = (J, p, seed) => `<defs>${RD.defs(p, seed, { tooth: { seed: 22, tint: '#4a3a26', strength: 0.085 } })}</defs>` +
+    `<g filter="url(#${p}-grain)"><g fill="${P.field}" filter="url(#${p}-tooth)">${C.misregister(J.field, 1.2, -0.9)}</g></g>` +
+    `<g fill="none" stroke="${P.green}" stroke-width="${LW.rule}" stroke-linejoin="round">${J.line}</g>` +
+    `<g fill="none" stroke="${P.green}" stroke-width="${LW.hair}" stroke-linejoin="round">${J.hair}${J.arch}</g>` +
+    `<g fill="${P.green}">${J.solid}</g>`;
   document.getElementById('jharokha').innerHTML = ink(RD.jharokhaBody(), 'j', 32) +
-    `<g fill="none" stroke="${P.ink}" stroke-width="${LW.hair}">${RD._panels.map((b, i) => RD.jaali(b, 13, 'jl' + i)).join('')}</g>`;
+    `<g fill="none" stroke="${P.green}" stroke-width="${LW.hair}">${RD._panels.map((b, i) => RD.jaali(b, 13, 'jl' + i)).join('')}</g>`;
 
   document.getElementById('foil').innerHTML =
-    `<defs>${RD.defs('f', 52, { grain: 0.12, foil: RD.foilStops })}</defs>` +
+    `<defs>${RD.defs('f', 52, { grain: RD.GRAIN_FOIL, foil: RD.foilStops })}</defs>` +
     `<g filter="url(#f-grain)"><path d="${RD.archD(0, true)}" fill="none" stroke="url(#f-foil)" stroke-width="${LW.foil}"/></g>`;
 
   document.getElementById('eave').innerHTML = ink(RD.jharokhaTop(), 'e', 42);
 
-  // the toran: marigold swags tied at three points under the chhajja, with drops (latkan)
-  const T = RD.toran([[150, 356], [540, 356], [930, 356]], { sag: 78, r: 14.5, drops: [3, 4, 3], seed: 12 });
+  // the toran (bandhanwar): marigold swags tied at three points under the chhajja, drops (latkan) at the ties and mango
+  // leaves hung from the string. Each marigold is two impressions: the orange flower, then its inner ruffle as a green
+  // line with the eye as a rani dot.
+  const T = RD.toran([[150, 356], [540, 356], [930, 356]], { sag: 78, r: 14.5, drops: [3, 4, 3], seed: 12, leaves: 4, leafLen: 70, leafW: 26 });
   document.getElementById('toran').innerHTML =
-    `<defs>${RD.defs('t', 62, { grain: 0.2 })}</defs>` +
-    `<g filter="url(#t-grain)">` +
-      `<g fill="${P.leaf}">${T.leaf}</g><g fill="none" stroke="${P.vein}" stroke-width="1.1">${T.vein}</g>` +
-      `<g fill="${P.orange}">${T.orange}</g><g fill="${P.yellow}">${T.yellow}</g>` +
-      `<g fill="${P.orangeEye}">${T.orangeEye}</g><g fill="${P.yellowEye}">${T.yellowEye}</g>` +
-    `</g>`;
-  document.querySelector('.tx[data-role="divider"]').innerHTML = RD.dividerSVG({ ink: P.ink, fill: P.petal });
+    `<defs>${RD.defs('t', 62)}</defs>` +
+    `<g fill="${P.green}" filter="url(#t-grain)">${T.leaf}</g>` +
+    `<g fill="none" stroke="${P.paper}" stroke-width="${LW.hair}" stroke-linecap="round">${T.vein}</g>` +
+    `<g fill="${P.orange}" filter="url(#t-grain)">${T.flower}</g>` +
+    `<g fill="none" stroke="${P.green}" stroke-width="${LW.hair}" stroke-linejoin="round">${T.ruffle}</g>` +
+    `<g fill="${P.rani}">${T.eye}</g>`;
+  document.querySelector('.tx[data-role="divider"]').innerHTML = RD.dividerSVG({ ink: P.green, fill: P.orange });
   window.ready = Promise.resolve();
 })();
 </script>

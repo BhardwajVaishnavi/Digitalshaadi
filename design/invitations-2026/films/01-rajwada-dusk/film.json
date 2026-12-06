@@ -15,13 +15,19 @@
   "transition": "arch",
   "arch": "ogee",
   "particles": {
-   "wedding": "rose",
-   "sangeet": "flakes",
-   "reception": "none"
+   "open": "none",
+   "haldi": "none",
+   "mehendi": "none",
+   "sangeet": "none",
+   "wedding": "none",
+   "reception": "none",
+   "close": "none"
   },
   "paper": "#f3ead8",
   "gold": "#b48a46",
-  "transition_s": 0.893
+  "transition_s": 0.893,
+  "vignette": 0,
+  "parallax": 0
  },
  "timeline": [
   {

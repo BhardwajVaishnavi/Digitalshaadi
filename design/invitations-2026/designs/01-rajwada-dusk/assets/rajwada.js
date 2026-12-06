@@ -4,10 +4,12 @@
  * Everything is seeded (Craft.rng): a card renders identically every time and in every video frame.
  *
  *   RD.paper(color, seed, tint, strength)   background layer content (paper + tooth + fibre)
- *   RD.defs(prefix, seed, {grain, foil})    per-layer filter defs; ids are document-global, so every layer gets its own prefix
- *   RD.jharokha(parts)                      {field, line, hair, solid} path strings for the frame; each card inks them
+ *   RD.defs(prefix, seed, {grain, foil, tooth})  per-layer filter defs; ids are document-global, so every layer gets
+ *                                           its own prefix. tooth: {seed, tint, strength} gives an ink field the
+ *                                           paper's own tooth and fibre (same noise as RD.paper with the same seed)
+ *   RD.jharokha(parts)                      {field, line, hair, arch, solid} path strings for the frame; each card inks them
  *   RD.archD(by, open, toSill)              the ogee arch (foil centre line when by = 0)
- *   RD.butiA/B, divider, toran, henna, scallops, lantern, crescent, lakePalace, water ...  motifs
+ *   RD.butiA/B, divider, toran, henna, hennaDrop, scallops, bulbs, lakePalace, water ...  motifs
  * Line work is never displaced (an feDisplacementMap at 1x turns straight rules into stair-steps);
  * the hand-printed feel comes from per-plate misregistration and the grain filter instead.
  */
@@ -17,8 +19,10 @@
   const f = (n) => +(+n).toFixed(2);
   RD.W = 1080; RD.H = 1920; RD.cx = 540;
 
-  // One stroke family for the whole suite: a 2.4 px rule, a 1.15 px hairline, a 4.6 px foil rule.
-  RD.LW = { rule: 2.4, hair: 1.15, foil: 4.6, gap: 7 };
+  // One stroke family for the whole suite: a 2.4 px rule, a 1.15 px hairline, a 5.2 px foil rule; 3 px type rules.
+  RD.LW = { rule: 2.4, hair: 1.15, foil: 5.2, gap: 7, typeRule: 3 };
+  // One grain for every ink plate, a lighter one for the foil.
+  RD.GRAIN = 0.16; RD.GRAIN_FOIL = 0.12;
 
   // The jharokha, measured once. Arch box is the foil rule's centre line.
   RD.G = {
@@ -34,31 +38,37 @@
   };
 
   // ---------------------------------------------------------------- filters
+  // The paper's tooth and fibre (and, for the sheet itself, its mottle), tinted, as filter primitives.
+  const tint01 = (tint) => [1, 3, 5].map((i) => +(parseInt(tint.slice(i, i + 2), 16) / 255).toFixed(5));
+  const toothFX = (seed, tint, strength, mottle) => {
+    const [r, g, b] = tint01(tint), q = (n) => +n.toFixed(5);
+    const m = (a, k) => `0 0 0 0 ${r} 0 0 0 0 ${g} 0 0 0 0 ${b} 0 0 0 ${q(strength * a)} ${q(-strength * k)}`;
+    return `<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" seed="${seed}" result="n"/>` +
+      `<feColorMatrix in="n" type="matrix" values="${m(1.6, 0.55)}" result="tooth"/>` +
+      `<feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="${seed + 7}" result="fb"/>` +
+      `<feColorMatrix in="fb" type="matrix" values="${m(6, 4.3)}" result="fibre"/>` +
+      (mottle ? `<feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="3" seed="${seed + 13}" result="mo"/>` +
+        `<feColorMatrix in="mo" type="matrix" values="${m(0.8, 0.3)}" result="mottle"/>` : '') +
+      `<feMerge result="sheet"><feMergeNode in="SourceGraphic"/>${mottle ? '<feMergeNode in="mottle"/>' : ''}<feMergeNode in="fibre"/><feMergeNode in="tooth"/></feMerge>` +
+      `<feComposite in="sheet" in2="SourceAlpha" operator="in"/>`;
+  };
+  // An ink field printed on this paper shows the paper's tooth too: the same noise (same seed as RD.paper), in a tint
+  // darker than a light field or lighter than a dark one, clipped to the field's own alpha (its grain holes stay holes).
+  RD.toothFilter = (id, { seed, tint, strength }) =>
+    `<filter id="${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">${toothFX(seed, tint, strength, false)}</filter>`;
   RD.defs = (p, seed, o = {}) => C.defs({
-    grain: { id: p + '-grain', seed, strength: o.grain ?? 0.15 },
+    grain: { id: p + '-grain', seed, strength: o.grain ?? RD.GRAIN },
     ...(o.foil ? { foil: { id: p + '-foil', colors: o.foil, angle: 35 } } : {}),
-  });
+  }) + (o.tooth ? RD.toothFilter(p + '-tooth', o.tooth) : '');
   // Flat foil: a narrow metallic swing around the base colour, never a shine.
   RD.foilStops = ['#a37a3b', '#c29c58', '#b48a46', '#cba768', '#a9813f'];
 
   // Paper: the same tooth, fibre and mottle as Craft's paper filter, but clipped to the sheet itself
   // (feComposite in SourceAlpha). Craft's version paints its noise even when the sheet is hidden, so
   // every layer that tools/export-layers.cjs cuts for the film would carry another copy of the paper.
-  RD.paper = (color, seed, tint = '#4a3a26', strength = 0.085) => {
-    const q = (n) => +n.toFixed(5);
-    const [r, g, b] = [1, 3, 5].map((i) => q(parseInt(tint.slice(i, i + 2), 16) / 255));
-    const m = (a, k) => `0 0 0 0 ${r} 0 0 0 0 ${g} 0 0 0 0 ${b} 0 0 0 ${q(strength * a)} ${q(-strength * k)}`;
-    return `<defs><filter id="bg-paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">` +
-      `<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" seed="${seed}" result="n"/>` +
-      `<feColorMatrix in="n" type="matrix" values="${m(1.6, 0.55)}" result="tooth"/>` +
-      `<feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="${seed + 7}" result="fb"/>` +
-      `<feColorMatrix in="fb" type="matrix" values="${m(6, 4.3)}" result="fibre"/>` +
-      `<feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="3" seed="${seed + 13}" result="mo"/>` +
-      `<feColorMatrix in="mo" type="matrix" values="${m(0.8, 0.3)}" result="mottle"/>` +
-      `<feMerge result="sheet"><feMergeNode in="SourceGraphic"/><feMergeNode in="mottle"/><feMergeNode in="fibre"/><feMergeNode in="tooth"/></feMerge>` +
-      `<feComposite in="sheet" in2="SourceAlpha" operator="in"/></filter></defs>` +
-      `<rect width="${RD.W}" height="${RD.H}" fill="${color}" filter="url(#bg-paper)"/>`;
-  };
+  RD.paper = (color, seed, tint = '#4a3a26', strength = 0.085) =>
+    `<defs><filter id="bg-paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">${toothFX(seed, tint, strength, true)}</filter></defs>` +
+    `<rect width="${RD.W}" height="${RD.H}" fill="${color}" filter="url(#bg-paper)"/>`;
 
   // ---------------------------------------------------------------- arch geometry
   RD.archBox = (by = 0) => {
@@ -85,6 +95,23 @@
       if (Math.abs(p[1] - y) < 2.2) best = Math.max(best, xc - p[0]);
     }
     return best;
+  };
+  // Dense samples of an absolute path made of M and C commands (and a closing Z): [{x, y, seg, L}].
+  RD.cubicPoints = (d, step = 0.4) => {
+    const n = d.match(/-?\d*\.?\d+(?:e-?\d+)?/g).map(Number);
+    let i = 2, cur = [n[0], n[1]], seg = 0, L = 0;
+    const pts = [{ x: cur[0], y: cur[1], seg: 0, L: 0 }];
+    while (i + 5 < n.length) {
+      const [x1, y1, x2, y2, x3, y3] = n.slice(i, i + 6); i += 6;
+      const P = (t) => bez(cur, [x1, y1], [x2, y2], [x3, y3], t);
+      let len = 0, pr = cur;
+      for (let k = 1; k <= 50; k++) { const q = P(k / 50); len += Math.hypot(q[0] - pr[0], q[1] - pr[1]); pr = q; }
+      const m = Math.max(4, Math.ceil(len / step));
+      let prev = cur;
+      for (let k = 1; k <= m; k++) { const q = P(k / m); L += Math.hypot(q[0] - prev[0], q[1] - prev[1]); pts.push({ x: q[0], y: q[1], seg, L }); prev = q; }
+      cur = [x3, y3]; seg++;
+    }
+    return pts;
   };
 
   // ---------------------------------------------------------------- architecture parts (paths)
@@ -137,21 +164,25 @@
     fill.push(R(slabB), R(slabT), `<path d="${RD.domeD(cx, domeBase, domeW, domeH)}"/>`);
     fill.push(R({ x: cx - span - postW / 2, y: slabB.y - postH, w: postW, h: postH }), R({ x: cx + span - postW / 2, y: slabB.y - postH, w: postW, h: postH }));
     const ob = { x: cx - span + postW / 2, y: slabB.y - postH + 4 * s, w: 2 * span - postW, h: postH - 4 * s, spring: 22 * s };
+    // the opening is an arch cut from a solid panel between the posts (its spandrels are wall, not air)
+    fill.push(`<path fill-rule="evenodd" d="M${f(ob.x)} ${f(slabB.y - postH)} H${f(ob.x + ob.w)} V${f(slabB.y)} H${f(ob.x)} Z ${C.arch('ogee', ob)}"/>`);
     line.push(`<path d="${RD.domeD(cx, domeBase, domeW, domeH)}"/>`, R(slabB), R(slabT));
     line.push(R({ x: cx - span - postW / 2, y: slabB.y - postH, w: postW, h: postH }), R({ x: cx + span - postW / 2, y: slabB.y - postH, w: postW, h: postH }));
     line.push(`<path d="${C.arch('ogee', ob).replace(/\s*Z\s*$/, '')}"/>`);
     const fin = RD.finial(cx, domeBase - domeH + 1, 0.55 * s);
-    return { fill: fill.join(''), line: line.join(''), finial: fin };
+    return { fill: fill.join(''), line: line.join(''), finial: fin, dome: { cx, base: domeBase, w: domeW, h: domeH } };
   };
 
   // ---------------------------------------------------------------- the jharokha
   // o.parts: {dome, eave, chhatris, frame, archLine, balcony, brackets}, all on by default.
-  // RD.jharokhaTop / RD.jharokhaBody split it so things hung from under the chhajja (a toran, lanterns)
-  // can sit between the two in the layer stack: their cords then run up behind the eave.
+  // RD.jharokhaTop / RD.jharokhaBody split it so things hung from under the chhajja (a toran) can sit between the two
+  // in the layer stack: their cords then run up behind the eave.
+  // `arch` is the hairline just inside the window: it lies on the paper, not on the wall, so a card that prints its
+  // wall in reverse (light lines on a dark field) inks it apart from the rest.
   RD.jharokha = (o = {}) => {
     const G = RD.G, LW = RD.LW;
     const parts = { dome: true, eave: true, chhatris: true, frame: true, archLine: true, balcony: true, brackets: true, ...(o.parts || {}) };
-    const field = [], line = [], hair = [], solid = [];
+    const field = [], line = [], hair = [], solid = [], arch = [];
     const R = (x, y, w, h) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}"/>`;
     // dome + drum
     if (parts.dome) {
@@ -191,7 +222,7 @@
       line.push(`<path d="M${fr.x} ${fr.y + fr.h} V${fr.y} H${fr.x + fr.w} V${fr.y + fr.h}"/>`);
       hair.push(`<path d="M${fr.x + LW.gap} ${fr.y + fr.h} V${fr.y + LW.gap} H${fr.x + fr.w - LW.gap} V${fr.y + fr.h}"/>`);
     }
-    if (parts.archLine) hair.push(`<path d="${RD.archD(15, true, true)}"/>`);
+    if (parts.archLine) arch.push(`<path d="${RD.archD(15, true, true)}"/>`);
     // balcony: sill, jaali parapet, ledge, brackets
     if (parts.balcony) {
       const s = G.sill, p = G.parapet, l = G.ledge;
@@ -217,19 +248,21 @@
         }
       }
     }
-    return { field: field.join(''), line: line.join(''), hair: hair.join(''), solid: solid.join('') };
+    return { field: field.join(''), line: line.join(''), hair: hair.join(''), arch: arch.join(''), solid: solid.join('') };
   };
   RD.jharokhaTop = () => RD.jharokha({ parts: { frame: false, archLine: false, balcony: false } });
   RD.jharokhaBody = () => RD.jharokha({ parts: { dome: false, eave: false, chhatris: false } });
 
 
-  // Jaali: overlapping-circle lattice (four-petal tracery) clipped to a box.
+  // Jaali: overlapping-circle lattice (four-petal tracery) clipped to a box. The grid is phased so that the box
+  // cuts it the same way on opposite edges: every panel is symmetric about its own centre lines.
   RD.jaali = (box, r, id) => {
     const s = r * Math.SQRT2;
+    const x0 = box.x - s + (box.w % s) / 2, y0 = box.y - s + (box.h % s) / 2;
     let c = '';
-    for (let y = box.y - s; y <= box.y + box.h + s; y += s) {
-      for (let x = box.x - s; x <= box.x + box.w + s; x += s) {
-        c += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}"/>`;
+    for (let j = 0; y0 + j * s <= box.y + box.h + s; j++) {
+      for (let i = 0; x0 + i * s <= box.x + box.w + s; i++) {
+        c += `<circle cx="${f(x0 + i * s)}" cy="${f(y0 + j * s)}" r="${f(r)}"/>`;
       }
     }
     return `<clipPath id="${id}"><rect x="${f(box.x)}" y="${f(box.y)}" width="${f(box.w)}" height="${f(box.h)}"/></clipPath><g clip-path="url(#${id})">${c}</g>`;
@@ -251,12 +284,12 @@
   RD.lotusLine = () =>
     '<path d="M-14 1.5 C -6 4.6 6 4.6 14 1.5"/><path d="M0 -4 V-24"/>';
 
-  // A centred divider: lotus between two short double rules.
+  // A centred divider: a lotus between two 3 px rules (the film's minimum), each ending in a bead.
   RD.divider = (cy, o) => {
     const { ink, fill, len = 104, gap = 40, s = 0.8 } = o;
-    const L = (x0, x1) => `<path d="M${f(x0)} ${f(cy - 3)} H${f(x1)} M${f(x0)} ${f(cy + 3)} H${f(x1)}"/>`;
-    return `<g fill="none" stroke="${ink}" stroke-width="${RD.LW.hair}">${L(RD.cx - gap - len, RD.cx - gap)}${L(RD.cx + gap, RD.cx + gap + len)}</g>` +
-      `<g fill="${ink}"><circle cx="${RD.cx - gap - len - 7}" cy="${cy}" r="2.2"/><circle cx="${RD.cx + gap + len + 7}" cy="${cy}" r="2.2"/></g>` +
+    const L = (x0, x1) => `<path d="M${f(x0)} ${f(cy)} H${f(x1)}"/>`;
+    return `<g fill="none" stroke="${ink}" stroke-width="${RD.LW.typeRule}">${L(RD.cx - gap - len, RD.cx - gap)}${L(RD.cx + gap, RD.cx + gap + len)}</g>` +
+      `<g fill="${ink}"><circle cx="${RD.cx - gap - len - 8}" cy="${cy}" r="2.6"/><circle cx="${RD.cx + gap + len + 8}" cy="${cy}" r="2.6"/></g>` +
       `<g transform="translate(${RD.cx} ${f(cy + 12 * s)}) scale(${s})"><g fill="${fill}">${RD.lotusPetals()}</g>` +
       `<g transform="translate(0.9 -0.7)" fill="none" stroke="${ink}" stroke-width="${f(RD.LW.hair / s)}">${RD.lotusLine()}</g></g>`;
   };
@@ -266,30 +299,30 @@
   // the details. A tight inline SVG (316 x 36), centred by the .tx's text-align.
   RD.dividerSVG = (o) => `<svg width="316" height="36" viewBox="382 0 316 36" style="display:block;margin:0 auto" aria-hidden="true">${RD.divider(18, o)}</svg>`;
 
+  // A mango leaf hanging from (0,0) to its tip at (0,len); wd sets the width (the widest point is about 1.43 wd).
   RD.mangoLeaf = (len = 26, wd = 7) => `<path d="M0 0 C ${f(wd)} ${f(len * 0.25)} ${f(wd * 0.9)} ${f(len * 0.7)} 0 ${f(len)} C ${f(-wd * 0.9)} ${f(len * 0.7)} ${f(-wd)} ${f(len * 0.25)} 0 0 Z"/>`;
 
-  // Hanging lantern (kandil), hung from (0,0) by its ring: a small cap dome, a collar, an onion body with
-  // a lit ogee window, a base band, a pendant and a three-strand tassel. ~150 px tall at s=1.
-  RD.lantern = (s = 1) => {
-    const p = (x, y) => `${f(x * s)} ${f(y * s)}`;
-    const ring = `<circle cx="0" cy="${f(4 * s)}" r="${f(4 * s)}" fill="none" stroke-width="${f(1.6 * s)}"/>`;
-    const cap = `M${p(-13, 26)} C${p(-14, 16)} ${p(-6, 12)} ${p(0, 8)} C${p(6, 12)} ${p(14, 16)} ${p(13, 26)} Z`;
-    const X = (x) => f(x * s);
-    const collar = `M${p(-17, 26)} H${X(17)} V${X(32)} H${X(-17)} Z`;
-    const body = `M${p(-15, 32)} H${X(15)} C${p(34, 46)} ${p(38, 74)} ${p(28, 96)} C${p(22, 108)} ${p(12, 114)} ${p(9, 118)} H${X(-9)}` +
-      ` C${p(-12, 114)} ${p(-22, 108)} ${p(-28, 96)} C${p(-38, 74)} ${p(-34, 46)} ${p(-15, 32)} Z`;
-    const base = `M${p(-11, 118)} H${X(11)} V${X(124)} H${X(-11)} Z`;
-    const drop = `M${p(-6, 124)} C${p(-6, 132)} ${p(-2, 138)} ${p(0, 144)} C${p(2, 138)} ${p(6, 132)} ${p(6, 124)} Z`;
-    const tassel = `M${p(-3, 142)} L${p(-5, 158)} M${p(0, 143)} V${X(160)} M${p(3, 142)} L${p(5, 158)}`;
-    const win = C.arch('ogee', { x: -12 * s, y: 46 * s, w: 24 * s, h: 58 * s, spring: 26 * s });
-    const bands = `M${p(-30, 60)} Q${p(0, 66)} ${p(30, 60)} M${p(-27, 100)} Q${p(0, 106)} ${p(27, 100)}`;
-    return { ring, cap, collar, body, base, drop, tassel, win, bands };
-  };
-
-  RD.crescent = (r, k = 0.78, dx = 0.36) => {
-    // outer circle minus an offset inner circle, as one path (evenodd)
-    const ri = r * k, ox = r * dx;
-    return `M${f(r)} 0 A${f(r)} ${f(r)} 0 1 1 ${f(-r)} 0 A${f(r)} ${f(r)} 0 1 1 ${f(r)} 0 Z M${f(ox + ri)} ${f(-r * 0.12)} A${f(ri)} ${f(ri)} 0 1 0 ${f(ox - ri)} ${f(-r * 0.12)} A${f(ri)} ${f(ri)} 0 1 0 ${f(ox + ri)} ${f(-r * 0.12)} Z`;
+  // String lights drawn as objects, the way Udaipur's palaces are lit on a wedding night: flat bulbs, each on a small
+  // cap, set along a path at a fixed pitch. side 1 sets them to the left of the path's direction (below a line drawn
+  // left to right), -1 to the right (outside a dome drawn from its left foot). No glow, ever: they are printed ink.
+  RD.bulbs = (d, o = {}) => {
+    const { pitch = 22, r = 5, cap = 3, capW = 5.2, side = 1, from = 0, to = 1, skip = () => false } = o;
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', d); svg.appendChild(p); document.body.appendChild(svg);
+    const L = p.getTotalLength(), a = L * from, b = L * to, n = Math.floor((b - a) / pitch);
+    const pad = ((b - a) - n * pitch) / 2;
+    let caps = '', bulbs = '';
+    for (let i = 0; i <= n; i++) {
+      const l = a + pad + i * pitch, q = p.getPointAtLength(l), q0 = p.getPointAtLength(Math.max(0, l - 1)), q1 = p.getPointAtLength(Math.min(L, l + 1));
+      let tx = q1.x - q0.x, ty = q1.y - q0.y; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+      const nx = -ty * side, ny = tx * side;
+      if (skip(q.x, q.y)) continue;
+      const P = (u, v) => `${f(q.x + nx * v + tx * u)} ${f(q.y + ny * v + ty * u)}`;
+      caps += `M${P(-capW / 2, 0)} L${P(capW / 2, 0)} L${P(capW / 2, cap + 0.6)} L${P(-capW / 2, cap + 0.6)} Z `;
+      bulbs += `<circle cx="${f(q.x + nx * (cap + r))}" cy="${f(q.y + ny * (cap + r))}" r="${r}"/>`;
+    }
+    svg.remove();
+    return { caps: `<path d="${caps}"/>`, bulbs };
   };
 
   // Place butis on a half-drop grid inside the spandrels (frame minus arch), keeping clear of every edge.
@@ -325,25 +358,23 @@
     }
     return d + ' Z';
   };
-  // One marigold seen from the front, two impressions: outer ruffle + eye (a), inner ruffle (b).
-  RD.marigold = (x, y, r, a, b, rot, mis = [0.9, -0.7]) => ({
-    a: `<path transform="translate(${f(x)} ${f(y)})" d="${RD.ruffleD(r, 11, r * 0.26, rot)}"/>`,
-    b: `<path transform="translate(${f(x + mis[0])} ${f(y + mis[1])})" d="${RD.ruffleD(r * 0.66, 8, r * 0.2, rot + 0.25)} M${f(r * 0.24)} 0 A${f(r * 0.24)} ${f(r * 0.24)} 0 1 0 ${f(-r * 0.24)} 0 A${f(r * 0.24)} ${f(r * 0.24)} 0 1 0 ${f(r * 0.24)} 0 Z" fill-rule="evenodd"/>`,
-  });
-  // A toran of marigolds: swags between attachment points and short drops (latkan) at each point.
-  // pts: [[x,y],...]; sag: px; drops: number of flowers in the drop at each point; returns {a, b, leaf, vein, knot}
+  // A toran of marigolds and mango leaves (the haldi's bandhanwar): swags tied at the given points, short drops (latkan)
+  // at each point, mango leaves hung from the swags between the drops. Every marigold is one orange, printed in two
+  // impressions: the flower, then its inner ruffle as a line in the key ink with the eye as a dot.
+  // pts: [[x,y],...]; returns {flower, ruffle, eye, leaf, vein} (svg strings, each inked by the card).
   RD.toran = (pts, o) => {
-    const { sag = 90, r = 14, drops = [], seed = 5, pal } = o;
+    const { sag = 90, r = 14, drops = [], seed = 5, leaves = 3, leafLen = 64, leafW = 24 } = o;
     const rnd = C.rng(seed);
-    const out = { orange: '', yellow: '', orangeEye: '', yellowEye: '', leaf: '', vein: '' };
-    const put = (x, y, rr, i) => {
-      const yellow = i % 4 === 3;
-      const m = RD.marigold(x, y, rr * (1 + (rnd() - 0.5) * 0.08), 0, 0, rnd() * 6, [0.9 + (rnd() - 0.5) * 0.8, -0.7 + (rnd() - 0.5) * 0.8]);
-      if (yellow) { out.yellow += m.a; out.yellowEye += m.b; } else { out.orange += m.a; out.orangeEye += m.b; }
+    const out = { flower: '', ruffle: '', eye: '', leaf: '', vein: '' };
+    const put = (x, y, rr) => {
+      const R = rr * (1 + (rnd() - 0.5) * 0.08), rot = rnd() * 6, mx = 0.9 + (rnd() - 0.5) * 0.8, my = -0.7 + (rnd() - 0.5) * 0.8;
+      out.flower += `<path transform="translate(${f(x)} ${f(y)})" d="${RD.ruffleD(R, 11, R * 0.26, rot)}"/>`;
+      out.ruffle += `<path transform="translate(${f(x + mx)} ${f(y + my)})" d="${RD.ruffleD(R * 0.62, 8, R * 0.16, rot + 0.25)}"/>`;
+      out.eye += `<circle cx="${f(x + mx)}" cy="${f(y + my)}" r="${f(R * 0.22)}"/>`;
     };
-    const leafAt = (x, y, ang, len = 30) => {
-      out.leaf += `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(ang)})">${RD.mangoLeaf(len, len * 0.24)}</g>`;
-      out.vein += `<path d="M0 2 V${f(len * 0.82)}" transform="translate(${f(x + 0.6)} ${f(y - 0.5)}) rotate(${f(ang)})"/>`;
+    const leafAt = (x, y, ang, len, wd = len * 0.24) => {
+      out.leaf += `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(ang)})">${RD.mangoLeaf(len, wd)}</g>`;
+      out.vein += `<path d="M0 ${f(len * 0.08)} V${f(len * 0.84)}" transform="translate(${f(x)} ${f(y)}) rotate(${f(ang)})"/>`;
     };
     for (let k = 0; k + 1 < pts.length; k++) {
       const [x0, y0] = pts[k], [x1, y1] = pts[k + 1];
@@ -354,20 +385,25 @@
       const samples = []; let L = 0, prev = P(0);
       for (let i = 0; i <= 400; i++) { const p = P(i / 400); L += Math.hypot(p[0] - prev[0], p[1] - prev[1]); samples.push([L, p]); prev = p; }
       const at = (d) => { for (const [l, p] of samples) if (l >= d) return p; return samples[samples.length - 1][1]; };
+      // mango leaves hang straight down from the string between the drops, drawn first so the flowers overlap them
+      for (let j = 1; j <= leaves; j++) {
+        const i = Math.round((n * j) / (leaves + 1)), p = at((L * i) / n);
+        leafAt(p[0], p[1], ((rnd() - 0.5) * 6), leafLen * (1 + (rnd() - 0.5) * 0.06), leafW / 1.43);
+      }
       for (let i = 1; i < n; i++) {
         const p = at((L * i) / n);
         if (i % 5 === 0) {
-          // a pair of mango leaves tucked under the string
+          // a pair of small leaves tucked under the string
           const q = at((L * i) / n + 2), ang = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI;
           leafAt(p[0], p[1] + 2, ang + 90 + 42, 32); leafAt(p[0], p[1] + 2, ang + 90 - 42, 32);
         }
-        put(p[0], p[1], r, i);
+        put(p[0], p[1], r);
       }
     }
     pts.forEach(([x, y], k) => {
       const nd = drops[k] || 0;
-      for (let i = 0; i < nd; i++) put(x, y + i * r * 1.72, r * (i === 0 ? 1.12 : 1), i === nd - 1 ? 3 : i);
       if (nd) leafAt(x, y + (nd - 1) * r * 1.72 + r * 0.7, 0, 34);
+      for (let i = 0; i < nd; i++) put(x, y + i * r * 1.72, r * (i === 0 ? 1.12 : 1));
     });
     return out;
   };
@@ -380,38 +416,78 @@
       ` C${p(24, -124)} ${p(48, -124)} ${p(54, -108)} C${p(59, -95)} ${p(49, -84)} ${p(36, -88)}` +
       ` C${p(30, -60)} ${p(66, -38)} ${p(74, 4)} C${p(82, 56)} ${p(54, 104)} ${p(0, 104)} Z`;
   };
-  // A henna paisley as line work: outline, inner echo, a bead ring round a flower in the belly, a dot at the hook,
-  // and fine ribs climbing the neck. Returns {line, hair, dots, petals} drawn around 0,0.
-  RD.henna = (s = 1) => {
-    const echo = `<g transform="translate(${f(-1 * s)} ${f(10 * s)}) scale(0.78)"><path d="${RD.keriD(s)}"/></g>`;
-    const ctr = [f(-3 * s), f(42 * s)];
-    const petal = `<path d="M0 -4 C -6.5 -11 -6 -22 0 -28 C 6 -22 6.5 -11 0 -4 Z"/>`;
-    const flower = `<g transform="translate(${ctr[0]} ${ctr[1]}) scale(${f(s)})">${C.polar(8, 0, 0, petal)}</g>`;
-    const ring = `<circle cx="${ctr[0]}" cy="${ctr[1]}" r="${f(7 * s)}"/><circle cx="${ctr[0]}" cy="${ctr[1]}" r="${f(34 * s)}"/>`;
-    let dots = `<circle cx="${f(43 * s)}" cy="${f(-104 * s)}" r="${f(3.4 * s)}"/>`;
-    for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2; dots += `<circle cx="${f(+ctr[0] + Math.cos(a) * 42 * s)}" cy="${f(+ctr[1] + Math.sin(a) * 42 * s)}" r="${f(2.2 * s)}"/>`; }
-    // a spine with leaflets climbing from the bead ring into the hook
-    const spine = `M${f(-4 * s)} ${f(-1 * s)} C${f(-9 * s)} ${f(-26 * s)} ${f(-2 * s)} ${f(-46 * s)} ${f(15 * s)} ${f(-58 * s)}`;
-    const leafL = `<path d="M0 0 C -2.5 -4 -2.5 -9 0 -12 C 2.5 -9 2.5 -4 0 0 Z" transform="rotate(-58) scale(${f(s)})"/>`;
-    const leafR = `<path d="M0 0 C -2.5 -4 -2.5 -9 0 -12 C 2.5 -9 2.5 -4 0 0 Z" transform="rotate(122) scale(${f(s)})"/>`;
-    const ribs = `<path d="${spine}"/>`;
-    RD._spine = spine;
-    RD._leaflets = (n = 7) => C.along(spine, n, (i) => (i % 2 ? leafL : leafR), { seed: 4, jitter: 0, start: 0.16, end: 0.94 });
-    return { line: `<path d="${RD.keriD(s)}"/>`, hair: echo + ring, ribs, dots, petals: flower };
-  };
-  // Scalloped henna edging along a path: small half-loops, each with a dot; returns {loops, dots}
-  // `inset` (px) keeps the first and last loop clear of whatever the path ends on (e.g. the sill).
-  RD.scallops = (d, n, size, seed = 3, inset = 0) => {
-    const loop = `<path d="M${-size} 0 C${-size} ${-size * 1.25} ${size} ${-size * 1.25} ${size} 0"/>`;
-    const dot = `<circle cx="0" cy="${f(-size * 0.42)}" r="${f(size * 0.2)}"/>`;
-    let start = 0, end = 1;
-    if (inset) {
-      const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
-      p.setAttribute('d', d); svg.appendChild(p); document.body.appendChild(svg);
-      start = inset / p.getTotalLength(); end = 1 - start; svg.remove();
+  // A henna paisley drawn to henna's grammar: one line weight plus dots. The outline; an echo that is a true parallel
+  // 10 px inside it, stopping short of the curl on both sides so it never meets the outline; a spine with leaf ticks
+  // that climbs the neck into the curl and ends on the hook's dot; a ring with eight outlined petals round a dotted
+  // centre, inside a ring of dots. Returns {lines, dots} (line work to stroke, dots to fill) drawn around 0,0.
+  RD.henna = (s = 1, o = {}) => {
+    const { echoBy = 10, gapRight = 12, gapLeft = 34 } = o;
+    const outline = RD.keriD(s), pts = RD.cubicPoints(outline, 0.3), total = pts[pts.length - 1].L;
+    const segL = (k) => pts.filter((p) => p.seg === k).map((p) => p.L);
+    const hook0 = Math.min(...segL(2)), hook1 = Math.max(...segL(3));
+    // the inward normal: the outline runs clockwise on screen, so the inside is to the right of its direction
+    let A = 0; for (let k = 0; k < pts.length - 1; k++) A += pts[k].x * pts[k + 1].y - pts[k + 1].x * pts[k].y;
+    const sg = A > 0 ? 1 : -1, a = hook1 + gapRight, b = hook0 - gapLeft;
+    const echo = [];
+    for (let k = 0; k < pts.length; k++) {
+      const p = pts[k];
+      if (!(p.L >= a || p.L <= b)) continue;
+      const u = pts[Math.max(0, k - 3)], v = pts[Math.min(pts.length - 1, k + 3)];
+      let tx = v.x - u.x, ty = v.y - u.y; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+      echo.push({ x: p.x - ty * sg * echoBy, y: p.y + tx * sg * echoBy, o: p.L >= a ? p.L - a : p.L + total - a });
     }
-    const o = { seed, jitter: 0.02, start, end };
-    return { loops: C.along(d, n, () => loop, o), dots: C.along(d, n, () => dot, o) };
+    echo.sort((p, q) => p.o - q.o);
+    const echoD = 'M' + echo.filter((p, i) => i % 3 === 0 || i === echo.length - 1).map((p) => `${f(p.x)} ${f(p.y)}`).join(' L');
+    const S = (x, y) => `${f(x * s)} ${f(y * s)}`, dot = [43, -104];
+    const spine = `M${S(-4, -1)} C${S(-6, -30)} ${S(6, -58)} ${S(14, -80)} C${S(19, -94)} ${S(28, -104)} ${S(dot[0], dot[1])}`;
+    // leaf ticks along the spine, alternating sides, on its straight part
+    const sp = RD.cubicPoints(spine, 0.3), spL = sp[sp.length - 1].L;
+    let ticks = '';
+    for (let k = 0; k < 5; k++) {
+      const i = sp.findIndex((p) => p.L >= spL * (0.2 + k * 0.11)), p = sp[i];
+      const q = sp[Math.min(sp.length - 1, i + 4)], r0 = sp[Math.max(0, i - 4)];
+      let tx = q.x - r0.x, ty = q.y - r0.y; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+      const side = k % 2 ? 1 : -1, nx = -ty * side, ny = tx * side, len = (9 - k * 0.5) * s / 0.8;
+      ticks += `M${f(p.x)} ${f(p.y)} Q${f(p.x + nx * len * 0.55)} ${f(p.y + ny * len * 0.55)} ${f(p.x + (nx * 0.78 + tx * 0.62) * len)} ${f(p.y + (ny * 0.78 + ty * 0.62) * len)} `;
+    }
+    // the belly flower: eight outlined petals in a ring, a dot at the centre, a ring of sixteen dots outside
+    const c = [-3 * s, 42 * s];
+    const r0 = 9.4 * s, r1 = 28 * s, w = 5.8 * s;
+    const petal = `M0 ${f(-r0)} C${f(-w)} ${f(-(r0 + (r1 - r0) * 0.35))} ${f(-w * 0.8)} ${f(-(r0 + (r1 - r0) * 0.8))} 0 ${f(-r1)} C${f(w * 0.8)} ${f(-(r0 + (r1 - r0) * 0.8))} ${f(w)} ${f(-(r0 + (r1 - r0) * 0.35))} 0 ${f(-r0)} Z`;
+    let petals = '';
+    for (let k = 0; k < 8; k++) petals += `<path transform="translate(${f(c[0])} ${f(c[1])}) rotate(${k * 45})" d="${petal}"/>`;
+    let dots = `<circle cx="${f(c[0])}" cy="${f(c[1])}" r="3.4"/><circle cx="${f(dot[0] * s)}" cy="${f(dot[1] * s)}" r="3.2"/>`;
+    for (let k = 0; k < 16; k++) { const t = (k / 16) * Math.PI * 2; dots += `<circle cx="${f(c[0] + Math.cos(t) * 42 * s)}" cy="${f(c[1] + Math.sin(t) * 42 * s)}" r="2.7"/>`; }
+    const lines = `<path d="${outline}"/><path d="${echoD}"/><path d="${spine}"/><path d="${ticks}"/>` +
+      `<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${f(34 * s)}"/>${petals}`;
+    return { lines, dots };
+  };
+  // A henna drop hung from a point (cx, top): three dots, a ring with eight outlined petals round a dotted centre inside
+  // a ring of dots, and a teardrop pendant with a dot in it and one below. Same grammar as RD.henna.
+  RD.hennaDrop = (cx, top) => {
+    const cy = top + 53, petal = 'M0 -7 C -3.6 -10.7 -2.9 -15.4 0 -17.5 C 2.9 -15.4 3.6 -10.7 0 -7 Z';
+    let lines = `<circle cx="${cx}" cy="${cy}" r="20.5"/>`;
+    for (let k = 0; k < 8; k++) lines += `<path transform="translate(${cx} ${cy}) rotate(${k * 45})" d="${petal}"/>`;
+    lines += `<path d="M${cx} ${cy + 31} C ${cx - 11} ${cy + 39} ${cx - 12} ${cy + 51} ${cx} ${cy + 58} C ${cx + 12} ${cy + 51} ${cx + 11} ${cy + 39} ${cx} ${cy + 31} Z"/>`;
+    let dots = '';
+    for (const dy of [0, 10, 20]) dots += `<circle cx="${cx}" cy="${top + dy}" r="2.6"/>`;
+    for (let k = 0; k < 14; k++) { const a = (k / 14) * Math.PI * 2 - Math.PI / 2 + Math.PI / 14; dots += `<circle cx="${f(cx + Math.cos(a) * 28)}" cy="${f(cy + Math.sin(a) * 28)}" r="2.6"/>`; }
+    dots += `<circle cx="${cx}" cy="${cy}" r="3.4"/><circle cx="${cx}" cy="${cy + 46}" r="3"/><circle cx="${cx}" cy="${cy + 66}" r="2.8"/>`;
+    return { lines, dots, bottom: cy + 69 };
+  };
+  // Scalloped henna edging along a path: semicircular loops at a fixed pitch, each holding a dot clear of its line;
+  // the loops open onto the path and rise to its left (outside an arch drawn from its left foot). Returns {loops, dots}.
+  // `inset` (px) keeps the first and last loop clear of whatever the path ends on (e.g. the sill).
+  RD.scallops = (d, o = {}) => {
+    const { pitch = 22, size = 9, seed = 3, inset = 0, dotR = 2.5 } = o;
+    const loop = `<path d="M${-size} 0 C${-size} ${f(-size * 1.33)} ${size} ${f(-size * 1.33)} ${size} 0"/>`;
+    const dot = `<circle cx="0" cy="${f(-size * 0.38)}" r="${f(dotR)}"/>`;
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', d); svg.appendChild(p); document.body.appendChild(svg);
+    const L = p.getTotalLength(); svg.remove();
+    const start = inset / L, end = 1 - start, n = Math.round((L - 2 * inset) / pitch) + 1;
+    const opt = { seed, jitter: 0.02, start, end };
+    return { loops: C.along(d, n, () => loop, opt), dots: C.along(d, n, () => dot, opt), n };
   };
 
   // Still water: horizontal strokes of seeded lengths, longest in the middle, thinning out downwards.
@@ -432,28 +508,49 @@
     return d;
   };
 
-  // A Mewar lake palace in silhouette, standing on the water line at (cx, base): a plinth, a long two-storey
-  // block with an arcade, a raised centre bay and a roofline of chhatris. Returns {body, holes, lit} paths.
+  // Jag Niwas, the lake palace on Pichola, standing on the water line at (cx, base): a long, low mass of flat-roofed
+  // terraces in three tiers over an arcade on the water, with shallow chhatri canopies (no onion bulge: the curve's
+  // control points stay inside the base width) and kalash tops of a bead and a point.
+  // Returns {body, holes, line, detail, finial, lit, litX}: the mass and its openings (fill evenodd), the outline (to
+  // stroke as a rule) and the arcade (as a hairline), the kalash tops to fill in the line colour, the lit windows, and
+  // their x for reflections.
   RD.lakePalace = (cx, base, s = 1) => {
     const X = (x) => f(cx + x * s), Y = (y) => f(base - y * s);
-    const R = (x0, y0, x1, y1) => `M${X(x0)} ${Y(y0)} H${X(x1)} V${Y(y1)} H${X(x0)} Z`;
-    let body = R(-230, 0, 230, 8);                          // plinth on the water
-    body += R(-210, 8, 210, 50);                            // ground storey
-    body += R(-218, 50, 218, 55);                           // string course
-    body += R(-150, 55, 150, 82);                           // upper storey
-    body += R(-60, 82, 60, 96);                             // raised centre bay
-    // chhatris along the roof: dome on a little drum
-    const dome = (x, y, w, h) => `M${X(x - w / 2)} ${Y(y)} C${X(x - w * 0.6)} ${Y(y + h * 0.35)} ${X(x - w * 0.42)} ${Y(y + h * 0.82)} ${X(x)} ${Y(y + h)} C${X(x + w * 0.42)} ${Y(y + h * 0.82)} ${X(x + w * 0.6)} ${Y(y + h * 0.35)} ${X(x + w / 2)} ${Y(y)} Z`;
-    for (const [x, y, w, h] of [[0, 96, 40, 30], [-44, 96, 22, 17], [44, 96, 22, 17], [-120, 82, 28, 22], [120, 82, 28, 22], [-196, 55, 22, 18], [196, 55, 22, 18]]) {
-      body += R(x - w * 0.46, y, x + w * 0.46, y + 5) + dome(x, y + 5, w, h);
-      body += `M${X(x - 1.1)} ${Y(y + 5 + h)} L${X(x)} ${Y(y + 5 + h + 12)} L${X(x + 1.1)} ${Y(y + 5 + h)} Z`;
+    const R = (x0, y0, x1, y1) => `M${X(x0)} ${Y(y0)} H${X(x1)} V${Y(y1)} H${X(x0)} Z `;
+    const tiers = [[-242, 0, 242, 6], [-228, 6, 228, 40], [-234, 40, 234, 43], [-176, 43, 176, 64], [-181, 64, 181, 66], [-72, 66, 72, 80], [-76, 80, 76, 82]];
+    let body = tiers.map((t) => R(...t)).join('');
+    let line = `M${X(-242)} ${Y(0)} H${X(242)} ` + tiers.slice(1).map(([x0, y0, x1, y1]) => `M${X(x0)} ${Y(y0)} V${Y(y1)} H${X(x1)} V${Y(y0)} `).join('');
+    let holes = '', finial = '', detail = '';
+    // chhatris: a posted base with two openings, a slab, a shallow canopy and a kalash
+    const canopy = (x, y, w, h) => `M${X(x - w / 2)} ${Y(y)} C${X(x - w / 2)} ${Y(y + h * 0.62)} ${X(x - w * 0.27)} ${Y(y + h)} ${X(x)} ${Y(y + h)}` +
+      ` C${X(x + w * 0.27)} ${Y(y + h)} ${X(x + w / 2)} ${Y(y + h * 0.62)} ${X(x + w / 2)} ${Y(y)} Z `;
+    const chhatri = (x, y, w, h) => {
+      const ph = w * 0.3, sw = w * 1.12;
+      body += R(x - w * 0.46, y, x + w * 0.46, y + ph) + R(x - sw / 2, y + ph, x + sw / 2, y + ph + 2) + canopy(x, y + ph + 2, w, h);
+      const ow = w * 0.27;
+      for (const k of [-1, 1]) holes += C.arch('ogee', { x: cx + (x + k * w * 0.2 - ow / 2) * s, y: base - (y + ph - 1.6) * s, w: ow * s, h: (ph - 1.6) * s, spring: ow * 0.5 * s }) + ' ';
+      // kalash: a bead (2.2 px) and a point (1.8 px), 4 px in all over the canopy
+      const top = y + ph + 2 + h, rb = 1.1 / s;
+      finial += `M${X(x - rb)} ${Y(top + rb)} A${f(rb * s)} ${f(rb * s)} 0 1 1 ${X(x + rb)} ${Y(top + rb)} A${f(rb * s)} ${f(rb * s)} 0 1 1 ${X(x - rb)} ${Y(top + rb)} Z ` +
+        `M${X(x - 0.7 / s)} ${Y(top + 2 * rb - 0.3 / s)} L${X(x)} ${Y(top + 2 * rb + 1.8 / s)} L${X(x + 0.7 / s)} ${Y(top + 2 * rb - 0.3 / s)} Z `;
+      // outline: the posts' outer faces, the slab, the canopy
+      line += `M${X(x - w * 0.46)} ${Y(y)} V${Y(y + ph)} M${X(x + w * 0.46)} ${Y(y)} V${Y(y + ph)} ` +
+        `M${X(x - sw / 2)} ${Y(y + ph + 1)} H${X(x + sw / 2)} ` + canopy(x, y + ph + 2, w, h).replace(/ Z $/, ' ');
+    };
+    chhatri(0, 82, 40, 22);
+    for (const k of [-1, 1]) { chhatri(k * 52, 82, 20, 11); chhatri(k * 160, 66, 24, 13); }
+    // the arcade on the water: fifteen openings, outlined
+    for (let i = -7; i <= 7; i++) {
+      const a = C.arch('ogee', { x: cx + (i * 29 - 8) * s, y: base - 33 * s, w: 16 * s, h: 25 * s, spring: 8 * s }) + ' ';
+      holes += a; detail += a;
     }
-    // arcade (holes through which the sky shows) and a few lit windows above
-    let holes = '';
-    for (let i = -6; i <= 6; i++) holes += C.arch('ogee', { x: cx + (i * 30 - 9) * s, y: base - 44 * s, w: 18 * s, h: 30 * s, spring: 10 * s }) + ' ';
+    // the first terrace: five lit windows between dark ones; the top storey: three dark ones
+    const litX = [-112, -56, 0, 56, 112];
     let lit = '';
-    for (const i of [-4, -2, 0, 2, 4]) lit += C.arch('ogee', { x: cx + (i * 28 - 5) * s, y: base - 76 * s, w: 10 * s, h: 15 * s, spring: 6 * s }) + ' ';
-    return { body, holes, lit };
+    for (const x of litX) lit += C.arch('ogee', { x: cx + (x - 5) * s, y: base - 61 * s, w: 10 * s, h: 14 * s, spring: 6 * s }) + ' ';
+    for (const x of [-140, -84, -28, 28, 84, 140]) holes += C.arch('ogee', { x: cx + (x - 4.5) * s, y: base - 60 * s, w: 9 * s, h: 12 * s, spring: 5 * s }) + ' ';
+    for (const x of [-40, 0, 40]) holes += C.arch('ogee', { x: cx + (x - 4) * s, y: base - 78 * s, w: 8 * s, h: 9 * s, spring: 4 * s }) + ' ';
+    return { body, holes, line, detail, finial, lit, litX: litX.map((x) => cx + x * s) };
   };
 
   g.RD = RD;
