@@ -206,7 +206,8 @@ export async function run() {
     const parts = s.particles ?? style.particles[s.scene === 'card' ? fn : s.scene] ?? DEFAULT_PARTICLES[s.scene === 'card' ? fn : s.scene] ?? 'none';
     return { ...s, i, t0, t1, card, cardData: cards[card], particles: parts, list: makeParticles(parts, 1000 + i * 77, parts === 'dust' ? 40 : parts === 'flakes' || parts === 'sparkle' ? 22 : 13) };
   });
-  const transLen = (style.transition_beats || 1.25) * beat;
+  // transitions stay between 0.5 and 0.9 s whatever the tempo (research/notes/video.md 3.3)
+  const transLen = style.transition_s || Math.min(0.9, Math.max(0.5, 1.25 * beat));
 
   // grain tiles (seeded), cycled per frame
   const grain = [0, 1, 2, 3].map((k) => {
@@ -242,9 +243,11 @@ export async function run() {
     g.fillRect(0, 0, W, H);
     // camera: open settles from a close view; cards push in slowly; close pulls back
     let zoom, fy = 0.46;
-    if (sc.scene === 'open') zoom = lerp(1.075, 1.0, E.inOutCubic(prog(u, -0.5, 5.5)));
-    else if (sc.scene === 'close') zoom = lerp(1.035, 1.0, E.outCubic(prog(u, -1, 6)));
-    else zoom = lerp(1.0, 1.035, E.inOutSine(prog(local, -transLen, len)));
+    // frame 0 is a composed poster, so the opening only settles a touch; cards push in gently and the text
+    // stays readable; the close settles to a still, held last frame
+    if (sc.scene === 'open') zoom = lerp(1.03, 1.0, E.inOutSine(prog(local, 0, len)));
+    else if (sc.scene === 'close') zoom = lerp(1.025, 1.0, E.outCubic(prog(u, -1, 5)));
+    else zoom = lerp(1.0, 1.025, E.inOutSine(prog(local, -transLen, len)));
     // The card is one printed object: every layer shares the camera, and depth adds only a whisper of
     // separation (style.parallax, 0 = none) so ornaments drawn to touch the frame stay touching it.
     const PAR = style.parallax ?? 0.25;
@@ -260,12 +263,7 @@ export async function run() {
       const d = L.depth || 0;
       const { z, dx, dy } = layerXf(d);
       let a = 1, rise = 0, extra = 0;
-      if (sc.scene === 'open' && d > 0) {          // ornament inks in, back to front, barely moving
-        const k = E.outCubic(prog(u, 0.1 + 0.45 * d, 1.9 + 0.45 * d));
-        a = lerp(0.3, 1, k);
-        rise = (1 - k) * 6 * d * PAR * 4;
-        extra = (1 - k) * 0.006 * d * PAR * 4;
-      }
+      // (no fade-in: the first frame of the film shows the whole card)
       g.save();
       g.globalAlpha = a;
       g.translate(W / 2 + dx, H * fy + dy + rise);
@@ -275,7 +273,7 @@ export async function run() {
       g.restore();
     }
     // particles between the art and the text
-    const pa = sc.scene === 'open' ? prog(u, 0.5, 3) : 1;
+    const pa = sc.scene === 'open' ? prog(u, 0.5, 2.5) : 1;
     drawParticles(g, sc.particles, t, sc.list, pa * (style.particle_alpha ?? 0.9), style.gold, style.particle_size ?? 1);
     // text
     const tx = layerXf(1.3);
@@ -291,24 +289,34 @@ export async function run() {
     if (sc._plan) return sc._plan;
     const card = sc.cardData;
     let items = card.text;
-    if (sc.scene === 'open') items = items.filter((x) => x.group <= 3);
+    // the opening is the poster: the couple's names and the date are there from frame 0, then the
+    // blessing, the hosts' lines and the parents arrive around them
+    if (sc.scene === 'open') items = items.filter((x) => x.group <= 3 || x.role === 'date');
     // the close is a quiet sign-off: the couple (or the title), the date and the hashtag; parentage and
     // subtitles stay with the full card
     if (sc.scene === 'close') items = items.filter((x) => (x.group === 3 && x.role !== 'parents' && x.role !== 'subtitle') || x.role === 'date' || x.role === 'hashtag');
     const pace = sc.scene === 'open' ? { start: 0.7, gap: 1.35, stagger: 0.35, names: 0.55 } :
       sc.scene === 'close' ? { start: 0.35, gap: 0.6, stagger: 0.2, names: 0.4 } :
         { start: 0.15, gap: 0.42, stagger: 0.12, names: 0.22 };
+    const plan = [];
+    if (sc.scene === 'open') {
+      const poster = items.filter((x) => NAME_ROLES.has(x.role) || x.role === 'connector' || x.role === 'date' || (x.role === 'title' && !items.some((y) => NAME_ROLES.has(y.role))));
+      for (const x of poster) plan.push({ x, at: -1e9, dur: 1, poster: true });
+      items = items.filter((x) => !poster.includes(x));
+    }
     const groups = [...new Set(items.map((x) => x.group))].sort();
     let at = pace.start;
-    const plan = [];
     for (const gnum of groups) {
-      const gi = items.filter((x) => x.group === gnum);
-      gi.forEach((x, k) => {
+      // lines of a group follow each other top to bottom; a line never starts before the name above it
+      // is mostly written, so "son of…" cannot appear before the groom's name
+      let t = at;
+      for (const x of items.filter((y) => y.group === gnum)) {
         const isName = NAME_ROLES.has(x.role);
-        plan.push({ x, at: at + k * (isName ? pace.names : pace.stagger), dur: isName ? (sc.scene === 'card' ? 0.9 : 1.6) : (sc.scene === 'card' ? 0.6 : 1.0) });
-      });
-      const last = plan[plan.length - 1];
-      at = Math.max(at + pace.gap, last.at + (NAME_ROLES.has(last.x.role) ? 0.6 : 0.25));
+        const dur = isName ? (sc.scene === 'card' ? 0.9 : 1.4) : (sc.scene === 'card' ? 0.6 : 1.0);
+        plan.push({ x, at: t, dur });
+        t += isName ? Math.max(pace.names, dur * 0.55) : pace.stagger;
+      }
+      at = Math.max(at + pace.gap, t + 0.25);
     }
     sc._plan = plan;
     return plan;
@@ -467,11 +475,7 @@ export async function run() {
       ctx.fillRect(0, 0, W, H);
     }
     // the last moment settles to the paper colour
-    const out = prog(t, DURATION - 0.9, DURATION - 0.05);
-    if (out > 0) {
-      ctx.fillStyle = hexA(style.paper || '#f4ecdc', E.inOutSine(out));
-      ctx.fillRect(0, 0, W, H);
-    }
+    // the film ends on a held, complete frame (never a fade to black or to an empty card)
   }
 
   window.seek = (t) => {

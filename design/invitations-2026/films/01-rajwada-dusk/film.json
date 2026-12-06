@@ -20,41 +20,43 @@
    "reception": "none"
   },
   "paper": "#f3ead8",
-  "gold": "#b48a46"
+  "gold": "#b48a46",
+  "transition_s": 0.893
  },
  "timeline": [
   {
    "scene": "open",
-   "bars": 2
+   "bars": 3
   },
   {
    "scene": "card",
    "card": "haldi",
-   "bars": 2
+   "bars": 3
   },
   {
    "scene": "card",
    "card": "mehendi",
-   "bars": 2
+   "bars": 3
   },
   {
    "scene": "card",
    "card": "sangeet",
-   "bars": 2
+   "bars": 3
   },
   {
    "scene": "card",
    "card": "wedding",
-   "bars": 2
+   "bars": 4
   },
   {
    "scene": "card",
    "card": "reception",
-   "bars": 2
+   "bars": 3
   },
   {
    "scene": "close",
    "bars": 2
   }
- ]
+ ],
+ "duration": 63.0
 }

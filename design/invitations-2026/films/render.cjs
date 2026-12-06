@@ -1,5 +1,6 @@
 // Render an invitation film (films/<film>/) to MP4: frames from window.seek(t), the score mastered
-// to -14 LUFS / -1.5 dBTP, a 1080x1920 master and a 720x1280 copy small enough for WhatsApp.
+// to -16 LUFS / -2 dBTP, a 1080x1920 master and a 720x1280 copy for WhatsApp (H.264 Main without
+// B-frames, which every Android player takes; BT.709 colour, tagged, so reds and golds do not shift).
 //
 //   node design/invitations-2026/films/render.cjs <film-dir>                full render
 //   node design/invitations-2026/films/render.cjs <film-dir> --contact      a sheet of stills (every 0.5 beat by default: --every s)
@@ -39,6 +40,8 @@ function serve() {
   });
   return new Promise((r) => server.listen(0, '127.0.0.1', () => r(server)));
 }
+const BT709 = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
+const LOUD = 'I=-16:TP=-2:LRA=11';   // -2 dBTP leaves room for the AAC encode (it adds about 0.7 dB of inter-sample peak)
 function ff(argv) {
   const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...argv], { encoding: 'utf8', maxBuffer: 1 << 26 });
   if (r.status !== 0) throw new Error(`ffmpeg failed: ${r.stderr}`);
@@ -98,7 +101,8 @@ function ff(argv) {
     const pages = [first, ...(await Promise.all(Array.from({ length: WORKERS - 1 }, open)))];
     const silent = path.join(OUT, `${slug}.video.mp4`);
     const enc = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-      '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-movflags', '+faststart', silent],
+      '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', ...BT709,
+      '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-profile:v', 'main', '-bf', '0', '-movflags', '+faststart', silent],
     { stdio: ['pipe', 'inherit', 'inherit'] });
     const done = new Promise((res, rej) => enc.on('close', (c) => (c === 0 ? res() : rej(new Error(`ffmpeg exited ${c}`)))));
     const ready = new Map();
@@ -132,21 +136,22 @@ function ff(argv) {
     const final = path.join(OUT, `${slug}.mp4`);
     const small = path.join(OUT, `${slug}-whatsapp.mp4`);
     if (!flag('no-audio') && !opt('range') && fs.existsSync(music)) {
-      const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', music, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], { encoding: 'utf8' });
+      const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', music, '-af', `loudnorm=${LOUD}:print_format=json`, '-f', 'null', '-'], { encoding: 'utf8' });
       const m = JSON.parse(r.stderr.slice(r.stderr.lastIndexOf('{'), r.stderr.lastIndexOf('}') + 1));
-      const ln = `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
+      const ln = `loudnorm=${LOUD}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
       const mastered = path.join(OUT, 'music-master.wav');
       ff(['-i', music, '-af', `${ln},aresample=48000`, '-ar', '48000', mastered]);
       ff(['-i', silent, '-i', mastered, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', final]);
-      ff(['-i', silent, '-i', mastered, '-map', '0:v', '-map', '1:a', '-vf', 'scale=720:1280:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '24',
-        '-pix_fmt', 'yuv420p', '-profile:v', 'main', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', small]);
+      ff(['-i', silent, '-i', mastered, '-map', '0:v', '-map', '1:a', '-vf', 'scale=720:1280:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt709,format=yuv420p', ...BT709,
+        '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-profile:v', 'main', '-bf', '0', '-maxrate', '3M', '-bufsize', '6M',
+        '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', small]);
       fs.unlinkSync(silent);
       fs.unlinkSync(mastered);
     } else {
       fs.renameSync(silent, final);
     }
     // poster: the opening once the names are in (or film.json "poster")
-    const pt = cfg.poster ?? (scenes[1] ? scenes[1].t0 - 0.9 : DUR / 3);
+    const pt = cfg.poster ?? (scenes[1] ? Math.max(0, scenes[1].t0 - 1.2) : DUR / 3);
     fs.writeFileSync(path.join(OUT, 'poster.jpg'), await sharp(await shot(first, pt, 'png')).jpeg({ quality: 88 }).toBuffer());
     const size = (f) => (fs.existsSync(f) ? `${(fs.statSync(f).size / 1e6).toFixed(1)} MB` : null);
     console.log(JSON.stringify({ film: slug, duration: DUR, frames: f1 - f0, seconds: Math.round((Date.now() - t0) / 1000), mp4: final, size: size(final), whatsapp: size(small) }));

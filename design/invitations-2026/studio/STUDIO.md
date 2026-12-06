@@ -118,6 +118,12 @@ overlapping text boxes; stacked names and titles are only flagged when they over
 The QA cannot judge script shaping or spacing (Devanagari matras, the visarga, Gurmukhi, Urdu): check
 those in a zoomed crop yourself.
 
+The film opens on the wedding card as a poster: the couple's names and the `date` line are on screen from
+the very first frame (it is the WhatsApp preview), and the blessing, hosts and parents arrive around them.
+So the wedding card must carry `names` (or `bride`/`groom`) and a `date` element. Each function card then
+holds still for 4–6 s (the wedding up to 8 s), timed from how much detail text it carries; long addresses
+belong in the WhatsApp message, not on the card.
+
 To see the card move, run the film on your own suite (it writes only to `films/<NN-slug>/`, which is
 yours too, and mostly gitignored):
 `node design/invitations-2026/films/make-film.cjs design/invitations-2026/designs/<NN-slug> --contact-only`
