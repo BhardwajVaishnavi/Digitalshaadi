@@ -495,3 +495,44 @@ def limit(x, ceiling_db=-1.5, look=0.004):
     g = uniform_filter1d(g, size=k)
     g = np.minimum(g, c / np.maximum(need, 1e-9) + 1e-3)
     return x * g
+
+
+def courtyard(seconds, fade_in=1.5, fade_out=1.2):
+    """A courtyard fountain over room tone, the bed of a film without music (research brief 6.7). Stereo, peak -3 dBFS.
+
+    Droplets fall into the basin, each a small air bubble that rings as a damped sine whose pitch rises as it
+    closes (Minnaert frequency, damping and rise after van den Doel, 'Physically based models for liquid
+    sounds', 2005); the spray adds an irregular hiss and the room a low murmur. No birds: synthesised
+    birdsong sounds like a toy."""
+    r = rnd()
+    n = ns(seconds)
+    t = tv(n)
+    drops = np.zeros((2, n + SR))
+    for s in np.sort(r.uniform(0, seconds, r.poisson(80 * seconds))):
+        f0 = 300 * (3500 / 300) ** (r.uniform() ** 1.15)   # bubble radius from about 11 mm down to 1 mm
+        d = 0.043 * f0 + 0.0014 * f0 ** 1.5                  # damping, 1/s
+        xi = r.uniform(0.08, 0.35)                            # how far the pitch rises as the bubble closes
+        L = min(int(SR * 6 / d), SR)
+        tt = np.arange(L) / SR
+        y = np.sin(2 * np.pi * f0 * (tt + xi * d * tt ** 2 / 2)) * np.exp(-d * tt) * (1 - np.exp(-tt / 0.0008))
+        y *= (300 / f0) ** 0.4 * r.lognormal(0, 0.45)
+        pan = r.uniform(-0.55, 0.55)
+        i = int(s * SR)
+        drops[0, i:i + L] += np.cos((pan + 1) * np.pi / 4) * y
+        drops[1, i:i + L] += np.sin((pan + 1) * np.pi / 4) * y
+    drops = drops[:, :n]
+    hiss = filt(r.standard_normal((2, n)), "bandpass", [900, 7000], 2)
+    flutter = filt(r.standard_normal(n), "lowpass", 9, 2)            # the spray's splatter
+    flutter = 0.6 + 0.4 * flutter / (np.abs(flutter).max() + 1e-9)
+    swell = 1 + 0.15 * np.sin(2 * np.pi * t / r.uniform(7, 11) + r.uniform(0, 2 * np.pi))
+    hiss *= flutter * swell
+    room = filt(filt(r.standard_normal((2, n)), "lowpass", 150, 1), "lowpass", 400, 2)
+    rms = lambda x: np.sqrt((x ** 2).mean()) + 1e-12
+    mix = drops * (0.06 / rms(drops)) + hiss * (0.03 / rms(hiss)) + room * (0.02 / rms(room))
+    mix = reverb(mix, 0.3, length=1.4, decay=0.7, damp=7000)         # the basin's walls: a short, bright room
+    mix = filt(mix, "highpass", 30, 2)
+    mix /= np.abs(mix).max() + 1e-9
+    fi, fo = ns(fade_in), ns(fade_out)
+    mix[:, :fi] *= np.linspace(0, 1, fi) ** 2
+    mix[:, -fo:] *= np.linspace(1, 0, fo) ** 2
+    return limit(mix * 10 ** (-3 / 20), -3.0)

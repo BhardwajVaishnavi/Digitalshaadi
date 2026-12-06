@@ -10,9 +10,16 @@ Reads  <film>/film.json:
          "music":    {"preset": "yaman-sitar", "tonic": "D", "bpm": 84, "seed": 1}   (tonic, bpm, seed optional)
          "timeline": [{"scene": "open", "bars": 2}, {"scene": "card", "card": "haldi", "bars": 2}, ...,
                       {"scene": "close", "bars": 2}]
-Writes <film>/audio/music.wav  48 kHz stereo, peak -3 dBFS (render.cjs masters it to -14 LUFS)
+Writes <film>/audio/music.wav  48 kHz stereo, peak -3 dBFS (render.cjs masters it to -16 LUFS)
        <film>/beats.json       the grid the film animates on: bpm, period, bars, sections (one per scene)
 and sets <film>/film.json "duration" to the music's length.
+
+    uv run design/invitations-2026/films/_music/score.py <film-dir> --bed daf|ambient
+
+writes only <film>/audio/bed-<daf|ambient>.wav, on the same grid and to the same length as the score: the
+versions without melody that a Muslim family may prefer (research brief 6.7). "daf" is the frame drum alone,
+in the score's tala, with its fills at the scene changes and its tihai on the last sam; "ambient" is a
+courtyard fountain over room tone, no music at all.
 
 Every note is composed here, in a raga, and synthesised by instruments.py: no samples, no loops,
 nothing borrowed, so the music is ours to use. Melodies are written in sargam:
@@ -111,6 +118,10 @@ TALAS = {
     "none": {"mpb": 2, "theka": "_ _ _ _ _ _ _ _", "fill": "_ _ _", "tihai": ["_", "_", "_"]},
 }
 
+# the daf bed (--bed daf) keeps the score's grid: a bar is four beats of 2 or 3 matras
+DAF_TALA = {2: TALAS["daf"],
+            3: {"mpb": 3, "theka": "dum - - tek - tek dum - tek tek - -", "fill": "tek+tek tek+tek dum", "tihai": ["tek+tek", "tek", "dum"]}}
+
 PRESETS = {
     # lead plays A, lead_b answers in B, both play the cadence. oct: octave of the lead's Sa.
     "yaman-sitar": {"raga": "yaman", "tala": "keherwa", "drum": "tabla", "lead": ("sitar", 0), "lead_b": ("santoor", 1),
@@ -181,12 +192,21 @@ def scale_of(raga):
     return sorted(pcs)
 
 
+def write_bed(film, bed, mix, duration):
+    (film / "audio").mkdir(exist_ok=True)
+    wavfile.write(film / "audio" / f"bed-{bed}.wav", I.SR, (mix.T * 32767).astype(np.int16))
+    print(json.dumps({"film": str(film), "bed": bed, "duration": duration}))
+
+
 def main():
     if "--list" in sys.argv:
         for k, v in PRESETS.items():
             print(f"{k:18s} raga {v['raga']:8s} tala {v['tala']:8s} {v['lead'][0]}/{v['lead_b'][0]}  {v['bpm']} bpm")
         return
     film = Path(sys.argv[1]).resolve()
+    bed = sys.argv[sys.argv.index("--bed") + 1] if "--bed" in sys.argv else None
+    if bed not in (None, "daf", "ambient"):
+        sys.exit(f"--bed takes daf or ambient, not {bed!r}")
     cfg = json.loads((film / "film.json").read_text())
     mus = cfg.get("music", {})
     P = PRESETS[mus.get("preset", "yaman-sitar")]
@@ -220,6 +240,8 @@ def main():
     drums = I.Bus(duration)
     drone = I.Bus(duration)
     bells = I.Bus(duration)
+    if bed == "ambient":
+        return write_bed(film, bed, I.courtyard(duration, fade_out=1.2), duration)
 
     def play(bus, inst, octv, events, vel=0.8, pan=0.0, legato=True):
         """events: list of (t, dur_s, midi)."""
@@ -266,66 +288,70 @@ def main():
         t0 = bar_index * bar_t
         return [(t0 + s * matra, d * matra, m) for s, d, m in parse_bar(text, sa, mbar)]
 
-    # ---- melody plan
-    inst_a, oct_a = P["lead"]
-    inst_b, oct_b = P["lead_b"]
-    al = raga["alaap"]
-    alaap = (al[:open_bars - 1] + [al[-1]]) if open_bars <= len(al) else [al[i % (len(al) - 1)] for i in range(open_bars - 1)] + [al[-1]]
-    for i, txt in enumerate(alaap if open_bars else []):
-        play(lead, inst_a, oct_a, bar_events(txt, i), vel=0.7, pan=0.08)
-    plan = []
-    seq = raga["A"] + raga["B"]
-    while len(plan) < main_bars:
-        for k, txt in enumerate(seq):
-            if len(plan) >= main_bars:
-                break
-            which = "A" if k < 4 else "B"
-            plan.append((which, txt))
-    for j, (which, txt) in enumerate(plan):
-        bi = open_bars + j
-        if which == "A" or inst_b is None:
-            play(lead, inst_a, oct_a, bar_events(txt, bi), vel=0.82, pan=0.08)
-        else:
-            play(lead_b, inst_b, oct_b, bar_events(txt, bi), vel=0.8, pan=-0.1)
-    end = raga["end"]
-    close_start = open_bars + main_bars
-    end_bars = ([raga["B"][3]] * max(0, close_bars - len(end))) + end[-close_bars:] if close_bars else []
-    for j, txt in enumerate(end_bars):
-        bi = close_start + j
-        ev = bar_events(txt, bi)
-        if j == len(end_bars) - 1:   # the final Sa rings
-            ev = [(t, max(d, TAIL + bar_t * 0.5), m) for t, d, m in ev]
-        play(lead, inst_a, oct_a, ev, vel=0.85, pan=0.08)
-        if inst_b:
-            play(lead_b, inst_b, oct_b + (1 if inst_b == inst_a else 0), ev, vel=0.6, pan=-0.12)
+    if bed != "daf":   # the daf bed is the drum alone
+        # ---- melody plan
+        inst_a, oct_a = P["lead"]
+        inst_b, oct_b = P["lead_b"]
+        al = raga["alaap"]
+        alaap = (al[:open_bars - 1] + [al[-1]]) if open_bars <= len(al) else [al[i % (len(al) - 1)] for i in range(open_bars - 1)] + [al[-1]]
+        for i, txt in enumerate(alaap if open_bars else []):
+            play(lead, inst_a, oct_a, bar_events(txt, i), vel=0.7, pan=0.08)
+        plan = []
+        seq = raga["A"] + raga["B"]
+        while len(plan) < main_bars:
+            for k, txt in enumerate(seq):
+                if len(plan) >= main_bars:
+                    break
+                which = "A" if k < 4 else "B"
+                plan.append((which, txt))
+        for j, (which, txt) in enumerate(plan):
+            bi = open_bars + j
+            if which == "A" or inst_b is None:
+                play(lead, inst_a, oct_a, bar_events(txt, bi), vel=0.82, pan=0.08)
+            else:
+                play(lead_b, inst_b, oct_b, bar_events(txt, bi), vel=0.8, pan=-0.1)
+        end = raga["end"]
+        close_start = open_bars + main_bars
+        end_bars = ([raga["B"][3]] * max(0, close_bars - len(end))) + end[-close_bars:] if close_bars else []
+        for j, txt in enumerate(end_bars):
+            bi = close_start + j
+            ev = bar_events(txt, bi)
+            if j == len(end_bars) - 1:   # the final Sa rings
+                ev = [(t, max(d, TAIL + bar_t * 0.5), m) for t, d, m in ev]
+            play(lead, inst_a, oct_a, ev, vel=0.85, pan=0.08)
+            if inst_b:
+                play(lead_b, inst_b, oct_b + (1 if inst_b == inst_a else 0), ev, vel=0.6, pan=-0.12)
 
-    # ---- drone
-    if P["drone"] == "tanpura":
-        strings = [sa - 5, sa, sa, sa - 12]      # Pa, Sa, Sa, kharaj Sa
-        t = -0.4
-        k = 0
-        while t < duration - 1.0:
-            m = strings[k % 4]
-            gap = 1.05 if k % 4 < 3 else 1.6
-            v = rng.uniform(0.75, 0.95)
-            drone.add(I.string("tanpura", m, 5.5, v, k % 4), max(0, t), 1.0, -0.25 + 0.15 * (k % 2))
-            t += gap * rng.uniform(0.97, 1.03)
-            k += 1
-    else:   # harmonium: Sa + Pa held, re-voiced each bar, breathing between
-        for bi in range(bars_total):
-            notes = [sa - 12, sa - 5, sa] if bi % 2 == 0 else [sa - 12, sa - 5, sa + (3 if 3 in scale else 4)]
-            drone.add(I.harmonium(notes, bar_t + 0.25, 1900, 0.9), bi * bar_t, 1.0, -0.2)
-        drone.add(I.harmonium([sa - 12, sa - 5, sa], TAIL + 0.5, 1600, 0.9), music_len, 1.0, -0.2)
+        # ---- drone
+        if P["drone"] == "tanpura":
+            strings = [sa - 5, sa, sa, sa - 12]      # Pa, Sa, Sa, kharaj Sa
+            t = -0.4
+            k = 0
+            while t < duration - 1.0:
+                m = strings[k % 4]
+                gap = 1.05 if k % 4 < 3 else 1.6
+                v = rng.uniform(0.75, 0.95)
+                drone.add(I.string("tanpura", m, 5.5, v, k % 4), max(0, t), 1.0, -0.25 + 0.15 * (k % 2))
+                t += gap * rng.uniform(0.97, 1.03)
+                k += 1
+        else:   # harmonium: Sa + Pa held, re-voiced each bar, breathing between
+            for bi in range(bars_total):
+                notes = [sa - 12, sa - 5, sa] if bi % 2 == 0 else [sa - 12, sa - 5, sa + (3 if 3 in scale else 4)]
+                drone.add(I.harmonium(notes, bar_t + 0.25, 1900, 0.9), bi * bar_t, 1.0, -0.2)
+            drone.add(I.harmonium([sa - 12, sa - 5, sa], TAIL + 0.5, 1600, 0.9), music_len, 1.0, -0.2)
 
     # ---- percussion
+    ptala = DAF_TALA[mpb] if bed == "daf" else tala
+    pdrum = "daf" if bed == "daf" else P["drum"]
+
     def stroke(name, t, vel):
-        if P["drum"] == "none" or name in ("_", "-"):
+        if pdrum == "none" or name in ("_", "-"):
             return None
-        if P["drum"] == "tabla":
+        if pdrum == "tabla":
             return drums.add(I.tabla(name, I.midi_hz(sa), vel), t + rng.normal(0, 0.004), 1.0, -0.05)
-        if P["drum"] == "dholak":
+        if pdrum == "dholak":
             return drums.add(I.dholak(name, vel), t + rng.normal(0, 0.004), 1.0, -0.05)
-        if P["drum"] == "daf":
+        if pdrum == "daf":
             return drums.add(I.daf("dum" if name == "dum" else "tek", vel), t + rng.normal(0, 0.004), 1.0, 0.0)
         return drums.add(I.mridangam(name, I.midi_hz(sa), vel), t + rng.normal(0, 0.004), 1.0, -0.05)
 
@@ -338,23 +364,23 @@ def main():
                 v = vel * (1.15 if (i == 0 and j == 0 and accent_first) else 1.0) * rng.uniform(0.85, 1.0)
                 stroke(p, t0 + (i + j / len(parts)) * matra, v)
 
-    theka = tala["theka"].split()
+    theka = ptala["theka"].split()
     reps = mbar // len(theka) if len(theka) < mbar else 1
     theka = (theka * reps)[:mbar]
-    fill = tala["fill"].split()
+    fill = ptala["fill"].split()
     scene_ends = {s["bar"] + s["bars"] - 1 for s in sections}
     first_main = open_bars
     t_final = (bars_total - 1) * bar_t
-    th = tala["tihai"]
+    th = ptala["tihai"]
     length = 3 * len(th) + 2                     # three phrases, two one-matra gaps
     t_tihai = t_final - (length - 1) * matra     # its last stroke lands on the final sam
     # entry flourish into the first sam
-    if open_bars:
+    if open_bars and bed != "daf":
         t_sam = first_main * bar_t
         play_tokens(fill[:-1], t_sam - (len(fill) - 1) * matra, 0.6, accent_first=False)
-    for bi in range(first_main, bars_total - 1):
+    for bi in range(0 if bed == "daf" else first_main, bars_total - 1):   # the daf bed plays softly from the top
         t0 = bi * bar_t
-        vel = 0.62 + 0.12 * min(1, (bi - first_main) / max(1, main_bars))
+        vel = 0.5 if bi < first_main else 0.62 + 0.12 * min(1, (bi - first_main) / max(1, main_bars))
         toks = list(theka)
         if bi in scene_ends:
             toks = toks[:mbar - (len(fill) - 1)] + fill[:-1]
@@ -389,8 +415,11 @@ def main():
 
     # ---- mix
     n = I.ns(duration)
-    dry = (lead.x * 0.62 + lead_b.x * 0.55 + drums.x * 0.5 + drone.x * 0.24 + bells.x * 0.5)[:, :n]
-    send = (lead.x * 0.45 + lead_b.x * 0.45 + drums.x * 0.12 + drone.x * 0.2 + bells.x * 0.5)[:, :n]
+    if bed == "daf":   # the daf alone, in a little more room
+        dry, send = drums.x[:, :n] * 0.6, drums.x[:, :n] * 0.3
+    else:
+        dry = (lead.x * 0.62 + lead_b.x * 0.55 + drums.x * 0.5 + drone.x * 0.24 + bells.x * 0.5)[:, :n]
+        send = (lead.x * 0.45 + lead_b.x * 0.45 + drums.x * 0.12 + drone.x * 0.2 + bells.x * 0.5)[:, :n]
     wet = I.reverb(send, 1.0, length=3.0, decay=1.25)[:, :n] - send
     mix = dry + 0.32 * wet
     mix = np.stack([I.filt(ch, "highpass", 35, 2) for ch in mix])
@@ -400,6 +429,10 @@ def main():
     fade = I.ns(1.2)
     mix[:, -fade:] *= np.linspace(1, 0, fade) ** 2
     mix = I.limit(mix * 10 ** (-3 / 20), -3.0)
+    if bed == "daf":   # a lone drum is all peak: 5 dB into the limiter brings it near the music's loudness (about -17 LUFS)
+        mix = I.limit(mix * 10 ** (5 / 20), -3.6)
+    if bed:
+        return write_bed(film, bed, mix, duration)
 
     (film / "audio").mkdir(exist_ok=True)
     wavfile.write(film / "audio" / "music.wav", I.SR, (mix.T * 32767).astype(np.int16))

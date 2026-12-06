@@ -6,9 +6,13 @@
 //   node design/invitations-2026/films/render.cjs <film-dir>                full render
 //   node design/invitations-2026/films/render.cjs <film-dir> --contact      a sheet of stills (every 0.5 beat by default: --every s)
 //   node design/invitations-2026/films/render.cjs <film-dir> --at 1.5,7.2  full-size stills
+//   node design/invitations-2026/films/render.cjs <film-dir> --beds-only    remake only the music-free versions (below)
 //   flags: --fps 30  --workers 4  --range a:b (seconds, video only)  --no-audio
 //
 // Writes <film>/out/: <slug>.mp4, <slug>-whatsapp.mp4, poster.jpg, contact.png, stills/
+// and, when film.json lists "beds" (make-film sets them for a Muslim design: research brief 6.7), the same picture
+// with the score replaced: <slug>-daf.mp4 (the daf alone, -17 LUFS) and <slug>-quiet.mp4 (a courtyard fountain,
+// no music, -20 LUFS), each with its -whatsapp copy.
 const { chromium } = require('playwright');
 const http = require('http');
 const fs = require('fs');
@@ -47,6 +51,37 @@ function ff(argv) {
   const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...argv], { encoding: 'utf8', maxBuffer: 1 << 26 });
   if (r.status !== 0) throw new Error(`ffmpeg failed: ${r.stderr}`);
   return r;
+}
+// two-pass loudness normalisation of a wav to `loud`, written as a 48 kHz wav
+function master(wav, loud, out) {
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', wav, '-af', `loudnorm=${loud}:print_format=json`, '-f', 'null', '-'], { encoding: 'utf8' });
+  const m = JSON.parse(r.stderr.slice(r.stderr.lastIndexOf('{'), r.stderr.lastIndexOf('}') + 1));
+  const ln = `loudnorm=${loud}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
+  ff(['-i', wav, '-af', `${ln},aresample=48000`, '-ar', '48000', out]);
+}
+const BEDS = { daf: { tag: 'daf', loud: 'I=-17:TP=-3:LRA=11' }, ambient: { tag: 'quiet', loud: 'I=-20:TP=-3:LRA=11' } };
+// the music-free versions: the finished picture, stream-copied, with each bed in place of the score
+function makeBeds(final, small) {
+  for (const bed of cfg.beds || []) {
+    const b = BEDS[bed];
+    if (!b) throw new Error(`film.json beds: unknown bed "${bed}" (daf or ambient)`);
+    const s = spawnSync('uv', ['run', '--quiet', path.join(__dirname, '_music', 'score.py'), FILM, '--bed', bed], { stdio: ['ignore', 'ignore', 'inherit'] });
+    if (s.status !== 0) throw new Error(`score.py --bed ${bed} failed`);
+    const mastered = path.join(OUT, `bed-${bed}-master.wav`);
+    master(path.join(FILM, 'audio', `bed-${bed}.wav`), b.loud, mastered);
+    for (const [src, name, kbps] of [[final, `${slug}-${b.tag}.mp4`, '192k'], [small, `${slug}-${b.tag}-whatsapp.mp4`, '128k']]) {
+      ff(['-i', src, '-i', mastered, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', kbps, '-shortest', '-movflags', '+faststart', path.join(OUT, name)]);
+    }
+    fs.unlinkSync(mastered);
+    console.log(`  ${b.tag} version: ${slug}-${b.tag}.mp4, ${slug}-${b.tag}-whatsapp.mp4`);
+  }
+}
+if (flag('beds-only')) {
+  const final = path.join(OUT, `${slug}.mp4`), small = path.join(OUT, `${slug}-whatsapp.mp4`);
+  if (!fs.existsSync(final) || !fs.existsSync(small)) { console.error('--beds-only needs the rendered film in out/'); process.exit(1); }
+  if (!(cfg.beds || []).length) { console.error('film.json lists no beds'); process.exit(1); }
+  makeBeds(final, small);
+  process.exit(0);
 }
 
 (async () => {
@@ -138,11 +173,8 @@ function ff(argv) {
     const final = path.join(OUT, `${slug}.mp4`);
     const small = path.join(OUT, `${slug}-whatsapp.mp4`);
     if (!flag('no-audio') && !opt('range') && fs.existsSync(music)) {
-      const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', music, '-af', `loudnorm=${LOUD}:print_format=json`, '-f', 'null', '-'], { encoding: 'utf8' });
-      const m = JSON.parse(r.stderr.slice(r.stderr.lastIndexOf('{'), r.stderr.lastIndexOf('}') + 1));
-      const ln = `loudnorm=${LOUD}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
       const mastered = path.join(OUT, 'music-master.wav');
-      ff(['-i', music, '-af', `${ln},aresample=48000`, '-ar', '48000', mastered]);
+      master(music, LOUD, mastered);
       ff(['-i', silent, '-i', mastered, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', final]);
       const SMALL_V = ['-vf', 'scale=720:1280:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt709,format=yuv420p', ...BT709,
         '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'main', '-bf', '0', '-g', String(2 * FPS)];
@@ -161,6 +193,7 @@ function ff(argv) {
       }
       fs.unlinkSync(silent);
       fs.unlinkSync(mastered);
+      makeBeds(final, small);
     } else {
       fs.renameSync(silent, final);
     }

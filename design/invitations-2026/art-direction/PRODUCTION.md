@@ -125,6 +125,9 @@ checklist items). In short:
   with an engagement card runs open → engagement → wedding → close (25–35 s); a single with a save-the-date
   has the wedding card alone as its main film (the engine leaves the save-the-date out), and the
   save-the-date gets its own short cut (`--cut save-the-date`, below).
+- **Music-free versions** (brief 6.7): a Muslim design's film is also rendered with the daf alone (`-daf`) and with a
+  courtyard fountain and no music (`-quiet`), from the same picture, so the family can choose. This is automatic: leave
+  `beds` out of the film block.
 - `make-film.cjs` prints a warning for every film-block rule a design breaks: fix them all.
 
 ## Render, look, repeat

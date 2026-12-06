@@ -24,7 +24,9 @@
 //     "paper": "#f4ecdc", "gold": "#c9a45c", "vignette": 0, "grain": 0.035,   (vignette: keep 0, paper has no lens)
 //     "parallax": 0.25,      0 keeps every layer locked together (use 0 for architecture, geometry and textiles); 0.25 at most
 //     "shimmer": 0,          a pass of light over the names after they ink in (0.3 suits foil names; off by default)
-//     "text_blur": 0, "particle_size": 1, "particle_alpha": 0.9 }
+//     "text_blur": 0, "particle_size": 1, "particle_alpha": 0.9,
+//     "beds": ["daf", "ambient"] }   music-free versions of the film (render.cjs): a Muslim design gets both by default
+//         (research brief 6.7: offer the family a film without melody); [] turns them off
 //
 // Timing follows the reading research (research/notes/video.md, section 3.3): the opening is a composed
 // poster (the couple's names and the date are there from frame 0) while the blessing and the hosts' lines
@@ -116,6 +118,8 @@ const timeline = CUT ? [
   ...order.map((fn) => ({ scene: 'card', card: fn, bars: B[fn] || B.card || cardBars(fn) })),
   { scene: 'close', bars: B.close || barsFor(5, 2) },
 ];
+const muslim = (Array.isArray(meta.traditions) ? meta.traditions : []).includes('MUSLIM');
+const beds = F.beds ?? (muslim ? ['daf', 'ambient'] : []);
 const film = {
   title: `${meta.title || slug}: ${CUT ? CUT.replace(/-/g, ' ') : 'e-invitation'}`,
   slug,
@@ -132,6 +136,7 @@ const film = {
     ...Object.fromEntries(['particle_size', 'particle_alpha', 'parallax', 'shimmer', 'text_blur']
       .filter((k) => F[k] != null).map((k) => [k, F[k]])),
   },
+  ...(beds.length ? { beds } : {}),
   timeline,
 };
 fs.writeFileSync(path.join(FILM, 'film.json'), JSON.stringify(film, null, 1));
@@ -143,7 +148,6 @@ const P = F.particles || {};
 const moving = timeline.map(sceneKey).filter((k, i, a) => a.indexOf(k) === i && P[k] && P[k] !== 'none');
 if (moving.length > 2) warnings.push(`particles on ${moving.length} scenes (${moving.join(', ')}): the brief allows two at most`);
 for (const k of moving) if (['flakes', 'dust', 'sparkle'].includes(P[k])) warnings.push(`${k}: "${P[k]}" reads as floating gold or dust (brief 6.8): use none, or petals and leaves with a drawn cause`);
-const muslim = (Array.isArray(meta.traditions) ? meta.traditions : []).includes('MUSLIM');
 if (muslim) for (const k of moving) if (P[k] !== 'leaf') warnings.push(`${k}: "${P[k]}" on a Muslim design (brief 6.5: leaves only, or none)`);
 if (F.transition === 'doors') warnings.push('transition "doors" is a banned opener (brief 6.8)');
 if ((F.vignette || 0) > 0) warnings.push(`vignette ${F.vignette}: paper has no lens; use 0 (brief A2)`);

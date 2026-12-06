@@ -48,16 +48,23 @@ const length = (file) => {
     const cuts = [['', 'Film', 'film'], ...(meta.cards || []).map((c) => c.file.replace(/\.html$/, ''))
       .filter((n) => fs.existsSync(path.join(IV, 'films', `${folder}-${n}`, 'out')))
       .map((n) => [`-${n}`, `${n === 'save-the-date' ? 'Save-the-date' : n[0].toUpperCase() + n.slice(1)} film`, `${n}-film`])];
+    // each with its music-free versions when it has them (render.cjs: the daf alone, or a fountain)
+    const VERSIONS = [['', ''], ['-daf', ', daf only'], ['-quiet', ', no music']];
     for (const [suffix, label, file] of cuts) {
       if (args.includes('--no-films')) break;
       const name = `${folder}${suffix}`;
-      const mp4 = path.join(IV, 'films', name, 'out', `${name}-whatsapp.mp4`);
       const poster = path.join(IV, 'films', name, 'out', 'poster.jpg');
-      if (!fs.existsSync(mp4)) continue;
-      fs.mkdirSync(path.join(OUT, 'films'), { recursive: true });
-      fs.copyFileSync(mp4, path.join(OUT, 'films', `${name}.mp4`));
-      if (fs.existsSync(poster)) await sharp(poster).resize(432).jpeg({ quality: 80, mozjpeg: true }).toFile(path.join(OUT, 'films', `${name}.jpg`));
-      films.push({ label, src: `films/${name}.mp4`, poster: fs.existsSync(poster) ? `films/${name}.jpg` : '', name: `${meta.slug}-${file}.mp4`, length: length(mp4) });
+      for (const [tag, also] of VERSIONS) {
+        const mp4 = path.join(IV, 'films', name, 'out', `${name}${tag}-whatsapp.mp4`);
+        if (!fs.existsSync(mp4)) continue;
+        fs.mkdirSync(path.join(OUT, 'films'), { recursive: true });
+        fs.copyFileSync(mp4, path.join(OUT, 'films', `${name}${tag}.mp4`));
+        if (fs.existsSync(poster) && !fs.existsSync(path.join(OUT, 'films', `${name}.jpg`))) {
+          await sharp(poster).resize(432).jpeg({ quality: 80, mozjpeg: true }).toFile(path.join(OUT, 'films', `${name}.jpg`));
+        }
+        films.push({ label: label + also, src: `films/${name}${tag}.mp4`, poster: fs.existsSync(poster) ? `films/${name}.jpg` : '',
+          name: `${meta.slug}-${file}${tag}.mp4`, length: length(mp4) });
+      }
     }
     const companion = (meta.cards || []).map((c) => c.function).find((f) => f === 'ENGAGEMENT' || f === 'SAVE_THE_DATE');
     designs.push({
