@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invitation film</title>
+<style>
+  html, body { margin: 0; background: #111; }
+  body { display: grid; place-items: center; min-height: 100vh; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+  body:not(.render) canvas { width: auto; height: 96vh; }
+</style>
+</head>
+<body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script src="../../studio/lib/craft.js"></script>
+<script type="module">
+  if (new URLSearchParams(location.search).get('render') === '1') document.body.classList.add('render');
+  import('../_engine/invite.js').then((m) => m.run()).catch((e) => { console.error(e.stack || e.message); });
+</script>
+</body>
+</html>

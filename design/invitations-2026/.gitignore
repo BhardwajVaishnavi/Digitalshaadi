@@ -12,3 +12,4 @@ films/*/audio/
 films/*/beats.json
 films/*/index.html
 __pycache__/
+!films/_engine/index.html
