@@ -1,77 +1,84 @@
 {
  "wedding": {
-  "design_id": "DAHc9RGeoAk",
-  "edit_url": "https://canva.link/95q5h81ufblw77g",
-  "asset_id": "MAHc9am-B1Y",
+  "design_id": "DAHc-RPwBnM",
+  "edit_url": "https://canva.link/a1mkzrx72rco2ko",
+  "asset_id": "MAHc-bReIS4",
   "folder": "WEDDING",
   "title": "S01 Rajwada Dusk · Wedding",
-  "text_ok": false,
-  "notes": "Re-imported for the Cormorant SC small caps and the 27 February 2027 date. Every line is live text, but Canva read the visarga in नमः as a colon. A second import with a larger invocation read it the same way and also dropped the parents line (DAHc9qTHGHY, in Replaced), so the card keeps the 32 px invocation that matches this import.",
-  "fix_in_canva": [
-   "invocation: नम: should be नमः (the colon is U+003A; the visarga is U+0903)"
-  ],
+  "text_ok": true,
+  "notes": "Re-imported after the 6 December 2026 revision against the research brief (art-direction/notes/S01-fixes.md): the wall is printed in reverse, a flat sindoor with its line work knocked out to the ivory sheet and Sanganeri butis stamped in ivory and antique gold (C3); the column is twelve lines (C7, C9, C12, C16, C17): the hosts in roman 34, 'request the honour of your presence', 'with' between the names, the parents at 34 px, the date in Cormorant SC 40 at .12em, one time line 'Baraat at 7 pm · Pheras at 9:30 pm' and the venue 'Kesar Bagh Palace, Udaipur' in roman 40 (Lake Pichola Road moves to the WhatsApp message); and the Sanskrit invocation is re-encoded at 34 px (it was 32), with नमः ending in the visarga U+0903 (C11). Text check: every line is live text. The parents line ('son of Mrs. Meenakshi & Mr. Arvind Rathore'), which the earlier 34 px import DAHc9qTHGHY dropped, came through as text, and this time Canva kept the visarga (नमः, U+0903), so nothing needs fixing in Canva. Seen on the thumbnail, not a text-check failure: Canva's editable text sets the figures of the date and times old-style, where the card has lining figures (C8). The card was not changed for the import.",
   "replaced": [
    "DAHc9CbCSVI",
    "DAHc9T2wwkQ",
-   "DAHc9qTHGHY"
-  ]
+   "DAHc9qTHGHY",
+   "DAHc9RGeoAk"
+  ],
+  "fix_in_canva": []
  },
  "haldi": {
-  "design_id": "DAHc9hPU16o",
-  "edit_url": "https://canva.link/ywq7cbj1btkhwtx",
-  "asset_id": "MAHc9n6L5I4",
+  "design_id": "DAHc-WFlVoE",
+  "edit_url": "https://canva.link/oci476ugdld6cod",
+  "asset_id": "MAHc-UUZXls",
   "folder": "HALDI",
   "title": "S01 Rajwada Dusk · Haldi",
   "text_ok": true,
-  "notes": "Re-imported for the Cormorant SC small caps and the 25 February 2027 date. At 0.24em tracking the city came back as 'U d a i p u r' (DAHc9UVq_bc, in Replaced); it is now 0.16em.",
+  "notes": "Re-imported after the 6 December 2026 revision against the research brief (art-direction/notes/S01-fixes.md): mango leaves on the marigold toran, all line work and text in the one leaf green under a rani title, and every marigold in one orange (C4, C13); the details at 40 px, with the names and Udaipur in Cormorant SC 40 at .12em (they were 36 and 33 px at .16em) and the date in SC 40 (C8, C9, C12); the suite's one time style, '10 am' (it was '10:00 in the morning'); the venue 'The Courtyard, Kesar Bagh Palace' (W8); the note 'Join us to bless the couple / with turmeric and marigolds' (C21); and 'Dress code: Shades of yellow' at 1450 px (C19, W9). Text check: every line is live text. Seen on the thumbnail, not a text-check failure: Canva put 'Udaipur' into the venue's text box, so it shows in roman rather than small caps, and its editable text sets the date and time figures old-style, where the card has lining figures (C8). The card was not changed for the import.",
   "replaced": [
    "DAHc9FuPVpI",
-   "DAHc9UVq_bc"
-  ]
+   "DAHc9UVq_bc",
+   "DAHc9hPU16o"
+  ],
+  "fix_in_canva": []
  },
  "mehendi": {
-  "design_id": "DAHc9iapYBE",
-  "edit_url": "https://canva.link/ktb0iasdhex1kqf",
-  "asset_id": "MAHc9g8dQaY",
+  "design_id": "DAHc-QumbTs",
+  "edit_url": "https://canva.link/78ssk44gtvhkg7w",
+  "asset_id": "MAHc-QbeCa4",
   "folder": "MEHENDI",
   "title": "S01 Rajwada Dusk · Mehendi",
   "text_ok": true,
-  "notes": "Re-imported for the Cormorant SC small caps and the 25 February 2027 date. At 0.24em tracking the city came back as 'U d a ı p u r' with a dotless i (DAHc9Vm2y3U, in Replaced); it is now 0.16em.",
+  "notes": "Re-imported after the 6 December 2026 revision against the research brief (art-direction/notes/S01-fixes.md): the henna is redrawn in henna's own grammar, one 2.4 px olive line with rani dots, with scalloped edging, two keri and a crown drop (C5, C13); the text moves up onto the suite's shared tops (C20); the details are at 40 px, with the names and Udaipur in Cormorant SC 40 at .12em (they were 36 and 33 px at .16em) and the date in SC 40 (C8, C9, C12); the suite's one time style, '4 pm' (it was '4:00 in the afternoon'); the note 'Henna and songs by the lake, / with chai through the afternoon' (C21); and a new line, 'Dress code: Garden festive' (C19). Text check: every line is live text. Seen on the thumbnail, not a text-check failure: Canva put 'Udaipur' into the venue's text box, so it shows in roman rather than small caps, and its editable text sets the date and time figures old-style, where the card has lining figures (C8). The card was not changed for the import.",
   "replaced": [
    "DAHc9KzS-Hs",
    "DAHc9ZkPa9U",
-   "DAHc9Vm2y3U"
-  ]
+   "DAHc9Vm2y3U",
+   "DAHc9iapYBE"
+  ],
+  "fix_in_canva": []
  },
  "sangeet": {
-  "design_id": "DAHc9os9Y5M",
-  "edit_url": "https://canva.link/h842cwv0jxnpk2y",
-  "asset_id": "MAHc9ikaAfo",
+  "design_id": "DAHc-dt1sMU",
+  "edit_url": "https://canva.link/x9i646tapwrwll9",
+  "asset_id": "MAHc-aTMYYw",
   "folder": "SANGEET",
   "title": "S01 Rajwada Dusk · Sangeet",
   "text_ok": true,
-  "notes": "Re-imported for the Cormorant SC small caps and the 26 February 2027 date (city now at 0.16em tracking). Earlier: two imports of the 30 px gold hashtag dropped it (DAHc9KYmR2o, DAHc9Mv7NuA); at 34 px it comes through.",
+  "notes": "Re-imported after the 6 December 2026 revision against the research brief (art-direction/notes/S01-fixes.md): the lanterns and crown lamp give way to string lights, flat printed bulbs in the card's gold along the chhajja and over the three domes, above a 2.4 px lit jaali (C2, C13, C22); the details are at 40 px, with the names and Udaipur in Cormorant SC 40 at .12em (they were 36 and 33 px at .16em) and the date in SC 40 (C8, C9, C12); the suite's one time style, '7:30 pm' (it was '7:30 in the evening'); the note 'An evening of music and dance / around the dholak' (C21); a new line, 'Dress code: Indo-western' (C19); and the gold hashtag, still 34 px, untracked and moved down to 1504 px (C24). Text check: every line is live text, the 34 px gold hashtag included. Seen on the thumbnail, not a text-check failure: Canva put 'Udaipur' into the venue's text box, so it shows in roman rather than small caps, and its editable text sets the date figures old-style, where the card has lining figures (C8). The card was not changed for the import.",
   "replaced": [
    "DAHc9KYmR2o",
    "DAHc9Mv7NuA",
    "DAHc9CcjxZs",
    "DAHc9QNTmm8",
-   "DAHc9YcpOuA"
-  ]
+   "DAHc9YcpOuA",
+   "DAHc9os9Y5M"
+  ],
+  "fix_in_canva": []
  },
  "reception": {
-  "design_id": "DAHc9tVW7o0",
-  "edit_url": "https://canva.link/187arg2cuz803rs",
-  "asset_id": "MAHc9vrGE_c",
+  "design_id": "DAHc-ct7j80",
+  "edit_url": "https://canva.link/7w2zq73h3hbvjxb",
+  "asset_id": "MAHc-TAqwfw",
   "folder": "RECEPTION",
   "title": "S01 Rajwada Dusk · Reception",
   "text_ok": true,
-  "notes": "Re-imported for the Cormorant SC small caps and the 28 February 2027 date (city now at 0.16em tracking). The first try waited out a Canva AI-allowance pause (quota_cooldown).",
+  "notes": "Re-imported after the 6 December 2026 revision against the research brief (art-direction/notes/S01-fixes.md): the moon is gone (it rises after midnight on 28 February 2027) and the lake palace is redrawn as Jag Niwas on still water, in the field colour outlined in rose, with five lamp-gold windows whose reflections break between the ripples (C1, W1, C13); the details are at 40 px, with the names and Udaipur in Cormorant SC 40 at .12em (they were 36 and 33 px at .16em) and the date in SC 40 (C8, C9, C12); the suite's one time style, '8 pm onwards' (it was '8:00 in the evening onwards'); the note becomes formal hosts and invitation lines, 'The Sharma and Rathore families' / 'invite you to bless the newlyweds' (C19, W5); and the hashtag is untracked at 1450 px (C24). Text check: every line is live text, the hashtag included. Seen on the thumbnail, not a text-check failure: Canva set the date in tracked upper and lower case rather than small caps, and put 'Udaipur' into the venue's text box, so it shows in roman rather than small caps. The card was not changed for the import.",
   "replaced": [
    "DAHc9PPHvy8",
    "DAHc9Fv_MFU",
    "DAHc9cApCSM",
-   "DAHc9TgsN0s"
-  ]
+   "DAHc9TgsN0s",
+   "DAHc9tVW7o0"
+  ],
+  "fix_in_canva": []
  }
 }

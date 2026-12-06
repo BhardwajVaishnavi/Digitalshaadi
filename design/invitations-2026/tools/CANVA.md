@@ -50,6 +50,14 @@ and the text as editable text in matching fonts (Devanagari, Gurmukhi and Urdu i
   canva.json under `fix_in_canva`: it is put right in Canva only with the user's approval.
 - **Dropped lines.** A separation can drop a line it read correctly before (the S01 wedding's parents
   line, once, after an unrelated change at the top of the card). That is why every import is checked.
+  The visarga came through correctly on the S01 wedding's 6 December import, so it is not a fixed rule.
+- **Typography is Canva's nearest match.** The words come through exactly, but Canva sets them in its own
+  font settings. Small caps from an SC cut (Cormorant SC) come back in roman or as tracked upper and lower
+  case; lining figures come back old-style; a short line set under another (a city under a venue) can be
+  merged into one text box in the first line's style. None of this fails the text check. Write it in the
+  card's canva.json `notes` (not `fix_in_canva`, which is for misread characters); a family editing the
+  template sees correct words in a slightly plainer setting. Changing it means editing the Canva design,
+  which needs the user's approval.
 
 ## Folders
 
