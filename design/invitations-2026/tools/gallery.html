@@ -145,7 +145,7 @@ const state = { view: 'design', fn: 'WEDDING', trad: 'ALL' };
 let dl = null;
 
 const fnCount = (f) => all.filter((c) => c.fn === f).length;
-const counts = [['designs', DATA.designs.length], ['cards', all.length], ...Object.keys(FN).filter(fnCount).map((f) => [FN[f].toLowerCase(), fnCount(f)]), ['films', DATA.designs.filter((d) => d.film).length]];
+const counts = [['designs', DATA.designs.length], ['cards', all.length], ...Object.keys(FN).filter(fnCount).map((f) => [FN[f].toLowerCase(), fnCount(f)]), ['films', DATA.designs.reduce((n, d) => n + (d.films || []).length, 0)]];
 $('counts').innerHTML = counts.map(([k, n]) => `<li><b>${n}</b>${esc(k)}</li>`).join('');
 
 const weds = all.filter((c) => c.fn === 'WEDDING');
@@ -162,15 +162,17 @@ $('tchips').innerHTML = trads.length > 2 ? trads.map((t) => `<button type="butto
 
 const tile = (c, sub) => `<figure class="tile"><button type="button" data-card="${esc(c.img)}" aria-label="${esc(c.d.title)}, ${esc(FN[c.fn] || c.fn)} card"><img src="${esc(c.thumb)}" alt="" loading="lazy" width="432" height="768"></button><figcaption><b>${esc(FN[c.fn] || c.fn)}</b><span>${esc(sub)}</span></figcaption></figure>`;
 const designHtml = (d) => {
-  const film = d.film ? `<figure class="tile"><video controls preload="none" playsinline poster="${esc(d.film.poster)}" src="${esc(d.film.src)}" width="432" height="768"></video><figcaption><b>Film</b><span>${esc(d.film.length || '')}</span></figcaption></figure>` : '';
+  const films = d.films || [];
+  const film = films.map((f) => `<figure class="tile"><video controls preload="none" playsinline poster="${esc(f.poster)}" src="${esc(f.src)}" width="432" height="768"></video><figcaption><b>${esc(f.label)}</b><span>${esc(f.length || '')}</span></figcaption></figure>`).join('');
+  const saves = films.map((f) => `<button type="button" class="save" data-save="${esc(f.src)}" data-name="${esc(f.name)}" hidden>Save ${esc(f.label.toLowerCase())} (MP4)</button>`).join('');
   const canva = d.cards.filter((c) => safeUrl(c.canva)).map((c) => `<a href="${esc(safeUrl(c.canva))}" target="_blank" rel="noopener">${esc(FN[c.fn] || c.fn)}</a>`).join('');
   const credits = (d.credits || []).map((k) => esc(k)).join('; ');
   const sents = String(d.concept || '').split(/(?<=[.!?])\s+(?=[A-Z“"])/);
   const lead = sents.slice(0, 2).join(' '), more = sents.slice(2).join(' ');
   return `<article class="design" id="${esc(d.slug)}"><div class="dhead"><span class="no">${esc(d.id)}</span><h2>${esc(d.title)}</h2></div>
   <p class="meta">${esc([d.community, d.styleLabel, d.kindLabel].filter(Boolean).join(' · '))}</p>
-  <div class="spread" style="--n:${d.cards.length + (d.film ? 1 : 0)}"><div class="cards">${all.filter((c) => c.d === d).map((c) => tile(c, c.headline)).join('')}</div>${film}</div>
-  <div class="about"><div><p>${esc(lead)}</p>${more ? `<details><summary>The full concept</summary><p>${esc(more)}</p></details>` : ''}</div><div class="links">${canva ? `<div>Open in Canva</div><div class="row">${canva}</div>` : ''}${d.film ? `<div><button type="button" class="save" data-save="${esc(d.film.src)}" data-name="${esc(d.film.name)}" hidden>Save film (MP4)</button></div>` : ''}${credits ? `<div>Art: ${credits}</div>` : ''}<div class="status" data-status></div></div></div></article>`;
+  <div class="spread" style="--n:${d.cards.length + films.length}"><div class="cards">${all.filter((c) => c.d === d).map((c) => tile(c, c.headline)).join('')}</div>${film}</div>
+  <div class="about"><div><p>${esc(lead)}</p>${more ? `<details><summary>The full concept</summary><p>${esc(more)}</p></details>` : ''}</div><div class="links">${canva ? `<div>Open in Canva</div><div class="row">${canva}</div>` : ''}${saves ? `<div class="row">${saves}</div>` : ''}${credits ? `<div>Art: ${credits}</div>` : ''}<div class="status" data-status></div></div></div></article>`;
 };
 const render = () => {
   $('v-design').setAttribute('aria-pressed', state.view === 'design');

@@ -1,0 +1,7356 @@
+[
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/236225.jpg",
+  "museum": "aic",
+  "id": "236225",
+  "accession": null,
+  "title": "Curtain Fragment with Rows of Flowers",
+  "date": "Before 1667",
+  "culture": "India",
+  "medium": "Cotton, plain weave; mordant painted and resist-dyed",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/236225",
+  "image_url": "https://www.artic.edu/iiif/2/654dcd83-5c96-736a-9497-948e3907dc26/full/3000,/0/default.jpg",
+  "width": 3000,
+  "height": 1243,
+  "source_width": 3000,
+  "source_height": 1243,
+  "rating": 5,
+  "uses": [
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING",
+   "MEHENDI",
+   "ENGAGEMENT"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "ALL",
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Mughal curtain fragment (before 1667): a row of red flowering plants on ivory - the Taj-Mahal-dado motif, perfect as a footer band repeated across 1080 px.",
+  "colors": [
+   "#ddbf99",
+   "#b08768",
+   "#d5b58e",
+   "#a15a48",
+   "#c2a17d",
+   "#8d785b"
+  ],
+  "color_shares": [
+   0.273,
+   0.171,
+   0.166,
+   0.139,
+   0.137,
+   0.114
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/210482.jpg",
+  "museum": "aic",
+  "id": "210482",
+  "accession": null,
+  "title": "I'timad-ud-Daula's Tomb at Agra",
+  "date": "c. 1820",
+  "culture": "India",
+  "medium": "Watercolor on paper watermarked J. Whatman with pencil, pen, ink and gold",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/210482",
+  "image_url": "https://www.artic.edu/iiif/2/36e70de8-0ba3-2fe5-dd2e-53612b48a395/full/3000,/0/default.jpg",
+  "width": 3000,
+  "height": 2172,
+  "source_width": 3000,
+  "source_height": 2172,
+  "rating": 5,
+  "uses": [
+   "scene crop",
+   "focal motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "ALL",
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [
+   "tomb (funerary monument): check with the family"
+  ],
+  "crop_note": "Company-school watercolour (c. 1820) of I'timad-ud-Daula's tomb, Agra: white marble facade with minarets on a pale sky, no figures. Crop the building across the bottom 40% of a portrait card; the sky above is a perfect calm text zone.",
+  "colors": [
+   "#f8e9d5",
+   "#dbc3b3",
+   "#cfb6a1",
+   "#b29e8e",
+   "#e9d8c4",
+   "#977b60"
+  ],
+  "color_shares": [
+   0.301,
+   0.253,
+   0.199,
+   0.127,
+   0.071,
+   0.049
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/84169.jpg",
+  "museum": "aic",
+  "id": "84169",
+  "accession": null,
+  "title": "Panel",
+  "date": "19th century",
+  "culture": "Iran",
+  "medium": "Cotton; painted and printed",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/84169",
+  "image_url": "https://www.artic.edu/iiif/2/0f89d51d-6fb7-a0ae-26d6-53d2eb2561ab/full/3000,/0/default.jpg",
+  "width": 1969,
+  "height": 3000,
+  "source_width": 1969,
+  "source_height": 3000,
+  "rating": 5,
+  "uses": [
+   "arch frame"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "19th-c. Iranian printed cotton (qalamkar-type): a rose-red mihrab arch under a mosque facade with minarets and domes, framed by narrow borders - no figures; adapt the arch + minaret silhouette as a Nikah frame, interior holds text.",
+  "colors": [
+   "#9c4e40",
+   "#81634f",
+   "#9b7b5f",
+   "#674f45",
+   "#773431",
+   "#c3a682"
+  ],
+  "color_shares": [
+   0.226,
+   0.203,
+   0.199,
+   0.177,
+   0.136,
+   0.06
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/8864.jpg",
+  "museum": "aic",
+  "id": "8864",
+  "accession": null,
+  "title": "Tile Window Grille",
+  "date": "Timurid dynasty (1370-1507), 15th century",
+  "culture": "Iran",
+  "medium": "Glazed fritware tiles cut and reassembled as a mosaic",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/8864",
+  "image_url": "https://www.artic.edu/iiif/2/95aef822-9c07-f8a3-8c86-07ff9102d8eb/full/1905,/0/default.jpg",
+  "width": 843,
+  "height": 996,
+  "source_width": 843,
+  "source_height": 996,
+  "rating": 5,
+  "uses": [
+   "arch frame",
+   "pattern tile"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [
+   "low resolution (996 px)"
+  ],
+  "crop_note": "Timurid tile window grille (15th c.): arched frame of white-flower tiles around a blue-white-turquoise ogival lattice - the best ready-made arch/jali for Nikah; the lattice also tiles as a pattern.",
+  "colors": [
+   "#c4c6bd",
+   "#354350",
+   "#f8f8f7",
+   "#617275",
+   "#93a19c",
+   "#a18a47"
+  ],
+  "color_shares": [
+   0.218,
+   0.203,
+   0.175,
+   0.169,
+   0.164,
+   0.071
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/173010.jpg",
+  "museum": "cleveland",
+  "id": "173010",
+  "accession": "1917.1086",
+  "title": "Carved Wood Panel",
+  "date": "1800s",
+  "culture": "India",
+  "medium": "wood",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1917.1086",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1917.1086/1917.1086_print.jpg",
+  "width": 1485,
+  "height": 3400,
+  "source_width": 1485,
+  "source_height": 3400,
+  "rating": 5,
+  "uses": [
+   "arch frame",
+   "side border"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Pierced carved-wood jali panel with an arched top: as a silhouette (cut out the openings) it becomes a lace-like arch frame; duplicate left/right as side panels. Brown wood can be recoloured to gold.",
+  "colors": [
+   "#5a4030",
+   "#4d3627",
+   "#ccced0",
+   "#705645",
+   "#a5a4a2",
+   "#847c76"
+  ],
+  "color_shares": [
+   0.246,
+   0.21,
+   0.191,
+   0.156,
+   0.101,
+   0.095
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/173015.jpg",
+  "museum": "cleveland",
+  "id": "173015",
+  "accession": "1917.1088",
+  "title": "Carved Wood Panel",
+  "date": "c. 1850",
+  "culture": "India",
+  "medium": "wood",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1917.1088",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1917.1088/1917.1088_print.jpg",
+  "width": 1483,
+  "height": 3400,
+  "source_width": 1483,
+  "source_height": 3400,
+  "rating": 5,
+  "uses": [
+   "side border",
+   "texture"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Tall pierced wood panel with scrolling floral openwork: use as a left/right border (silhouette or duotone).",
+  "colors": [
+   "#453429",
+   "#544133",
+   "#382a21",
+   "#d5ccb8",
+   "#746552",
+   "#a0947f"
+  ],
+  "color_shares": [
+   0.346,
+   0.203,
+   0.148,
+   0.108,
+   0.104,
+   0.091
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/171386.jpg",
+  "museum": "cleveland",
+  "id": "171386",
+  "accession": "2014.20",
+  "title": "Chintz door curtain",
+  "date": "1800s",
+  "culture": "Iran, Isfahan, Qajar period (1779–1925)",
+  "medium": "Cotton: plain weave; chintz; hand drawing and block printing: bleach, mordant, and dye",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/2014.20",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2014.20/2014.20_print.jpg",
+  "width": 2294,
+  "height": 3400,
+  "source_width": 2294,
+  "source_height": 3400,
+  "rating": 5,
+  "uses": [
+   "arch frame",
+   "full-bleed crop"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "two small birds at base"
+  ],
+  "crop_note": "Qajar chintz door curtain: mihrab arch with a flowering tree on ivory, two small peacocks at its base, framed by many floral borders and a row of arched cypress panels at the top. Use the arch and borders as the card frame; the ivory arch interior is a natural text/photo zone (crop or paint out the birds for strict aniconic use).",
+  "colors": [
+   "#9e8377",
+   "#b29a8c",
+   "#896c62",
+   "#513d44",
+   "#6e5250",
+   "#d0b9a7"
+  ],
+  "color_shares": [
+   0.232,
+   0.2,
+   0.169,
+   0.166,
+   0.147,
+   0.087
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/107865.jpg",
+  "museum": "cleveland",
+  "id": "107865",
+  "accession": "1925.494",
+  "title": "Cover for a Jain Manuscript",
+  "date": "c. 1800",
+  "culture": "Western India, Gujarat",
+  "medium": "Silk: satin weave; embroidery, polychrome silk, gold filé, flat metal strip",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1925.494",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1925.494/1925.494_print.jpg",
+  "width": 3400,
+  "height": 1789,
+  "source_width": 3400,
+  "source_height": 1789,
+  "rating": 5,
+  "uses": [
+   "pattern tile",
+   "border strip"
+  ],
+  "functions": [
+   "MEHENDI",
+   "WEDDING",
+   "ENGAGEMENT"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "CHRISTIAN",
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [
+   "religious keyword in metadata; image reviewed: floral only, no deity shown"
+  ],
+  "crop_note": "Rows of pink Mughal flowering plants on ivory (Jain manuscript cover, purely floral): tile as an allover light pattern, or crop one row as a header/footer. One of the most versatile pieces here.",
+  "colors": [
+   "#937759",
+   "#c8b593",
+   "#865143",
+   "#ae9676",
+   "#dfcfae",
+   "#4d4539"
+  ],
+  "color_shares": [
+   0.233,
+   0.197,
+   0.183,
+   0.173,
+   0.153,
+   0.062
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/170892.jpg",
+  "museum": "cleveland",
+  "id": "170892",
+  "accession": "2013.351.b",
+  "title": "Flowering Marigold (verso)",
+  "date": "c. 1765",
+  "culture": "India, Murshidabad or Lucknow, Mughal, 18th century",
+  "medium": "Gum tempera and gold on paper",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/2013.351.b",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2013.351.b/2013.351.b_print.jpg",
+  "width": 2578,
+  "height": 3400,
+  "source_width": 2578,
+  "source_height": 3400,
+  "rating": 5,
+  "uses": [
+   "focal motif",
+   "corner motif"
+  ],
+  "functions": [
+   "HALDI"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU",
+   "SIKH",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Flowering marigold plant (Lucknow/Murshidabad album page, c. 1765) on a slate-blue ground inside gold rules: crop the plant alone (remove the mount) as the hero motif rising from the bottom of a Haldi card; marigold orange #e08a2b-ish against grey-blue.",
+  "colors": [
+   "#798a88",
+   "#c3a58e",
+   "#bf9e74",
+   "#d7ad7f",
+   "#a08b63",
+   "#eda547"
+  ],
+  "color_shares": [
+   0.21,
+   0.207,
+   0.191,
+   0.177,
+   0.118,
+   0.097
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/123250.jpg",
+  "museum": "cleveland",
+  "id": "123250",
+  "accession": "1943.50",
+  "title": "Fragment of a Garment",
+  "date": "1700s",
+  "culture": "India, Gujarat, 19th century",
+  "medium": "embroidery, silk thread on silk ground",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1943.50",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1943.50/1943.50_print.jpg",
+  "width": 3400,
+  "height": 3292,
+  "source_width": 3400,
+  "source_height": 3292,
+  "rating": 5,
+  "uses": [
+   "full-bleed crop",
+   "corner motif"
+  ],
+  "functions": [
+   "ENGAGEMENT",
+   "RECEPTION",
+   "WEDDING"
+  ],
+  "occasions": [],
+  "traditions": [
+   "CHRISTIAN",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "birds"
+  ],
+  "crop_note": "Gujarati (Parsi-style) silk embroidery: a slender tree of life with birds and blossoms on ivory. Use the bottom third (tree, ground line) as the base of a portrait card and let the ivory silk carry the text above.",
+  "colors": [
+   "#cec2a9",
+   "#dbd1bb",
+   "#bcb097",
+   "#a09376",
+   "#eae1ce",
+   "#7a6c51"
+  ],
+  "color_shares": [
+   0.268,
+   0.23,
+   0.183,
+   0.134,
+   0.101,
+   0.084
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/114729.jpg",
+  "museum": "cleveland",
+  "id": "114729",
+  "accession": "1934.330",
+  "title": "Fragment of a Shawl Border",
+  "date": "c. 1815–25",
+  "culture": "Kashmir",
+  "medium": "wool and silk: tapestry twill",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1934.330",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1934.330/1934.330_print.jpg",
+  "width": 3400,
+  "height": 3072,
+  "source_width": 3400,
+  "source_height": 3072,
+  "rating": 5,
+  "uses": [
+   "border strip",
+   "focal motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "MUSLIM",
+   "SIKH",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Two very large boteh on ivory with a narrow floral band beneath: crop one boteh at full height for a side panel (portrait) or use the lower band as a footer. Ivory ground blends into a cream card.",
+  "colors": [
+   "#716760",
+   "#615754",
+   "#8f7067",
+   "#ab8e7d",
+   "#484647",
+   "#cfb89e"
+  ],
+  "color_shares": [
+   0.25,
+   0.244,
+   0.215,
+   0.125,
+   0.083,
+   0.082
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/95153.jpg",
+  "museum": "cleveland",
+  "id": "95153",
+  "accession": "1915.667",
+  "title": "Hanging with niche design",
+  "date": "late 18th - early 19th century",
+  "culture": "India, late 18th - early 19th century",
+  "medium": "2 1/2 twill tapestry weave [S] with double interlock, pieced:wool",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1915.667",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1915.667/1915.667_print.jpg",
+  "width": 2048,
+  "height": 1244,
+  "source_width": 2048,
+  "source_height": 1244,
+  "rating": 5,
+  "uses": [
+   "arch frame",
+   "full-bleed crop"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Niche (mihrab) hanging: the arched crimson field inside a zigzag-and-floral border is a ready arch frame. Rotate to portrait (arch at top), stretch the plain field to hold the text or a photo. Only 2048 px wide: use as frame reference or at moderate scale.",
+  "colors": [
+   "#66081f",
+   "#6d1e27",
+   "#765d39",
+   "#753e2f",
+   "#573e23",
+   "#8e764f"
+  ],
+  "color_shares": [
+   0.207,
+   0.203,
+   0.196,
+   0.158,
+   0.119,
+   0.118
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/164627.jpg",
+  "museum": "cleveland",
+  "id": "164627",
+  "accession": "2006.136",
+  "title": "Lotus-blossom petal canopy",
+  "date": "c. 1600",
+  "culture": "Northern India",
+  "medium": "silk: lampas",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/2006.136",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2006.136/2006.136_print.jpg",
+  "width": 3243,
+  "height": 3400,
+  "source_width": 3243,
+  "source_height": 3400,
+  "rating": 5,
+  "uses": [
+   "medallion",
+   "focal motif",
+   "full-bleed crop"
+  ],
+  "functions": [
+   "WEDDING",
+   "SANGEET",
+   "MEHENDI"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU",
+   "SIKH",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "small figures in corners"
+  ],
+  "crop_note": "Central radial lotus (concentric red petals, saffron inner ring) as a top-down mandala: centre it behind a circular photo zone, or let half of it bleed off the top edge as a sunburst. The outer border band works as a separate strip. Exclude the four corner roundels (small figures).",
+  "colors": [
+   "#b87e68",
+   "#b8927e",
+   "#d19b6e",
+   "#a96655",
+   "#d4b698",
+   "#ae3e3e"
+  ],
+  "color_shares": [
+   0.252,
+   0.226,
+   0.147,
+   0.146,
+   0.134,
+   0.094
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/170873.jpg",
+  "museum": "cleveland",
+  "id": "170873",
+  "accession": "2013.343.b",
+  "title": "Scrolling Floral Vines (verso)",
+  "date": "1755",
+  "culture": "India, Lucknow, Mughal, 18th century",
+  "medium": "Gum tempera and gold on paper",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/2013.343.b",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2013.343.b/2013.343.b_print.jpg",
+  "width": 3400,
+  "height": 2492,
+  "source_width": 3400,
+  "source_height": 2492,
+  "rating": 5,
+  "uses": [
+   "border strip",
+   "pattern tile"
+  ],
+  "functions": [
+   "WEDDING",
+   "MEHENDI",
+   "ENGAGEMENT"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "MUSLIM",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Scrolling floral vine panel (Lucknow, 1755) on buff ground within gold rules: crop the vine panel and use it as a horizontal header/footer, or rotate for side borders. No figures on this side.",
+  "colors": [
+   "#cca67b",
+   "#be9871",
+   "#d4af85",
+   "#9f8568",
+   "#6d6d52",
+   "#b45b46"
+  ],
+  "color_shares": [
+   0.327,
+   0.199,
+   0.186,
+   0.127,
+   0.103,
+   0.058
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/95647.jpg",
+  "museum": "cleveland",
+  "id": "95647",
+  "accession": "1916.1358",
+  "title": "Silk hanging with embroidered tree of life",
+  "date": "1800s",
+  "culture": "Turkey, Ottoman period",
+  "medium": "Silk: plain weave; embroidery, chain stitch",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1916.1358",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1916.1358/1916.1358_print.jpg",
+  "width": 2568,
+  "height": 3400,
+  "source_width": 2568,
+  "source_height": 3400,
+  "rating": 5,
+  "uses": [
+   "full-bleed crop",
+   "focal motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "CHRISTIAN",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Ottoman hanging: a single slender tree of life with flowers on a pale yellow silk ground - the tree rises from the bottom centre and leaves calm space on both sides; crop to 9:16 and set text above/around.",
+  "colors": [
+   "#a08d69",
+   "#b8a173",
+   "#cfb57e",
+   "#81785b",
+   "#e7cb8b",
+   "#484336"
+  ],
+  "color_shares": [
+   0.261,
+   0.245,
+   0.201,
+   0.145,
+   0.114,
+   0.034
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/95648.jpg",
+  "museum": "cleveland",
+  "id": "95648",
+  "accession": "1916.1359",
+  "title": "Spread with floral medallion pattern",
+  "date": "1700s",
+  "culture": "Mughal India, Deccan, probably Goa",
+  "medium": "Cotton: plain weave, quilted; silk and gilt-metal thread: embroidery, couched laid work",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1916.1359",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1916.1359/1916.1359_print.jpg",
+  "width": 2593,
+  "height": 3400,
+  "source_width": 2593,
+  "source_height": 3400,
+  "rating": 5,
+  "uses": [
+   "full-bleed crop",
+   "border strip",
+   "medallion"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "CHRISTIAN",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Ivory field with lobed central medallion and a wide floral border: use the full spread as a frame with the medallion moved behind the names, or lift just the border as a four-sided frame. Calm ivory ground is a ready text zone.",
+  "colors": [
+   "#cfb798",
+   "#dccaad",
+   "#c18c6e",
+   "#bbab7f",
+   "#a77853",
+   "#ebdcc2"
+  ],
+  "color_shares": [
+   0.219,
+   0.208,
+   0.166,
+   0.157,
+   0.125,
+   0.125
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/163512.jpg",
+  "museum": "cleveland",
+  "id": "163512",
+  "accession": "2004.70",
+  "title": "Tile Spandrel with Floral Sprays",
+  "date": "c. 1570–75",
+  "culture": "Turkey, Iznik, Ottoman period (1299–1922)",
+  "medium": "Fritware with red slip and underglaze design",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/2004.70",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2004.70/2004.70_print.jpg",
+  "width": 2157,
+  "height": 3400,
+  "source_width": 2157,
+  "source_height": 3400,
+  "rating": 5,
+  "uses": [
+   "corner motif",
+   "arch frame"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Iznik tile spandrel: tulips, carnations and saz leaves in cobalt, turquoise and tomato red on white, in an arch-corner shape - a ready top corner; mirror it to make a full arch spandrel.",
+  "colors": [
+   "#8c908f",
+   "#817e7b",
+   "#505f63",
+   "#eceee7",
+   "#b6c0bc",
+   "#212f4e"
+  ],
+  "color_shares": [
+   0.319,
+   0.316,
+   0.129,
+   0.097,
+   0.081,
+   0.059
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/95133.jpg",
+  "museum": "cleveland",
+  "id": "95133",
+  "accession": "1915.651.d",
+  "title": "Wall Tile",
+  "date": "1600s",
+  "culture": "Turkey (Iznik), Ottoman Period",
+  "medium": "fritware with underglaze-painted design",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1915.651.d",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1915.651.d/1915.651.d_print.jpg",
+  "width": 3400,
+  "height": 3374,
+  "source_width": 3400,
+  "source_height": 3374,
+  "rating": 5,
+  "uses": [
+   "pattern tile",
+   "medallion"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Iznik-style wall tile: quarter-medallion repeat with tulips, carnations and saz leaves - four tiles make a full medallion; cobalt, turquoise, green, tomato red on white.",
+  "colors": [
+   "#18314d",
+   "#c1cbc0",
+   "#648578",
+   "#8aa9a1",
+   "#465657",
+   "#188091"
+  ],
+  "color_shares": [
+   0.209,
+   0.199,
+   0.164,
+   0.149,
+   0.14,
+   0.139
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/95129.jpg",
+  "museum": "cleveland",
+  "id": "95129",
+  "accession": "1915.651",
+  "title": "Wall Tiles",
+  "date": "1600s",
+  "culture": "Turkey (Iznik), Ottoman Period",
+  "medium": "fritware with underglaze-painted design",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1915.651",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1915.651/1915.651_print.jpg",
+  "width": 3400,
+  "height": 3344,
+  "source_width": 3400,
+  "source_height": 3344,
+  "rating": 5,
+  "uses": [
+   "pattern tile",
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Four-tile Iznik panel: complete medallion repeat - tile across the bottom as a dado band, or full-bleed behind a white arch.",
+  "colors": [
+   "#708e87",
+   "#9aaaa0",
+   "#253e53",
+   "#c3c8bd",
+   "#556a61",
+   "#267186"
+  ],
+  "color_shares": [
+   0.205,
+   0.197,
+   0.159,
+   0.156,
+   0.147,
+   0.135
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/853714.jpg",
+  "museum": "met",
+  "id": "853714",
+  "accession": "2022.27",
+  "title": "Album Page with Decoupe Vase of Flowers, Insects, and Birds",
+  "date": "1630–40",
+  "culture": "India; Bijapur or Golconda",
+  "medium": "Gouache on black paper with colored and white decoupage",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/853714",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP-24443-001.jpg",
+  "width": 2648,
+  "height": 4000,
+  "source_width": 2648,
+  "source_height": 4000,
+  "rating": 5,
+  "uses": [
+   "focal motif"
+  ],
+  "functions": [
+   "SANGEET",
+   "RECEPTION",
+   "WEDDING"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "HINDU",
+   "SIKH",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "small birds",
+   "insects"
+  ],
+  "crop_note": "Deccani cut-paper (decoupé) vase of flowers on black, set in a small panel on a wide buff album page. Crop to the black panel for a dramatic night-event focal motif. Small birds and insects appear, so not for Nikah.",
+  "colors": [
+   "#c7a372",
+   "#bf986a",
+   "#2f2c29",
+   "#574a3b",
+   "#7f694c",
+   "#9e8361"
+  ],
+  "color_shares": [
+   0.29,
+   0.199,
+   0.189,
+   0.109,
+   0.108,
+   0.105
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/910557.jpg",
+  "museum": "met",
+  "id": "910557",
+  "accession": "2024.210",
+  "title": "An Elevation of the North Side of the Marble Screen Surrounding the Cenotaphs in the Taj Mahal",
+  "date": "ca. 1810–1820",
+  "culture": "India; Agra",
+  "medium": "Watercolor and body color on paper",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/910557",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/LC-2024_210.jpg",
+  "width": 4000,
+  "height": 2997,
+  "source_width": 4000,
+  "source_height": 2997,
+  "rating": 5,
+  "uses": [
+   "arch frame",
+   "texture",
+   "side border"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [
+   "screen around the Taj cenotaphs (funerary): check with the family"
+  ],
+  "crop_note": "Company-school elevation of the Taj Mahal marble jali screen: ivory lattice and arches on black. Use it as a lattice band, an arch frame or a jali overlay. Aniconic.",
+  "colors": [
+   "#2c3136",
+   "#e5dcd0",
+   "#cec2b7",
+   "#84817d",
+   "#a49f98",
+   "#656362"
+  ],
+  "color_shares": [
+   0.264,
+   0.194,
+   0.18,
+   0.142,
+   0.135,
+   0.085
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/446817.jpg",
+  "museum": "met",
+  "id": "446817",
+  "accession": "15.101",
+  "title": "Bed Cover (Palampore)",
+  "date": "early 18th century",
+  "culture": "India; Chennai (Madras)",
+  "medium": "Cotton",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/446817",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP-18971-001.jpg",
+  "width": 2902,
+  "height": 4000,
+  "source_width": 2902,
+  "source_height": 4000,
+  "rating": 5,
+  "uses": [
+   "full-bleed crop",
+   "focal motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION",
+   "ENGAGEMENT"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "CHRISTIAN",
+   "HINDU"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "small birds"
+  ],
+  "crop_note": "Tree of life on a mound, palampore with a flowering border; sparse ivory ground. Crop the upper canopy as a top frame or a lower corner with the mound. A few small birds sit in the branches, so not for Nikah.",
+  "colors": [
+   "#d5a371",
+   "#c79568",
+   "#ddae7c",
+   "#b6845d",
+   "#a5694b",
+   "#7f5239"
+  ],
+  "color_shares": [
+   0.225,
+   0.2,
+   0.187,
+   0.16,
+   0.126,
+   0.103
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/455249.jpg",
+  "museum": "met",
+  "id": "455249",
+  "accession": "63.210.67",
+  "title": "Binding and Text-Block for the Mantiq al-Tayr (Language of the Birds)",
+  "date": "ca. 1600",
+  "culture": "Iran; Isfahan",
+  "medium": "Binding: Leather, gold, and color; carved, impressed, and gilded Text-block: Ink, opaque watercolor, silver, and gold on paper",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/455249",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP241783.jpg",
+  "width": 2619,
+  "height": 3875,
+  "source_width": 2619,
+  "source_height": 3875,
+  "rating": 5,
+  "uses": [
+   "medallion",
+   "frame",
+   "corner motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Safavid bookbinding: central gold medallion with pendants and four quarter-medallion corners on brown leather. The medallion-and-corners layout is a classic invitation template.",
+  "colors": [
+   "#7b603d",
+   "#896b42",
+   "#6c5337",
+   "#5a4531",
+   "#46352c",
+   "#9a7848"
+  ],
+  "color_shares": [
+   0.207,
+   0.206,
+   0.189,
+   0.156,
+   0.123,
+   0.12
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/452676.jpg",
+  "museum": "met",
+  "id": "452676",
+  "accession": "1974.370.5",
+  "title": "Bookbinding (Jild-i kitab)",
+  "date": "17th–18th century",
+  "culture": "Iran or Turkey",
+  "medium": "Leather; tooled and gilded",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/452676",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/sf1974-370-5a.jpg",
+  "width": 825,
+  "height": 1172,
+  "source_width": 825,
+  "source_height": 1172,
+  "rating": 5,
+  "uses": [
+   "medallion",
+   "frame",
+   "corner motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [
+   "low resolution (1172 px)"
+  ],
+  "crop_note": "Bookbinding with a gold medallion and corner pieces on dark green leather: deep green with gold for Nikah or reception.",
+  "colors": [
+   "#4a463c",
+   "#585246",
+   "#413c33",
+   "#71644d",
+   "#9e8459",
+   "#cbae76"
+  ],
+  "color_shares": [
+   0.321,
+   0.201,
+   0.161,
+   0.121,
+   0.109,
+   0.087
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/838375.jpg",
+  "museum": "met",
+  "id": "838375",
+  "accession": "2022.190",
+  "title": "Botanical Painting: Dianthus",
+  "date": "ca. 1630",
+  "culture": "India",
+  "medium": "Opaque color on paper",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/838375",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP-32122-001.jpg",
+  "width": 3200,
+  "height": 4000,
+  "source_width": 3200,
+  "source_height": 4000,
+  "rating": 5,
+  "uses": [
+   "focal motif",
+   "frame"
+  ],
+  "functions": [
+   "ENGAGEMENT",
+   "MEHENDI",
+   "WEDDING"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "MUSLIM",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Mughal dianthus plant in a navy floral frame on cream (ca. 1630): a single flowering plant that makes an elegant hero motif. The navy frame can become the card border.",
+  "colors": [
+   "#dbc09a",
+   "#d0b28e",
+   "#a77c62",
+   "#7a6b55",
+   "#4e4a4d",
+   "#bc9778"
+  ],
+  "color_shares": [
+   0.255,
+   0.17,
+   0.169,
+   0.151,
+   0.136,
+   0.119
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/825610.jpg",
+  "museum": "met",
+  "id": "825610",
+  "accession": "2022.189",
+  "title": "Botanical Painting: Geranium",
+  "date": "ca. 1630",
+  "culture": "India",
+  "medium": "Opaque color on paper",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/825610",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP-32121-001.jpg",
+  "width": 3166,
+  "height": 4000,
+  "source_width": 3166,
+  "source_height": 4000,
+  "rating": 5,
+  "uses": [
+   "focal motif",
+   "frame"
+  ],
+  "functions": [
+   "ENGAGEMENT",
+   "MEHENDI",
+   "WEDDING"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "MUSLIM",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Mughal geranium plant in a gold floral frame: a pair with the dianthus page. Use the plant as a hero or the frame as a border.",
+  "colors": [
+   "#b58660",
+   "#d9bd98",
+   "#c79b6e",
+   "#806e5a",
+   "#a58b6e",
+   "#595350"
+  ],
+  "color_shares": [
+   0.256,
+   0.234,
+   0.147,
+   0.138,
+   0.129,
+   0.096
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/452554.jpg",
+  "museum": "met",
+  "id": "452554",
+  "accession": "1974.149.2",
+  "title": "Carpet with Niche and Flower Design",
+  "date": "mid-17th century",
+  "culture": "India or Pakistan; Kashmir or Lahore",
+  "medium": "Cotton (warp and weft), silk (weft), wool (pile); asymmetrically knotted pile",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/452554",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP323700.jpg",
+  "width": 2795,
+  "height": 4000,
+  "source_width": 2795,
+  "source_height": 4000,
+  "rating": 5,
+  "uses": [
+   "arch frame",
+   "focal motif"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Mughal carpet with a niche and flowering plant on crimson (Kashmir or Lahore, mid-17th c.): a superb Nikah frame. The niche apex and border make the frame; set the text over the lower field. Crop inside the black photo margin.",
+  "colors": [
+   "#55111b",
+   "#84644c",
+   "#6d3832",
+   "#654f3f",
+   "#9a7b5e",
+   "#463731"
+  ],
+  "color_shares": [
+   0.244,
+   0.201,
+   0.165,
+   0.145,
+   0.125,
+   0.12
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/717767.jpg",
+  "museum": "met",
+  "id": "717767",
+  "accession": "2016.489",
+  "title": "Cotton Tree Flowers",
+  "date": "ca. 1800–1805",
+  "culture": "India; Calcutta",
+  "medium": "Ink and watercolor on paper",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/717767",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP-14731-012.jpg",
+  "width": 2836,
+  "height": 4000,
+  "source_width": 2836,
+  "source_height": 4000,
+  "rating": 5,
+  "uses": [
+   "focal motif",
+   "corner motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION",
+   "HALDI"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "CHRISTIAN",
+   "HINDU"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "small handwritten label"
+  ],
+  "crop_note": "Calcutta botanical of red silk-cotton (semal) flowers on white: bold red petals, clean ground. Ideal as a top-right corner spray. Check for a small handwritten label and clone it out.",
+  "colors": [
+   "#f1e3cc",
+   "#ecdec7",
+   "#c0423a",
+   "#66523c",
+   "#ac8d64",
+   "#d2b292"
+  ],
+  "color_shares": [
+   0.425,
+   0.199,
+   0.154,
+   0.121,
+   0.058,
+   0.043
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/448216.jpg",
+  "museum": "met",
+  "id": "448216",
+  "accession": "28.162.1",
+  "title": "Cover (Rumal)",
+  "date": "first half 17th century",
+  "culture": "Western India",
+  "medium": "Cotton; plain weave, mordant dyed and painted, resist dyed",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/448216",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DT258616.jpg",
+  "width": 2136,
+  "height": 3722,
+  "source_width": 2136,
+  "source_height": 3722,
+  "rating": 5,
+  "uses": [
+   "medallion",
+   "corner motif",
+   "frame"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "CHRISTIAN",
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Ivory field with one central floral medallion, four corner sprays and a madder-red border: the classic invitation layout already. Either keep the medallion as a crest in the top third and set text below, or use only the border plus corner sprays and fade the centre.",
+  "colors": [
+   "#e9f1f3",
+   "#a17c76",
+   "#b39f95",
+   "#dadfdd",
+   "#c6bfb8",
+   "#815357"
+  ],
+  "color_shares": [
+   0.262,
+   0.191,
+   0.174,
+   0.162,
+   0.106,
+   0.105
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/448679.jpg",
+  "museum": "met",
+  "id": "448679",
+  "accession": "32.100.459",
+  "title": "Cushion Cover (Yastik)",
+  "date": "17th century",
+  "culture": "Turkey",
+  "medium": "Silk, linen (?); cut and voided velvet, brocaded",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/448679",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/sf32-100-459a.jpg",
+  "width": 1200,
+  "height": 900,
+  "source_width": 1200,
+  "source_height": 900,
+  "rating": 5,
+  "uses": [
+   "border strip",
+   "pattern tile",
+   "arch frame"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [
+   "low resolution (1200 px)"
+  ],
+  "crop_note": "Ottoman velvet cushion cover in crimson and ivory: two medallions above a row of small tulip arches. File is the additional detail image (1200 px wide), so use the tulip-arch row only as a base border at its natural size or smaller.",
+  "colors": [
+   "#b2a99d",
+   "#c0baaf",
+   "#9c9188",
+   "#85726d",
+   "#422121",
+   "#6b4948"
+  ],
+  "color_shares": [
+   0.224,
+   0.204,
+   0.168,
+   0.144,
+   0.133,
+   0.127
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)",
+  "image_note": "additionalImages entry used (higher resolution or better view than primaryImage)",
+  "primary_image_url": "https://images.metmuseum.org/CRDImages/is/original/sf32-100-459c.jpg"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/451413.jpg",
+  "museum": "met",
+  "id": "451413",
+  "accession": "57.51.34",
+  "title": "Flowering Tree",
+  "date": "ca. 1700",
+  "culture": "India",
+  "medium": "Opaque watercolor and gold on paper",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/451413",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DT11207.jpg",
+  "width": 2680,
+  "height": 3722,
+  "source_width": 2680,
+  "source_height": 3722,
+  "rating": 5,
+  "uses": [
+   "arch frame",
+   "focal motif"
+  ],
+  "functions": [
+   "MEHENDI",
+   "WEDDING",
+   "ENGAGEMENT"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "ALL",
+   "MUSLIM",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Mughal pink flowering tree inside a scalloped arch on a gold ground, with no figures. Use it as the hero image in the top half, with text below, or as a full-card arch with text over a cream panel.",
+  "colors": [
+   "#c8965e",
+   "#b4864d",
+   "#d3a76c",
+   "#84786c",
+   "#af6258",
+   "#865932"
+  ],
+  "color_shares": [
+   0.299,
+   0.213,
+   0.18,
+   0.132,
+   0.091,
+   0.085
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)",
+  "image_note": "additionalImages entry used (higher resolution or better view than primaryImage)",
+  "primary_image_url": "https://images.metmuseum.org/CRDImages/is/original/sf57-51-34a.jpg"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/448147.jpg",
+  "museum": "met",
+  "id": "448147",
+  "accession": "27.215.1",
+  "title": "Kalamkari Panel with Niche",
+  "date": "late 17th–early 18th century",
+  "culture": "India; Deccan; Burhanpur",
+  "medium": "Cotton; plain weave, mordant painted and dyed, resist dyed",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/448147",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP272843.jpg",
+  "width": 1150,
+  "height": 1904,
+  "source_width": 1150,
+  "source_height": 1904,
+  "rating": 5,
+  "uses": [
+   "arch frame",
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Cusped arch on an empty buff field inside a dense floral border; the empty niche is a ready-made text zone (about 60% wide). Extend the field upward if a taller 9:16 crop is needed.",
+  "colors": [
+   "#c29669",
+   "#bb8d61",
+   "#c79c72",
+   "#ab7f58",
+   "#996d49",
+   "#7a5638"
+  ],
+  "color_shares": [
+   0.251,
+   0.213,
+   0.184,
+   0.14,
+   0.133,
+   0.078
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/453215.jpg",
+  "museum": "met",
+  "id": "453215",
+  "accession": "1983.494.1",
+  "title": "Length of Fabric for Clothing",
+  "date": "18th century",
+  "culture": "India",
+  "medium": "Metal wrapped thread, silk; twill weave, brocaded",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/453215",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP229996.jpg",
+  "width": 2020,
+  "height": 3843,
+  "source_width": 2020,
+  "source_height": 3843,
+  "rating": 5,
+  "uses": [
+   "pattern tile",
+   "texture"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT",
+   "MEHENDI",
+   "HALDI",
+   "OTHER"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "CHRISTIAN",
+   "MUSLIM",
+   "HINDU",
+   "SIKH"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Ivory cloth with spaced rows of small red flowering plants: a calm repeat that works as a background behind a text panel or as a margin repeat.",
+  "colors": [
+   "#d8cabd",
+   "#d1c1b3",
+   "#ded1c6",
+   "#c7b5a2",
+   "#afa781",
+   "#d88c78"
+  ],
+  "color_shares": [
+   0.273,
+   0.237,
+   0.169,
+   0.143,
+   0.104,
+   0.073
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/457755.jpg",
+  "museum": "met",
+  "id": "457755",
+  "accession": "2011.528",
+  "title": "Panel from a Tent Lining",
+  "date": "1725–50",
+  "culture": "India; Burhanpur",
+  "medium": "Cotton; plain weave, mordant-painted and dyed, resist-dyed",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/457755",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP273111.jpg",
+  "width": 2772,
+  "height": 3891,
+  "source_width": 2772,
+  "source_height": 3891,
+  "rating": 5,
+  "uses": [
+   "arch frame",
+   "focal motif",
+   "full-bleed crop"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Flowering plant on a red ground under a cusped arch with a floral border (Burhanpur tent panel). Rich red: good for a Nikah or main-day card once the centre is calmed with a panel.",
+  "colors": [
+   "#635042",
+   "#7e6652",
+   "#9a7d64",
+   "#b59777",
+   "#8f4d3b",
+   "#403c38"
+  ],
+  "color_shares": [
+   0.246,
+   0.177,
+   0.17,
+   0.146,
+   0.134,
+   0.127
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/448587.jpg",
+  "museum": "met",
+  "id": "448587",
+  "accession": "31.82.1",
+  "title": "Panel from a Tent Lining (Qanat)",
+  "date": "17th century",
+  "culture": "India; Deccan",
+  "medium": "Cotton; plain weave, mordant dyed and painted, resist-dyed",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/448587",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP212659.jpg",
+  "width": 1941,
+  "height": 3951,
+  "source_width": 1941,
+  "source_height": 3951,
+  "rating": 5,
+  "uses": [
+   "arch frame",
+   "focal motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "MEHENDI"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "ALL",
+   "MUSLIM",
+   "HINDU"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Single flowering plant rising inside a cusped arch, ivory ground, red and indigo. The plant fills the centre, so use it as a side panel, as a hero above the text, or soften it behind a translucent text panel.",
+  "colors": [
+   "#ba9a77",
+   "#52423b",
+   "#ab8c6d",
+   "#75624f",
+   "#93785f",
+   "#82473d"
+  ],
+  "color_shares": [
+   0.25,
+   0.2,
+   0.173,
+   0.157,
+   0.122,
+   0.098
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/455064.jpg",
+  "museum": "met",
+  "id": "455064",
+  "accession": "2005.251",
+  "title": "Panel of a Tent Lining",
+  "date": "1700–1740",
+  "culture": "India; Deccan; Burhanpur",
+  "medium": "Cotton; plain weave, mordant painted and dyed, resist dyed",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/455064",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP123176.jpg",
+  "width": 2428,
+  "height": 3637,
+  "source_width": 2428,
+  "source_height": 3637,
+  "rating": 5,
+  "uses": [
+   "medallion",
+   "pattern tile",
+   "border strip"
+  ],
+  "functions": [
+   "SANGEET",
+   "MEHENDI",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Large floral roundel on a rose-pink ground with smaller roundels in the corners and a floral band at the foot. Crop to one roundel as a medallion or use the pink ground with the band as the base border.",
+  "colors": [
+   "#9a8d7a",
+   "#8b8072",
+   "#934c59",
+   "#a89c84",
+   "#9c6968",
+   "#7a6d67"
+  ],
+  "color_shares": [
+   0.241,
+   0.221,
+   0.203,
+   0.127,
+   0.105,
+   0.102
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/65576.jpg",
+  "museum": "met",
+  "id": "65576",
+  "accession": "2003.177",
+  "title": "Pichhwai for the Festival of Cows",
+  "date": "late 18th century",
+  "culture": "India, Deccan, Aurangabad (?)",
+  "medium": "Painted and printed gold and silver leaf and opaque watercolor on indigo-dyed cotton",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/65576",
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/DP156677.jpg",
+  "width": 3893,
+  "height": 3749,
+  "source_width": 3893,
+  "source_height": 3749,
+  "rating": 5,
+  "uses": [
+   "pattern tile",
+   "border strip",
+   "full-bleed crop"
+  ],
+  "functions": [
+   "WEDDING",
+   "ROKA",
+   "SAVE_THE_DATE"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "animals"
+  ],
+  "crop_note": "Pichhwai for the cow festival: rows of gold cows on a dark ground in a gold floral border, with no deity shown. Rows of cows make a striking band or background for a Hindu card; use the border as a frame.",
+  "colors": [
+   "#735c42",
+   "#5b4c3d",
+   "#947346",
+   "#453b32",
+   "#78695e",
+   "#c19854"
+  ],
+  "color_shares": [
+   0.25,
+   0.23,
+   0.17,
+   0.134,
+   0.13,
+   0.085
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/453343.jpg",
+  "museum": "met",
+  "id": "453343",
+  "accession": "1993.67.1",
+  "title": "Pierced Window Screen (Jali)",
+  "date": "second half 16th century",
+  "culture": "India; Agra",
+  "medium": "Red sandstone; pierced, carved",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/453343",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP326717.jpg",
+  "width": 2973,
+  "height": 4000,
+  "source_width": 2973,
+  "source_height": 4000,
+  "rating": 5,
+  "uses": [
+   "arch frame",
+   "texture"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [
+   "museum photo background (cut out)"
+  ],
+  "crop_note": "Red sandstone jali with an arched head (Agra, late 16th c.): the geometric lattice reads as true carved stone. Use it as a full arch frame or a lattice overlay at low opacity.",
+  "colors": [
+   "#6d523f",
+   "#7c6656",
+   "#908278",
+   "#afa7a0",
+   "#57402f",
+   "#dcdbd9"
+  ],
+  "color_shares": [
+   0.272,
+   0.239,
+   0.171,
+   0.123,
+   0.116,
+   0.079
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)",
+  "image_note": "additionalImages entry used (higher resolution or better view than primaryImage)",
+  "primary_image_url": "https://images.metmuseum.org/CRDImages/is/original/sf1993-67-1a.jpg"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/453261.jpg",
+  "museum": "met",
+  "id": "453261",
+  "accession": "1985.240.2",
+  "title": "Pierced Window Screen (Jali)",
+  "date": "early 17th century",
+  "culture": "India; probably Gujarat",
+  "medium": "Marble; pierced",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/453261",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP-19479-001.jpg",
+  "width": 2511,
+  "height": 4000,
+  "source_width": 2511,
+  "source_height": 4000,
+  "rating": 5,
+  "uses": [
+   "arch frame",
+   "texture"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": true,
+  "flags": [
+   "museum photo background (cut out)"
+  ],
+  "crop_note": "White marble jali with a pointed arch and a star lattice (probably Gujarat, early 17th c.). Cool white stone for a Nikah or white-wedding card.",
+  "colors": [
+   "#9f9481",
+   "#908168",
+   "#b2a795",
+   "#7b6b51",
+   "#c3bcaf",
+   "#5d4e36"
+  ],
+  "color_shares": [
+   0.218,
+   0.184,
+   0.182,
+   0.17,
+   0.136,
+   0.11
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/446873.jpg",
+  "museum": "met",
+  "id": "446873",
+  "accession": "17.29.10",
+  "title": "Rectangular Textile Fragment",
+  "date": "second half 16th century",
+  "culture": "Turkey; Bursa",
+  "medium": "Silk, metal wrapped thread; cut and voided velvet, brocaded",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/446873",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP137554.jpg",
+  "width": 3019,
+  "height": 3845,
+  "source_width": 3019,
+  "source_height": 3845,
+  "rating": 5,
+  "uses": [
+   "pattern tile"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Bursa silk with an ogival lattice of tulip and carnation medallions in crimson and ivory gold. A rich all-over background for Nikah.",
+  "colors": [
+   "#746147",
+   "#5c0f15",
+   "#877b5c",
+   "#6e4737",
+   "#6c2826",
+   "#a19b75"
+  ],
+  "color_shares": [
+   0.216,
+   0.178,
+   0.17,
+   0.168,
+   0.16,
+   0.109
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/452913.jpg",
+  "museum": "met",
+  "id": "452913",
+  "accession": "1978.546.51b",
+  "title": "Textile Fragment",
+  "date": "probably 15th–16th century",
+  "culture": "India; Gujarat; probably Ahmadabad",
+  "medium": "Cotton; plain weave, stamp resist dyed",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/452913",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/wb-1978.546.51bb.JPG",
+  "width": 828,
+  "height": 1231,
+  "source_width": 828,
+  "source_height": 1231,
+  "rating": 5,
+  "uses": [
+   "arch frame",
+   "medallion"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [
+   "low resolution (1231 px)"
+  ],
+  "crop_note": "Ivory arch and lotus rosette resist-dyed on a near-black ground (Gujarat, 15th-16th c.). Strong silhouette for a dark Nikah or reception card; the rosette sits mid-height, so set text in the arch above and below it or keep the arch outline only.",
+  "colors": [
+   "#3d3f32",
+   "#292b25",
+   "#89825e",
+   "#54533e",
+   "#6f6a4d",
+   "#a59b73"
+  ],
+  "color_shares": [
+   0.2,
+   0.177,
+   0.175,
+   0.164,
+   0.16,
+   0.123
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/698602.jpg",
+  "museum": "met",
+  "id": "698602",
+  "accession": "2015.796.11",
+  "title": "Textile Fragment",
+  "date": "18th century",
+  "culture": "India",
+  "medium": "Silk and metal wrapped thread; brocaded",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/698602",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP-13343-051.jpg",
+  "width": 3376,
+  "height": 4000,
+  "source_width": 3376,
+  "source_height": 4000,
+  "rating": 5,
+  "uses": [
+   "pattern tile",
+   "texture"
+  ],
+  "functions": [
+   "MEHENDI",
+   "SANGEET"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Bottle-green ground with pink and blue bouquets in a half-drop repeat. A natural Mehendi ground; let the repeat run behind a cream text panel.",
+  "colors": [
+   "#212e2e",
+   "#273332",
+   "#55675f",
+   "#8d6c62",
+   "#7e4344",
+   "#494e41"
+  ],
+  "color_shares": [
+   0.311,
+   0.297,
+   0.128,
+   0.112,
+   0.081,
+   0.071
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/448148.jpg",
+  "museum": "met",
+  "id": "448148",
+  "accession": "27.215.2",
+  "title": "Textile Fragment",
+  "date": "18th century",
+  "culture": "India",
+  "medium": "Cotton; painted",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/448148",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/wb-27.215.2b.JPG",
+  "width": 1900,
+  "height": 1360,
+  "source_width": 1900,
+  "source_height": 1360,
+  "rating": 5,
+  "uses": [
+   "pattern tile",
+   "texture"
+  ],
+  "functions": [
+   "HALDI"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "HINDU",
+   "SIKH",
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Saffron-orange cotton with small red carnation buti in rows and a green-red border at the foot: a ready Haldi background. File is the full-view additional image (1900 px); a closer detail with bigger buti exists in the record (wb-27.215.2c.JPG, 2012 px).",
+  "colors": [
+   "#d59652",
+   "#e5ab63",
+   "#f4ba74",
+   "#d2743d",
+   "#a87e44",
+   "#b1552c"
+  ],
+  "color_shares": [
+   0.243,
+   0.215,
+   0.204,
+   0.162,
+   0.104,
+   0.072
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)",
+  "image_note": "additionalImages entry used (higher resolution or better view than primaryImage)",
+  "primary_image_url": "https://images.metmuseum.org/CRDImages/is/original/wb-27.215.2.JPG"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/825605.jpg",
+  "museum": "met",
+  "id": "825605",
+  "accession": "2022.185",
+  "title": "The Elephant Khushi Khan",
+  "date": "ca. 1650",
+  "culture": "India",
+  "medium": "Opaque color and gold on paper",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/825605",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP-29432-001.jpg",
+  "width": 4000,
+  "height": 2985,
+  "source_width": 4000,
+  "source_height": 2985,
+  "rating": 5,
+  "uses": [
+   "focal motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "SAVE_THE_DATE",
+   "ROKA"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU",
+   "SIKH",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "animal",
+   "small inscription cartouche on the elephant"
+  ],
+  "crop_note": "Mughal portrait of the elephant Khushi Khan: dark grey body, richly patterned red-and-gold caparison, green ground. A hero motif for baraat-style cards. Cut the elephant out of its background and retouch the small gold inscription cartouche on its body.",
+  "colors": [
+   "#3c3836",
+   "#6d7358",
+   "#4b4743",
+   "#8a7152",
+   "#553b32",
+   "#645946"
+  ],
+  "color_shares": [
+   0.352,
+   0.196,
+   0.15,
+   0.115,
+   0.106,
+   0.081
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/451739.jpg",
+  "museum": "met",
+  "id": "451739",
+  "accession": "64.27.17",
+  "title": "Tile with Saz Leave, Tulips, and Hyacinth Flowers",
+  "date": "third quarter 16th century",
+  "culture": "Turkey; Iznik",
+  "medium": "Stonepaste; polychrome painted under transparent glaze",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/451739",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DT268723.jpg",
+  "width": 1730,
+  "height": 1839,
+  "source_width": 1730,
+  "source_height": 1839,
+  "rating": 5,
+  "uses": [
+   "focal motif",
+   "corner motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "MEHENDI"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Iznik tile with a sweeping saz leaf, tulips and hyacinths: lift the motif out as a corner flourish.",
+  "colors": [
+   "#e2ecf6",
+   "#265282",
+   "#5b83aa",
+   "#ac6045",
+   "#a9b4c1",
+   "#0889cf"
+  ],
+  "color_shares": [
+   0.295,
+   0.184,
+   0.174,
+   0.125,
+   0.123,
+   0.098
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)",
+  "image_note": "additionalImages entry used (higher resolution or better view than primaryImage)",
+  "primary_image_url": "https://images.metmuseum.org/CRDImages/is/original/ISL138.jpg"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/86568.jpg",
+  "museum": "aic",
+  "id": "86568",
+  "accession": null,
+  "title": "Cover",
+  "date": "18th century",
+  "culture": "India",
+  "medium": "Printed; pieced",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/86568",
+  "image_url": "https://www.artic.edu/iiif/2/cbc908e2-bbd5-e62a-8eca-98dfeaeb06ea/full/1266,/0/default.jpg",
+  "width": 1266,
+  "height": 2250,
+  "source_width": 1266,
+  "source_height": 2250,
+  "rating": 4,
+  "uses": [
+   "full-bleed crop",
+   "corner motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "18th-c. Indian embroidered cover: pink-red floral sprays and central bouquet on ivory - light and airy; crop sprays for corners.",
+  "colors": [
+   "#dbcbb6",
+   "#d2c0ac",
+   "#c5b09e",
+   "#b39b8d",
+   "#a17f76",
+   "#875b5a"
+  ],
+  "color_shares": [
+   0.234,
+   0.198,
+   0.183,
+   0.16,
+   0.143,
+   0.082
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/5049.jpg",
+  "museum": "aic",
+  "id": "5049",
+  "accession": null,
+  "title": "Cover",
+  "date": "1601‒1875",
+  "culture": "Turkey",
+  "medium": "Linen, plain weave; embroidered in coral and stem stitches; laid work and couching",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/5049",
+  "image_url": "https://www.artic.edu/iiif/2/01fa0365-6395-571f-33c2-1d14479aefc6/full/3000,/0/default.jpg",
+  "width": 2268,
+  "height": 3000,
+  "source_width": 2268,
+  "source_height": 3000,
+  "rating": 4,
+  "uses": [
+   "pattern tile"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Ottoman cover: ogival lattice of tulips and carnations in red and blue - tile as a Nikah ground.",
+  "colors": [
+   "#7f2827",
+   "#874238",
+   "#4f6060",
+   "#866d57",
+   "#5c493a",
+   "#a78d6c"
+  ],
+  "color_shares": [
+   0.212,
+   0.207,
+   0.184,
+   0.179,
+   0.113,
+   0.106
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/65208.jpg",
+  "museum": "aic",
+  "id": "65208",
+  "accession": null,
+  "title": "Cover",
+  "date": "17th century",
+  "culture": "Turkey",
+  "medium": "Linen, plain weave; embroidered with silk in running stitches (twill darning); lined with cotton, plain weave",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/65208",
+  "image_url": "https://www.artic.edu/iiif/2/8d57c2f0-b14f-ce0d-9b75-743207f5605f/full/1450,/0/default.jpg",
+  "width": 1450,
+  "height": 2250,
+  "source_width": 1450,
+  "source_height": 2250,
+  "rating": 4,
+  "uses": [
+   "pattern tile"
+  ],
+  "functions": [
+   "WEDDING",
+   "MEHENDI"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "17th-c. Ottoman embroidered cover: undulating ogival vines in yellow, pink and green on cream - a soft lattice tile.",
+  "colors": [
+   "#cda37a",
+   "#c47668",
+   "#dbbb88",
+   "#bea65c",
+   "#a0998a",
+   "#836f61"
+  ],
+  "color_shares": [
+   0.287,
+   0.212,
+   0.193,
+   0.147,
+   0.105,
+   0.057
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/88461.jpg",
+  "museum": "aic",
+  "id": "88461",
+  "accession": null,
+  "title": "Needlework Cover",
+  "date": "19th century",
+  "culture": "India",
+  "medium": "Embroidered on satin with silk",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/88461",
+  "image_url": "https://www.artic.edu/iiif/2/856fae7f-5bdf-81a3-5a90-b5e154e3a240/full/3000,/0/default.jpg",
+  "width": 2937,
+  "height": 3000,
+  "source_width": 2937,
+  "source_height": 3000,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "full-bleed crop"
+  ],
+  "functions": [
+   "HALDI"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU",
+   "SIKH",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Needlework cover with a bright yellow ground and red/green floral lattice - the most Haldi-ready colourway in the set; crop a lattice section as a background.",
+  "colors": [
+   "#d5be34",
+   "#c3ad2e",
+   "#b47650",
+   "#c09b4f",
+   "#9c873d",
+   "#636854"
+  ],
+  "color_shares": [
+   0.279,
+   0.203,
+   0.17,
+   0.153,
+   0.131,
+   0.064
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/108852.jpg",
+  "museum": "aic",
+  "id": "108852",
+  "accession": null,
+  "title": "Page from a manuscript in Nasta'liq with an illuminated border",
+  "date": "Safavid dynasty (1501–1722), 16th century",
+  "culture": "Iran",
+  "medium": "Ink, opaque watercolor, and gold on paper",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/108852",
+  "image_url": "https://www.artic.edu/iiif/2/597417f2-19a1-7d47-2237-c4792f6f855c/full/1820,/0/default.jpg",
+  "width": 1820,
+  "height": 3000,
+  "source_width": 1820,
+  "source_height": 3000,
+  "rating": 4,
+  "uses": [
+   "border strip",
+   "frame"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "calligraphy in centre",
+   "birds"
+  ],
+  "crop_note": "Safavid manuscript page whose illuminated margin carries flowering branches and birds: margins only; the central nasta'liq text panel must be covered or removed.",
+  "colors": [
+   "#bfb080",
+   "#a59565",
+   "#c6b98f",
+   "#b4a473",
+   "#998456",
+   "#81704b"
+  ],
+  "color_shares": [
+   0.201,
+   0.185,
+   0.183,
+   0.18,
+   0.175,
+   0.076
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/153629.jpg",
+  "museum": "aic",
+  "id": "153629",
+  "accession": null,
+  "title": "Panel",
+  "date": "1675/1727",
+  "culture": "India",
+  "medium": "Cotton, plain weave; resist printed and painted",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/153629",
+  "image_url": "https://www.artic.edu/iiif/2/ee2511b5-96bd-a123-41da-bc4d0694dc1a/full/1719,/0/default.jpg",
+  "width": 1719,
+  "height": 2250,
+  "source_width": 1719,
+  "source_height": 2250,
+  "rating": 4,
+  "uses": [
+   "full-bleed crop",
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING",
+   "MEHENDI"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Late 17th-c. Indian painted/dyed panel: blue-and-white floral lattice with central medallion and border - a cool palette rare in Indian sets; crop the border as a frame.",
+  "colors": [
+   "#999e97",
+   "#878f8c",
+   "#aaaca1",
+   "#bdb9aa",
+   "#cfc8b6",
+   "#707b7c"
+  ],
+  "color_shares": [
+   0.226,
+   0.195,
+   0.179,
+   0.161,
+   0.16,
+   0.078
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/86414.jpg",
+  "museum": "aic",
+  "id": "86414",
+  "accession": null,
+  "title": "Panel",
+  "date": "18th century",
+  "culture": "India",
+  "medium": "Two panels joined: cotton, plain weave; block printed",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/86414",
+  "image_url": "https://www.artic.edu/iiif/2/8ed8706f-90cf-4567-aefc-887a090c5da9/full/2016,/0/default.jpg",
+  "width": 2016,
+  "height": 2156,
+  "source_width": 2016,
+  "source_height": 2156,
+  "rating": 4,
+  "uses": [
+   "full-bleed crop"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "18th-c. Indian chintz panel: red flowering branches on a light ground with border; crop a branch cluster for a corner or the border for a frame.",
+  "colors": [
+   "#979c91",
+   "#878a7b",
+   "#737462",
+   "#5d5946",
+   "#9fa8ae",
+   "#56321e"
+  ],
+  "color_shares": [
+   0.234,
+   0.206,
+   0.183,
+   0.153,
+   0.132,
+   0.091
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/80194.jpg",
+  "museum": "aic",
+  "id": "80194",
+  "accession": null,
+  "title": "Panel",
+  "date": "1575‒1625",
+  "culture": "Turkey",
+  "medium": "Silk, cotton, and gilt- and silvered-metal-strip-wrapped silk, satin weave with supplementary brocading wefts and cut voided velvet",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/80194",
+  "image_url": "https://www.artic.edu/iiif/2/7334276e-a7f7-ec0b-d50f-1cb68253d152/full/1113,/0/default.jpg",
+  "width": 1113,
+  "height": 2250,
+  "source_width": 1113,
+  "source_height": 2250,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "side border"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Ottoman velvet panel: large ivory palmettes on crimson - a bold side border or band.",
+  "colors": [
+   "#9e705a",
+   "#ab8a6c",
+   "#915146",
+   "#6a0d17",
+   "#bba684",
+   "#822c2f"
+  ],
+  "color_shares": [
+   0.209,
+   0.179,
+   0.175,
+   0.16,
+   0.139,
+   0.137
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/12304.jpg",
+  "museum": "aic",
+  "id": "12304",
+  "accession": null,
+  "title": "Prayer Carpet",
+  "date": "19th century",
+  "culture": "India",
+  "medium": "Cotton and wool, plain weave with supplementary wrapping wefts forming cut pile through a technique known as \"Persian (Sehna) knots\"",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/12304",
+  "image_url": "https://www.artic.edu/iiif/2/9d854e90-3f23-4e27-8e01-23597e438735/full/1534,/0/default.jpg",
+  "width": 1534,
+  "height": 2250,
+  "source_width": 1534,
+  "source_height": 2250,
+  "rating": 4,
+  "uses": [
+   "arch frame"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "19th-c. Indian prayer carpet: mihrab arch over a flowering field with borders - arch shape and border for a Nikah frame.",
+  "colors": [
+   "#4a2e2e",
+   "#613937",
+   "#4d1923",
+   "#735546",
+   "#876852",
+   "#2e1d21"
+  ],
+  "color_shares": [
+   0.199,
+   0.193,
+   0.174,
+   0.162,
+   0.145,
+   0.126
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/142422.jpg",
+  "museum": "aic",
+  "id": "142422",
+  "accession": null,
+  "title": "Purple Heron (Ardea purpurea)",
+  "date": "Company School, c. 1780-1820",
+  "culture": "India",
+  "medium": "Watercolor on watermarked paper",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/142422",
+  "image_url": "https://www.artic.edu/iiif/2/c7c3111b-cbb0-b0ce-19b8-f7ee92c8d839/full/1708,/0/default.jpg",
+  "width": 1708,
+  "height": 2250,
+  "source_width": 1708,
+  "source_height": 2250,
+  "rating": 4,
+  "uses": [
+   "focal motif",
+   "corner motif"
+  ],
+  "functions": [
+   "RECEPTION",
+   "SAVE_THE_DATE"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "bird"
+  ],
+  "crop_note": "Company-school purple heron on plain paper: an elegant single-bird motif for a minimal card (bottom left, facing in).",
+  "colors": [
+   "#ede6d2",
+   "#f0ead7",
+   "#e9e1cb",
+   "#665e5a",
+   "#a08c78"
+  ],
+  "color_shares": [
+   0.375,
+   0.208,
+   0.192,
+   0.112,
+   0.085
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/50023.jpg",
+  "museum": "aic",
+  "id": "50023",
+  "accession": null,
+  "title": "Shawl",
+  "date": "1867/77",
+  "culture": "India",
+  "medium": "Wool, patchwork of double interlocking 2:2 'S' twill tapestry weaves; outer border and \"Harlequin\" tabs of patchwork in 2:2 'S' twill weaves; embroidered in fly, satin, and stem stitches; laid work and couching; main warp fringe",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/50023",
+  "image_url": "https://www.artic.edu/iiif/2/4f7ed490-81c3-b7a0-46db-dd2cad62eb8a/full/3000,/0/default.jpg",
+  "width": 3000,
+  "height": 2973,
+  "source_width": 3000,
+  "source_height": 2973,
+  "rating": 4,
+  "uses": [
+   "medallion",
+   "full-bleed crop"
+  ],
+  "functions": [
+   "RECEPTION",
+   "SANGEET"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Kashmir shawl (1867/77): red field with a central star medallion and curling white tendrils - crop the medallion for a dark-red mandala centre.",
+  "colors": [
+   "#8a3831",
+   "#6e2f2b",
+   "#ae4c43",
+   "#492926",
+   "#9a716a",
+   "#b9a19c"
+  ],
+  "color_shares": [
+   0.32,
+   0.32,
+   0.129,
+   0.115,
+   0.065,
+   0.051
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/56136.jpg",
+  "museum": "aic",
+  "id": "56136",
+  "accession": null,
+  "title": "Shawl Fragment",
+  "date": "1870s",
+  "culture": "India",
+  "medium": "Wool, embroidery on twill weave foundation",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/56136",
+  "image_url": "https://www.artic.edu/iiif/2/eb150c31-96c3-9a7e-1f32-37069a52a24a/full/1492,/0/default.jpg",
+  "width": 1492,
+  "height": 2250,
+  "source_width": 1492,
+  "source_height": 2250,
+  "rating": 4,
+  "uses": [
+   "focal motif"
+  ],
+  "functions": [
+   "MEHENDI",
+   "WEDDING"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "A single large embroidered boteh (paisley) on cream: a ready focal motif; place it at the bottom or as a watermark-like centre ornament.",
+  "colors": [
+   "#c1aa8a",
+   "#623c2b",
+   "#c6b090",
+   "#baa282",
+   "#76543f",
+   "#98775f"
+  ],
+  "color_shares": [
+   0.32,
+   0.223,
+   0.217,
+   0.107,
+   0.095,
+   0.038
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/86358.jpg",
+  "museum": "aic",
+  "id": "86358",
+  "accession": null,
+  "title": "Tile with Grape Cluster",
+  "date": "Ottoman dynasty (1299–1923), 16th/17th century",
+  "culture": "Turkey",
+  "medium": "Fritware with polychrome painting under transparent glaze",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/86358",
+  "image_url": "https://www.artic.edu/iiif/2/d8417e77-b692-4730-e024-2c330cc75d4b/full/2227,/0/default.jpg",
+  "width": 2227,
+  "height": 2250,
+  "source_width": 2227,
+  "source_height": 2250,
+  "rating": 4,
+  "uses": [
+   "corner motif",
+   "pattern tile"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "CHRISTIAN",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Ottoman tile with a grape cluster, tulip and vine leaf in green and cobalt - grapes read as Eucharistic/abundance; corner or tile.",
+  "colors": [
+   "#2e4550",
+   "#d9dec1",
+   "#59704b",
+   "#789167",
+   "#a9b495",
+   "#1d7478"
+  ],
+  "color_shares": [
+   0.237,
+   0.235,
+   0.194,
+   0.158,
+   0.096,
+   0.08
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/77189.jpg",
+  "museum": "aic",
+  "id": "77189",
+  "accession": null,
+  "title": "Towel",
+  "date": "19th century",
+  "culture": "Turkey",
+  "medium": "embroidered",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/77189",
+  "image_url": "https://www.artic.edu/iiif/2/e688144f-4d79-cb98-1068-f8ccdbdbdc10/full/1624,/0/default.jpg",
+  "width": 1624,
+  "height": 2250,
+  "source_width": 1624,
+  "source_height": 2250,
+  "rating": 4,
+  "uses": [
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "CHRISTIAN",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Ottoman embroidered towel end: band of pink and green flowers on linen - lift the band as a footer; the plain linen above is a natural text ground.",
+  "colors": [
+   "#b69f85",
+   "#a7907a",
+   "#a6a1a0",
+   "#8c735a",
+   "#676546",
+   "#b6725d"
+  ],
+  "color_shares": [
+   0.39,
+   0.15,
+   0.127,
+   0.122,
+   0.118,
+   0.093
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/86467.jpg",
+  "museum": "aic",
+  "id": "86467",
+  "accession": null,
+  "title": "Twelve-Point Star Tile",
+  "date": "Timurid dynasty (1370-1507), Late 15th century",
+  "culture": "Iran",
+  "medium": "Glazed fritware tiles cut and reassembled as a mosaic",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/86467",
+  "image_url": "https://www.artic.edu/iiif/2/27e49090-a2cd-ea3a-f5af-d326e6cbf8bd/full/2325,/0/default.jpg",
+  "width": 2325,
+  "height": 2250,
+  "source_width": 2325,
+  "source_height": 2250,
+  "rating": 4,
+  "uses": [
+   "medallion"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Timurid twelve-point star tile in cobalt and turquoise with gold: a geometric medallion to centre above the names or behind a monogram.",
+  "colors": [
+   "#74726f",
+   "#0d1253",
+   "#368f9c",
+   "#4a4957",
+   "#201018",
+   "#b0ae9d"
+  ],
+  "color_shares": [
+   0.446,
+   0.186,
+   0.127,
+   0.118,
+   0.071,
+   0.053
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/130621.jpg",
+  "museum": "cleveland",
+  "id": "130621",
+  "accession": "1953.342",
+  "title": "A Collection of Flowers Drawn after Nature - Cabbage Province Rose",
+  "date": "1801",
+  "culture": "England, late 18th-early 19th Century",
+  "medium": "etching, hand colored",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1953.342",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1953.342/1953.342_print.jpg",
+  "width": 2566,
+  "height": 3400,
+  "source_width": 2566,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "corner motif"
+  ],
+  "functions": [
+   "ENGAGEMENT",
+   "WEDDING"
+  ],
+  "occasions": [],
+  "traditions": [
+   "CHRISTIAN",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "printed caption"
+  ],
+  "crop_note": "Pink cabbage roses on a stem (John Edwards, 1801): corner spray; crop off the engraved caption.",
+  "colors": [
+   "#dfdbd0",
+   "#e3dfd5",
+   "#9c7f6b",
+   "#c1aa9c",
+   "#d8cec2",
+   "#524c2f"
+  ],
+  "color_shares": [
+   0.482,
+   0.163,
+   0.125,
+   0.098,
+   0.082,
+   0.049
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/135672.jpg",
+  "museum": "cleveland",
+  "id": "135672",
+  "accession": "1959.20",
+  "title": "Agatha Rose (Rosa Gallica Agatha)",
+  "date": "1817–1824",
+  "culture": "France",
+  "medium": "watercolor",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1959.20",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1959.20/1959.20_print.jpg",
+  "width": 2371,
+  "height": 3400,
+  "source_width": 2371,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "corner motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT"
+  ],
+  "occasions": [],
+  "traditions": [
+   "CHRISTIAN",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "small engraved signature at foot"
+  ],
+  "crop_note": "Redouté pink Agatha rose stem: single-stem corner or a mirrored pair framing the names.",
+  "colors": [
+   "#e5ddd8",
+   "#e8e1de",
+   "#988b7c",
+   "#dfd6cf",
+   "#c4a7a7",
+   "#6a6750"
+  ],
+  "color_shares": [
+   0.403,
+   0.217,
+   0.118,
+   0.105,
+   0.081,
+   0.076
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/114576.jpg",
+  "museum": "cleveland",
+  "id": "114576",
+  "accession": "1934.199",
+  "title": "Border Fragment of a Shawl",
+  "date": "early 1800s",
+  "culture": "Kashmir",
+  "medium": "wool: tapestry twill",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1934.199",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1934.199/1934.199_print.jpg",
+  "width": 3400,
+  "height": 2150,
+  "source_width": 3400,
+  "source_height": 2150,
+  "rating": 4,
+  "uses": [
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION",
+   "ENGAGEMENT"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Horizontal row of paisleys (boteh) - repeat it as a bottom border band; mirror for the top. Trim the frayed upper edge.",
+  "colors": [
+   "#966a4e",
+   "#554b40",
+   "#76644b",
+   "#8c473e",
+   "#775141",
+   "#b99763"
+  ],
+  "color_shares": [
+   0.204,
+   0.19,
+   0.189,
+   0.18,
+   0.159,
+   0.079
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/107873.jpg",
+  "museum": "cleveland",
+  "id": "107873",
+  "accession": "1925.500",
+  "title": "Border of a Shawl",
+  "date": "c. 1825–30",
+  "culture": "India, Kashmir",
+  "medium": "wool: tapestry twill",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1925.500",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1925.500/1925.500_print.jpg",
+  "width": 3400,
+  "height": 2705,
+  "source_width": 3400,
+  "source_height": 2705,
+  "rating": 4,
+  "uses": [
+   "border strip",
+   "focal motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "MUSLIM",
+   "SIKH"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Tall Kashmiri boteh column border: use the full strip as a left/right side border, or cut one boteh as a single focal motif above the names.",
+  "colors": [
+   "#906252",
+   "#73604f",
+   "#864440",
+   "#a07c61",
+   "#594640",
+   "#c7a97d"
+  ],
+  "color_shares": [
+   0.26,
+   0.224,
+   0.199,
+   0.136,
+   0.094,
+   0.086
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/108176.jpg",
+  "museum": "cleveland",
+  "id": "108176",
+  "accession": "1925.798",
+  "title": "Border with Peacock Design",
+  "date": "1600s",
+  "culture": "India, Northern, 17th century (?)",
+  "medium": "woven silk",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1925.798",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1925.798/1925.798_print.jpg",
+  "width": 2190,
+  "height": 3400,
+  "source_width": 2190,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "border strip",
+   "pattern tile"
+  ],
+  "functions": [
+   "MEHENDI",
+   "SANGEET"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "birds (not for Nikah)"
+  ],
+  "crop_note": "Red silk border with repeating peacocks in panels: run it vertically as a side border or tile the peacock panel for a band.",
+  "colors": [
+   "#a32b22",
+   "#ac3524",
+   "#8c2921",
+   "#9b3424",
+   "#502522",
+   "#742a21"
+  ],
+  "color_shares": [
+   0.27,
+   0.231,
+   0.149,
+   0.141,
+   0.108,
+   0.101
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/135638.jpg",
+  "museum": "cleveland",
+  "id": "135638",
+  "accession": "1959.17",
+  "title": "Brier Bush Rose or Dog Rose (Rosa Leucantha)",
+  "date": "1817–24",
+  "culture": "France",
+  "medium": "watercolor",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1959.17",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1959.17/1959.17_print.jpg",
+  "width": 2400,
+  "height": 3400,
+  "source_width": 2400,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "corner motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT"
+  ],
+  "occasions": [],
+  "traditions": [
+   "CHRISTIAN",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "small engraved signature at foot"
+  ],
+  "crop_note": "Redouté watercolour of white dog-rose sprays on vellum: delicate corner spray; no background to remove (drawing, no printed text).",
+  "colors": [
+   "#f1e8d9",
+   "#f3ebde",
+   "#97a582",
+   "#698062",
+   "#c3c1a5",
+   "#ded8c7"
+  ],
+  "color_shares": [
+   0.343,
+   0.283,
+   0.123,
+   0.105,
+   0.076,
+   0.071
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/107863.jpg",
+  "museum": "cleveland",
+  "id": "107863",
+  "accession": "1925.492",
+  "title": "Brocade",
+  "date": "1700s - 1800s",
+  "culture": "India, Benares ?, 18th-19th century",
+  "medium": "brocade, Kimkhwab; silk and gold",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1925.492",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1925.492/1925.492_print.jpg",
+  "width": 3400,
+  "height": 1861,
+  "source_width": 3400,
+  "source_height": 1861,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "texture"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU",
+   "SIKH",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Crimson Benares brocade with small gold butis: sample a clean square and tile it as a full-bleed ground under a cream text panel; reads as a bridal-sari texture.",
+  "colors": [
+   "#850a2b",
+   "#790825",
+   "#9c554e",
+   "#ac6f5d",
+   "#8a1832",
+   "#923b41"
+  ],
+  "color_shares": [
+   0.3,
+   0.178,
+   0.178,
+   0.126,
+   0.114,
+   0.104
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/107893.jpg",
+  "museum": "cleveland",
+  "id": "107893",
+  "accession": "1925.519",
+  "title": "Brocade",
+  "date": "1700s - 1800s",
+  "culture": "India, Surat, 18th-19th century",
+  "medium": "brocade, \"himru\"; cotton and silk",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1925.519",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1925.519/1925.519_print.jpg",
+  "width": 3400,
+  "height": 2991,
+  "source_width": 3400,
+  "source_height": 2991,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "texture"
+  ],
+  "functions": [
+   "MEHENDI",
+   "ENGAGEMENT"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Cream brocade with small blue-green butis in half-drop rows: a light, quiet allover texture; tile at 15-25% scale behind text.",
+  "colors": [
+   "#d2be9e",
+   "#cab798",
+   "#a29f8e",
+   "#d8c4a6",
+   "#b5ac94",
+   "#8b8e81"
+  ],
+  "color_shares": [
+   0.282,
+   0.198,
+   0.181,
+   0.137,
+   0.121,
+   0.081
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/108099.jpg",
+  "museum": "cleveland",
+  "id": "108099",
+  "accession": "1925.716",
+  "title": "Brocade",
+  "date": "1800s",
+  "culture": "India, Benares ?, 19th century",
+  "medium": "brocade, \"kimkhwab\"; silk and gold",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1925.716",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1925.716/1925.716_print.jpg",
+  "width": 2537,
+  "height": 3400,
+  "source_width": 2537,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "pattern tile"
+  ],
+  "functions": [
+   "SANGEET",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Bold cream floral butas on peacock-blue silk: tile for a strong band or full-bleed with a solid panel. One buta can be cut as a motif.",
+  "colors": [
+   "#244762",
+   "#355b77",
+   "#c8af8f",
+   "#be8576",
+   "#a45f63",
+   "#694c60"
+  ],
+  "color_shares": [
+   0.313,
+   0.21,
+   0.173,
+   0.158,
+   0.084,
+   0.062
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/108090.jpg",
+  "museum": "cleveland",
+  "id": "108090",
+  "accession": "1925.708",
+  "title": "Brocade",
+  "date": "1800s",
+  "culture": "India, Benares ?, 19th century",
+  "medium": "brocade, \"kimkhwab\"; silk and gold",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1925.708",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1925.708/1925.708_print.jpg",
+  "width": 3400,
+  "height": 1972,
+  "source_width": 3400,
+  "source_height": 1972,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "texture"
+  ],
+  "functions": [
+   "HALDI"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU",
+   "SIKH",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Saffron-orange ground with ivory floral butas: tile a square as a Haldi background band; pairs with turmeric yellow.",
+  "colors": [
+   "#bc5328",
+   "#b59065",
+   "#ab4825",
+   "#82614f",
+   "#c85c2f",
+   "#6f3d36"
+  ],
+  "color_shares": [
+   0.265,
+   0.2,
+   0.152,
+   0.145,
+   0.121,
+   0.116
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/108171.jpg",
+  "museum": "cleveland",
+  "id": "108171",
+  "accession": "1925.793",
+  "title": "Brocade",
+  "date": "1700s or 1800s",
+  "culture": "India, Surat or Benares ?, 18th or 19th century",
+  "medium": "brocade, \"kimkhwab\"; silk with gold and silver",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1925.793",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1925.793/1925.793_print.jpg",
+  "width": 2660,
+  "height": 3400,
+  "source_width": 2660,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "pattern tile"
+  ],
+  "functions": [
+   "SANGEET",
+   "RECEPTION",
+   "ENGAGEMENT"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Magenta brocade with rows of fan/scale motifs (aniconic): tile as a band or full-bleed; good for Nikah-adjacent functions too.",
+  "colors": [
+   "#93293f",
+   "#7e162f",
+   "#99554e",
+   "#ab7465",
+   "#704449",
+   "#4c3c43"
+  ],
+  "color_shares": [
+   0.286,
+   0.232,
+   0.191,
+   0.123,
+   0.09,
+   0.078
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/166196.jpg",
+  "museum": "cleveland",
+  "id": "166196",
+  "accession": "2008.146",
+  "title": "Brocaded velvet cover with sunbursts",
+  "date": "early 1600s",
+  "culture": "Turkey, Istanbul or Bursa",
+  "medium": "velvet, brocaded: silk, gilt- and silver-metal thread, and cotton",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/2008.146",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2008.146/2008.146_print.jpg",
+  "width": 2438,
+  "height": 3400,
+  "source_width": 2438,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "pattern tile"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Ottoman velvet with rows of sunburst roundels, crimson on cream: tile as a bold band or full-bleed with a cream panel.",
+  "colors": [
+   "#c3ac87",
+   "#b49375",
+   "#a2745e",
+   "#8a5046",
+   "#d6c19d",
+   "#652027"
+  ],
+  "color_shares": [
+   0.261,
+   0.23,
+   0.157,
+   0.148,
+   0.106,
+   0.098
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/151951.jpg",
+  "museum": "cleveland",
+  "id": "151951",
+  "accession": "1984.27",
+  "title": "Brocaded velvet cushion cover with carnations",
+  "date": "late 1500s",
+  "culture": "Turkey, Bursa",
+  "medium": "velvet, brocaded: silk, gilt-and-silver-metal thread",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1984.27",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1984.27/1984.27_print.jpg",
+  "width": 1825,
+  "height": 3400,
+  "source_width": 1825,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "border strip",
+   "pattern tile"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Ottoman velvet cushion cover: carnation sprays and lappet border in crimson and gold - the lappet end makes a scalloped header.",
+  "colors": [
+   "#665747",
+   "#74614e",
+   "#5f463b",
+   "#5c272b",
+   "#7b3c42",
+   "#8a6557"
+  ],
+  "color_shares": [
+   0.323,
+   0.218,
+   0.16,
+   0.113,
+   0.108,
+   0.078
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/153627.jpg",
+  "museum": "cleveland",
+  "id": "153627",
+  "accession": "1987.153.b",
+  "title": "Calligraphy framed by an ornamental border with poppies and pairs of birds, from the Late Shah Jahan Album (verso)",
+  "date": "c. 1653",
+  "culture": "Mughal India, court of Shah Jahan (reigned 1628–58)",
+  "medium": "Gum tempera, ink, and gold on paper",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1987.153.b",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1987.153.b/1987.153.b_print.jpg",
+  "width": 2502,
+  "height": 3400,
+  "source_width": 2502,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "border strip",
+   "frame"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "calligraphy in centre",
+   "birds"
+  ],
+  "crop_note": "Shah Jahan album margin: gold poppies and pairs of birds on buff. Use ONLY the margins as a frame; the centre panel is calligraphy and must be covered by the text zone or removed.",
+  "colors": [
+   "#d0aa72",
+   "#c79a64",
+   "#dfb779",
+   "#de9e6e",
+   "#af8a5f",
+   "#756e5e"
+  ],
+  "color_shares": [
+   0.26,
+   0.253,
+   0.153,
+   0.138,
+   0.134,
+   0.062
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/173012.jpg",
+  "museum": "cleveland",
+  "id": "173012",
+  "accession": "1917.1087",
+  "title": "Carved Wood Panel",
+  "date": "c. 1875",
+  "culture": "India",
+  "medium": "wood",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1917.1087",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1917.1087/1917.1087_print.jpg",
+  "width": 1516,
+  "height": 3400,
+  "source_width": 1516,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "side border"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Pierced wood panel, flowing vine openwork: side border, mirror for symmetry.",
+  "colors": [
+   "#594131",
+   "#644836",
+   "#4a392b",
+   "#3a2c21",
+   "#231b15",
+   "#70533d"
+  ],
+  "color_shares": [
+   0.271,
+   0.24,
+   0.186,
+   0.138,
+   0.084,
+   0.081
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/173024.jpg",
+  "museum": "cleveland",
+  "id": "173024",
+  "accession": "1917.1089",
+  "title": "Carved Wood Panel",
+  "date": "c. 1875",
+  "culture": "India",
+  "medium": "wood",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1917.1089",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1917.1089/1917.1089_print.jpg",
+  "width": 1532,
+  "height": 3400,
+  "source_width": 1532,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "side border"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Pierced wood panel with symmetrical floral scroll: side border or cut-out window.",
+  "colors": [
+   "#553b2c",
+   "#624736",
+   "#443020",
+   "#7e6d58",
+   "#d9d1bc",
+   "#a79b86"
+  ],
+  "color_shares": [
+   0.305,
+   0.259,
+   0.122,
+   0.11,
+   0.109,
+   0.095
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/93225.jpg",
+  "museum": "cleveland",
+  "id": "93225",
+  "accession": "1917.1648",
+  "title": "Carved Wood Panel",
+  "date": "1700s",
+  "culture": "India",
+  "medium": "wood",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1917.1648",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1917.1648/1917.1648_print.jpg",
+  "width": 3400,
+  "height": 2747,
+  "source_width": 3400,
+  "source_height": 2747,
+  "rating": 4,
+  "uses": [
+   "medallion",
+   "pattern tile"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Carved wood jali with a central star-rosette panel inside a small-lattice field: crop the rosette as a medallion; lattice as an allover screen texture.",
+  "colors": [
+   "#645648",
+   "#4f4339",
+   "#796858",
+   "#332c25",
+   "#120f0c",
+   "#9b8874"
+  ],
+  "color_shares": [
+   0.275,
+   0.227,
+   0.199,
+   0.151,
+   0.093,
+   0.055
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/172571.jpg",
+  "museum": "cleveland",
+  "id": "172571",
+  "accession": "2015.61",
+  "title": "Classical Turkish Carpet with the Lotto Pattern",
+  "date": "1600–1650",
+  "culture": "Turkey, Ushak, Ottoman period",
+  "medium": "wool: symmetrical rug knot",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/2015.61",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2015.61/2015.61_print.jpg",
+  "width": 2133,
+  "height": 3400,
+  "source_width": 2133,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "texture"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Lotto-pattern Ushak carpet: yellow arabesque lattice on red - tile for a warm Nikah ground; border for a band.",
+  "colors": [
+   "#6f3325",
+   "#7e5033",
+   "#651217",
+   "#482f29",
+   "#9a7741",
+   "#1a1c25"
+  ],
+  "color_shares": [
+   0.265,
+   0.23,
+   0.195,
+   0.125,
+   0.111,
+   0.074
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/95582.jpg",
+  "museum": "cleveland",
+  "id": "95582",
+  "accession": "1916.1303",
+  "title": "Cover with geometric design",
+  "date": "1800s",
+  "culture": "Iran, Qajar period (1779-1925)",
+  "medium": "plain weave: cotton; embroidery, surface darning and running stitch: silk",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1916.1303",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1916.1303/1916.1303_print.jpg",
+  "width": 3316,
+  "height": 3400,
+  "source_width": 3316,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "medallion"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Qajar embroidered cover with a geometric star-and-lozenge layout in rose, gold and green: crop the central geometry as a medallion; aniconic.",
+  "colors": [
+   "#b0895b",
+   "#888675",
+   "#7b6a51",
+   "#957754",
+   "#645f4f",
+   "#b9a183"
+  ],
+  "color_shares": [
+   0.183,
+   0.173,
+   0.171,
+   0.167,
+   0.157,
+   0.15
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/95683.jpg",
+  "museum": "cleveland",
+  "id": "95683",
+  "accession": "1916.1388",
+  "title": "Door curtain",
+  "date": "1800s",
+  "culture": "Iran, Qajar period (1779-1925)",
+  "medium": "velvet ikat: silk",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1916.1388",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1916.1388/1916.1388_print.jpg",
+  "width": 2750,
+  "height": 3400,
+  "source_width": 2750,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "arch frame"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Qajar velvet door curtain with a mihrab niche and tree; strong arch silhouette to adapt as a frame.",
+  "colors": [
+   "#796143",
+   "#6d131f",
+   "#544d38",
+   "#987353",
+   "#312728",
+   "#843e32"
+  ],
+  "color_shares": [
+   0.237,
+   0.217,
+   0.188,
+   0.175,
+   0.101,
+   0.082
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/95555.jpg",
+  "museum": "cleveland",
+  "id": "95555",
+  "accession": "1916.1278",
+  "title": "Embroidered Cover or Hanging",
+  "date": "1600s",
+  "culture": "India, Delhi",
+  "medium": "Silk on linen tabby ground; embroidery",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1916.1278",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1916.1278/1916.1278_print.jpg",
+  "width": 2429,
+  "height": 3400,
+  "source_width": 2429,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "border strip"
+  ],
+  "functions": [
+   "MEHENDI",
+   "WEDDING"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "17th-century Delhi embroidery: rows of pink-red flowering plants and a floral border on ivory; crop the border for a frame, field for a light texture.",
+  "colors": [
+   "#b4a286",
+   "#c97167",
+   "#dd8e7b",
+   "#dfbc9e",
+   "#937b69",
+   "#b53b4c"
+  ],
+  "color_shares": [
+   0.226,
+   0.196,
+   0.192,
+   0.18,
+   0.142,
+   0.063
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/95475.jpg",
+  "museum": "cleveland",
+  "id": "95475",
+  "accession": "1916.1212",
+  "title": "Embroidered Door Hanging",
+  "date": "1700s",
+  "culture": "India, 18th century",
+  "medium": "velvet",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1916.1212",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1916.1212/1916.1212_print.jpg",
+  "width": 3400,
+  "height": 1294,
+  "source_width": 3400,
+  "source_height": 1294,
+  "rating": 4,
+  "uses": [
+   "border strip",
+   "focal motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "ROKA",
+   "SAVE_THE_DATE"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU",
+   "SIKH",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "An embroidered toran (door hanging) - hang it across the top edge exactly as a toran hangs over a wedding doorway; the pendant flaps make a natural scalloped top border. Widest use: top 15-20% of the card.",
+  "colors": [
+   "#bfa467",
+   "#a48651",
+   "#8b6740",
+   "#704032",
+   "#5a1a1d",
+   "#cbcac2"
+  ],
+  "color_shares": [
+   0.203,
+   0.197,
+   0.19,
+   0.188,
+   0.149,
+   0.073
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/95579.jpg",
+  "museum": "cleveland",
+  "id": "95579",
+  "accession": "1916.1300",
+  "title": "Embroidered quilt with pomegranates and tulips",
+  "date": "1600s-1700s",
+  "culture": "Turkey",
+  "medium": "plain weave: linen; embroidery, running stitch: silk",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1916.1300",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1916.1300/1916.1300_print.jpg",
+  "width": 2373,
+  "height": 3400,
+  "source_width": 2373,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "CHRISTIAN",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Ottoman embroidered quilt: pomegranates and tulips in red and green on ivory in a lattice - an allover floral repeat; pomegranate = fertility symbol for weddings.",
+  "colors": [
+   "#9c7f60",
+   "#af8e69",
+   "#796e5c",
+   "#555955",
+   "#9a674d",
+   "#8d4c37"
+  ],
+  "color_shares": [
+   0.248,
+   0.216,
+   0.167,
+   0.138,
+   0.119,
+   0.112
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/163101.jpg",
+  "museum": "cleveland",
+  "id": "163101",
+  "accession": "2003.96",
+  "title": "Floral striped silk on a golden ground",
+  "date": "1600–1650",
+  "culture": "Iran, Safavid period (1501–1722)",
+  "medium": "silk, gilt- and silver-metal thread: samite",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/2003.96",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2003.96/2003.96_print.jpg",
+  "width": 1921,
+  "height": 3400,
+  "source_width": 1921,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING",
+   "MEHENDI"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Safavid silk: stripes of large pink-and-salmon flowers on a golden ground - crop one stripe as a vertical side band or tile the full repeat.",
+  "colors": [
+   "#86745b",
+   "#9d8063",
+   "#756355",
+   "#d58c68",
+   "#c85c45",
+   "#b19c86"
+  ],
+  "color_shares": [
+   0.301,
+   0.289,
+   0.144,
+   0.133,
+   0.067,
+   0.066
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/128930.jpg",
+  "museum": "cleveland",
+  "id": "128930",
+  "accession": "1951.522",
+  "title": "Fragment",
+  "date": "1400s (?)",
+  "culture": "India",
+  "medium": "drawn resist, painted mordant, dyed; cotton",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1951.522",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1951.522/1951.522_print.jpg",
+  "width": 3342,
+  "height": 3400,
+  "source_width": 3342,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "texture",
+   "pattern tile"
+  ],
+  "functions": [
+   "MEHENDI",
+   "HALDI"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "15th-century Gujarati block print: red leaf shapes on indigo. Crop the clearest square; worn edges give an authentic hand-printed texture (use at reduced opacity or as an edge band).",
+  "colors": [
+   "#1e2730",
+   "#b8b8b0",
+   "#836d65",
+   "#333a40",
+   "#67524f",
+   "#9a8d83"
+  ],
+  "color_shares": [
+   0.262,
+   0.197,
+   0.153,
+   0.136,
+   0.136,
+   0.116
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/128896.jpg",
+  "museum": "cleveland",
+  "id": "128896",
+  "accession": "1951.497",
+  "title": "Fragment",
+  "date": "1400s ?",
+  "culture": "India, 15th century (?)",
+  "medium": "stamped resist, stamped mordant dyed; cotton ground",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1951.497",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1951.497/1951.497_print.jpg",
+  "width": 3400,
+  "height": 1056,
+  "source_width": 3400,
+  "source_height": 1056,
+  "rating": 4,
+  "uses": [
+   "border strip"
+  ],
+  "functions": [
+   "MEHENDI",
+   "HALDI"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Indigo band with red eight-petal flowers - a ready-made block-printed border strip; repeat horizontally.",
+  "colors": [
+   "#182738",
+   "#937165",
+   "#bfa990",
+   "#645e5d",
+   "#a28f7c",
+   "#3c424b"
+  ],
+  "color_shares": [
+   0.23,
+   0.189,
+   0.156,
+   0.144,
+   0.14,
+   0.14
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/107875.jpg",
+  "museum": "cleveland",
+  "id": "107875",
+  "accession": "1925.502",
+  "title": "Fragment",
+  "date": "1700s",
+  "culture": "India, Jaipur ?, 18th century",
+  "medium": "embroidery; silk on linen",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1925.502",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1925.502/1925.502_print.jpg",
+  "width": 3400,
+  "height": 3073,
+  "source_width": 3400,
+  "source_height": 3073,
+  "rating": 4,
+  "uses": [
+   "pattern tile"
+  ],
+  "functions": [
+   "MEHENDI",
+   "ENGAGEMENT"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "MUSLIM",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Ivory silk with rows of purple flowering plants: a soft allover repeat; crop a clean square and tile.",
+  "colors": [
+   "#c9b49d",
+   "#d2bda5",
+   "#bea993",
+   "#dbc7af",
+   "#a89685",
+   "#8c6b6a"
+  ],
+  "color_shares": [
+   0.299,
+   0.242,
+   0.231,
+   0.097,
+   0.081,
+   0.05
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/109571.jpg",
+  "museum": "cleveland",
+  "id": "109571",
+  "accession": "1928.205",
+  "title": "Fragments of a Carpet",
+  "date": "1600–1650",
+  "culture": "India",
+  "medium": "silk and wool",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1928.205",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1928.205/1928.205_print.jpg",
+  "width": 3400,
+  "height": 1958,
+  "source_width": 3400,
+  "source_height": 1958,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "border strip",
+   "texture"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Mughal imperial carpet fragments (dark green lattice with red/salmon blossoms): crop a lattice square for a dark royal ground; carpet border gives a band.",
+  "colors": [
+   "#081213",
+   "#161f1e",
+   "#61310c",
+   "#3e3320",
+   "#6d5435",
+   "#a9a7a8"
+  ],
+  "color_shares": [
+   0.28,
+   0.225,
+   0.191,
+   0.137,
+   0.096,
+   0.072
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/146878.jpg",
+  "museum": "cleveland",
+  "id": "146878",
+  "accession": "1972.285",
+  "title": "Green Parrot",
+  "date": "c. 1820",
+  "culture": "India, East India Company School",
+  "medium": "Gum tempera on paper",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1972.285",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1972.285/1972.285_print.jpg",
+  "width": 2616,
+  "height": 3400,
+  "source_width": 2616,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "corner motif",
+   "focal motif"
+  ],
+  "functions": [
+   "MEHENDI"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "bird"
+  ],
+  "crop_note": "Company-school green parakeet on a leafy twig, plain paper ground: a natural cut-out for a Mehendi corner; parrot green fits the Mehendi palette.",
+  "colors": [
+   "#e7dac0",
+   "#dfd4b7",
+   "#d3c8a9",
+   "#565e36",
+   "#83895a",
+   "#adaa81"
+  ],
+  "color_shares": [
+   0.36,
+   0.211,
+   0.13,
+   0.112,
+   0.109,
+   0.078
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/119762.jpg",
+  "museum": "cleveland",
+  "id": "119762",
+  "accession": "1940.595",
+  "title": "Head Shawl (\"Phulkari\")",
+  "date": "1800s",
+  "culture": "India, Punjab, 19th century",
+  "medium": "embroidery: silk on cotton tabby ground",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1940.595",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1940.595/1940.595_print.jpg",
+  "width": 3400,
+  "height": 1945,
+  "source_width": 3400,
+  "source_height": 1945,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "border strip"
+  ],
+  "functions": [
+   "HALDI",
+   "MEHENDI",
+   "SANGEET"
+  ],
+  "occasions": [],
+  "traditions": [
+   "SIKH",
+   "HINDU"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Crop a 20-30% band of the orange/crimson diamond lattice for top and bottom bands (Punjabi phulkari); the open white areas make a light ground. Do not use whole: the shawl shape reads as a photo of cloth.",
+  "colors": [
+   "#d2b394",
+   "#ddc2a2",
+   "#9f6644",
+   "#aa7a66",
+   "#bf987f",
+   "#7f3f35"
+  ],
+  "color_shares": [
+   0.22,
+   0.208,
+   0.2,
+   0.159,
+   0.124,
+   0.09
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/107844.jpg",
+  "museum": "cleveland",
+  "id": "107844",
+  "accession": "1925.475",
+  "title": "Head Shawl (Phulkari)",
+  "date": "1800s",
+  "culture": "India, Punjab, 19th century",
+  "medium": "embroidery; silk on cotton",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1925.475",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1925.475/1925.475_print.jpg",
+  "width": 3400,
+  "height": 1881,
+  "source_width": 3400,
+  "source_height": 1881,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "border strip"
+  ],
+  "functions": [
+   "HALDI",
+   "MEHENDI",
+   "SANGEET"
+  ],
+  "occasions": [],
+  "traditions": [
+   "SIKH",
+   "HINDU"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Same use as 119762: tile a square of the darned-silk lattice for a header/footer band or a full-bleed texture under a cream panel. Silk sheen reads well at phone size.",
+  "colors": [
+   "#d4b090",
+   "#af7658",
+   "#944c3e",
+   "#c39677",
+   "#a8672c",
+   "#771d1b"
+  ],
+  "color_shares": [
+   0.27,
+   0.196,
+   0.185,
+   0.143,
+   0.12,
+   0.086
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/155623.jpg",
+  "museum": "cleveland",
+  "id": "155623",
+  "accession": "1990.67",
+  "title": "Hoopoe on a Citrus Tree Branch",
+  "date": "c. 1800",
+  "culture": "India, Company school, Calcutta, early 19th Century",
+  "medium": "color on paper",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1990.67",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1990.67/1990.67_print.jpg",
+  "width": 2237,
+  "height": 3400,
+  "source_width": 2237,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "corner motif",
+   "focal motif"
+  ],
+  "functions": [
+   "MEHENDI",
+   "HALDI"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "bird"
+  ],
+  "crop_note": "Company-school hoopoe on a citrus branch on white: cut out branch and bird as a corner motif (top-right); naturalistic, no background to clean.",
+  "colors": [
+   "#e5dbc9",
+   "#617265",
+   "#3e5049",
+   "#beb6a0",
+   "#999882",
+   "#d8d0c0"
+  ],
+  "color_shares": [
+   0.389,
+   0.159,
+   0.156,
+   0.105,
+   0.099,
+   0.091
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/95152.jpg",
+  "museum": "cleveland",
+  "id": "95152",
+  "accession": "1915.666",
+  "title": "Lampas fragment with blossoms in ogival lattice",
+  "date": "1600s",
+  "culture": "Iran, Safavid period (1501–1722)",
+  "medium": "Silk and silver-metal thread: lampas",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1915.666",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1915.666/1915.666_print.jpg",
+  "width": 2155,
+  "height": 3400,
+  "source_width": 2155,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "pattern tile"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Safavid lampas: blossoms inside an ogival (onion-shaped) lattice, green on gold - the classic Islamic lattice for a Nikah background tile.",
+  "colors": [
+   "#584d39",
+   "#635945",
+   "#81725b",
+   "#716550",
+   "#8f8068",
+   "#49402e"
+  ],
+  "color_shares": [
+   0.198,
+   0.189,
+   0.187,
+   0.174,
+   0.133,
+   0.119
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/166486.jpg",
+  "museum": "cleveland",
+  "id": "166486",
+  "accession": "2008.221",
+  "title": "Long Shawl Fragment",
+  "date": "1820–1825",
+  "culture": "India, Kashmir, 19th century",
+  "medium": "2/2 twill tapestry weave, double interlocked; wool",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/2008.221",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2008.221/2008.221_print.jpg",
+  "width": 2920,
+  "height": 3400,
+  "source_width": 2920,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "full-bleed crop",
+   "texture"
+  ],
+  "functions": [
+   "RECEPTION",
+   "SANGEET"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Twin giant boteh on a black ground - for a dark Reception card crop to one boteh filling the bottom 40%; dense pattern needs a dark panel behind text.",
+  "colors": [
+   "#605850",
+   "#837163",
+   "#79554e",
+   "#484140",
+   "#67393d",
+   "#a9967f"
+  ],
+  "color_shares": [
+   0.227,
+   0.198,
+   0.18,
+   0.156,
+   0.155,
+   0.085
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/95942.jpg",
+  "museum": "cleveland",
+  "id": "95942",
+  "accession": "1916.1679.a",
+  "title": "Ogival Lattice with Horizontal Design",
+  "date": "1600–1650",
+  "culture": "Turkey, Bursa",
+  "medium": "Silk and gilt-metal thread: lampas weave",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1916.1679.a",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1916.1679.a/1916.1679.a_print.jpg",
+  "width": 1647,
+  "height": 3400,
+  "source_width": 1647,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "pattern tile"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Bursa silk: ogival lattice with stylised blossoms in rose and cream - a light, readable Nikah tile.",
+  "colors": [
+   "#aa927a",
+   "#a27e6f",
+   "#9c6262",
+   "#b8a284",
+   "#96424a",
+   "#8a8582"
+  ],
+  "color_shares": [
+   0.266,
+   0.211,
+   0.196,
+   0.159,
+   0.115,
+   0.053
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/108061.jpg",
+  "museum": "cleveland",
+  "id": "108061",
+  "accession": "1925.682",
+  "title": "Panel for a Skirt (Ghagra)",
+  "date": "late 1800s or early 1900s",
+  "culture": "Western India, Gujarat, Kachchh",
+  "medium": "embroidered satin",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1925.682",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1925.682/1925.682_print.jpg",
+  "width": 3400,
+  "height": 2875,
+  "source_width": 3400,
+  "source_height": 2875,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "border strip"
+  ],
+  "functions": [
+   "MEHENDI",
+   "SANGEET"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Kutch ghagra panel: crimson satin with colourful embroidered flower sprays and mirror work. Crop the flower rows as a bottom band; folk energy for Mehendi/Sangeet.",
+  "colors": [
+   "#ba3037",
+   "#9c3632",
+   "#82463b",
+   "#a7614b",
+   "#c78a2b",
+   "#cea07b"
+  ],
+  "color_shares": [
+   0.345,
+   0.199,
+   0.153,
+   0.13,
+   0.094,
+   0.079
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/149083.jpg",
+  "museum": "cleveland",
+  "id": "149083",
+  "accession": "1977.207",
+  "title": "Persian calligraphy framed by an ornamental border of flowers, birds, and deer, from the Late Shah Jahan Album",
+  "date": "calligraphy: c. 1500–1540; border: c. 1630–40",
+  "culture": "Mughal India, court of Shah Jahan (reigned 1628–58)",
+  "medium": "Gum tempera, gold, and ink on paper",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1977.207",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1977.207/1977.207_print.jpg",
+  "width": 2413,
+  "height": 3400,
+  "source_width": 2413,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "border strip",
+   "frame"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "calligraphy in centre",
+   "animals"
+  ],
+  "crop_note": "Mughal album margin of flowers, birds and deer in gold and colour: margins only (central Persian calligraphy must not appear).",
+  "colors": [
+   "#bfa079",
+   "#c3a889",
+   "#af9471",
+   "#d4b079",
+   "#9a8065",
+   "#dec18c"
+  ],
+  "color_shares": [
+   0.38,
+   0.204,
+   0.187,
+   0.114,
+   0.066,
+   0.049
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/163797.jpg",
+  "museum": "cleveland",
+  "id": "163797",
+  "accession": "2005.202",
+  "title": "Royal Elephant Ramkali with a Mahout",
+  "date": "c. 1761",
+  "culture": "Northwestern India, Rajasthan, Rajput kingdom of Mewar, Udaipur, Court of Ari Singh (reigned 1761-73)",
+  "medium": "gum tempera, ink, and gold on paper",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/2005.202",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2005.202/2005.202_print.jpg",
+  "width": 3400,
+  "height": 3291,
+  "source_width": 3400,
+  "source_height": 3291,
+  "rating": 4,
+  "uses": [
+   "focal motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "SAVE_THE_DATE"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "mahout figure",
+   "Devanagari name label at top"
+  ],
+  "crop_note": "Mewar royal elephant Ramkali in profile with caparison, on a pale ground: elephant as a baraat hero motif across the bottom. A small mahout sits on the neck - remove/repaint him or crop above the shoulder line is impossible; best as a redraw reference.",
+  "colors": [
+   "#9db0b3",
+   "#737675",
+   "#919a8c",
+   "#61605a",
+   "#b98f43"
+  ],
+  "color_shares": [
+   0.458,
+   0.183,
+   0.144,
+   0.1,
+   0.094
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/171609.jpg",
+  "museum": "cleveland",
+  "id": "171609",
+  "accession": "2014.388.3",
+  "title": "Royal Round Tent made for Muhammad Shah (wall panel with one design unit)",
+  "date": "1834–48",
+  "culture": "Iran, Rasht, Qajar period (1779-1925)",
+  "medium": "Interior: wool: plain weave, inlaid work; silk: embroidery, chain stitch; tape, leather; Exterior: cotton, wool: plain weave; rope, iron ring",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/2014.388.3",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2014.388.3/2014.388.3_print.jpg",
+  "width": 2556,
+  "height": 3400,
+  "source_width": 2556,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "arch frame",
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Qajar royal tent wall panel: arched compartments with vases of flowers in embroidery - crop one arch compartment as the card frame or the arcade as a footer.",
+  "colors": [
+   "#744c37",
+   "#6e2422",
+   "#4c3e34",
+   "#84684c",
+   "#2e2c2b",
+   "#a0917a"
+  ],
+  "color_shares": [
+   0.249,
+   0.2,
+   0.178,
+   0.159,
+   0.149,
+   0.064
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/146192.jpg",
+  "museum": "cleveland",
+  "id": "146192",
+  "accession": "1971.82",
+  "title": "Royal Women Celebrating Diwali",
+  "date": "c. 1760",
+  "culture": "Northern India, Uttar Pradesh, Lucknow",
+  "medium": "gum tempera and gold on paper",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1971.82",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1971.82/1971.82_print.jpg",
+  "width": 3400,
+  "height": 2878,
+  "source_width": 3400,
+  "source_height": 2878,
+  "rating": 4,
+  "uses": [
+   "scene crop"
+  ],
+  "functions": [
+   "SANGEET",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "figures in lower half"
+  ],
+  "crop_note": "'Royal Women Celebrating Diwali' (Lucknow, c. 1760): night sky full of fireworks over a white terrace pavilion. Crop the upper night sky with sparks and the roofline (no figures) as a Sangeet/Reception header.",
+  "colors": [
+   "#63503c",
+   "#453b32",
+   "#836442",
+   "#a38c76",
+   "#b98140",
+   "#c7b6a3"
+  ],
+  "color_shares": [
+   0.262,
+   0.206,
+   0.204,
+   0.123,
+   0.115,
+   0.091
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/97425.jpg",
+  "museum": "cleveland",
+  "id": "97425",
+  "accession": "1917.1000",
+  "title": "Sari",
+  "date": "1800s",
+  "culture": "India, 19th century",
+  "medium": "tie-dyed, embroidered borders",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1917.1000",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1917.1000/1917.1000_print.jpg",
+  "width": 2834,
+  "height": 3400,
+  "source_width": 2834,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "medallion",
+   "texture",
+   "full-bleed crop"
+  ],
+  "functions": [
+   "SANGEET",
+   "RECEPTION",
+   "WEDDING"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU",
+   "SIKH",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "dark ground"
+  ],
+  "crop_note": "Tie-dyed (bandhani) silk sari: a large central roundel and smaller roundels built from thousands of resist dots on aubergine-black, with an embroidered end border. Real bandhani dot texture. Crop the central roundel as a medallion behind light text, or use the dot field as a dark night texture.",
+  "colors": [
+   "#4f2d3b",
+   "#452736",
+   "#3a2030",
+   "#2e1b2a",
+   "#1f1522",
+   "#5f363f"
+  ],
+  "color_shares": [
+   0.23,
+   0.221,
+   0.215,
+   0.167,
+   0.113,
+   0.052
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/170848.jpg",
+  "museum": "cleveland",
+  "id": "170848",
+  "accession": "2013.331",
+  "title": "Shamsa (sunburst) with portrait of Aurangzeb (1618–1707), from the Emperor's Album (the Kevorkian Album)",
+  "date": "illumination 1640–55; original portrait c. 1640–50; altered after 1658",
+  "culture": "India, Mughal court, made for Shah Jahan",
+  "medium": "Gum tempera and gold on paper",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/2013.331",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2013.331/2013.331_print.jpg",
+  "width": 2389,
+  "height": 3400,
+  "source_width": 2389,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "medallion",
+   "frame"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "portrait in centre roundel",
+   "small inscription"
+  ],
+  "crop_note": "Emperor's Album shamsa: lobed gold-and-blue sunburst on a gold-sprinkled ground with a blue floral border. The tiny centre roundel is a portrait of Aurangzeb - cover it with a photo/monogram zone or redraw the rosette without it; the border band is clean.",
+  "colors": [
+   "#b59978",
+   "#c5a579",
+   "#be9c71",
+   "#a88c6d",
+   "#d7b47d",
+   "#827167"
+  ],
+  "color_shares": [
+   0.277,
+   0.232,
+   0.196,
+   0.131,
+   0.097,
+   0.067
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/107884.jpg",
+  "museum": "cleveland",
+  "id": "107884",
+  "accession": "1925.510",
+  "title": "Skirt Panel (?)",
+  "date": "early 1900s",
+  "culture": "Western India, Gujarat, Kachchh",
+  "medium": "silk on cotton tabby ground, embroidery",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1925.510",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1925.510/1925.510_print.jpg",
+  "width": 3400,
+  "height": 2952,
+  "source_width": 3400,
+  "source_height": 2952,
+  "rating": 4,
+  "uses": [
+   "pattern tile"
+  ],
+  "functions": [
+   "MEHENDI",
+   "HALDI"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Ivory ground with rows of small red boteh/butas (Kutch): a quiet repeating pattern for a light background or side band.",
+  "colors": [
+   "#e0c7b1",
+   "#d9bda6",
+   "#693734",
+   "#835d55",
+   "#a38174",
+   "#c89f8e"
+  ],
+  "color_shares": [
+   0.327,
+   0.212,
+   0.151,
+   0.142,
+   0.091,
+   0.076
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/97769.jpg",
+  "museum": "cleveland",
+  "id": "97769",
+  "accession": "1917.40",
+  "title": "Square Shawl",
+  "date": "1880s",
+  "culture": "India, Kashmir, late 19th century",
+  "medium": "twill tapestry and embroidery; large pieced areas: wool",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1917.40",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1917.40/1917.40_print.jpg",
+  "width": 3358,
+  "height": 3400,
+  "source_width": 3358,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "medallion",
+   "full-bleed crop"
+  ],
+  "functions": [
+   "RECEPTION",
+   "SANGEET"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Square shawl with a white radial lotus medallion on black: crop the medallion as a dark mandala behind a photo; black field holds light text.",
+  "colors": [
+   "#71655c",
+   "#665a51",
+   "#7f7369",
+   "#9c8f84",
+   "#bcafa2",
+   "#5a4b43"
+  ],
+  "color_shares": [
+   0.314,
+   0.249,
+   0.142,
+   0.116,
+   0.096,
+   0.083
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/314466.jpg",
+  "museum": "cleveland",
+  "id": "314466",
+  "accession": "2018.161",
+  "title": "Still Life: Bouquet of Flowers Emerging from the Grass",
+  "date": "c. 1750",
+  "culture": "Northwestern India, Rajasthan, Rajput Kingdom of Bundi",
+  "medium": "gum tempera on paper",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/2018.161",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2018.161/2018.161_print.jpg",
+  "width": 2561,
+  "height": 3400,
+  "source_width": 2561,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "focal motif"
+  ],
+  "functions": [
+   "MEHENDI",
+   "HALDI"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Rajput still life: a dense bouquet of mixed flowers (red poppies, yellow and pink blooms, blue sprays) rising from grass on a pale celadon ground inside a red rule - crop the bouquet as a bottom-centred focal cluster; the soft ground fades into a light card.",
+  "colors": [
+   "#9d9c81",
+   "#94886c",
+   "#807554",
+   "#b26c3b",
+   "#5f5e42",
+   "#baa08d"
+  ],
+  "color_shares": [
+   0.279,
+   0.214,
+   0.197,
+   0.128,
+   0.108,
+   0.075
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/95575.jpg",
+  "museum": "cleveland",
+  "id": "95575",
+  "accession": "1916.1297",
+  "title": "Tent Wall Panel(?)",
+  "date": "1800s",
+  "culture": "Iran, Rasht, Qajar period (1779-1925)",
+  "medium": "Wool: inlaid work; silk: embroidery, chain stitch",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1916.1297",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1916.1297/1916.1297_print.jpg",
+  "width": 2383,
+  "height": 3400,
+  "source_width": 2383,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "arch frame",
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Rasht embroidered tent panel: niche with a cypress/paisley form on red, many floral borders. Crop the nested borders for a frame; niche shape for an arch.",
+  "colors": [
+   "#8a583f",
+   "#6a4d3a",
+   "#9b7554",
+   "#573226",
+   "#a88f6a",
+   "#7f7356"
+  ],
+  "color_shares": [
+   0.201,
+   0.193,
+   0.175,
+   0.149,
+   0.147,
+   0.136
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/108512.jpg",
+  "museum": "cleveland",
+  "id": "108512",
+  "accession": "1926.22",
+  "title": "Textile with field of poppies on a golden ground",
+  "date": "1600–1750",
+  "culture": "Iran, Safavid period (1501–1722)",
+  "medium": "silk and gilt-metal thread: twill weave with supplementary weft, stamped",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1926.22",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1926.22/1926.22_print.jpg",
+  "width": 2854,
+  "height": 3400,
+  "source_width": 2854,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING",
+   "MEHENDI"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Safavid silk with a field of poppies in rows on a golden ground: tile the rows for an allover floral, or one row as a header/footer. Aniconic, warm, elegant.",
+  "colors": [
+   "#a99072",
+   "#b39b7b",
+   "#9d8669",
+   "#c2ab8b",
+   "#c58d5d",
+   "#827758"
+  ],
+  "color_shares": [
+   0.37,
+   0.267,
+   0.178,
+   0.068,
+   0.059,
+   0.058
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/132618.jpg",
+  "museum": "cleveland",
+  "id": "132618",
+  "accession": "1955.142",
+  "title": "The Botanical Magazine or Flower Garden Displayed: White Cape - Coast Lily",
+  "date": "1806",
+  "culture": "England, 19th century",
+  "medium": "engraving, hand-colored",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1955.142",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1955.142/1955.142_print.jpg",
+  "width": 3400,
+  "height": 2753,
+  "source_width": 3400,
+  "source_height": 2753,
+  "rating": 4,
+  "uses": [
+   "corner motif",
+   "focal motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT"
+  ],
+  "occasions": [],
+  "traditions": [
+   "CHRISTIAN"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "printed caption"
+  ],
+  "crop_note": "Botanical Magazine white Cape-coast lily on white paper: clean cut-out of white lily heads for a corner; remove plate number and caption.",
+  "colors": [
+   "#dcd2c4",
+   "#c0b6a5",
+   "#aca492",
+   "#d1c6b5",
+   "#8f8b7a",
+   "#5b6453"
+  ],
+  "color_shares": [
+   0.247,
+   0.202,
+   0.191,
+   0.165,
+   0.103,
+   0.092
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/129375.jpg",
+  "museum": "cleveland",
+  "id": "129375",
+  "accession": "1952.212",
+  "title": "The Temple of Flora, or Garden of Nature: The White Lily with Variegated Leaves",
+  "date": "1800",
+  "culture": "England, late 18th-early 19th Century",
+  "medium": "aquatint, stipple and line engraving",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1952.212",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1952.212/1952.212_print.jpg",
+  "width": 2614,
+  "height": 3400,
+  "source_width": 2614,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "focal motif",
+   "full-bleed crop"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "CHRISTIAN"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "printed caption at bottom"
+  ],
+  "crop_note": "Thornton's Temple of Flora white lilies against a dark landscape: a dramatic cut-out of white lilies for a Christian card (lily = purity). Crop above the engraved caption at the bottom.",
+  "colors": [
+   "#322d28",
+   "#3e372d",
+   "#ada081",
+   "#d9cab0",
+   "#7f785e",
+   "#585444"
+  ],
+  "color_shares": [
+   0.372,
+   0.18,
+   0.139,
+   0.122,
+   0.1,
+   0.086
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/141702.jpg",
+  "museum": "cleveland",
+  "id": "141702",
+  "accession": "1965.288",
+  "title": "Twelve Months of Flowers: March",
+  "date": "1730",
+  "culture": "England, 18th century",
+  "medium": "engraving, hand-colored",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1965.288",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1965.288/1965.288_print.jpg",
+  "width": 2596,
+  "height": 3400,
+  "source_width": 2596,
+  "source_height": 3400,
+  "rating": 4,
+  "uses": [
+   "focal motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "CHRISTIAN"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "numbered captions"
+  ],
+  "crop_note": "Furber 'Twelve Months of Flowers: March': a lavish vase of numbered flowers - crop the vase bouquet only (the numbered key and captions under it are text).",
+  "colors": [
+   "#e8ded1",
+   "#7c6d5b",
+   "#978874",
+   "#cabfb1",
+   "#605346",
+   "#b1a48f"
+  ],
+  "color_shares": [
+   0.212,
+   0.19,
+   0.16,
+   0.155,
+   0.149,
+   0.134
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/454624.jpg",
+  "museum": "met",
+  "id": "454624",
+  "accession": "55.121.10.17",
+  "title": "\"Black Buck\", Folio from the Shah Jahan Album",
+  "date": "recto: ca. 1615–20; verso: ca. 1530–50",
+  "culture": "India",
+  "medium": "Ink, opaque watercolor, and gold on paper",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/454624",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP246551.jpg",
+  "width": 2674,
+  "height": 3952,
+  "source_width": 2674,
+  "source_height": 3952,
+  "rating": 4,
+  "uses": [
+   "frame",
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "animal in centre",
+   "calligraphy panels above and below the centre"
+  ],
+  "crop_note": "Shah Jahan album leaf: gold-on-buff flowering-plant margins around a painted blackbuck, with gold calligraphy panels above and below it. Use the margins only and replace the whole centre (animal and calligraphy) with the text panel.",
+  "colors": [
+   "#5c5545",
+   "#b0895b",
+   "#9e7b56",
+   "#bb966c",
+   "#866c4c",
+   "#43423c"
+  ],
+  "color_shares": [
+   0.313,
+   0.22,
+   0.194,
+   0.138,
+   0.097,
+   0.039
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/448479.jpg",
+  "museum": "met",
+  "id": "448479",
+  "accession": "30.95.174.21",
+  "title": "\"Fireworks on the Night of Shab-i Barat Feast\", Folio from the Davis Album",
+  "date": "mid-18th century",
+  "culture": "India",
+  "medium": "Ink, opaque watercolor, and gold on paper",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/448479",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP107565.jpg",
+  "width": 2276,
+  "height": 3815,
+  "source_width": 2276,
+  "source_height": 3815,
+  "rating": 4,
+  "uses": [
+   "scene crop"
+  ],
+  "functions": [
+   "SANGEET",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "MUSLIM"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "small figures"
+  ],
+  "crop_note": "Night of Shab-i Barat: fireworks against a deep night sky, with small figures on a terrace and a pink-and-blue album mount. Crop the sky with fireworks for a Sangeet header. The figures are small; keep them out of the crop for Muslim designs.",
+  "colors": [
+   "#63544d",
+   "#4d3c38",
+   "#a2575c",
+   "#c1786c",
+   "#78716c",
+   "#484a6d"
+  ],
+  "color_shares": [
+   0.209,
+   0.196,
+   0.179,
+   0.178,
+   0.147,
+   0.091
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/451286.jpg",
+  "museum": "met",
+  "id": "451286",
+  "accession": "55.121.10.39",
+  "title": "\"Rosette Bearing the Names and Titles of Shah Jahan\", Folio from the Shah Jahan Album",
+  "date": "recto: ca. 1645; verso: ca. 1630–40",
+  "culture": "India",
+  "medium": "Ink, opaque watercolor, and gold on paper",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/451286",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP240657.jpg",
+  "width": 2750,
+  "height": 3935,
+  "source_width": 2750,
+  "source_height": 3935,
+  "rating": 4,
+  "uses": [
+   "medallion"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [
+   "calligraphy in centre"
+  ],
+  "crop_note": "Shah Jahan album shamsa (sunburst rosette) in gold and blue. The centre holds calligraphy naming Shah Jahan, so mask the centre and use the petal ring as a frame for the couple's initials.",
+  "colors": [
+   "#bfa581",
+   "#a9947e",
+   "#ba996b",
+   "#ccaf82",
+   "#997c62",
+   "#5e5562"
+  ],
+  "color_shares": [
+   0.295,
+   0.237,
+   0.156,
+   0.147,
+   0.088,
+   0.078
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/454343.jpg",
+  "museum": "met",
+  "id": "454343",
+  "accession": "2002.222",
+  "title": "Album Page with Cut-Paper Decoration",
+  "date": "ca. 1625–50",
+  "culture": "India",
+  "medium": "Cut paper on paper, opaque watercolor, and gold",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/454343",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DT5406.jpg",
+  "width": 2789,
+  "height": 4000,
+  "source_width": 2789,
+  "source_height": 4000,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "texture"
+  ],
+  "functions": [
+   "RECEPTION",
+   "SANGEET",
+   "WEDDING"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "HINDU",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "small animals",
+   "torn edge"
+  ],
+  "crop_note": "Indigo album page with ivory cut-paper flowering plants: a ready silhouette pattern. A few tiny animals appear and the page edge is torn; crop inside it.",
+  "colors": [
+   "#2c3846",
+   "#9e8d78",
+   "#7b746a",
+   "#404851",
+   "#bea88c",
+   "#5c5c5c"
+  ],
+  "color_shares": [
+   0.255,
+   0.169,
+   0.157,
+   0.154,
+   0.133,
+   0.132
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/456923.jpg",
+  "museum": "met",
+  "id": "456923",
+  "accession": "2008.562",
+  "title": "Ashoka Tree Flower, Leaves, Pod, and Seed",
+  "date": "first half 19th century",
+  "culture": "India; probably Calcutta",
+  "medium": "Opaque watercolor on paper",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/456923",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP273291.jpg",
+  "width": 1524,
+  "height": 2000,
+  "source_width": 1524,
+  "source_height": 2000,
+  "rating": 4,
+  "uses": [
+   "corner motif",
+   "focal motif"
+  ],
+  "functions": [
+   "HALDI",
+   "MEHENDI"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "HINDU"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "possible handwritten label"
+  ],
+  "crop_note": "Calcutta botanical of an Ashoka branch with flower, leaves and pod: orange flowers with dark green leaves for Haldi or Mehendi corners.",
+  "colors": [
+   "#e3cfc0",
+   "#e9d6c9",
+   "#6c7854",
+   "#4d603f",
+   "#cab39b",
+   "#b19472"
+  ],
+  "color_shares": [
+   0.264,
+   0.257,
+   0.144,
+   0.143,
+   0.119,
+   0.074
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/453400.jpg",
+  "museum": "met",
+  "id": "453400",
+  "accession": "1997.307a, b",
+  "title": "Border Tiles with 'Saz' Leaf Design",
+  "date": "16th century",
+  "culture": "Turkey; Iznik",
+  "medium": "Stonepaste; polychrome painted under transparent glaze",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/453400",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/sf1997-307ab.jpg",
+  "width": 1500,
+  "height": 628,
+  "source_width": 1500,
+  "source_height": 628,
+  "rating": 4,
+  "uses": [
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [
+   "low resolution (1500 px)"
+  ],
+  "crop_note": "Iznik border tiles with a cobalt saz scroll on white, repeatable horizontally as a top or foot border.",
+  "colors": [
+   "#46526a",
+   "#c1c0bd",
+   "#313953",
+   "#547582",
+   "#a2a6a3",
+   "#808789"
+  ],
+  "color_shares": [
+   0.27,
+   0.261,
+   0.161,
+   0.108,
+   0.105,
+   0.096
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/74716.jpg",
+  "museum": "met",
+  "id": "74716",
+  "accession": "2008.359.43",
+  "title": "Domed Pavilion",
+  "date": "ca. 1830",
+  "culture": "India, Company School",
+  "medium": "Ink on fabric",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/74716",
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/DP166110.jpg",
+  "width": 3001,
+  "height": 3575,
+  "source_width": 3001,
+  "source_height": 3575,
+  "rating": 4,
+  "uses": [
+   "arch frame",
+   "focal motif"
+  ],
+  "functions": [
+   "WEDDING",
+   "SAVE_THE_DATE",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "MUSLIM",
+   "HINDU"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Ink drawing of a domed pavilion (Company school, ca. 1830) on pale cloth. The line drawing gives a light architectural frame; text can sit between the columns.",
+  "colors": [
+   "#dcc6a5",
+   "#e5d0ad",
+   "#d4bd9d",
+   "#decaab",
+   "#c1ae93",
+   "#ad9b83"
+  ],
+  "color_shares": [
+   0.241,
+   0.216,
+   0.178,
+   0.167,
+   0.114,
+   0.084
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/457711.jpg",
+  "museum": "met",
+  "id": "457711",
+  "accession": "2010.398",
+  "title": "Floral Canopy or Screen",
+  "date": "17th–18th century",
+  "culture": "India; Bikaner",
+  "medium": "Cotton, gold leaf; plain weave, painted",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/457711",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP330218.jpg",
+  "width": 3650,
+  "height": 3609,
+  "source_width": 3650,
+  "source_height": 3609,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING",
+   "SANGEET",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU",
+   "SIKH",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Bikaner floral canopy: red grid of gold-and-ivory flower squares with a black border. Use a 2x3 block as a border band or the full grid behind a panel.",
+  "colors": [
+   "#821b23",
+   "#790d1d",
+   "#995c3a",
+   "#8d3c2c",
+   "#755a43",
+   "#b68458"
+  ],
+  "color_shares": [
+   0.219,
+   0.21,
+   0.186,
+   0.182,
+   0.157,
+   0.046
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/451097.jpg",
+  "museum": "met",
+  "id": "451097",
+  "accession": "52.20.17",
+  "title": "Loom Width with Serrated Leaf Design",
+  "date": "ca. 1600–1625",
+  "culture": "Turkey; Bursa",
+  "medium": "Silk, metal wrapped thread; lampas (kemha)",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/451097",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP248826.jpg",
+  "width": 1667,
+  "height": 3918,
+  "source_width": 1667,
+  "source_height": 3918,
+  "rating": 4,
+  "uses": [
+   "pattern tile"
+  ],
+  "functions": [
+   "RECEPTION",
+   "SANGEET",
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Ottoman lampas with serrated saz leaves on crimson: a dramatic diagonal repeat for a background.",
+  "colors": [
+   "#97796e",
+   "#8a2b3e",
+   "#a48b79",
+   "#8f5c5c",
+   "#87434d",
+   "#836f6b"
+  ],
+  "color_shares": [
+   0.209,
+   0.208,
+   0.174,
+   0.154,
+   0.129,
+   0.126
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/948754.jpg",
+  "museum": "met",
+  "id": "948754",
+  "accession": "2026.450",
+  "title": "Maharana Jagat Singh II in a wedding procession",
+  "date": "1738–40",
+  "culture": "India, Rajasthan, Mewar",
+  "medium": "Opaque watercolor on paper",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/948754",
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/DP-46638-001.jpg",
+  "width": 3416,
+  "height": 2046,
+  "source_width": 3416,
+  "source_height": 2046,
+  "rating": 4,
+  "uses": [
+   "scene crop",
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING",
+   "SAVE_THE_DATE"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "figures"
+  ],
+  "crop_note": "Mewar wedding procession (1738-40) across a green ground, with a red border. Crop a horizontal band as a baraat frieze at the foot of the card; the figures are small, with no close-up faces.",
+  "colors": [
+   "#909557",
+   "#ac9377",
+   "#877858",
+   "#b77740",
+   "#bfb5a5",
+   "#685645"
+  ],
+  "color_shares": [
+   0.464,
+   0.159,
+   0.123,
+   0.107,
+   0.081,
+   0.066
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/75909.jpg",
+  "museum": "met",
+  "id": "75909",
+  "accession": "2010.337",
+  "title": "Palampore",
+  "date": "first quarter of the 18th century",
+  "culture": "India (Coromandel Coast), for the Sri Lankan market",
+  "medium": "Cotton (painted resist and mordant, dyed)",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/75909",
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/DP-23279-001.jpg",
+  "width": 2795,
+  "height": 4000,
+  "source_width": 2795,
+  "source_height": 4000,
+  "rating": 4,
+  "uses": [
+   "full-bleed crop",
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "small birds"
+  ],
+  "crop_note": "Red and indigo tree of life inside a red frame (made for the Sri Lankan market). Use the frame and the corners; the busy centre needs a panel over it.",
+  "colors": [
+   "#836f71",
+   "#614f57",
+   "#8a4047",
+   "#6a242f",
+   "#c3b8b0",
+   "#a5928c"
+  ],
+  "color_shares": [
+   0.206,
+   0.169,
+   0.165,
+   0.164,
+   0.161,
+   0.134
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/126455.jpg",
+  "museum": "met",
+  "id": "126455",
+  "accession": "C.I.53.21.3",
+  "title": "Sari",
+  "date": "18th century",
+  "culture": "India",
+  "medium": "silk",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/126455",
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/CI53.21.3.jpg",
+  "width": 1819,
+  "height": 1900,
+  "source_width": 1819,
+  "source_height": 1900,
+  "rating": 4,
+  "uses": [
+   "texture",
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING",
+   "ROKA",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU",
+   "SIKH",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [],
+  "crop_note": "Red silk sari with small gold butis and a woven end border; use the field as a textured red ground and the end border as a foot band.",
+  "colors": [
+   "#af312a",
+   "#9a2b21",
+   "#8a5734",
+   "#a34a32",
+   "#744225",
+   "#a46f4a"
+  ],
+  "color_shares": [
+   0.385,
+   0.158,
+   0.147,
+   0.136,
+   0.088,
+   0.086
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/86139.jpg",
+  "museum": "met",
+  "id": "86139",
+  "accession": "C.I.46.9.5",
+  "title": "Sari",
+  "date": "19th century",
+  "culture": "India",
+  "medium": "silk",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/86139",
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/CI46.9.5.jpg",
+  "width": 2100,
+  "height": 1550,
+  "source_width": 2100,
+  "source_height": 1550,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "texture",
+   "border strip"
+  ],
+  "functions": [
+   "ENGAGEMENT",
+   "RECEPTION",
+   "WEDDING"
+  ],
+  "occasions": [],
+  "traditions": [
+   "CHRISTIAN",
+   "ALL",
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "White sari with scattered gold butis and a tree-motif end border: quiet white and gold for Christian or reception cards.",
+  "colors": [
+   "#e4e0cd",
+   "#edebdc",
+   "#f5f5ec",
+   "#d7d0b9",
+   "#bcad8c",
+   "#9e865c"
+  ],
+  "color_shares": [
+   0.285,
+   0.23,
+   0.149,
+   0.14,
+   0.105,
+   0.09
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/449137.jpg",
+  "museum": "met",
+  "id": "449137",
+  "accession": "37.40.26",
+  "title": "Star- and Hexagonal-Tile Panel",
+  "date": "late 13th–14th century",
+  "culture": "Iran; Nishapur",
+  "medium": "Stonepaste; polychrome tiles glazed in turquoise and blue and molded under transparent glaze",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/449137",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/wb-37.40.26.JPG",
+  "width": 1160,
+  "height": 1956,
+  "source_width": 1160,
+  "source_height": 1956,
+  "rating": 4,
+  "uses": [
+   "pattern tile",
+   "texture"
+  ],
+  "functions": [
+   "WEDDING",
+   "MEHENDI"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Star-and-hexagon tile panel in turquoise and aubergine with lustre: a geometric repeat for backgrounds.",
+  "colors": [
+   "#7da290",
+   "#845f5e",
+   "#449086",
+   "#a57b6b",
+   "#634451",
+   "#bea98e"
+  ],
+  "color_shares": [
+   0.232,
+   0.204,
+   0.169,
+   0.161,
+   0.141,
+   0.093
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/455300.jpg",
+  "museum": "met",
+  "id": "455300",
+  "accession": "1982.239b",
+  "title": "Textile Fragment",
+  "date": "late 17th century",
+  "culture": "India",
+  "medium": "Cotton; plain weave, mordant-painted and dyed, resist-dyed",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/455300",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/1982 239b_AT_front..jpg",
+  "width": 2012,
+  "height": 3856,
+  "source_width": 2012,
+  "source_height": 3856,
+  "rating": 4,
+  "uses": [
+   "focal motif",
+   "corner motif"
+  ],
+  "functions": [
+   "MEHENDI",
+   "ENGAGEMENT",
+   "WEDDING"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "MUSLIM",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": true,
+  "flags": [
+   "irregular edge"
+  ],
+  "crop_note": "Mughal red poppies on white cotton; the fragment has a cut edge on the right. Isolate one poppy plant for a corner or focal motif.",
+  "colors": [
+   "#b69f8b",
+   "#6b3b31",
+   "#fefefe",
+   "#bcada3",
+   "#a58c79",
+   "#836257"
+  ],
+  "color_shares": [
+   0.399,
+   0.195,
+   0.135,
+   0.132,
+   0.076,
+   0.064
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/447944.jpg",
+  "museum": "met",
+  "id": "447944",
+  "accession": "26.238.2",
+  "title": "Textile Fragment",
+  "date": "18th century",
+  "culture": "India",
+  "medium": "Cotton; painted",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/447944",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP266883.jpg",
+  "width": 1965,
+  "height": 347,
+  "source_width": 1965,
+  "source_height": 347,
+  "rating": 4,
+  "uses": [
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING",
+   "MEHENDI",
+   "OTHER"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "MUSLIM",
+   "CHRISTIAN"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Narrow floral border strip; tile it horizontally as a top or bottom band.",
+  "colors": [
+   "#c9a17b",
+   "#986c55",
+   "#d2ad8a",
+   "#a48167",
+   "#b99271",
+   "#7e5143"
+  ],
+  "color_shares": [
+   0.216,
+   0.189,
+   0.189,
+   0.184,
+   0.146,
+   0.075
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/38639.jpg",
+  "museum": "met",
+  "id": "38639",
+  "accession": "1992.6.1–.10",
+  "title": "Three Arches",
+  "date": "late 17th century",
+  "culture": "Northern India",
+  "medium": "Wood",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/38639",
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/DP263684.jpg",
+  "width": 1963,
+  "height": 1172,
+  "source_width": 1963,
+  "source_height": 1172,
+  "rating": 4,
+  "uses": [
+   "arch frame"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION",
+   "SAVE_THE_DATE"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "MUSLIM",
+   "HINDU"
+  ],
+  "nikah_safe": true,
+  "flags": [
+   "museum photo background (cut out)"
+  ],
+  "crop_note": "Three cusped wooden arches (northern India, late 17th c.): a triple-arcade frame for multi-event cards, one event per arch.",
+  "colors": [
+   "#b7b7b7",
+   "#635146",
+   "#44362f",
+   "#bebebe",
+   "#a09f9e",
+   "#847c77"
+  ],
+  "color_shares": [
+   0.558,
+   0.184,
+   0.154,
+   0.042,
+   0.032,
+   0.03
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/444901.jpg",
+  "museum": "met",
+  "id": "444901",
+  "accession": "02.5.102",
+  "title": "Tile with Floral Cartouche Design on Ebru (Marble Imitation Pattern) Background",
+  "date": "late 16th century",
+  "culture": "Turkey; Iznik",
+  "medium": "Stonepaste; polychrome painted under transparent glaze",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/444901",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/sf02-5-102.jpg",
+  "width": 900,
+  "height": 810,
+  "source_width": 900,
+  "source_height": 810,
+  "rating": 4,
+  "uses": [
+   "arch frame",
+   "medallion"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [
+   "low resolution (900 px)"
+  ],
+  "crop_note": "Iznik tile: ogival floral cartouche over a marbled (ebru) ground in cobalt, turquoise and tomato red. Only 900 px is available, so use it small, as a crest about 500 px wide on a 1080 card. Do not upscale.",
+  "colors": [
+   "#babcb7",
+   "#4d4e52",
+   "#392f2e",
+   "#79746e",
+   "#9c9b95",
+   "#884833"
+  ],
+  "color_shares": [
+   0.282,
+   0.213,
+   0.167,
+   0.132,
+   0.122,
+   0.084
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/825614.jpg",
+  "museum": "met",
+  "id": "825614",
+  "accession": "2022.193a, b",
+  "title": "Two Panels with Flower Designs",
+  "date": "ca. 1650",
+  "culture": "India",
+  "medium": "Wood; painted and lacquered",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/825614",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP-32107-001.jpg",
+  "width": 4000,
+  "height": 2009,
+  "source_width": 4000,
+  "source_height": 2009,
+  "rating": 4,
+  "uses": [
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING",
+   "MEHENDI",
+   "OTHER"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL",
+   "MUSLIM"
+  ],
+  "nikah_safe": true,
+  "flags": [
+   "craquelure"
+  ],
+  "crop_note": "Two lacquered wooden panels with gold-ground flowering plants (ca. 1650): a horizontal band for the top or foot. Lacquer craquelure adds hand-made texture.",
+  "colors": [
+   "#bf925a",
+   "#dcd9e5",
+   "#96724d",
+   "#604f3b",
+   "#e3b879",
+   "#ad9b86"
+  ],
+  "color_shares": [
+   0.267,
+   0.211,
+   0.183,
+   0.16,
+   0.126,
+   0.053
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/825596.jpg",
+  "museum": "met",
+  "id": "825596",
+  "accession": "2022.179",
+  "title": "Two Pigeons",
+  "date": "ca. 1650",
+  "culture": "India",
+  "medium": "Opaque color on paper",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/825596",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP-28144-001.jpg",
+  "width": 2471,
+  "height": 4000,
+  "source_width": 2471,
+  "source_height": 4000,
+  "rating": 4,
+  "uses": [
+   "focal motif"
+  ],
+  "functions": [
+   "ENGAGEMENT",
+   "RECEPTION",
+   "SAVE_THE_DATE"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU",
+   "SIKH",
+   "CHRISTIAN",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "birds"
+  ],
+  "crop_note": "Pair of pigeons (ca. 1650), blue-grey on buff: a couple motif without people. Not for Nikah.",
+  "colors": [
+   "#c0a88c",
+   "#b79c7e",
+   "#647378",
+   "#56656b",
+   "#c1baaa",
+   "#999082"
+  ],
+  "color_shares": [
+   0.268,
+   0.215,
+   0.155,
+   0.153,
+   0.146,
+   0.063
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/458034.jpg",
+  "museum": "met",
+  "id": "458034",
+  "accession": "2022.200",
+  "title": "Wedding Procession of Sultan Muhammad Quli Qutb Shah",
+  "date": "ca. 1650",
+  "culture": "India; Golconda",
+  "medium": "Opaque watercolor and gold on paper",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/458034",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/DP-28164-001.jpg",
+  "width": 4000,
+  "height": 3032,
+  "source_width": 4000,
+  "source_height": 3032,
+  "rating": 4,
+  "uses": [
+   "scene crop"
+  ],
+  "functions": [
+   "WEDDING",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "figures"
+  ],
+  "crop_note": "Golconda royal wedding procession on a dark ground (ca. 1650): the groom on horseback under a parasol. Figures are mid-size, so use it as a scene panel or band and not behind text.",
+  "colors": [
+   "#323336",
+   "#3b3c3d",
+   "#ab967e",
+   "#967d63",
+   "#7a614c",
+   "#594a3e"
+  ],
+  "color_shares": [
+   0.252,
+   0.167,
+   0.166,
+   0.165,
+   0.131,
+   0.118
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/aic/7668.jpg",
+  "museum": "aic",
+  "id": "7668",
+  "accession": null,
+  "title": "Cover (possibly Turban Cover)",
+  "date": "18th century",
+  "culture": "Turkey",
+  "medium": "Linen, plain weave; embroidered with silk and gilt-metal-strip-wrapped silk in fishbone, overcast, and running stitches",
+  "license_field": "is_public_domain",
+  "license_value": true,
+  "source_url": "https://www.artic.edu/artworks/7668",
+  "image_url": "https://www.artic.edu/iiif/2/2b464258-d5fd-9ab7-116d-ac19487c70a9/full/2210,/0/default.jpg",
+  "width": 2210,
+  "height": 2250,
+  "source_width": 2210,
+  "source_height": 2250,
+  "rating": 3,
+  "uses": [
+   "medallion",
+   "full-bleed crop"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT"
+  ],
+  "occasions": [
+   "Nikah"
+  ],
+  "traditions": [
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": true,
+  "flags": [],
+  "crop_note": "Ottoman (turban?) cover: central floral medallion with scattered sprays on cream - medallion behind names, sprays as corners.",
+  "colors": [
+   "#9c8365",
+   "#92775b",
+   "#7d5e44",
+   "#7f6e52",
+   "#92684f",
+   "#9c5445"
+  ],
+  "color_shares": [
+   0.201,
+   0.179,
+   0.168,
+   0.164,
+   0.163,
+   0.125
+  ],
+  "credit_line": "The Art Institute of Chicago (CC0 Public Domain Designation)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/106699.jpg",
+  "museum": "cleveland",
+  "id": "106699",
+  "accession": "1924.744",
+  "title": "Sleeve with rose bushes and butterflies",
+  "date": "early 1600s",
+  "culture": "Iran, Safavid period (1501–1722)",
+  "medium": "silk and gilt-metal thread: taqueté ground with twill pattern, brocaded",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/1924.744",
+  "image_url": "https://openaccess-cdn.clevelandart.org/1924.744/1924.744_print.jpg",
+  "width": 3400,
+  "height": 2173,
+  "source_width": 3400,
+  "source_height": 2173,
+  "rating": 3,
+  "uses": [
+   "pattern tile",
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING",
+   "ENGAGEMENT",
+   "RECEPTION"
+  ],
+  "occasions": [],
+  "traditions": [
+   "CHRISTIAN",
+   "MUSLIM",
+   "ALL"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "butterflies"
+  ],
+  "crop_note": "Safavid sleeve: rows of pink rose bushes and butterflies on cream silk - a romantic floral repeat that suits Christian and Muslim cards.",
+  "colors": [
+   "#a27f5a",
+   "#b48d67",
+   "#585d53",
+   "#816c54",
+   "#b9b9be",
+   "#b86a4f"
+  ],
+  "color_shares": [
+   0.297,
+   0.258,
+   0.144,
+   0.135,
+   0.095,
+   0.071
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/450631.jpg",
+  "museum": "met",
+  "id": "450631",
+  "accession": "46.37.1eee",
+  "title": "Sari",
+  "date": "17th century",
+  "culture": "India; Thanjavur",
+  "medium": "Cotton and metal wrapped thread; printed Selvage: brocaded",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/450631",
+  "image_url": "https://images.metmuseum.org/CRDImages/is/original/wb-46.37.1eee.JPG",
+  "width": 1302,
+  "height": 1995,
+  "source_width": 1302,
+  "source_height": 1995,
+  "rating": 3,
+  "uses": [
+   "pattern tile",
+   "texture"
+  ],
+  "functions": [
+   "WEDDING"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "worn"
+  ],
+  "crop_note": "Thanjavur sari (madder-brown with ivory star medallions): a South Indian pattern reference. The surface is worn, so use it as a texture rather than crisp ornament.",
+  "colors": [
+   "#8b5040",
+   "#844133",
+   "#8f6351",
+   "#7a3228",
+   "#977c6b"
+  ],
+  "color_shares": [
+   0.268,
+   0.23,
+   0.209,
+   0.139,
+   0.13
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/810836.jpg",
+  "museum": "met",
+  "id": "810836",
+  "accession": "2019.452.1",
+  "title": "Temple cloth celebrating Krishna (Picchavai) (border section)",
+  "date": "Late 18th century",
+  "culture": "India, Rajasthan",
+  "medium": "Painted pigments (kalamkari) and glued gold on cotton",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/810836",
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/LC-2019_452_1_001.jpg",
+  "width": 1917,
+  "height": 2700,
+  "source_width": 1917,
+  "source_height": 2700,
+  "rating": 3,
+  "uses": [
+   "border strip"
+  ],
+  "functions": [
+   "WEDDING",
+   "OTHER"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "deity in upper register",
+   "animals"
+  ],
+  "crop_note": "Picchavai border section. Use only the lower lotus-pond band (lotuses, turtles, fish on indigo) as a strip; the upper registers show Krishna and gopis and should not be used as focal art.",
+  "colors": [
+   "#27343d",
+   "#8b6f47",
+   "#63533a",
+   "#b38c5b",
+   "#d4bb89",
+   "#9e3c3a"
+  ],
+  "color_shares": [
+   0.227,
+   0.213,
+   0.196,
+   0.166,
+   0.116,
+   0.082
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/162477.jpg",
+  "museum": "cleveland",
+  "id": "162477",
+  "accession": "2003.133.a",
+  "title": "Woman Playing Music (recto), from a Kalighat album",
+  "date": "c. 1890",
+  "culture": "Eastern India, Bengal, Kolkata, Kalighat",
+  "medium": "Gum tempera, graphite, and ink on paper",
+  "license_field": "share_license_status",
+  "license_value": "CC0",
+  "source_url": "https://clevelandart.org/art/2003.133.a",
+  "image_url": "https://openaccess-cdn.clevelandart.org/2003.133.a/2003.133.a_print.jpg",
+  "width": 2818,
+  "height": 3400,
+  "source_width": 2818,
+  "source_height": 3400,
+  "rating": 2,
+  "uses": [
+   "style reference"
+  ],
+  "functions": [
+   "SANGEET"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "figure with face"
+  ],
+  "crop_note": "Kalighat painting of a woman playing a sitar with tabla: a style reference only, for sweeping outline and flat wash. It has a face, so do not place it on cards. Almost all Kalighat items are deities or figures.",
+  "colors": [
+   "#e4d28a",
+   "#bb8c6c",
+   "#cfae7c",
+   "#b15d4b",
+   "#4d6252",
+   "#e0cfae"
+  ],
+  "color_shares": [
+   0.351,
+   0.238,
+   0.209,
+   0.102,
+   0.061,
+   0.04
+  ],
+  "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+ },
+ {
+  "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/924900.jpg",
+  "museum": "met",
+  "id": "924900",
+  "accession": "2025.523",
+  "title": "A group of musicians",
+  "date": "ca. 1800–10",
+  "culture": "India, Thanjavur, Tamil Nadu",
+  "medium": "Gouache with gold on card",
+  "license_field": "isPublicDomain",
+  "license_value": true,
+  "source_url": "https://www.metmuseum.org/art/collection/search/924900",
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/DP-41472-001.jpg",
+  "width": 2586,
+  "height": 3477,
+  "source_width": 2586,
+  "source_height": 3477,
+  "rating": 2,
+  "uses": [
+   "style reference"
+  ],
+  "functions": [
+   "SANGEET"
+  ],
+  "occasions": [],
+  "traditions": [
+   "HINDU"
+  ],
+  "nikah_safe": false,
+  "flags": [
+   "figures with faces"
+  ],
+  "crop_note": "Thanjavur group of musicians (ca. 1800-10): a style reference only, for flat colour, gold and dark outline. It has figures with faces, so do not place it on cards.",
+  "colors": [
+   "#c5c8c5",
+   "#a4b1b9",
+   "#7e8184",
+   "#434751",
+   "#a56a3d",
+   "#caa077"
+  ],
+  "color_shares": [
+   0.257,
+   0.215,
+   0.176,
+   0.132,
+   0.113,
+   0.107
+  ],
+  "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+ }
+]

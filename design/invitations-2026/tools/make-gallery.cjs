@@ -43,14 +43,21 @@ const length = (file) => {
       cards.push({ fn: c.function, headline: c.headline || '', img: `${rel}.jpg`, thumb: `${rel}-t.jpg`, name: `${meta.slug}-${name}.jpg`, canva: httpsUrl((canva[name] || {}).edit_url) });
     }
     if (!cards.length) continue;
-    let film = null;
-    const mp4 = path.join(IV, 'films', folder, 'out', `${folder}-whatsapp.mp4`);
-    const poster = path.join(IV, 'films', folder, 'out', 'poster.jpg');
-    if (!args.includes('--no-films') && fs.existsSync(mp4)) {
+    // the main film, then any one-card cut (the save-the-date's own film, from make-film.cjs --cut)
+    const films = [];
+    const cuts = [['', 'Film', 'film'], ...(meta.cards || []).map((c) => c.file.replace(/\.html$/, ''))
+      .filter((n) => fs.existsSync(path.join(IV, 'films', `${folder}-${n}`, 'out')))
+      .map((n) => [`-${n}`, `${n === 'save-the-date' ? 'Save-the-date' : n[0].toUpperCase() + n.slice(1)} film`, `${n}-film`])];
+    for (const [suffix, label, file] of cuts) {
+      if (args.includes('--no-films')) break;
+      const name = `${folder}${suffix}`;
+      const mp4 = path.join(IV, 'films', name, 'out', `${name}-whatsapp.mp4`);
+      const poster = path.join(IV, 'films', name, 'out', 'poster.jpg');
+      if (!fs.existsSync(mp4)) continue;
       fs.mkdirSync(path.join(OUT, 'films'), { recursive: true });
-      fs.copyFileSync(mp4, path.join(OUT, 'films', `${folder}.mp4`));
-      if (fs.existsSync(poster)) await sharp(poster).resize(432).jpeg({ quality: 80, mozjpeg: true }).toFile(path.join(OUT, 'films', `${folder}.jpg`));
-      film = { src: `films/${folder}.mp4`, poster: fs.existsSync(poster) ? `films/${folder}.jpg` : '', name: `${meta.slug}-film.mp4`, length: length(mp4) };
+      fs.copyFileSync(mp4, path.join(OUT, 'films', `${name}.mp4`));
+      if (fs.existsSync(poster)) await sharp(poster).resize(432).jpeg({ quality: 80, mozjpeg: true }).toFile(path.join(OUT, 'films', `${name}.jpg`));
+      films.push({ label, src: `films/${name}.mp4`, poster: fs.existsSync(poster) ? `films/${name}.jpg` : '', name: `${meta.slug}-${file}.mp4`, length: length(mp4) });
     }
     const companion = (meta.cards || []).map((c) => c.function).find((f) => f === 'ENGAGEMENT' || f === 'SAVE_THE_DATE');
     designs.push({
@@ -58,7 +65,7 @@ const length = (file) => {
       community: s.community || meta.region || '', tradition: s.tradition || (Array.isArray(meta.traditions) ? meta.traditions[0] : 'UNIVERSAL'),
       styleLabel: STYLE[meta.style] || '', kindLabel: meta.kind === 'suite' ? KIND.suite : KIND[companion] || '',
       credits: (meta.credits || []).map((k) => `${k.title || 'museum piece'}, ${k.museum || ''} (${/cc0/i.test(String(k.license_value)) || k.license_value === true ? 'CC0' : 'public domain'})`),
-      cards, film,
+      cards, films,
     });
   }
   const json = JSON.stringify({ designs }).replace(/</g, '\\u003c');
@@ -69,7 +76,7 @@ const length = (file) => {
   const files = [];
   const walk = (d) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f !== 'index.html') files.push([path.relative(OUT, p), fs.statSync(p).size]); } };
   walk(OUT);
-  const live = new Set(designs.flatMap((d) => [...d.cards.flatMap((c) => [c.img, c.thumb]), ...(d.film ? [d.film.src, d.film.poster] : [])]));
+  const live = new Set(designs.flatMap((d) => [...d.cards.flatMap((c) => [c.img, c.thumb]), ...d.films.flatMap((f) => [f.src, f.poster].filter(Boolean))]));
   const stale = files.filter(([f]) => !live.has(f)).map(([f]) => f);
   const batches = [];
   let cur = [], size = 0;
@@ -79,5 +86,5 @@ const length = (file) => {
   }
   if (cur.length) batches.push(cur);
   const total = files.filter(([f]) => live.has(f)).reduce((a, [, n]) => a + n, 0);
-  console.log(JSON.stringify({ page: path.join(OUT, 'index.html'), designs: designs.length, cards: designs.reduce((a, d) => a + d.cards.length, 0), films: designs.filter((d) => d.film).length, total_mb: +(total / 1e6).toFixed(1), batches, stale }, null, 1));
+  console.log(JSON.stringify({ page: path.join(OUT, 'index.html'), designs: designs.length, cards: designs.reduce((a, d) => a + d.cards.length, 0), films: designs.reduce((n, d) => n + d.films.length, 0), total_mb: +(total / 1e6).toFixed(1), batches, stale }, null, 1));
 })().catch((e) => { console.error(e.stack || e.message); process.exit(1); });

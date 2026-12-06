@@ -1,0 +1,3570 @@
+{
+ "meta": {
+  "generated": "2026-12-06",
+  "app_text_order": [
+   "invocation",
+   "hosts",
+   "invite line",
+   "couple (large)",
+   "function",
+   "date",
+   "time",
+   "venue",
+   "Maps button",
+   "hashtag"
+  ],
+  "status_legend": {
+   "verified": "seen in a cited source this session",
+   "standard": "scripture/liturgy from a named edition; proof before shipping",
+   "common-practice": "general knowledge of Indian card conventions, not re-checked this session",
+   "draft-native": "drafted in a regional language; needs a native speaker"
+  },
+  "invocation_limit_utf16": 80
+ },
+ "invocations": [
+  {
+   "id": "hindu-ganesh",
+   "tradition": "HINDU",
+   "region": "pan-India (North default)",
+   "lang": "sa",
+   "script": "Devanagari",
+   "text": "॥ श्री गणेशाय नमः ॥",
+   "translit": "|| śrī gaṇeśāya namaḥ ||",
+   "translation": "Salutations to Lord Ganesha.",
+   "placement": "first line, top centre",
+   "size_px": "30-36",
+   "font": "Tiro Devanagari Sanskrit or Tiro Devanagari Hindi",
+   "status": "verified",
+   "note": "App default. Uses U+0965 double danda and U+0903 visarga (never a colon). Spaces inside the dandas.",
+   "length_utf16": 19,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "hindu-om-ganesh",
+   "tradition": "HINDU",
+   "region": "pan-India",
+   "lang": "sa",
+   "script": "Devanagari",
+   "text": "॥ ॐ श्री गणेशाय नमः ॥",
+   "translit": "|| oṃ śrī gaṇeśāya namaḥ ||",
+   "translation": "Om, salutations to Lord Ganesha.",
+   "placement": "first line, top centre",
+   "size_px": "30-36",
+   "font": "Tiro Devanagari Sanskrit",
+   "status": "common-practice",
+   "note": "ॐ is U+0950. Never rotate, crop or put it in a repeating pattern.",
+   "length_utf16": 21,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "hindu-vakratunda",
+   "tradition": "HINDU",
+   "region": "pan-India, esp. North and West",
+   "lang": "sa",
+   "script": "Devanagari",
+   "text": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+   "translit": "vakratuṇḍa mahākāya sūryakoṭi samaprabha |\nnirvighnaṃ kuru me deva sarvakāryeṣu sarvadā ||",
+   "translation": "O Lord of the curved trunk and mighty body, radiant as a million suns, keep all my undertakings free of obstacles, always.",
+   "placement": "two lines, top centre, above the hosts",
+   "size_px": "26-30",
+   "line_height": "1.5-1.6",
+   "font": "Tiro Devanagari Sanskrit",
+   "status": "verified",
+   "source": "https://shlokam.org/shloka/vakrathunda-mahakaya.htm ; https://mantra.tips/en/mantras/vakratunda-mahakaya",
+   "note": "Keep both lines; never set only the first. Single danda at the end of line 1, double at the end of line 2.",
+   "length_utf16": 80,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "hindu-mangalam-vishnu",
+   "tradition": "HINDU",
+   "region": "North and West, Vaishnava and Marwari families",
+   "lang": "sa",
+   "script": "Devanagari",
+   "text": "मङ्गलम् भगवान विष्णुः मङ्गलम् गरुडध्वजः ।\nमङ्गलम् पुण्डरीकाक्षः मङ्गलाय तनो हरिः ॥",
+   "translit": "maṅgalam bhagavān viṣṇuḥ maṅgalam garuḍadhvajaḥ |\nmaṅgalam puṇḍarīkākṣaḥ maṅgalāya tano hariḥ ||",
+   "translation": "Auspicious is Lord Vishnu, auspicious is he whose banner bears Garuda; auspicious is the lotus-eyed one; Hari is the home of all that is auspicious.",
+   "placement": "two lines, top centre",
+   "size_px": "26-30",
+   "line_height": "1.5-1.6",
+   "font": "Tiro Devanagari Sanskrit",
+   "status": "common-practice",
+   "note": "Widely printed on wedding cards; text from general knowledge, have a pandit check it before shipping.",
+   "length_utf16": 82,
+   "fits_app_invocation_80": false
+  },
+  {
+   "id": "hindu-rigveda-samanjantu",
+   "tradition": "HINDU",
+   "region": "pan-India (Vedic, modern minimal cards)",
+   "lang": "sa",
+   "script": "Devanagari",
+   "text": "समञ्जन्तु विश्वे देवाः समापो हृदयानि नौ ।",
+   "translit": "samañjantu viśve devāḥ sam āpo hṛdayāni nau |",
+   "translation": "May all the gods, may the waters, unite our two hearts. (Rig Veda 10.85.47, first half)",
+   "placement": "one line under the main invocation, or alone",
+   "size_px": "26-30",
+   "font": "Tiro Devanagari Sanskrit",
+   "status": "common-practice",
+   "note": "From the Vedic wedding hymn. General knowledge; verify the text and accents with a pandit. Omit Vedic accent marks: several fonts lack U+0951/U+0952.",
+   "length_utf16": 41,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "hindu-shubh-vivah",
+   "tradition": "HINDU",
+   "region": "pan-India",
+   "lang": "hi",
+   "script": "Devanagari",
+   "text": "॥ शुभ विवाह ॥",
+   "translit": "|| śubh vivāh ||",
+   "translation": "Auspicious wedding.",
+   "placement": "function headline (not the invocation slot)",
+   "size_px": "40-64",
+   "font": "Rozha One (display) or Tiro Devanagari Hindi",
+   "status": "common-practice",
+   "length_utf16": 13,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "marathi-ganesh-prasanna",
+   "tradition": "HINDU",
+   "region": "Maharashtra",
+   "lang": "mr",
+   "script": "Devanagari",
+   "text": "॥ श्री गणेश प्रसन्न ॥",
+   "translit": "|| śrī gaṇeś prasanna ||",
+   "translation": "May Shri Ganesh be pleased (with us).",
+   "placement": "first line; a second line names the family deity",
+   "size_px": "30-36",
+   "font": "Tiro Devanagari Marathi",
+   "status": "common-practice",
+   "note": "Second line pattern: ॥ श्री <कुलदेवता> प्रसन्न ॥ (e.g. the family's kuldevi). Ask the family; never guess the deity. Do not use Martel with lang=\"mr\" (it loses reph and conjuncts in Chromium).",
+   "length_utf16": 21,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "gujarati-ganesh",
+   "tradition": "HINDU",
+   "region": "Gujarat",
+   "lang": "gu",
+   "script": "Gujarati",
+   "text": "॥ શ્રી ગણેશાય નમઃ ॥",
+   "translit": "|| śrī gaṇeśāya namaḥ ||",
+   "translation": "Salutations to Lord Ganesha.",
+   "placement": "first line, top centre",
+   "size_px": "30-36",
+   "font": "Noto Serif Gujarati or Rasa",
+   "status": "common-practice",
+   "note": "Gujarati visarga is U+0A83; dandas are the shared U+0964/U+0965.",
+   "length_utf16": 19,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "bengali-prajapati",
+   "tradition": "HINDU",
+   "region": "West Bengal, Tripura, Assam (Bengali families)",
+   "lang": "bn",
+   "script": "Bengali",
+   "text": "ওঁ প্রজাপতয়ে নমঃ",
+   "translit": "oṃ prajāpataye namaḥ",
+   "translation": "Om, salutations to Prajapati (the lord of creation).",
+   "placement": "first line, top centre, usually with a small butterfly (prajapati) motif",
+   "size_px": "30-36",
+   "font": "Tiro Bangla or Noto Serif Bengali",
+   "status": "verified",
+   "source": "https://www.weddingwire.in/wedding-tips/bengali-wedding-cards--c1609",
+   "note": "The butterfly motif carries the same blessing; conch (shankha) motifs are common too.",
+   "length_utf16": 17,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "tamil-pillaiyar-suzhi",
+   "tradition": "HINDU",
+   "region": "Tamil Nadu",
+   "lang": "ta",
+   "script": "Tamil",
+   "text": "உ",
+   "translit": "u (Pillaiyar Suzhi)",
+   "translation": "The 'curl of Ganesha', written at the head of auspicious documents.",
+   "placement": "alone, top centre, above everything",
+   "size_px": "44-64",
+   "font": "Noto Serif Tamil or Tiro Tamil",
+   "status": "verified",
+   "source": "https://en.wikipedia.org/wiki/Pillaiyar_Su%E1%B8%BBi",
+   "note": "The Tamil letter U+0B89. Saivite families often add சிவமயம் on the next line; Vaishnavite families a deity line. Ask the family.",
+   "length_utf16": 1,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "tamil-sivamayam",
+   "tradition": "HINDU",
+   "region": "Tamil Nadu (Saivite families)",
+   "lang": "ta",
+   "script": "Tamil",
+   "text": "சிவமயம்",
+   "translit": "civamayam",
+   "translation": "All is Shiva.",
+   "placement": "second line, under உ",
+   "size_px": "28-32",
+   "font": "Noto Serif Tamil",
+   "status": "common-practice",
+   "length_utf16": 7,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "telugu-srirastu",
+   "tradition": "HINDU",
+   "region": "Andhra Pradesh, Telangana",
+   "lang": "te",
+   "script": "Telugu",
+   "text": "శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు",
+   "translit": "śrīrastu śubhamastu avighnamastu",
+   "translation": "May there be prosperity, may there be auspiciousness, may there be no obstacles.",
+   "placement": "first line, top centre",
+   "size_px": "28-34",
+   "font": "Tiro Telugu or Noto Serif Telugu",
+   "status": "verified",
+   "source": "Telugu invitation on Scribd (document 424136620), seen via search",
+   "note": "Classic opening of a Telugu shubhalekha.",
+   "length_utf16": 30,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "kannada-ganesh",
+   "tradition": "HINDU",
+   "region": "Karnataka",
+   "lang": "kn",
+   "script": "Kannada",
+   "text": "ಶ್ರೀ ಗಣೇಶಾಯ ನಮಃ",
+   "translit": "śrī gaṇēśāya namaḥ",
+   "translation": "Salutations to Lord Ganesha.",
+   "placement": "first line, top centre",
+   "size_px": "28-34",
+   "font": "Tiro Kannada or Noto Serif Kannada",
+   "status": "common-practice",
+   "note": "Kannada visarga U+0C83. Many families add a family-deity line (… ಪ್ರಸನ್ನ). Ask the family.",
+   "length_utf16": 15,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "jain-namo-arihantanam",
+   "tradition": "JAIN (app: HINDU or UNIVERSAL)",
+   "region": "pan-India",
+   "lang": "pra",
+   "script": "Devanagari",
+   "text": "॥ णमो अरिहंताणं ॥",
+   "translit": "|| ṇamo arihaṃtāṇaṃ ||",
+   "translation": "I bow to the Arihantas (the first line of the Navkar Mantra).",
+   "placement": "first line, top centre",
+   "size_px": "30-36",
+   "font": "Tiro Devanagari Hindi",
+   "status": "verified",
+   "source": "https://jainqq.org/booktext/Jain_Marriage_Ceremony_English/034156 (ceremony opens with the Navkar Mantra)",
+   "note": "Prakrit; set lang=\"hi\" for shaping. Do not pair with Ganesh imagery; Jain families may also use the Jain emblem (the hand with the wheel).",
+   "length_utf16": 17,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "jain-mahavir",
+   "tradition": "JAIN",
+   "region": "pan-India",
+   "lang": "sa",
+   "script": "Devanagari",
+   "text": "॥ श्री महावीराय नमः ॥",
+   "translit": "|| śrī mahāvīrāya namaḥ ||",
+   "translation": "Salutations to Lord Mahavira.",
+   "placement": "first line, top centre",
+   "size_px": "30-36",
+   "font": "Tiro Devanagari Hindi",
+   "status": "common-practice",
+   "length_utf16": 21,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "jain-mangal-svetambara",
+   "tradition": "JAIN (Svetambara)",
+   "region": "Gujarat, Rajasthan, Mumbai",
+   "lang": "sa",
+   "script": "Devanagari",
+   "text": "मंगलं भगवान वीरो, मंगलं गौतमो गणी ।\nमंगलं स्थूलिभद्राद्या, जैन धर्मोऽस्तु मंगलम् ॥",
+   "translit": "maṃgalaṃ bhagavān vīro, maṃgalaṃ gautamo gaṇī |\nmaṃgalaṃ sthūlibhadrādyā, jaina dharmo’stu maṃgalam ||",
+   "translation": "Auspicious is Lord Mahavira, auspicious is Gautama the chief disciple; auspicious are Sthulibhadra and the teachers; may the Jain dharma be auspicious.",
+   "placement": "two lines, top centre",
+   "size_px": "26-30",
+   "line_height": "1.5-1.6",
+   "font": "Tiro Devanagari Sanskrit",
+   "status": "verified",
+   "source": "https://jainqq.org/booktext/Jain_Marriage_Ceremony/290008 (Mangal verse used in the Jain wedding)",
+   "note": "Sect-specific: Digambara families use the next entry. Ask which.",
+   "length_utf16": 82,
+   "fits_app_invocation_80": false
+  },
+  {
+   "id": "jain-mangal-digambara",
+   "tradition": "JAIN (Digambara)",
+   "region": "Rajasthan, MP, Karnataka, Maharashtra",
+   "lang": "sa",
+   "script": "Devanagari",
+   "text": "मंगलं भगवान वीरो, मंगलं गौतमो गणी ।\nमंगलं कुन्दकुन्दार्यो, जैनधर्मोऽस्तु मंगलम् ॥",
+   "translit": "maṃgalaṃ bhagavān vīro, maṃgalaṃ gautamo gaṇī |\nmaṃgalaṃ kundakundāryo, jainadharmo’stu maṃgalam ||",
+   "translation": "Auspicious is Lord Mahavira, auspicious is Gautama; auspicious is Acharya Kundakunda; may the Jain dharma be auspicious.",
+   "placement": "two lines, top centre",
+   "size_px": "26-30",
+   "line_height": "1.5-1.6",
+   "font": "Tiro Devanagari Sanskrit",
+   "status": "common-practice",
+   "length_utf16": 81,
+   "fits_app_invocation_80": false
+  },
+  {
+   "id": "sikh-ik-onkar",
+   "tradition": "SIKH",
+   "region": "Punjab and diaspora",
+   "lang": "pa",
+   "script": "Gurmukhi",
+   "text": "ੴ",
+   "translit": "ik oankaar",
+   "translation": "One Creator.",
+   "placement": "alone, top centre",
+   "size_px": "48-64",
+   "font": "Tiro Gurmukhi or Noto Serif Gurmukhi",
+   "status": "verified",
+   "source": "https://www.123weddingcards.com/blog/different-features-of-a-sikh-wedding-invitation-card/amp",
+   "note": "Recommended default for cards that may be printed or forwarded widely: a single symbol rather than a line of Gurbani (see sikh-mool-short). Use the single code point U+0A74, never ੧ + ਓ.",
+   "length_utf16": 1,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "sikh-mool-short",
+   "tradition": "SIKH",
+   "region": "Punjab and diaspora",
+   "lang": "pa",
+   "script": "Gurmukhi",
+   "text": "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ",
+   "translit": "ik oankaar satgur prasaad",
+   "translation": "One Creator, realised by the Guru’s grace.",
+   "placement": "first line, top centre",
+   "size_px": "30-36",
+   "font": "Tiro Gurmukhi",
+   "status": "verified",
+   "source": "https://sgsss.org/wp-content/uploads/2024/01/SGSSS-Anand-Karaj-Guidelines-V1.2-Jan-24.pdf",
+   "note": "Current app default. This is Gurbani; the Sri Guru Singh Sabha Southall guidelines (V1.2, Jan 2024) ask couples not to print Gurbani in Gurmukhi on invitations, because cards end up discarded. Offer it, but consider ੴ alone as the default.",
+   "length_utf16": 16,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "sikh-fateh",
+   "tradition": "SIKH",
+   "region": "Punjab and diaspora",
+   "lang": "pa",
+   "script": "Gurmukhi",
+   "text": "ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖ਼ਾਲਸਾ ॥ ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫ਼ਤਹਿ ॥",
+   "translit": "vaahiguroo jee kaa khaalsaa, vaahiguroo jee kee fateh",
+   "translation": "The Khalsa belongs to Waheguru; victory belongs to Waheguru.",
+   "placement": "first line or as a closing line above the family names",
+   "size_px": "26-30",
+   "font": "Tiro Gurmukhi",
+   "status": "common-practice",
+   "note": "The Sikh greeting. ਖ਼ and ਫ਼ carry nukta (U+0A59, U+0A5E); NFC keeps them as base + U+0A3C.",
+   "length_utf16": 46,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "sikh-satnam-waheguru",
+   "tradition": "SIKH",
+   "region": "Punjab and diaspora",
+   "lang": "pa",
+   "script": "Gurmukhi",
+   "text": "ਸਤਿਨਾਮ ਵਾਹਿਗੁਰੂ",
+   "translit": "satnaam vaahiguroo",
+   "translation": "True is the Name; Waheguru (wondrous Lord).",
+   "placement": "first line, top centre",
+   "size_px": "30-36",
+   "font": "Tiro Gurmukhi",
+   "status": "common-practice",
+   "length_utf16": 15,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "sikh-khanda",
+   "tradition": "SIKH",
+   "region": "Punjab and diaspora",
+   "lang": "pa",
+   "script": "Symbol",
+   "text": "☬",
+   "translit": "khanda",
+   "translation": "The Khanda emblem.",
+   "placement": "alone, top centre (draw it as vector art; the U+262C glyph is weak in most fonts)",
+   "size_px": "48-64",
+   "font": "Tiro Gurmukhi / Noto Serif Gurmukhi (Mukta Mahee lacks it)",
+   "status": "verified",
+   "source": "https://www.123weddingcards.com/blog/different-features-of-a-sikh-wedding-invitation-card/amp",
+   "length_utf16": 1,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "sikh-ang788-english",
+   "tradition": "SIKH",
+   "region": "Punjab and diaspora",
+   "lang": "en",
+   "script": "Latin",
+   "text": "“They are not called husband and wife who merely sit together. They alone are called husband and wife who have one light in two bodies.” — Guru Amar Das Ji, Ang 788",
+   "translit": "",
+   "translation": "English rendering of SGGS Ang 788 (Raag Soohi).",
+   "gurmukhi": "ਧਨ ਪਿਰੁ ਏਹਿ ਨ ਆਖੀਅਨਿ ਬਹਨਿ ਇਕਠੇ ਹੋਇ ॥\nਏਕ ਜੋਤਿ ਦੁਇ ਮੂਰਤੀ ਧਨ ਪਿਰੁ ਕਹੀਐ ਸੋਇ ॥੩॥",
+   "placement": "verse block under the couple or on a second screen of the e-invite",
+   "size_px": "28-32",
+   "font": "Cormorant Garamond Italic",
+   "status": "standard",
+   "note": "Over the 80-character invocation limit: use as a verse line. Print the translation by default (per the Southall guidance); show the Gurmukhi only if the family asks, and verify it against the SGGS text first.",
+   "length_utf16": 164,
+   "fits_app_invocation_80": false
+  },
+  {
+   "id": "muslim-bismillah",
+   "tradition": "MUSLIM",
+   "region": "pan-India",
+   "lang": "ar",
+   "script": "Arabic (Naskh)",
+   "text": "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+   "translit": "bismillāhir-raḥmānir-raḥīm",
+   "translation": "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+   "placement": "first line, top centre, never cropped, never overlapping art, never at the bottom",
+   "size_px": "34-44",
+   "line_height": "2.0",
+   "font": "Amiri (or Scheherazade New)",
+   "status": "verified",
+   "source": "Qur'an 1:1 (quranenc Uthmani text in the quran-json 3.1.2 package; the app's string is the same words in standard Unicode)",
+   "note": "App default; code points are standard (U+0652 sukun, U+0670, U+0671). Prefer this typed phrase to the U+FDFD ligature.",
+   "length_utf16": 39,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "muslim-bismillah-ligature",
+   "tradition": "MUSLIM",
+   "region": "pan-India",
+   "lang": "ar",
+   "script": "Arabic",
+   "text": "﷽",
+   "translit": "bismillāhir-raḥmānir-raḥīm",
+   "translation": "(single-glyph Bismillah)",
+   "placement": "alone, top centre",
+   "size_px": "depends on font: test",
+   "font": "Gulzar (stacked) or Scheherazade New (compact)",
+   "status": "verified",
+   "note": "U+FDFD renders completely differently per font: a very wide stretched line in Amiri and Noto Naskh Arabic, a tiny cartouche in Scheherazade New and Lateef, a stacked form in Gulzar, and missing in Markazi Text, Mirza, Aref Ruqaa, Reem Kufi and El Messiri. Measure before use.",
+   "length_utf16": 1,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "muslim-786",
+   "tradition": "MUSLIM",
+   "region": "South Asia",
+   "lang": "en",
+   "script": "Latin digits",
+   "text": "786",
+   "translit": "",
+   "translation": "Abjad number for the Bismillah.",
+   "placement": "alone, top centre",
+   "size_px": "30-36",
+   "font": "text serif, lining figures",
+   "status": "verified",
+   "source": "https://islamqa.org/hanafi/darulifta-deoband/24748/kya-gunah-hoga-agar-shadi-ke-kardo-par-allah-ka-nam-786-aur-bissmillah-sharif-na-print-karain/ ; https://islamqa.org/hanafi/daruliftaa-birmingham/19333/786-2/ ; https://islamqa.org/hanafi/mahmoodiyah/53258/writing-786-in-place-of-bismillah-3/",
+   "note": "Opt-in only, never the default: scholars differ (Darul Uloom Deoband advises not printing sacred text on cards as a precaution; Darul Iftaa Birmingham allows 786 where disrespect is feared; others say it is no substitute).",
+   "length_utf16": 3,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "muslim-quran-78-8",
+   "tradition": "MUSLIM",
+   "region": "pan-India",
+   "lang": "ar",
+   "script": "Arabic (Naskh)",
+   "text": "وَخَلَقۡنَٰكُمۡ أَزۡوَٰجࣰا",
+   "translit": "wa khalaqnākum azwājā",
+   "translation": "And We created you in pairs. (Qur’an 78:8, Sahih International)",
+   "placement": "under the Bismillah, smaller",
+   "size_px": "30-36",
+   "line_height": "2.0",
+   "font": "Amiri or Scheherazade New",
+   "status": "standard",
+   "source": "quran-json 3.1.2 (quranenc Uthmani text; open tanween converted from U+0657 to U+08F0)",
+   "note": "Short enough for the 80-character slot. Have a qualified reader proof it in the final font.",
+   "length_utf16": 26,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "muslim-quran-30-21",
+   "tradition": "MUSLIM",
+   "region": "pan-India",
+   "lang": "ar",
+   "script": "Arabic (Naskh)",
+   "text": "وَمِنۡ ءَايَٰتِهِۦٓ أَنۡ خَلَقَ لَكُم مِّنۡ أَنفُسِكُمۡ أَزۡوَٰجࣰا لِّتَسۡكُنُوٓاْ إِلَيۡهَا وَجَعَلَ بَيۡنَكُم مَّوَدَّةࣰ وَرَحۡمَةًۚ إِنَّ فِي ذَٰلِكَ لَأٓيَٰتࣲ لِّقَوۡمࣲ يَتَفَكَّرُونَ",
+   "translit": "wa min āyātihī an khalaqa lakum min anfusikum azwājan litaskunū ilayhā wa jaʿala baynakum mawaddatan wa raḥmah, inna fī dhālika la-āyātin li-qawmin yatafakkarūn",
+   "translation": "And of His signs is that He created for you from yourselves mates that you may find tranquillity in them; and He placed between you affection and mercy. Indeed in that are signs for a people who give thought. (Qur’an 30:21, Sahih International)",
+   "placement": "verse block after the Bismillah (it exceeds the 80-character slot)",
+   "size_px": "28-32",
+   "line_height": "2.0-2.2",
+   "font": "Amiri or Scheherazade New",
+   "status": "standard",
+   "source": "quran-json 3.1.2 (quranenc Uthmani + Sahih International); usage: https://paperlust.co/blog/muslim-wedding-invitations/ ; https://zola.com/expert-advice/invites-paper/invitation-wording/the-traditional-muslim-wedding-invitation",
+   "note": "The most-quoted verse on Nikah cards. Never cut it mid-sentence except at the waqf mark after رَحۡمَةً. Text copied from quranenc/KFGQPC sources encodes open tanween as U+0657/U+0656, which standard fonts draw as the wrong marks; this copy is converted to U+08F0/U+08F2.",
+   "length_utf16": 187,
+   "fits_app_invocation_80": false
+  },
+  {
+   "id": "muslim-quran-51-49",
+   "tradition": "MUSLIM",
+   "region": "pan-India",
+   "lang": "ar",
+   "script": "Arabic (Naskh)",
+   "text": "وَمِن كُلِّ شَيۡءٍ خَلَقۡنَا زَوۡجَيۡنِ",
+   "translit": "wa min kulli shayʾin khalaqnā zawjayn",
+   "translation": "And of all things We created two mates. (Qur’an 51:49, first part, Sahih International)",
+   "placement": "under the Bismillah",
+   "size_px": "30-36",
+   "line_height": "2.0",
+   "font": "Amiri or Scheherazade New",
+   "status": "standard",
+   "source": "quran-json 3.1.2",
+   "length_utf16": 39,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "muslim-nikah-dua",
+   "tradition": "MUSLIM",
+   "region": "pan-India",
+   "lang": "ar",
+   "script": "Arabic (Naskh)",
+   "text": "بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+   "translit": "bārakallāhu laka wa bāraka ʿalayka wa jamaʿa baynakumā fī khayr",
+   "translation": "May Allah bless you, shower His blessings upon you, and unite you both in goodness.",
+   "placement": "closing blessing line above the family names, or after the couple",
+   "size_px": "28-32",
+   "line_height": "2.0",
+   "font": "Amiri",
+   "status": "verified",
+   "source": "Sunan Abi Dawud 2130; Jami' at-Tirmidhi 1091 (https://islamqa.org/hanafi/hadithanswers/119514/the-dua-when-congratulating-and-supplicating-for-the-newlywed/)",
+   "note": "Over 80 characters: verse/blessing line, not the invocation slot. Grammatically addressed to the groom (laka, ʿalayka); widely used on cards anyway.",
+   "length_utf16": 71,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "urdu-bafazle-taala",
+   "tradition": "MUSLIM",
+   "region": "North India, Hyderabad (Urdu cards)",
+   "lang": "ur",
+   "script": "Arabic (Nastaliq)",
+   "text": "بفضلِ تعالیٰ",
+   "translit": "ba-fazl-e-taʿālā",
+   "translation": "By the grace of the Almighty.",
+   "placement": "first Urdu line, under the Bismillah",
+   "size_px": "34-40",
+   "line_height": "2.2",
+   "font": "Noto Nastaliq Urdu or Gulzar",
+   "status": "common-practice",
+   "note": "Urdu letters: ی U+06CC (not Arabic ي), ہ U+06C1, ک U+06A9, ے U+06D2.",
+   "length_utf16": 12,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "christian-blessings-lord",
+   "tradition": "CHRISTIAN",
+   "region": "pan-India",
+   "lang": "en",
+   "script": "Latin",
+   "text": "With the blessings of the Lord",
+   "translit": "",
+   "translation": "",
+   "placement": "first line, top centre, under a small drawn cross",
+   "size_px": "30-34",
+   "font": "Cormorant Upright or EB Garamond Italic",
+   "status": "verified",
+   "note": "App default.",
+   "length_utf16": 30,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "christian-grace-of-god",
+   "tradition": "CHRISTIAN",
+   "region": "pan-India",
+   "lang": "en",
+   "script": "Latin",
+   "text": "By the grace of God",
+   "translit": "",
+   "translation": "",
+   "placement": "first line",
+   "size_px": "30-34",
+   "font": "EB Garamond Italic",
+   "status": "common-practice",
+   "length_utf16": 19,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "christian-mark-10-9-kjv",
+   "tradition": "CHRISTIAN",
+   "region": "pan-India",
+   "lang": "en",
+   "script": "Latin",
+   "text": "“What therefore God hath joined together, let not man put asunder.” — Mark 10:9",
+   "translit": "",
+   "translation": "",
+   "placement": "verse line between invocation and hosts, or after the venue",
+   "size_px": "28-32",
+   "font": "EB Garamond Italic",
+   "status": "standard",
+   "note": "KJV (public domain in India). Over 80 characters: verse line.",
+   "length_utf16": 79,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "christian-1cor-13-4-niv",
+   "tradition": "CHRISTIAN",
+   "region": "pan-India",
+   "lang": "en",
+   "script": "Latin",
+   "text": "“Love is patient, love is kind.” — 1 Corinthians 13:4",
+   "translit": "",
+   "translation": "",
+   "placement": "verse line",
+   "size_px": "28-32",
+   "font": "EB Garamond Italic",
+   "status": "standard",
+   "note": "NIV wording (the version most Indian cards quote); NIV is copyrighted, short quotations are allowed with the version named. KJV reads 'Charity suffereth long, and is kind'.",
+   "length_utf16": 53,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "christian-eccl-4-12",
+   "tradition": "CHRISTIAN",
+   "region": "pan-India",
+   "lang": "en",
+   "script": "Latin",
+   "text": "“A threefold cord is not quickly broken.” — Ecclesiastes 4:12",
+   "translit": "",
+   "translation": "",
+   "placement": "verse line",
+   "size_px": "28-32",
+   "font": "EB Garamond Italic",
+   "status": "standard",
+   "note": "KJV.",
+   "length_utf16": 61,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "christian-ps-118-24",
+   "tradition": "CHRISTIAN",
+   "region": "pan-India",
+   "lang": "en",
+   "script": "Latin",
+   "text": "“This is the day which the LORD hath made; we will rejoice and be glad in it.” — Psalm 118:24",
+   "translit": "",
+   "translation": "",
+   "placement": "verse line",
+   "size_px": "28-32",
+   "font": "EB Garamond Italic",
+   "status": "standard",
+   "note": "KJV. Set LORD in real small caps (Cormorant SC) if the house style does that.",
+   "length_utf16": 93,
+   "fits_app_invocation_80": false
+  },
+  {
+   "id": "christian-1john-4-19",
+   "tradition": "CHRISTIAN",
+   "region": "pan-India",
+   "lang": "en",
+   "script": "Latin",
+   "text": "“We love him, because he first loved us.” — 1 John 4:19",
+   "translit": "",
+   "translation": "",
+   "placement": "verse line",
+   "size_px": "28-32",
+   "font": "EB Garamond Italic",
+   "status": "standard",
+   "note": "KJV.",
+   "length_utf16": 55,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "christian-song-3-4",
+   "tradition": "CHRISTIAN",
+   "region": "pan-India",
+   "lang": "en",
+   "script": "Latin",
+   "text": "“I found him whom my soul loveth.” — Song of Solomon 3:4",
+   "translit": "",
+   "translation": "",
+   "placement": "verse line",
+   "size_px": "28-32",
+   "font": "EB Garamond Italic",
+   "status": "standard",
+   "note": "KJV, part verse.",
+   "length_utf16": 56,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "christian-hindi-mark-10-9",
+   "tradition": "CHRISTIAN",
+   "region": "Hindi belt (CNI, Catholic, Methodist)",
+   "lang": "hi",
+   "script": "Devanagari",
+   "text": "“जिसे परमेश्वर ने जोड़ा है, उसे मनुष्य अलग न करे।” — मरकुस 10:9",
+   "translit": "",
+   "translation": "What God has joined, let no one separate.",
+   "placement": "verse line",
+   "size_px": "28-32",
+   "font": "Tiro Devanagari Hindi",
+   "status": "draft-native",
+   "note": "Close to the Hindi O.V. wording; check against the edition the family uses.",
+   "length_utf16": 63,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "universal-families",
+   "tradition": "UNIVERSAL",
+   "region": "pan-India",
+   "lang": "en",
+   "script": "Latin",
+   "text": "Together with their families",
+   "translit": "",
+   "translation": "",
+   "placement": "host line (the app’s fallback)",
+   "size_px": "30-34",
+   "font": "Cormorant SC (real small caps) or Cormorant Garamond",
+   "status": "verified",
+   "length_utf16": 28,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "universal-elders",
+   "tradition": "UNIVERSAL",
+   "region": "pan-India",
+   "lang": "en",
+   "script": "Latin",
+   "text": "With the blessings of our elders",
+   "translit": "",
+   "translation": "",
+   "placement": "first line",
+   "size_px": "30-34",
+   "font": "Cormorant Garamond Italic",
+   "status": "common-practice",
+   "length_utf16": 32,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "universal-elders-hi",
+   "tradition": "UNIVERSAL",
+   "region": "Hindi belt",
+   "lang": "hi",
+   "script": "Devanagari",
+   "text": "बड़ों के आशीर्वाद से",
+   "translit": "baṛoṃ ke āśīrvād se",
+   "translation": "With the blessings of our elders.",
+   "placement": "first line",
+   "size_px": "30-34",
+   "font": "Tiro Devanagari Hindi",
+   "status": "common-practice",
+   "length_utf16": 20,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "universal-kabir",
+   "tradition": "UNIVERSAL",
+   "region": "Hindi belt",
+   "lang": "hi",
+   "script": "Devanagari",
+   "text": "पोथी पढ़ि पढ़ि जग मुआ, पंडित भया न कोय ।\nढाई आखर प्रेम का, पढ़े सो पंडित होय ॥",
+   "translit": "pothī paṛhi paṛhi jag muā, paṇḍit bhayā na koy |\nḍhāī ākhar prem kā, paṛhe so paṇḍit hoy ||",
+   "translation": "The world died reading books and none became wise; whoever reads the two and a half letters of 'love' is wise. (Kabir)",
+   "placement": "verse line for non-religious or interfaith cards",
+   "size_px": "26-30",
+   "line_height": "1.5",
+   "font": "Tiro Devanagari Hindi",
+   "status": "common-practice",
+   "note": "Public domain (15th century). Over 80 characters: verse line.",
+   "length_utf16": 78,
+   "fits_app_invocation_80": true
+  },
+  {
+   "id": "universal-tagore",
+   "tradition": "UNIVERSAL",
+   "region": "Bengal",
+   "lang": "bn",
+   "script": "Bengali",
+   "text": "তুমি রবে নীরবে হৃদয়ে মম",
+   "translit": "tumi robe nirobe hridoye momo",
+   "translation": "You will stay, silent, in my heart. (Rabindranath Tagore)",
+   "placement": "verse line",
+   "size_px": "28-32",
+   "font": "Tiro Bangla",
+   "status": "common-practice",
+   "note": "Tagore's works are public domain in India.",
+   "length_utf16": 24,
+   "fits_app_invocation_80": true
+  }
+ ],
+ "functions": {
+  "SAVE_THE_DATE": {
+   "app_function": "SAVE_THE_DATE",
+   "en": {
+    "headline": "Save the Date",
+    "lines": [
+     "Ananya & Vihaan",
+     "are getting married",
+     "Saturday, 27 February 2027",
+     "Udaipur",
+     "Invitation to follow",
+     "#AnanyaWedsVihaan"
+    ],
+    "slots": {
+     "couple": "Ananya & Vihaan",
+     "inviteLine": "are getting married",
+     "function": "Save the Date",
+     "date": "Saturday, 27 February 2027",
+     "venue": "Udaipur",
+     "hashtag": "#AnanyaWedsVihaan",
+     "extras": [
+      "Invitation to follow"
+     ]
+    },
+    "alternatives": {
+     "headline": [
+      "Save the Date",
+      "Keep the Date"
+     ],
+     "inviteLine": [
+      "are getting married",
+      "ask you to save the date for their wedding",
+      "would love you there"
+     ],
+     "extras": [
+      "Formal invitation to follow",
+      "Details to follow"
+     ]
+    },
+    "status": "common-practice"
+   },
+   "hi": {
+    "headline": "सेव द डेट",
+    "lines": [
+     "अनन्या और विहान",
+     "परिणय सूत्र में बंधने जा रहे हैं",
+     "शनिवार, 27 फ़रवरी 2027",
+     "उदयपुर",
+     "निमंत्रण पत्र शीघ्र ही",
+     "#AnanyaWedsVihaan"
+    ],
+    "slots": {
+     "couple": "अनन्या और विहान",
+     "inviteLine": "परिणय सूत्र में बंधने जा रहे हैं",
+     "function": "सेव द डेट",
+     "date": "शनिवार, 27 फ़रवरी 2027",
+     "venue": "उदयपुर",
+     "hashtag": "#AnanyaWedsVihaan",
+     "extras": [
+      "निमंत्रण पत्र शीघ्र ही"
+     ]
+    },
+    "alternatives": {
+     "headline": [
+      "सेव द डेट",
+      "शुभ विवाह की तिथि",
+      "तारीख़ याद रखिएगा"
+     ]
+    },
+    "status": "common-practice",
+    "note": "Hindi cards usually keep 'Save the Date' transliterated (सेव द डेट); a full Hindi phrase reads stiff."
+   }
+  },
+  "ROKA": {
+   "app_function": "ROKA",
+   "note": "North Indian and Punjabi. Regional equivalents: Sagai/Mangni (North), Chunni Chadhana (Punjabi), Tilak (UP/Bihar, at the groom's home), Gol Dhana (Gujarati), Sakharpuda (Marathi), Nischayathartham (Tamil), Nischitartham (Telugu), Ashirbad (Bengali). Small and family-only; usually lunch.",
+   "en": {
+    "headline": "Roka",
+    "lines": [
+     "॥ श्री गणेशाय नमः ॥",
+     "The Sharma and Rathore families",
+     "invite you to celebrate the Roka of",
+     "Ananya & Vihaan",
+     "Roka",
+     "Sunday, 17 January 2027",
+     "12:30 pm · Lunch to follow",
+     "The Sharma residence, Civil Lines, Jaipur"
+    ],
+    "slots": {
+     "invocation": "॥ श्री गणेशाय नमः ॥",
+     "hostLine": "The Sharma and Rathore families",
+     "inviteLine": "invite you to celebrate the Roka of",
+     "couple": "Ananya & Vihaan",
+     "function": "Roka",
+     "date": "Sunday, 17 January 2027",
+     "time": "12:30 pm · Lunch to follow",
+     "venue": "The Sharma residence, Civil Lines, Jaipur"
+    },
+    "alternatives": {
+     "headline": [
+      "Roka",
+      "Roka Ceremony"
+     ],
+     "extras": [
+      "An intimate family gathering",
+      "Lunch to follow"
+     ]
+    },
+    "status": "common-practice",
+    "note": "Date chosen after Kharmas ends (14 January 2027)."
+   },
+   "hi": {
+    "headline": "रोका",
+    "lines": [
+     "॥ श्री गणेशाय नमः ॥",
+     "शर्मा एवं राठौड़ परिवार",
+     "अनन्या और विहान की रोका रस्म में",
+     "आपको सादर आमंत्रित करते हैं",
+     "रविवार, 17 जनवरी 2027",
+     "दोपहर 12:30 बजे · रस्म के बाद भोजन",
+     "शर्मा निवास, सिविल लाइंस, जयपुर"
+    ],
+    "slots": {
+     "invocation": "॥ श्री गणेशाय नमः ॥",
+     "hostLine": "शर्मा एवं राठौड़ परिवार",
+     "inviteLine": "की रोका रस्म में आपको सादर आमंत्रित करते हैं",
+     "couple": "अनन्या और विहान",
+     "function": "रोका",
+     "date": "रविवार, 17 जनवरी 2027",
+     "time": "दोपहर 12:30 बजे",
+     "venue": "शर्मा निवास, सिविल लाइंस, जयपुर",
+     "extras": [
+      "रस्म के बाद भोजन"
+     ]
+    },
+    "status": "common-practice"
+   }
+  },
+  "ENGAGEMENT": {
+   "app_function": "ENGAGEMENT",
+   "en": {
+    "headline": "Engagement",
+    "lines": [
+     "॥ श्री गणेशाय नमः ॥",
+     "Mrs. Sunita & Mr. Rajesh Sharma",
+     "invite you to the engagement of their daughter",
+     "Ananya",
+     "with Vihaan",
+     "son of Mrs. Meenakshi & Mr. Arvind Rathore",
+     "Engagement",
+     "Sunday, 24 January 2027",
+     "7:00 pm · Dinner to follow",
+     "The Durbar Hall, Kesar Bagh, Udaipur",
+     "#AnanyaWedsVihaan"
+    ],
+    "slots": {
+     "invocation": "॥ श्री गणेशाय नमः ॥",
+     "hostLine": "Mrs. Sunita & Mr. Rajesh Sharma",
+     "inviteLine": "invite you to the engagement of their daughter",
+     "couple": "Ananya & Vihaan",
+     "function": "Engagement",
+     "date": "Sunday, 24 January 2027",
+     "time": "7:00 pm · Dinner to follow",
+     "venue": "The Durbar Hall, Kesar Bagh, Udaipur",
+     "hashtag": "#AnanyaWedsVihaan"
+    },
+    "alternatives": {
+     "headline": [
+      "Engagement",
+      "Ring Ceremony",
+      "Sagai"
+     ],
+     "extras": [
+      "Dinner to follow",
+      "Cocktails & dinner to follow"
+     ]
+    },
+    "status": "common-practice"
+   },
+   "hi": {
+    "headline": "सगाई",
+    "lines": [
+     "॥ श्री गणेशाय नमः ॥",
+     "श्रीमती सुनीता एवं श्री राजेश शर्मा",
+     "अपनी सुपुत्री अनन्या की सगाई",
+     "चि. विहान",
+     "(सुपुत्र श्रीमती मीनाक्षी एवं श्री अरविंद राठौड़)",
+     "के साथ होने के शुभ अवसर पर",
+     "आपको सपरिवार आमंत्रित करते हैं",
+     "रविवार, 24 जनवरी 2027",
+     "सायं 7 बजे · प्रीतिभोज रात्रि 8 बजे से"
+    ],
+    "slots": {
+     "invocation": "॥ श्री गणेशाय नमः ॥",
+     "hostLine": "श्रीमती सुनीता एवं श्री राजेश शर्मा",
+     "inviteLine": "अपनी सुपुत्री की सगाई के शुभ अवसर पर आपको सपरिवार आमंत्रित करते हैं",
+     "couple": "अनन्या और विहान",
+     "function": "सगाई",
+     "date": "रविवार, 24 जनवरी 2027",
+     "time": "सायं 7 बजे",
+     "extras": [
+      "प्रीतिभोज रात्रि 8 बजे से"
+     ]
+    },
+    "alternatives": {
+     "headline": [
+      "सगाई",
+      "सगाई समारोह",
+      "रिंग सेरेमनी"
+     ]
+    },
+    "status": "common-practice"
+   }
+  },
+  "HALDI": {
+   "app_function": "HALDI",
+   "note": "Regional names: Gaye Holud (Bengali, গায়ে হলুদ), Pithi (Gujarati/Rajasthani, પીઠી), Mangala Snanam (Tamil/Telugu), Pelli Kuthuru (Telugu bride ceremony), Halad / Haldi Samarambh (Marathi, हळद), Vatna / Maiyan (Punjabi, ਵਟਣਾ / ਮਾਈਆਂ), Manjha / Ubtan (North Indian and Hyderabadi Muslim). Morning event; casual tone is fine, puns are not.",
+   "sources": [
+    "https://www.weddingwire.in/wedding-tips/grand-haldi-ceremony--c886",
+    "https://www.wikipedia.org/wiki/Gaye_holud"
+   ],
+   "en": {
+    "headline": "Haldi",
+    "lines": [
+     "Mrs. Sunita & Mr. Rajesh Sharma",
+     "invite you to the Haldi of their daughter",
+     "Ananya",
+     "Haldi",
+     "Friday, 26 February 2027",
+     "10:30 am · Brunch to follow",
+     "The Courtyard, Kesar Bagh, Udaipur",
+     "Wear yellow, and something you don’t mind getting turmeric on."
+    ],
+    "slots": {
+     "hostLine": "Mrs. Sunita & Mr. Rajesh Sharma",
+     "inviteLine": "invite you to the Haldi of their daughter",
+     "couple": "Ananya",
+     "function": "Haldi",
+     "date": "Friday, 26 February 2027",
+     "time": "10:30 am · Brunch to follow",
+     "venue": "The Courtyard, Kesar Bagh, Udaipur",
+     "extras": [
+      "Wear yellow, and something you don’t mind getting turmeric on."
+     ]
+    },
+    "alternatives": {
+     "inviteLine": [
+      "Join us for Ananya’s Haldi",
+      "invite you to the Haldi ceremony of their daughter"
+     ],
+     "dressCode": [
+      "Dress code: Yellow",
+      "Dress code: Yellows & oranges",
+      "Dress code: Shades of sunshine"
+     ]
+    },
+    "status": "verified",
+    "sources": [
+     "research/notes/pin-haldi-mehendi.md (dress-code wording seen on Pinterest)"
+    ]
+   },
+   "hi": {
+    "headline": "हल्दी",
+    "lines": [
+     "श्रीमती सुनीता एवं श्री राजेश शर्मा",
+     "अपनी सुपुत्री अनन्या की हल्दी की रस्म में",
+     "आपको सादर आमंत्रित करते हैं",
+     "शुक्रवार, 26 फ़रवरी 2027",
+     "प्रातः 10:30 बजे · साथ में जलपान",
+     "आंगन, केसर बाग़, उदयपुर",
+     "पहनावा: पीले रंग के कपड़े"
+    ],
+    "slots": {
+     "hostLine": "श्रीमती सुनीता एवं श्री राजेश शर्मा",
+     "inviteLine": "अपनी सुपुत्री की हल्दी की रस्म में आपको सादर आमंत्रित करते हैं",
+     "couple": "अनन्या",
+     "function": "हल्दी",
+     "date": "शुक्रवार, 26 फ़रवरी 2027",
+     "time": "प्रातः 10:30 बजे",
+     "venue": "आंगन, केसर बाग़, उदयपुर",
+     "extras": [
+      "साथ में जलपान",
+      "पहनावा: पीले रंग के कपड़े"
+     ]
+    },
+    "status": "common-practice"
+   },
+   "pa": {
+    "headline": "ਵਟਣਾ / ਮਾਈਆਂ",
+    "lines": [
+     "ਵਟਣਾ",
+     "ਸ਼ੁੱਕਰਵਾਰ, 26 ਫ਼ਰਵਰੀ 2027 · ਸਵੇਰੇ 10:30 ਵਜੇ"
+    ],
+    "status": "draft-native"
+   },
+   "bn": {
+    "headline": "গায়ে হলুদ",
+    "lines": [
+     "গায়ে হলুদ"
+    ],
+    "status": "verified"
+   },
+   "gu": {
+    "headline": "પીઠી",
+    "lines": [
+     "પીઠી"
+    ],
+    "status": "common-practice"
+   }
+  },
+  "MEHENDI": {
+   "app_function": "MEHENDI",
+   "note": "Spelling: 'Mehendi' (app) is fine for Hindu North; Punjabi and Muslim families mostly write 'Mehndi'; South Indian English often 'Mehandi'. Let the family choose. Afternoon or evening; Muslim families may call it Mehndi or Rasm-e-Henna.",
+   "en": {
+    "headline": "Mehendi",
+    "lines": [
+     "Mrs. Sunita & Mr. Rajesh Sharma",
+     "invite you to the Mehendi of their daughter",
+     "Ananya",
+     "Mehendi",
+     "Thursday, 25 February 2027",
+     "3:00 pm onwards · Hi-tea",
+     "The Garden, Kesar Bagh, Udaipur",
+     "Dress code: Garden festive"
+    ],
+    "slots": {
+     "hostLine": "Mrs. Sunita & Mr. Rajesh Sharma",
+     "inviteLine": "invite you to the Mehendi of their daughter",
+     "couple": "Ananya",
+     "function": "Mehendi",
+     "date": "Thursday, 25 February 2027",
+     "time": "3:00 pm onwards · Hi-tea",
+     "venue": "The Garden, Kesar Bagh, Udaipur",
+     "extras": [
+      "Dress code: Garden festive"
+     ]
+    },
+    "alternatives": {
+     "headline": [
+      "Mehendi",
+      "Mehndi",
+      "Mehndi Night"
+     ],
+     "dressCode": [
+      "Dress code: Colourful",
+      "Dress code: Garden festive",
+      "Dress code: Festive pastels"
+     ],
+     "extras": [
+      "Mehendi artists from 3 pm",
+      "Lunch will be served"
+     ]
+    },
+    "status": "verified",
+    "sources": [
+     "research/notes/pin-haldi-mehendi.md"
+    ]
+   },
+   "hi": {
+    "headline": "मेहंदी",
+    "lines": [
+     "श्रीमती सुनीता एवं श्री राजेश शर्मा",
+     "अपनी सुपुत्री अनन्या की मेहंदी की रस्म में",
+     "आपको सादर आमंत्रित करते हैं",
+     "गुरुवार, 25 फ़रवरी 2027",
+     "दोपहर 3 बजे से",
+     "बगीचा, केसर बाग़, उदयपुर",
+     "पहनावा: रंग-बिरंगे परिधान"
+    ],
+    "slots": {
+     "hostLine": "श्रीमती सुनीता एवं श्री राजेश शर्मा",
+     "inviteLine": "अपनी सुपुत्री की मेहंदी की रस्म में आपको सादर आमंत्रित करते हैं",
+     "couple": "अनन्या",
+     "function": "मेहंदी",
+     "date": "गुरुवार, 25 फ़रवरी 2027",
+     "time": "दोपहर 3 बजे से",
+     "venue": "बगीचा, केसर बाग़, उदयपुर",
+     "extras": [
+      "पहनावा: रंग-बिरंगे परिधान"
+     ]
+    },
+    "status": "common-practice"
+   },
+   "pa": {
+    "headline": "ਮਹਿੰਦੀ",
+    "lines": [
+     "ਮਹਿੰਦੀ ਦੀ ਰਸਮ"
+    ],
+    "status": "draft-native"
+   },
+   "ur": {
+    "headline": "رسمِ حنا",
+    "lines": [
+     "رسمِ مہندی",
+     "بتاریخ ۴ فروری ۲۰۲۷ء بروز جمعرات"
+    ],
+    "status": "draft-native"
+   }
+  },
+  "SANGEET": {
+   "app_function": "SANGEET",
+   "note": "Variants: Mahila Sangeet (UP/Rajasthan, ladies only), Jaggo (Punjabi night procession), Garba/Dandiya night (Gujarati), Dholki (Punjabi and Muslim). Evening.",
+   "en": {
+    "headline": "Sangeet",
+    "lines": [
+     "An evening of music and dance",
+     "to celebrate",
+     "Ananya & Vihaan",
+     "Sangeet",
+     "Friday, 26 February 2027",
+     "7:30 pm · Dinner to follow",
+     "The Lawns, Kesar Bagh, Udaipur",
+     "Dress code: Indo-western"
+    ],
+    "slots": {
+     "inviteLine": "An evening of music and dance to celebrate",
+     "couple": "Ananya & Vihaan",
+     "function": "Sangeet",
+     "date": "Friday, 26 February 2027",
+     "time": "7:30 pm · Dinner to follow",
+     "venue": "The Lawns, Kesar Bagh, Udaipur",
+     "extras": [
+      "Dress code: Indo-western"
+     ]
+    },
+    "alternatives": {
+     "headline": [
+      "Sangeet",
+      "Sangeet Night",
+      "Mahila Sangeet"
+     ],
+     "dressCode": [
+      "Dress code: Indo-western",
+      "Dress code: Glitz & glam"
+     ]
+    },
+    "status": "verified",
+    "sources": [
+     "research/notes/pin-other-functions.md",
+     "src/lib/templates/content.ts (sample dress code)"
+    ]
+   },
+   "hi": {
+    "headline": "संगीत संध्या",
+    "lines": [
+     "अनन्या और विहान के शुभ विवाह के उपलक्ष्य में",
+     "आयोजित संगीत संध्या में",
+     "आप सादर आमंत्रित हैं",
+     "शुक्रवार, 26 फ़रवरी 2027",
+     "सायं 7:30 बजे से · रात्रिभोज",
+     "लॉन्स, केसर बाग़, उदयपुर",
+     "पहनावा: इंडो-वेस्टर्न"
+    ],
+    "slots": {
+     "inviteLine": "के शुभ विवाह के उपलक्ष्य में आयोजित संगीत संध्या में आप सादर आमंत्रित हैं",
+     "couple": "अनन्या और विहान",
+     "function": "संगीत संध्या",
+     "date": "शुक्रवार, 26 फ़रवरी 2027",
+     "time": "सायं 7:30 बजे से",
+     "venue": "लॉन्स, केसर बाग़, उदयपुर",
+     "extras": [
+      "रात्रिभोज",
+      "पहनावा: इंडो-वेस्टर्न"
+     ]
+    },
+    "alternatives": {
+     "headline": [
+      "संगीत संध्या",
+      "महिला संगीत"
+     ]
+    },
+    "status": "common-practice"
+   },
+   "pa": {
+    "headline": "ਜਾਗੋ",
+    "lines": [
+     "ਜਾਗੋ",
+     "ਲੇਡੀਜ਼ ਸੰਗੀਤ"
+    ],
+    "status": "draft-native"
+   }
+  },
+  "COCKTAIL": {
+   "app_function": "OTHER (title 'Cocktails')",
+   "sensitivity": "Do not offer alcohol wording by default on Jain, Muslim or Sikh templates (Sikh Rehat Maryada and Islam forbid alcohol; many Jain and observant Hindu families avoid it). Offer 'Dinner' or 'Sangeet & Dinner' instead.",
+   "en": {
+    "headline": "Cocktails",
+    "lines": [
+     "Join us for cocktails and dinner",
+     "on the eve of the wedding of",
+     "Ananya & Vihaan",
+     "Cocktails",
+     "Thursday, 25 February 2027",
+     "8:30 pm onwards",
+     "The Terrace, Kesar Bagh, Udaipur",
+     "Dress code: Cocktail"
+    ],
+    "slots": {
+     "inviteLine": "Join us for cocktails and dinner on the eve of the wedding of",
+     "couple": "Ananya & Vihaan",
+     "function": "Cocktails",
+     "date": "Thursday, 25 February 2027",
+     "time": "8:30 pm onwards",
+     "venue": "The Terrace, Kesar Bagh, Udaipur",
+     "extras": [
+      "Dress code: Cocktail"
+     ]
+    },
+    "alternatives": {
+     "dressCode": [
+      "Dress code: Cocktail",
+      "Dress code: Evening elegance",
+      "Dress code: Glitz & glam"
+     ]
+    },
+    "status": "verified",
+    "sources": [
+     "research/notes/pin-other-functions.md"
+    ]
+   },
+   "hi": {
+    "headline": "कॉकटेल संध्या",
+    "lines": [
+     "विवाह की पूर्व संध्या पर",
+     "कॉकटेल एवं रात्रिभोज",
+     "अनन्या और विहान",
+     "गुरुवार, 25 फ़रवरी 2027",
+     "रात्रि 8:30 बजे से",
+     "टैरेस, केसर बाग़, उदयपुर"
+    ],
+    "status": "common-practice",
+    "note": "Hindi cards rarely carry a cocktail event; keep it English unless the family asks."
+   }
+  },
+  "WEDDING": {
+   "app_function": "WEDDING",
+   "note": "Bride's family sends 'daughter … with … son of'; groom's family sends 'son … with … daughter of'. Use 'request the honour of your presence' for the religious ceremony and 'the pleasure of your company' for social events.",
+   "en": {
+    "headline": "Wedding",
+    "lines": [
+     "॥ श्री गणेशाय नमः ॥",
+     "Mrs. Sunita & Mr. Rajesh Sharma",
+     "request the honour of your presence at the wedding of their daughter",
+     "Ananya",
+     "with",
+     "Vihaan",
+     "son of Mrs. Meenakshi & Mr. Arvind Rathore",
+     "Wedding",
+     "Saturday, 27 February 2027",
+     "Baraat 7:00 pm · Pheras 10:15 pm",
+     "Kesar Bagh, Lake Pichola Road, Udaipur",
+     "#AnanyaWedsVihaan"
+    ],
+    "slots": {
+     "invocation": "॥ श्री गणेशाय नमः ॥",
+     "hostLine": "Mrs. Sunita & Mr. Rajesh Sharma",
+     "inviteLine": "request the honour of your presence at the wedding of their daughter",
+     "couple": "Ananya & Vihaan",
+     "function": "Wedding",
+     "date": "Saturday, 27 February 2027",
+     "time": "Baraat 7:00 pm · Pheras 10:15 pm",
+     "venue": "Kesar Bagh, Lake Pichola Road, Udaipur",
+     "hashtag": "#AnanyaWedsVihaan",
+     "extras": [
+      "son of Mrs. Meenakshi & Mr. Arvind Rathore"
+     ]
+    },
+    "alternatives": {
+     "headline": [
+      "Wedding",
+      "The Wedding",
+      "Shubh Vivah"
+     ],
+     "hostLine": [
+      "Together with their families",
+      "With the blessings of our elders",
+      "The Sharma family"
+     ],
+     "inviteLine": [
+      "request the honour of your presence at the wedding of their daughter",
+      "invite you to the wedding of their son",
+      "invite you to celebrate their wedding (couple as hosts)",
+      "We’re getting married, and we would love you there (casual, couple as hosts)"
+     ],
+     "compliments": [
+      "With best compliments from",
+      "The Sharma, Mehta and Bansal families"
+     ],
+     "rsvp": [
+      "RSVP · Rohan Sharma · +91 98XXX XXXXX"
+     ],
+     "kids": [
+      "Meri Ananya Didi ki shaadi mein zaroor aana — Kiaan & Myra (Hinglish)",
+      "Please come to our didi’s wedding — Kiaan & Myra"
+     ],
+     "late": [
+      "With the heavenly blessings of Late Smt. Kamla Devi & Late Shri Hari Prasad Sharma"
+     ]
+    },
+    "status": "verified",
+    "sources": [
+     "design/invitations-2026/designs/01-rajwada-dusk (pilot wording)",
+     "https://www.urbancompany.com/blog/wedding-invite-wordings-guide-rsvp-compliments-gifts-with-examples-from-real-wedding-cards",
+     "https://www.paperlesspost.com/blog/indian-wedding-invitation-wording/"
+    ]
+   },
+   "hi": {
+    "headline": "शुभ विवाह",
+    "lines": [
+     "॥ श्री गणेशाय नमः ॥",
+     "श्रीमती सुनीता एवं श्री राजेश शर्मा",
+     "अपनी सुपुत्री",
+     "आयुष्मती अनन्या",
+     "का शुभ विवाह",
+     "चिरंजीव विहान",
+     "(सुपुत्र श्रीमती मीनाक्षी एवं श्री अरविंद राठौड़)",
+     "के साथ शनिवार, 27 फ़रवरी 2027 को होना निश्चित हुआ है।",
+     "इस मांगलिक अवसर पर आप सपरिवार सादर आमंत्रित हैं।",
+     "बारात आगमन: सायं 7 बजे · फेरे: रात्रि 10:15 बजे",
+     "केसर बाग़, लेक पिछोला रोड, उदयपुर",
+     "दर्शनाभिलाषी: समस्त शर्मा परिवार",
+     "#AnanyaWedsVihaan"
+    ],
+    "slots": {
+     "invocation": "॥ श्री गणेशाय नमः ॥",
+     "hostLine": "श्रीमती सुनीता एवं श्री राजेश शर्मा",
+     "inviteLine": "अपनी सुपुत्री का शुभ विवाह … के साथ होना निश्चित हुआ है। इस मांगलिक अवसर पर आप सपरिवार सादर आमंत्रित हैं।",
+     "couple": "आयु. अनन्या संग चि. विहान",
+     "function": "शुभ विवाह",
+     "date": "शनिवार, 27 फ़रवरी 2027",
+     "time": "बारात आगमन: सायं 7 बजे · फेरे: रात्रि 10:15 बजे",
+     "venue": "केसर बाग़, लेक पिछोला रोड, उदयपुर",
+     "hashtag": "#AnanyaWedsVihaan",
+     "extras": [
+      "दर्शनाभिलाषी: समस्त शर्मा परिवार"
+     ]
+    },
+    "alternatives": {
+     "inviteLine": [
+      "आप सपरिवार सादर आमंत्रित हैं",
+      "आपकी गरिमामयी उपस्थिति प्रार्थनीय है"
+     ],
+     "sectionHeads": [
+      "दर्शनाभिलाषी",
+      "स्वागतोत्सुक",
+      "विनीत",
+      "निवेदक"
+     ],
+     "programme": [
+      "विनायक स्थापना",
+      "बारात प्रस्थान (groom’s card) / बारात आगमन (bride’s card)",
+      "वरमाला",
+      "फेरे / पाणिग्रहण संस्कार",
+      "प्रीतिभोज",
+      "विदाई"
+     ],
+     "honorifics": [
+      "आयुष्मती / सौभाग्यकांक्षिणी (सौ. कां.) for the bride",
+      "चिरंजीव (चि.) for the groom",
+      "सुपुत्री / सुपुत्र"
+     ],
+     "kids": [
+      "बाल मनुहार: मेरी दीदी की शादी में ज़रूर आना — कियान, मायरा"
+     ],
+     "late": [
+      "स्व. श्रीमती कमला देवी एवं स्व. श्री हरि प्रसाद शर्मा के आशीर्वाद से"
+     ],
+     "rsvp": [
+      "संपर्क सूत्र: रोहन शर्मा · +91 98XXX XXXXX"
+     ]
+    },
+    "status": "verified",
+    "sources": [
+     "https://www.patrika.com/sikar-news/viral-wedding-card-of-sikar-government-teacher-unique-invitation-card-in-sanskrit-language-20525004",
+     "https://www.aajtak.in/visualstories/education/viral-wedding-card-on-social-media-wrote-bride-and-groom-degree-muslim-shadi-card-viral-pvpw-211741-23-02-2025"
+    ]
+   },
+   "ta": {
+    "headline": "திருமண அழைப்பிதழ்",
+    "lines": [
+     "உ",
+     "திருமண அழைப்பிதழ்",
+     "திரு. கா. ராகவன் – திருமதி. ரா. லலிதா இவர்களின் புதல்வி",
+     "திருவளர்செல்வி ரா. மீனாட்சி",
+     "திருநிறைச்செல்வன் சு. கார்த்திக்",
+     "(திரு. ப. சுந்தரம் – திருமதி. சு. வசந்தி இவர்களின் புதல்வன்)",
+     "சுப முகூர்த்தம்: 21.02.2027 ஞாயிற்றுக்கிழமை, காலை 9.00 மணி முதல் 10.30 மணி வரை",
+     "இடம்: ஸ்ரீ லட்சுமி கல்யாண மண்டபம், மயிலாப்பூர், சென்னை",
+     "தாங்கள் சுற்றமும் நட்பும் சூழ வருகை தந்து மணமக்களை வாழ்த்துமாறு அன்புடன் அழைக்கிறோம்."
+    ],
+    "status": "draft-native",
+    "note": "Tamil cards also state the Tamil year, month and day, the nakshatra and the lagnam (e.g. 'கும்ப லக்னத்தில்'); take these from the family's panchangam, never compute them. Initials precede the given name (father's initial)."
+   },
+   "te": {
+    "headline": "శుభలేఖ",
+    "lines": [
+     "శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు",
+     "శుభలేఖ",
+     "చి॥ల॥సౌ॥ శ్రావ్య",
+     "చి॥ సాయి చరణ్",
+     "మీరు సకుటుంబ సపరివార సమేతంగా విచ్చేసి వధూవరులను ఆశీర్వదించవలసిందిగా ప్రార్థన",
+     "సుముహూర్తం: ఆదివారం, 21 ఫిబ్రవరి 2027, ఉదయం 10.30 గంటలకు"
+    ],
+    "status": "draft-native",
+    "note": "Telugu names put the family name (intiperu) first: Kolluru Sravya, Gollapudi Sai Charan. The muhurtham is often given to the minute; jeelakarra-bellam marks the moment."
+   },
+   "kn": {
+    "headline": "ಶುಭ ವಿವಾಹ",
+    "lines": [
+     "ಶ್ರೀ ಗಣೇಶಾಯ ನಮಃ",
+     "ಶುಭ ವಿವಾಹ",
+     "ಚಿ॥ ಸೌ॥ ಸ್ಫೂರ್ತಿ",
+     "ಚಿ॥ ಪ್ರಣವ್",
+     "ಧಾರಾ ಮುಹೂರ್ತ: ಭಾನುವಾರ, 21 ಫೆಬ್ರವರಿ 2027, ಬೆಳಿಗ್ಗೆ 10.30 ರಿಂದ 11.15 ರವರೆಗೆ",
+     "ತಾವು ಬಂಧು-ಮಿತ್ರರೊಡನೆ ಆಗಮಿಸಿ ವಧೂವರರನ್ನು ಆಶೀರ್ವದಿಸಬೇಕಾಗಿ ಪ್ರಾರ್ಥನೆ"
+    ],
+    "status": "draft-native",
+    "sources": [
+     "https://weddingwire.in/wedding-tips/kannada-wedding--c10179"
+    ]
+   },
+   "ml": {
+    "headline": "വിവാഹം",
+    "lines": [
+     "വിവാഹം",
+     "ശുഭമുഹൂർത്തം: 2027 ഫെബ്രുവരി 21 ഞായറാഴ്ച, രാവിലെ 10.30നും 11.15നും മദ്ധ്യേ",
+     "ഏവരെയും സാദരം ക്ഷണിക്കുന്നു"
+    ],
+    "status": "draft-native",
+    "note": "Kerala cards often add the family's house name under each parent's name."
+   },
+   "bn": {
+    "headline": "শুভ বিবাহ",
+    "lines": [
+     "ওঁ প্রজাপতয়ে নমঃ",
+     "শুভ বিবাহ",
+     "সবিনয় নিবেদন,",
+     "আগামী ২৭ ফেব্রুয়ারি ২০২৭, শনিবার, আমার কন্যা কল্যাণীয়া ঈশানীর সহিত শ্রী পার্থ বন্দ্যোপাধ্যায়ের পুত্র কল্যাণীয় সৌভিকের শুভ বিবাহ স্থির হইয়াছে।",
+     "আপনি সবান্ধবে উপস্থিত থাকিয়া নবদম্পতিকে আশীর্বাদ করিলে বাধিত হইব।",
+     "পত্র দ্বারা নিমন্ত্রণের ত্রুটি মার্জনীয়।",
+     "বিনীত",
+     "দেবাশিস চট্টোপাধ্যায়"
+    ],
+    "status": "draft-native",
+    "note": "Classic sadhu-bhasha card structure; the closing apology for inviting by letter is a Bengali convention. Bengali cards often use Bengali digits (Intl bn-IN does this by default)."
+   },
+   "gu": {
+    "headline": "શુભ લગ્ન",
+    "lines": [
+     "॥ શ્રી ગણેશાય નમઃ ॥",
+     "શુભ લગ્ન",
+     "ચિ. ધ્રુવી",
+     "ચિ. પાર્થ (સુપુત્ર શ્રી જિજ્ઞેશભાઈ શાહ)",
+     "ના શુભ લગ્ન શનિવાર, 27 ફેબ્રુઆરી 2027 ના રોજ નિર્ધાર્યા છે.",
+     "આ શુભ પ્રસંગે આપ સહ પરિવાર પધારી નવદંપતીને આશીર્વાદ આપવા પધારશોજી.",
+     "ટહુકો: મારા ભાઈના લગ્નમાં જરૂર આવજો"
+    ],
+    "status": "draft-native",
+    "sources": [
+     "https://weddingwire.in/wedding-tips/gujarati-wedding-cards--c2209 (tahuko section)"
+    ],
+    "note": "Gujarati card = kankotri. Programme words: ગણેશ સ્થાપન, મંડપ મુહૂર્ત, પીઠી, જાન આગમન, હસ્તમેળાપ, ભોજન સમારંભ, સ્નેહ મિલન."
+   },
+   "mr": {
+    "headline": "शुभविवाह",
+    "lines": [
+     "॥ श्री गणेश प्रसन्न ॥",
+     "शुभविवाह",
+     "चि. सौ. कां. सायली",
+     "(सौ. माधुरी व श्री. प्रकाश गोखले यांची कन्या)",
+     "चि. अनिकेत",
+     "(सौ. अंजली व श्री. मिलिंद कुलकर्णी यांचे चिरंजीव)",
+     "यांचा शुभविवाह शनिवार, दि. २७ फेब्रुवारी २०२७ रोजी करण्याचे योजिले आहे.",
+     "शुभमुहूर्त: सकाळी ११ वा. ३५ मि.",
+     "स्थळ: मंगल कार्यालय, कोथरूड, पुणे",
+     "तरी या मंगल प्रसंगी आपण सहकुटुंब सहपरिवार उपस्थित राहून वधूवरांस शुभाशीर्वाद द्यावेत, ही नम्र विनंती."
+    ],
+    "status": "draft-native",
+    "note": "Marathi cards conventionally use Devanagari digits (Intl mr-IN does this by default). Set lang=\"mr\" and use Tiro Devanagari Marathi."
+   },
+   "variants": {
+    "christian_catholic_en": {
+     "headline": "Wedding",
+     "lines": [
+      "With the blessings of the Lord",
+      "Mr. Anthony & Mrs. Philomena Rodrigues",
+      "request the honour of your presence at the Nuptial Mass",
+      "uniting their daughter",
+      "Joanne",
+      "with",
+      "Rohan",
+      "son of Mr. Joseph & Mrs. Lourdes Pereira",
+      "Saturday, 9 January 2027",
+      "4:00 pm",
+      "Our Lady of the Immaculate Conception Church, Panaji, Goa",
+      "Reception to follow"
+     ],
+     "status": "verified",
+     "note": "'Nuptial Mass' only for Catholic weddings; Protestant (CSI, CNI, Mar Thoma) cards say 'in Holy Matrimony' or 'the marriage will be solemnised at'.",
+     "sources": [
+      "https://www.weddingwire.com/wedding-forums/catholic-wedding-invitation-wording-nuptial-mass-version/c5d6c0b944198fea.html",
+      "https://www.weddingwire.com/wedding-forums/holy-matrimony-on-invites/264f12e939307eee.html"
+     ]
+    },
+    "kerala_christian_en": {
+     "headline": "Holy Matrimony",
+     "lines": [
+      "By the grace of God",
+      "Ann Mariya",
+      "daughter of Mr. Joseph Mathew & Mrs. Mercy Joseph, Kunnathu House, Kottayam",
+      "and",
+      "Jerin",
+      "son of Mr. Thomas Varghese & Mrs. Annamma Thomas, Puthenpurackal, Pala",
+      "will be united in Holy Matrimony",
+      "Monday, 11 January 2027 · 11:00 am",
+      "St. George’s Church, Kottayam"
+     ],
+     "status": "common-practice",
+     "note": "House names are part of the address. Pre-wedding betrothal in church: Manasammatham (മനസ്സമ്മതം); the tying of the minnu: Minnukettu (മിന്നുകെട്ട്).",
+     "sources": [
+      "https://www.weddingwire.in/wedding-tips/kerala-christian-wedding--c1287"
+     ]
+    },
+    "universal_en": {
+     "headline": "Wedding",
+     "lines": [
+      "Together with their families",
+      "Tara Iyer",
+      "and",
+      "Sameer Kapoor",
+      "invite you to celebrate their wedding",
+      "Sunday, 28 February 2027",
+      "5:00 pm onwards",
+      "The Glasshouse, Lonavala"
+     ],
+     "status": "common-practice"
+    }
+   }
+  },
+  "PHERAS": {
+   "app_function": "WEDDING (title 'Pheras' / 'Muhurtham')",
+   "note": "The ceremony time is the family's muhurat, given by their pandit or priest; the app must never suggest one. North: Pheras / Saat Phere at an exact time, often late night. South: a window ('9.00 – 10.30 am'), stated with the lagnam. Sikh weddings have no muhurat (SGPC Rehat Maryada).",
+   "en": {
+    "headline": "Pheras",
+    "lines": [
+     "Pheras",
+     "at the auspicious hour of 10:15 pm",
+     "Saturday, 27 February 2027",
+     "Kesar Bagh, Lake Pichola Road, Udaipur"
+    ],
+    "alternatives": {
+     "headline": [
+      "Pheras",
+      "Saat Phere",
+      "Muhurtham",
+      "Lagna"
+     ],
+     "time": [
+      "Muhurtham: 9.00 – 10.30 am",
+      "Pheras at 10:15 pm"
+     ]
+    },
+    "status": "common-practice"
+   },
+   "hi": {
+    "headline": "फेरे",
+    "lines": [
+     "पाणिग्रहण संस्कार",
+     "शुभ मुहूर्त: रात्रि 10:15 बजे",
+     "शनिवार, 27 फ़रवरी 2027",
+     "केसर बाग़, लेक पिछोला रोड, उदयपुर"
+    ],
+    "alternatives": {
+     "headline": [
+      "फेरे",
+      "पाणिग्रहण संस्कार",
+      "सप्तपदी"
+     ]
+    },
+    "status": "verified",
+    "sources": [
+     "https://www.patrika.com/sikar-news/viral-wedding-card-of-sikar-government-teacher-unique-invitation-card-in-sanskrit-language-20525004"
+    ]
+   },
+   "ta": {
+    "headline": "முகூர்த்தம்",
+    "lines": [
+     "சுப முகூர்த்தம்",
+     "காலை 9.00 மணி முதல் 10.30 மணி வரை"
+    ],
+    "status": "draft-native"
+   },
+   "te": {
+    "headline": "సుముహూర్తం",
+    "lines": [
+     "సుముహూర్తం",
+     "జీలకర్ర బెల్లం: ఉదయం 10.32 గంటలకు"
+    ],
+    "status": "draft-native"
+   },
+   "kn": {
+    "headline": "ಧಾರಾ ಮುಹೂರ್ತ",
+    "lines": [
+     "ಧಾರಾ ಮುಹೂರ್ತ"
+    ],
+    "status": "verified",
+    "sources": [
+     "https://weddingwire.in/wedding-tips/kannada-wedding--c10179"
+    ]
+   },
+   "mr": {
+    "headline": "शुभमुहूर्त",
+    "lines": [
+     "शुभमुहूर्त: सकाळी ११ वा. ३५ मि."
+    ],
+    "status": "common-practice"
+   }
+  },
+  "NIKAH": {
+   "app_function": "WEDDING (title 'Nikah')",
+   "note": "Sent by the bride's family. Time is often tied to a prayer ('after Asr'). No figurative art. Card may be paired with a Walima insert from the groom's family.",
+   "sources": [
+    "https://zola.com/expert-advice/invites-paper/invitation-wording/the-traditional-muslim-wedding-invitation",
+    "https://paperlust.co/blog/muslim-wedding-invitations/",
+    "https://invitemart.com/blogs/wordings/muslim-wedding-invitation-wording",
+    "https://www.123weddingcards.com/blog/islamic-wedding-invitation-guide"
+   ],
+   "en": {
+    "headline": "Nikah",
+    "lines": [
+     "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+     "Mr. Mohammad Arif & Mrs. Nasreen Siddiqui",
+     "request the honour of your presence at the Nikah of their daughter",
+     "Mehreen",
+     "with",
+     "Faizan",
+     "son of Mr. Tariq & Mrs. Shabana Qureshi",
+     "Nikah",
+     "Insha’Allah on Friday, 5 February 2027",
+     "After Asr prayers, 4:30 pm",
+     "Gulmohar Lawns, Lucknow",
+     "Dinner to follow",
+     "#MehreenWedsFaizan"
+    ],
+    "slots": {
+     "invocation": "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+     "hostLine": "Mr. Mohammad Arif & Mrs. Nasreen Siddiqui",
+     "inviteLine": "request the honour of your presence at the Nikah of their daughter",
+     "couple": "Mehreen & Faizan",
+     "function": "Nikah",
+     "date": "Insha’Allah on Friday, 5 February 2027",
+     "time": "After Asr prayers, 4:30 pm",
+     "venue": "Gulmohar Lawns, Lucknow",
+     "hashtag": "#MehreenWedsFaizan",
+     "extras": [
+      "Dinner to follow"
+     ]
+    },
+    "alternatives": {
+     "hostLine": [
+      "Janab Mohammad Arif Siddiqui & Mohtarma Nasreen Siddiqui"
+     ],
+     "compliments": [
+      "Awaiting your gracious presence: The Siddiqui family"
+     ],
+     "time": [
+      "After Asr prayers",
+      "After Maghrib prayers",
+      "After Isha prayers"
+     ]
+    },
+    "status": "verified"
+   },
+   "hi": {
+    "headline": "निकाह",
+    "lines": [
+     "बिस्मिल्लाहिर्रहमानिर्रहीम",
+     "जनाब मोहम्मद आरिफ़ सिद्दीक़ी एवं मोहतरमा नसरीन सिद्दीक़ी",
+     "अपनी साहबज़ादी मेहरीन का निकाह",
+     "फ़ैज़ान (साहबज़ादे जनाब तारिक़ क़ुरैशी)",
+     "के साथ",
+     "इंशाअल्लाह, शुक्रवार, 5 फ़रवरी 2027",
+     "बाद नमाज़-ए-अस्र",
+     "गुलमोहर लॉन्स, लखनऊ",
+     "आपकी तशरीफ़आवरी हमारे लिए बाइस-ए-मसर्रत होगी",
+     "मुंतज़िर: सिद्दीक़ी परिवार"
+    ],
+    "status": "verified",
+    "sources": [
+     "https://www.aajtak.in/visualstories/education/viral-wedding-card-on-social-media-wrote-bride-and-groom-degree-muslim-shadi-card-viral-pvpw-211741-23-02-2025"
+    ],
+    "note": "Muslim cards in Devanagari use Urdu vocabulary (मुंतज़िर, आमद के मुंतज़िर) where Hindu cards say दर्शनाभिलाषी. Keep the nuktas."
+   },
+   "ur": {
+    "headline": "دعوتِ نکاح",
+    "lines": [
+     "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+     "بفضلِ تعالیٰ",
+     "ہماری صاحبزادی مہرین کا عقدِ مسنون",
+     "فیضان ولد جناب طارق قریشی کے ہمراہ",
+     "ان شاء اللہ بتاریخ ۵ فروری ۲۰۲۷ء بروز جمعہ بعد نمازِ عصر",
+     "قرار پایا ہے۔",
+     "بمقام: گل مہر لانز، لکھنؤ",
+     "آپ کی تشریف آوری ہمارے لیے باعثِ مسرت ہوگی۔",
+     "دعاؤں کے طالب: محمد عارف صدیقی و اہلِ خانہ"
+    ],
+    "status": "draft-native",
+    "sources": [
+     "https://invitemart.com/blogs/wordings/muslim-wedding-invitation-wording (دعاؤں کے طالب)"
+    ],
+    "note": "Urdu digits are U+06F0-06F9 and the year takes ء; sentences end with ۔ (U+06D4); comma is ، (U+060C). Set the Bismillah in Naskh (Amiri) and the Urdu in Nastaliq."
+   }
+  },
+  "ANAND_KARAJ": {
+   "app_function": "WEDDING (title 'Anand Karaj')",
+   "note": "Only in a gurdwara, in the presence of Guru Granth Sahib; usually morning and finished before noon (custom, not rule). No muhurat or horoscope (SGPC Rehat Maryada). Since 2023 the Akal Takht bars taking the saroop to destination venues. Kaur/Singh belong in every name.",
+   "sources": [
+    "https://old.sgpc.net/rehat_maryada/section_four_chap_eleven.html",
+    "https://old.sgpc.net/sikhism/anand-sanskar.asp",
+    "https://theprint.in/india/akal-takht-bans-installing-guru-granth-sahib-for-destination-weddings/1806427/",
+    "https://en.wikipedia.org/wiki/Anand_Karaj",
+    "https://sgsss.org/wp-content/uploads/2024/01/SGSSS-Anand-Karaj-Guidelines-V1.2-Jan-24.pdf"
+   ],
+   "en": {
+    "headline": "Anand Karaj",
+    "lines": [
+     "ੴ",
+     "Sardarni Harpreet Kaur & Sardar Kulwant Singh Sandhu",
+     "request the honour of your presence at the Anand Karaj of their daughter",
+     "Jasleen Kaur",
+     "with",
+     "Gurveer Singh",
+     "son of Sardarni Manjit Kaur & Sardar Balwinder Singh Grewal",
+     "Anand Karaj",
+     "Saturday, 23 January 2027",
+     "Milni 8:30 am · Anand Karaj 9:30 am",
+     "Gurdwara Sahib, Sector 34, Chandigarh",
+     "Langar to follow · Please cover your head in the Gurdwara Sahib",
+     "#JasleenDaGurveer"
+    ],
+    "slots": {
+     "invocation": "ੴ",
+     "hostLine": "Sardarni Harpreet Kaur & Sardar Kulwant Singh Sandhu",
+     "inviteLine": "request the honour of your presence at the Anand Karaj of their daughter",
+     "couple": "Jasleen Kaur & Gurveer Singh",
+     "function": "Anand Karaj",
+     "date": "Saturday, 23 January 2027",
+     "time": "Milni 8:30 am · Anand Karaj 9:30 am",
+     "venue": "Gurdwara Sahib, Sector 34, Chandigarh",
+     "hashtag": "#JasleenDaGurveer",
+     "extras": [
+      "Langar to follow",
+      "Please cover your head in the Gurdwara Sahib"
+     ]
+    },
+    "alternatives": {
+     "invocation": [
+      "ੴ",
+      "With the blessings of Waheguru"
+     ],
+     "extras": [
+      "Head coverings will be available at the Gurdwara Sahib"
+     ]
+    },
+    "status": "verified"
+   },
+   "hi": {
+    "headline": "आनंद कारज",
+    "lines": [
+     "ੴ",
+     "सरदारनी हरप्रीत कौर एवं सरदार कुलवंत सिंह संधू",
+     "अपनी सुपुत्री जसलीन कौर का आनंद कारज",
+     "स. गुरवीर सिंह ग्रेवाल",
+     "(सुपुत्र सरदारनी मनजीत कौर एवं सरदार बलविंदर सिंह ग्रेवाल) के साथ",
+     "शनिवार, 23 जनवरी 2027",
+     "मिलनी: प्रातः 8:30 बजे · आनंद कारज: प्रातः 9:30 बजे",
+     "गुरुद्वारा साहिब, सेक्टर 34, चंडीगढ़",
+     "उपरांत लंगर"
+    ],
+    "status": "common-practice"
+   },
+   "pa": {
+    "headline": "ਆਨੰਦ ਕਾਰਜ",
+    "lines": [
+     "ੴ",
+     "ਵਾਹਿਗੁਰੂ ਜੀ ਦੀ ਅਪਾਰ ਕਿਰਪਾ ਨਾਲ",
+     "ਸਰਦਾਰਨੀ ਹਰਪ੍ਰੀਤ ਕੌਰ ਅਤੇ ਸਰਦਾਰ ਕੁਲਵੰਤ ਸਿੰਘ ਸੰਧੂ",
+     "ਦੀ ਸਪੁੱਤਰੀ ਜਸਲੀਨ ਕੌਰ ਦਾ ਆਨੰਦ ਕਾਰਜ",
+     "ਸ. ਗੁਰਵੀਰ ਸਿੰਘ ਗਰੇਵਾਲ (ਸਪੁੱਤਰ ਸਰਦਾਰਨੀ ਮਨਜੀਤ ਕੌਰ ਅਤੇ ਸਰਦਾਰ ਬਲਵਿੰਦਰ ਸਿੰਘ ਗਰੇਵਾਲ) ਨਾਲ",
+     "ਸ਼ਨੀਵਾਰ, 23 ਜਨਵਰੀ 2027",
+     "ਮਿਲਣੀ: ਸਵੇਰੇ 8:30 ਵਜੇ · ਆਨੰਦ ਕਾਰਜ: ਸਵੇਰੇ 9:30 ਵਜੇ",
+     "ਗੁਰਦੁਆਰਾ ਸਾਹਿਬ, ਸੈਕਟਰ 34, ਚੰਡੀਗੜ੍ਹ",
+     "ਆਪ ਜੀ ਨੂੰ ਪਰਿਵਾਰ ਸਮੇਤ ਹਾਰਦਿਕ ਸੱਦਾ ਹੈ",
+     "ਲੰਗਰ ਉਪਰੰਤ"
+    ],
+    "alternatives": {
+     "kids": [
+      "ਮੇਰੇ ਵੀਰ ਦੇ ਵਿਆਹ ’ਤੇ ਜ਼ਰੂਰ ਆਉਣਾ"
+     ],
+     "greeting": [
+      "ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖ਼ਾਲਸਾ ॥ ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫ਼ਤਹਿ ॥"
+     ]
+    },
+    "status": "draft-native"
+   }
+  },
+  "RECEPTION": {
+   "app_function": "RECEPTION",
+   "note": "Usually hosted by the groom's family. Regional: Bou-bhaat (Bengali, বৌভাত), Aarathakshate (Kannada, ಆರತಕ್ಷತೆ), Varaverpu (Tamil, வரவேற்பு), Sneh Milan (Gujarati, સ્નેહ મિલન), Aashirwad Samaroh / Preetibhoj (Hindi).",
+   "sources": [
+    "https://alar.ink/dictionary/kannada/english/%E0%B2%86%E0%B2%B0%E0%B2%A4%E0%B2%95%E0%B3%8D%E0%B2%B7%E0%B2%A4%E0%B3%86"
+   ],
+   "en": {
+    "headline": "Reception",
+    "lines": [
+     "Mrs. Meenakshi & Mr. Arvind Rathore",
+     "request the pleasure of your company at the reception",
+     "to celebrate the wedding of their son",
+     "Vihaan",
+     "with Ananya",
+     "Reception",
+     "Sunday, 28 February 2027",
+     "7:30 pm onwards",
+     "The Durbar Hall, Kesar Bagh, Udaipur",
+     "Dress code: Evening formal",
+     "#AnanyaWedsVihaan"
+    ],
+    "slots": {
+     "hostLine": "Mrs. Meenakshi & Mr. Arvind Rathore",
+     "inviteLine": "request the pleasure of your company at the reception to celebrate the wedding of their son",
+     "couple": "Vihaan & Ananya",
+     "function": "Reception",
+     "date": "Sunday, 28 February 2027",
+     "time": "7:30 pm onwards",
+     "venue": "The Durbar Hall, Kesar Bagh, Udaipur",
+     "hashtag": "#AnanyaWedsVihaan",
+     "extras": [
+      "Dress code: Evening formal"
+     ]
+    },
+    "status": "common-practice"
+   },
+   "hi": {
+    "headline": "आशीर्वाद समारोह",
+    "lines": [
+     "श्रीमती मीनाक्षी एवं श्री अरविंद राठौड़",
+     "अपने सुपुत्र चि. विहान एवं आयु. अनन्या के शुभ विवाह के उपलक्ष्य में",
+     "आयोजित आशीर्वाद समारोह एवं प्रीतिभोज में",
+     "आपको सपरिवार सादर आमंत्रित करते हैं",
+     "रविवार, 28 फ़रवरी 2027",
+     "सायं 7:30 बजे से",
+     "दरबार हॉल, केसर बाग़, उदयपुर",
+     "नवदंपति को आशीर्वाद देने अवश्य पधारें"
+    ],
+    "alternatives": {
+     "headline": [
+      "आशीर्वाद समारोह",
+      "स्वागत समारोह",
+      "प्रीतिभोज"
+     ]
+    },
+    "status": "verified",
+    "sources": [
+     "https://www.patrika.com/sikar-news/viral-wedding-card-of-sikar-government-teacher-unique-invitation-card-in-sanskrit-language-20525004 (प्रीतिभोजनम्)"
+    ]
+   },
+   "bn": {
+    "headline": "বৌভাত",
+    "lines": [
+     "বৌভাত",
+     "প্রীতিভোজ"
+    ],
+    "status": "common-practice"
+   },
+   "ta": {
+    "headline": "வரவேற்பு",
+    "lines": [
+     "வரவேற்பு"
+    ],
+    "status": "common-practice"
+   },
+   "kn": {
+    "headline": "ಆರತಕ್ಷತೆ",
+    "lines": [
+     "ಆರತಕ್ಷತೆ"
+    ],
+    "status": "verified"
+   }
+  },
+  "WALIMA": {
+   "app_function": "RECEPTION (title 'Walima')",
+   "note": "Hosted by the groom's family after the Nikah; can be its own card or an insert in the Nikah card.",
+   "en": {
+    "headline": "Walima",
+    "lines": [
+     "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+     "Mr. Tariq & Mrs. Shabana Qureshi",
+     "request the pleasure of your company at the Walima of their son",
+     "Faizan",
+     "with Mehreen",
+     "Dawat-e-Walima",
+     "Saturday, 6 February 2027",
+     "8:00 pm onwards",
+     "Gulmohar Lawns, Lucknow",
+     "#MehreenWedsFaizan"
+    ],
+    "slots": {
+     "invocation": "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+     "hostLine": "Mr. Tariq & Mrs. Shabana Qureshi",
+     "inviteLine": "request the pleasure of your company at the Walima of their son",
+     "couple": "Faizan & Mehreen",
+     "function": "Dawat-e-Walima",
+     "date": "Saturday, 6 February 2027",
+     "time": "8:00 pm onwards",
+     "venue": "Gulmohar Lawns, Lucknow",
+     "hashtag": "#MehreenWedsFaizan"
+    },
+    "alternatives": {
+     "headline": [
+      "Walima",
+      "Dawat-e-Walima"
+     ]
+    },
+    "status": "verified",
+    "sources": [
+     "research/notes/pin-other-functions.md (Dawat-e-Walima)",
+     "https://www.123weddingcards.com/blog/islamic-wedding-invitation-guide"
+    ]
+   },
+   "hi": {
+    "headline": "दावत-ए-वलीमा",
+    "lines": [
+     "अल्लाह के फ़ज़्ल से",
+     "हमारे साहबज़ादे फ़ैज़ान की शादी की ख़ुशी में",
+     "दावत-ए-वलीमा",
+     "शनिवार, 6 फ़रवरी 2027 · रात 8 बजे",
+     "गुलमोहर लॉन्स, लखनऊ",
+     "आपकी शिरकत हमारे लिए बाइस-ए-मसर्रत होगी",
+     "मुंतज़िर: तारिक़ क़ुरैशी एवं परिवार"
+    ],
+    "status": "common-practice"
+   },
+   "ur": {
+    "headline": "دعوتِ ولیمہ",
+    "lines": [
+     "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+     "بفضلِ تعالیٰ",
+     "ہمارے صاحبزادے فیضان کی شادی خانہ آبادی کی خوشی میں",
+     "دعوتِ ولیمہ",
+     "بتاریخ ۶ فروری ۲۰۲۷ء بروز ہفتہ، بوقت آٹھ بجے شب",
+     "بمقام: گل مہر لانز، لکھنؤ",
+     "آپ کی شرکت ہمارے لیے باعثِ مسرت ہوگی۔",
+     "منجانب: طارق قریشی و اہلِ خانہ"
+    ],
+    "status": "draft-native"
+   }
+  }
+ },
+ "names": {
+  "hindu_north": [
+   {
+    "bride": "Ananya Sharma",
+    "groom": "Vihaan Rathore",
+    "bride_parents": "Mrs. Sunita & Mr. Rajesh Sharma",
+    "groom_parents": "Mrs. Meenakshi & Mr. Arvind Rathore",
+    "city": "Udaipur / Jaipur",
+    "venue_words": [
+     "Marriage Garden",
+     "Lawns",
+     "Banquet",
+     "Palace hotel",
+     "Farmhouse"
+    ],
+    "hashtag": "#AnanyaWedsVihaan"
+   }
+  ],
+  "punjabi_hindu": [
+   {
+    "bride": "Riya Khanna",
+    "groom": "Kabir Malhotra",
+    "bride_parents": "Mrs. Neelam & Mr. Ashok Khanna",
+    "groom_parents": "Mrs. Ritu & Mr. Sanjay Malhotra",
+    "city": "Delhi / Ludhiana",
+    "hashtag": "#RiyaKabirKiShaadi"
+   }
+  ],
+  "marwari": [
+   {
+    "bride": "Aditi Agarwal",
+    "groom": "Kunal Maheshwari",
+    "bride_parents": "Smt. Sushila & Shri Ramesh Agarwal",
+    "groom_parents": "Smt. Kiran & Shri Naresh Maheshwari",
+    "city": "Jodhpur / Kolkata",
+    "note": "Hindi cards; 'Shri/Smt.' honorifics; family lists by generation."
+   }
+  ],
+  "gujarati": [
+   {
+    "bride": "Dhruvi Patel",
+    "groom": "Parth Shah",
+    "bride_parents": "Bhavnaben & Hiteshbhai Patel",
+    "groom_parents": "Nehaben & Jigneshbhai Shah",
+    "city": "Ahmedabad / Surat",
+    "venue_words": [
+     "Party Plot",
+     "Vadi",
+     "Banquet"
+    ],
+    "note": "-ben / -bhai suffixes; kankotri; tahuko section.",
+    "hashtag": "#ParthNiDhruvi"
+   }
+  ],
+  "marathi": [
+   {
+    "bride": "Sayali Gokhale",
+    "groom": "Aniket Kulkarni",
+    "bride_parents": "Sau. Madhuri & Shri. Prakash Gokhale",
+    "groom_parents": "Sau. Anjali & Shri. Milind Kulkarni",
+    "city": "Pune",
+    "venue_words": [
+     "Mangal Karyalaya",
+     "Lawns"
+    ],
+    "note": "Bride चि. सौ. कां., groom चि.; late = कै."
+   }
+  ],
+  "bengali": [
+   {
+    "bride": "Ishani Chatterjee",
+    "groom": "Souvik Banerjee",
+    "bride_parents": "Mrs. Sutapa & Mr. Debasish Chatterjee",
+    "groom_parents": "Mrs. Rupa & Mr. Partha Banerjee",
+    "city": "Kolkata",
+    "note": "Formal Bengali surnames: চট্টোপাধ্যায় (Chatterjee), বন্দ্যোপাধ্যায় (Banerjee); কল্যাণীয়া / কল্যাণীয় honorifics."
+   }
+  ],
+  "tamil": [
+   {
+    "bride": "R. Meenakshi",
+    "groom": "S. Karthik",
+    "bride_parents": "Thiru. K. Raghavan & Tmt. R. Lalitha",
+    "groom_parents": "Thiru. P. Sundaram & Tmt. S. Vasanthi",
+    "city": "Chennai",
+    "venue_words": [
+     "Kalyana Mandapam",
+     "Marriage Hall"
+    ],
+    "note": "Father's initial first; திருவளர்செல்வி (bride), திருநிறைச்செல்வன் (groom); Selvi / Selvan for the unmarried."
+   }
+  ],
+  "telugu": [
+   {
+    "bride": "Kolluru Sravya",
+    "groom": "Gollapudi Sai Charan",
+    "bride_parents": "Sri Kolluru Venkata Ramana & Smt. Padmavathi",
+    "groom_parents": "Sri Gollapudi Srinivasa Rao & Smt. Aruna",
+    "city": "Hyderabad / Vijayawada",
+    "venue_words": [
+     "Function Hall",
+     "Convention Centre"
+    ],
+    "note": "Family name first; bride చి॥ల॥సౌ॥, groom చి॥."
+   }
+  ],
+  "kannada": [
+   {
+    "bride": "Spoorthi Hegde",
+    "groom": "Pranav Bhat",
+    "bride_parents": "Smt. Sudha & Sri Ganesh Hegde",
+    "groom_parents": "Smt. Vidya & Sri Raghavendra Bhat",
+    "city": "Bengaluru / Udupi",
+    "venue_words": [
+     "Kalyana Mantapa",
+     "Convention Hall"
+    ]
+   }
+  ],
+  "malayali_hindu": [
+   {
+    "bride": "Lakshmi Nair",
+    "groom": "Arjun Menon",
+    "bride_parents": "Mr. Suresh Kumar & Mrs. Sreelatha ('Sreevalsam', Thrissur)",
+    "groom_parents": "Mr. Gopinath Menon & Mrs. Radhika ('Krishnakripa', Palakkad)",
+    "city": "Thrissur / Guruvayur",
+    "venue_words": [
+     "Auditorium",
+     "Convention Centre",
+     "temple"
+    ],
+    "note": "House names in quotes after the parents."
+   }
+  ],
+  "kerala_christian": [
+   {
+    "bride": "Ann Mariya Joseph",
+    "groom": "Jerin Thomas",
+    "bride_parents": "Mr. Joseph Mathew & Mrs. Mercy Joseph, Kunnathu House, Kottayam",
+    "groom_parents": "Mr. Thomas Varghese & Mrs. Annamma Thomas, Puthenpurackal, Pala",
+    "city": "Kottayam"
+   }
+  ],
+  "goan_catholic": [
+   {
+    "bride": "Joanne Rodrigues",
+    "groom": "Rohan Pereira",
+    "bride_parents": "Mr. Anthony & Mrs. Philomena Rodrigues",
+    "groom_parents": "Mr. Joseph & Mrs. Lourdes Pereira",
+    "city": "Panaji / Margao",
+    "venue_words": [
+     "church",
+     "hotel lawns"
+    ]
+   }
+  ],
+  "sikh": [
+   {
+    "bride": "Jasleen Kaur Sandhu",
+    "groom": "Gurveer Singh Grewal",
+    "bride_parents": "Sardarni Harpreet Kaur & Sardar Kulwant Singh Sandhu",
+    "groom_parents": "Sardarni Manjit Kaur & Sardar Balwinder Singh Grewal",
+    "city": "Chandigarh / Amritsar",
+    "venue_words": [
+     "Gurdwara Sahib (Anand Karaj)",
+     "hotel (reception)"
+    ],
+    "note": "Always include Kaur / Singh. Harpreet, Simran, Gurpreet, Manpreet are unisex: the app sample 'Simran and Harpreet' reads ambiguously without Kaur/Singh.",
+    "hashtag": "#JasleenDaGurveer"
+   }
+  ],
+  "muslim_north": [
+   {
+    "bride": "Mehreen Siddiqui",
+    "groom": "Faizan Qureshi",
+    "bride_parents": "Janab Mohammad Arif Siddiqui & Mohtarma Nasreen Siddiqui",
+    "groom_parents": "Janab Tariq Qureshi & Mohtarma Shabana Qureshi",
+    "city": "Lucknow",
+    "note": "'walad' (son of) / 'bint' (daughter of) in Urdu; late = Marhoom / Marhooma."
+   }
+  ],
+  "muslim_hyderabadi": [
+   {
+    "bride": "Sana Fatima",
+    "groom": "Mohammed Abdul Raheem",
+    "bride_parents": "Janab Mohammed Abdul Kareem & Mohtarma Rehana Begum",
+    "groom_parents": "Janab Syed Ahmed & Mohtarma Ayesha Sultana",
+    "city": "Hyderabad",
+    "venue_words": [
+     "Function Hall",
+     "Palace"
+    ]
+   }
+  ],
+  "muslim_kerala": [
+   {
+    "bride": "Fathima Hiba",
+    "groom": "Muhammed Ajmal",
+    "bride_parents": "Mr. Abdul Rasheed & Mrs. Sajitha",
+    "groom_parents": "Mr. Ashraf & Mrs. Nasreen",
+    "city": "Kozhikode",
+    "note": "Avoid sample names that match famous people (e.g. a well-known cricketer's name)."
+   }
+  ],
+  "jain": [
+   {
+    "bride": "Khushi Jain",
+    "groom": "Rishabh Doshi",
+    "bride_parents": "Smt. Sarita & Shri Mahendra Jain",
+    "groom_parents": "Smt. Hema & Shri Kamlesh Doshi",
+    "city": "Indore / Mumbai",
+    "note": "Sect matters for the invocation (Svetambara vs Digambara). Meals before sunset; 'Jain food' line."
+   }
+  ],
+  "universal": [
+   {
+    "bride": "Tara Iyer",
+    "groom": "Sameer Kapoor",
+    "hosts": "Together with their families",
+    "city": "Mumbai / Goa",
+    "note": "Inter-regional, interfaith or couple-hosted cards."
+   }
+  ]
+ },
+ "fonts": [
+  {
+   "family": "Pinyon Script",
+   "fontsource": "@fontsource/pinyon-script@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "names-script",
+   "missing_glyphs": [
+    "rupee"
+   ],
+   "layout_features": [
+    "calt",
+    "liga",
+    "lnum"
+   ],
+   "notes": "Copperplate; the pilot's name face. lnum present. Names only, 120-220 px. Has IAST diacritics."
+  },
+  {
+   "family": "Corinthia",
+   "fontsource": "@fontsource/corinthia@5.3.1",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "names-script",
+   "missing_glyphs": [
+    "n_dotbelow",
+    "h_dotbelow",
+    "m_dotbelow"
+   ],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "Fine, quiet copperplate; good for Mehendi and Reception names."
+  },
+  {
+   "family": "Mrs Saint Delafield",
+   "fontsource": "@fontsource/mrs-saint-delafield@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "names-script",
+   "missing_glyphs": [
+    "a_macron",
+    "S_acute",
+    "n_dotbelow",
+    "h_dotbelow",
+    "m_dotbelow",
+    "rupee"
+   ],
+   "layout_features": [],
+   "notes": "Lively pen script for Haldi/Mehendi; no diacritics."
+  },
+  {
+   "family": "Imperial Script",
+   "fontsource": "@fontsource/imperial-script@5.3.1",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "names-script",
+   "missing_glyphs": [
+    "n_dotbelow",
+    "h_dotbelow",
+    "m_dotbelow"
+   ],
+   "layout_features": [
+    "liga",
+    "lnum"
+   ],
+   "notes": "Formal connected script with flourished caps; Nikah/Reception names."
+  },
+  {
+   "family": "Mea Culpa",
+   "fontsource": "@fontsource/mea-culpa@5.3.1",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "names-script",
+   "missing_glyphs": [
+    "n_dotbelow",
+    "h_dotbelow",
+    "m_dotbelow"
+   ],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "Flourished; short names only."
+  },
+  {
+   "family": "Monsieur La Doulaise",
+   "fontsource": "@fontsource/monsieur-la-doulaise@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "names-script",
+   "missing_glyphs": [
+    "a_macron",
+    "S_acute",
+    "n_dotbelow",
+    "h_dotbelow",
+    "m_dotbelow",
+    "rupee"
+   ],
+   "layout_features": [],
+   "notes": "Very ornate capitals; monogram or a single name at 160 px+."
+  },
+  {
+   "family": "Ballet",
+   "fontsource": "@fontsource/ballet@5.3.1",
+   "fontsource_variable": "@fontsource-variable/ballet@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "names-script / monogram",
+   "missing_glyphs": [],
+   "layout_features": [
+    "liga",
+    "lnum"
+   ],
+   "notes": "Swashy calligraphy; one word or initials only."
+  },
+  {
+   "family": "Cormorant Upright",
+   "fontsource": "@fontsource/cormorant-upright@5.3.1",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "names-calligraphic-upright",
+   "missing_glyphs": [],
+   "layout_features": [
+    "calt",
+    "liga",
+    "lnum"
+   ],
+   "notes": "Upright italic; Christian names and verse; has IAST diacritics."
+  },
+  {
+   "family": "Cormorant Garamond",
+   "fontsource": "@fontsource/cormorant-garamond@5.3.1",
+   "fontsource_variable": "@fontsource-variable/cormorant-garamond@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "text-serif",
+   "missing_glyphs": [],
+   "layout_features": [
+    "calt",
+    "liga",
+    "lnum"
+   ],
+   "notes": "Default old-style figures ('11' reads like 'ıı'); use lnum for dates. Has IAST diacritics."
+  },
+  {
+   "family": "Cormorant SC",
+   "fontsource": "@fontsource/cormorant-sc@5.3.1",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "smallcaps",
+   "missing_glyphs": [],
+   "layout_features": [
+    "calt",
+    "lnum"
+   ],
+   "notes": "Real small caps (Google strips smcp from every font, so CSS small-caps is faked). Its figures are full cap height: shrink digits ~78% or keep dates out of small caps."
+  },
+  {
+   "family": "Cormorant Infant",
+   "fontsource": "@fontsource/cormorant-infant@5.3.1",
+   "fontsource_variable": "@fontsource-variable/cormorant-infant@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "text-serif",
+   "missing_glyphs": [],
+   "layout_features": [
+    "calt",
+    "liga"
+   ],
+   "notes": "Lining figures by default; friendlier a/g."
+  },
+  {
+   "family": "EB Garamond",
+   "fontsource": "@fontsource/eb-garamond@5.3.1",
+   "fontsource_variable": "@fontsource-variable/eb-garamond@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "text-serif",
+   "missing_glyphs": [],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "Classic book face; Christian and Reception text. Has IAST diacritics."
+  },
+  {
+   "family": "Bodoni Moda",
+   "fontsource": "@fontsource/bodoni-moda@5.3.1",
+   "fontsource_variable": "@fontsource-variable/bodoni-moda@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "display-serif",
+   "missing_glyphs": [
+    "n_dotbelow",
+    "h_dotbelow",
+    "m_dotbelow",
+    "rupee"
+   ],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "High-contrast; Reception/Cocktail names in caps; needs 60 px+ for hairlines."
+  },
+  {
+   "family": "Gilda Display",
+   "fontsource": "@fontsource/gilda-display@5.3.1",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "display-serif",
+   "missing_glyphs": [
+    "n_dotbelow",
+    "h_dotbelow",
+    "m_dotbelow",
+    "rupee"
+   ],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "Soft Didone; Nikah Latin lines; Reception."
+  },
+  {
+   "family": "Italiana",
+   "fontsource": "@fontsource/italiana@5.3.1",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "display-serif",
+   "missing_glyphs": [
+    "a_macron",
+    "S_acute",
+    "n_dotbelow",
+    "h_dotbelow",
+    "m_dotbelow",
+    "rupee"
+   ],
+   "layout_features": [],
+   "notes": "Thin, elegant caps for Sangeet/Cocktail headings; 70 px+ only."
+  },
+  {
+   "family": "Libre Caslon Text",
+   "fontsource": "@fontsource/libre-caslon-text@5.3.1",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "text-serif",
+   "missing_glyphs": [
+    "n_dotbelow",
+    "m_dotbelow",
+    "rupee"
+   ],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "Sturdy text for Telugu/Kannada pairings; reads well at 30 px."
+  },
+  {
+   "family": "Alegreya",
+   "fontsource": "@fontsource/alegreya@5.3.1",
+   "fontsource_variable": "@fontsource-variable/alegreya@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "text-serif",
+   "missing_glyphs": [],
+   "layout_features": [
+    "liga",
+    "lnum"
+   ],
+   "notes": "Warm calligraphic serif for Haldi; lnum present; has IAST diacritics."
+  },
+  {
+   "family": "Spectral",
+   "fontsource": "@fontsource/spectral@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "text-serif",
+   "missing_glyphs": [],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "Quiet, wide serif for Mehendi and Bengali pairings."
+  },
+  {
+   "family": "Jost",
+   "fontsource": "@fontsource/jost@5.3.1",
+   "fontsource_variable": "@fontsource-variable/jost@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "sans-details",
+   "missing_glyphs": [
+    "n_dotbelow",
+    "h_dotbelow",
+    "m_dotbelow",
+    "rupee"
+   ],
+   "layout_features": [],
+   "notes": "Geometric sans for tracked caps details (0.12-0.2em)."
+  },
+  {
+   "family": "Josefin Sans",
+   "fontsource": "@fontsource/josefin-sans@5.3.1",
+   "fontsource_variable": "@fontsource-variable/josefin-sans@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "sans-details",
+   "missing_glyphs": [
+    "n_dotbelow",
+    "h_dotbelow",
+    "m_dotbelow"
+   ],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "Vintage geometric; Sangeet details."
+  },
+  {
+   "family": "Prata",
+   "fontsource": "@fontsource/prata@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "display-serif (caution)",
+   "missing_glyphs": [
+    "a_macron",
+    "S_acute",
+    "n_dotbelow",
+    "h_dotbelow",
+    "m_dotbelow",
+    "rupee"
+   ],
+   "layout_features": [],
+   "notes": "Its '1' reads as 'l' ('11 Feb' looks like 'll Feb'). Avoid for dates."
+  },
+  {
+   "family": "Marcellus",
+   "fontsource": "@fontsource/marcellus@5.3.1",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "latin"
+   ],
+   "role": "display-serif (caution)",
+   "missing_glyphs": [
+    "n_dotbelow",
+    "h_dotbelow",
+    "m_dotbelow",
+    "rupee"
+   ],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "Round zero looks like letter O in '2027'. Avoid for dates."
+  },
+  {
+   "family": "Tiro Devanagari Hindi",
+   "fontsource": "@fontsource/tiro-devanagari-hindi@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "devanagari",
+    "latin"
+   ],
+   "role": "devanagari-text",
+   "missing_glyphs": [],
+   "layout_features": [
+    "calt",
+    "liga",
+    "lnum"
+   ],
+   "notes": "Best match for Cormorant/Garamond; Hindi forms; dandas, ॐ, visarga, Vedic accents present."
+  },
+  {
+   "family": "Tiro Devanagari Sanskrit",
+   "fontsource": "@fontsource/tiro-devanagari-sanskrit@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "devanagari",
+    "latin"
+   ],
+   "role": "devanagari-shloka",
+   "missing_glyphs": [],
+   "layout_features": [
+    "calt",
+    "liga",
+    "lnum"
+   ],
+   "notes": "Sanskrit conjunct forms; use for shlokas and invocations."
+  },
+  {
+   "family": "Tiro Devanagari Marathi",
+   "fontsource": "@fontsource/tiro-devanagari-marathi@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "devanagari",
+    "latin"
+   ],
+   "role": "devanagari-marathi",
+   "missing_glyphs": [],
+   "layout_features": [
+    "calt",
+    "liga",
+    "lnum"
+   ],
+   "notes": "Marathi letter forms (ल, श) and numerals by default, so Canva output is right without a lang tag."
+  },
+  {
+   "family": "Noto Serif Devanagari",
+   "fontsource": "@fontsource/noto-serif-devanagari@5.3.0",
+   "fontsource_variable": "@fontsource-variable/noto-serif-devanagari@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "devanagari",
+    "latin"
+   ],
+   "role": "devanagari-text",
+   "missing_glyphs": [],
+   "layout_features": [],
+   "notes": "Modern, higher contrast; pairs with Bodoni/Gilda. Switches to Marathi or Nepali forms with lang=mr / ne."
+  },
+  {
+   "family": "Martel",
+   "fontsource": "@fontsource/martel@5.3.1",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "devanagari",
+    "latin"
+   ],
+   "role": "devanagari-text (lang caution)",
+   "missing_glyphs": [],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "Fine with lang=hi or no lang; with lang=\"mr\" Chromium drops reph and conjuncts (श्री becomes शरी). Never use for Marathi."
+  },
+  {
+   "family": "Eczar",
+   "fontsource": "@fontsource/eczar@5.3.1",
+   "fontsource_variable": "@fontsource-variable/eczar@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "devanagari",
+    "latin"
+   ],
+   "role": "devanagari-display",
+   "missing_glyphs": [],
+   "layout_features": [
+    "calt",
+    "liga"
+   ],
+   "notes": "Lively; Haldi/Sangeet Hindi headings. Lacks Vedic accents."
+  },
+  {
+   "family": "Rozha One",
+   "fontsource": "@fontsource/rozha-one@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "devanagari",
+    "latin"
+   ],
+   "role": "devanagari-display",
+   "missing_glyphs": [],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "Heavy Didone-like Devanagari; Hindi couple names/headlines 70 px+."
+  },
+  {
+   "family": "Mukta",
+   "fontsource": "@fontsource/mukta@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "devanagari",
+    "latin"
+   ],
+   "role": "devanagari-sans",
+   "missing_glyphs": [],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "Clean sans for small Hindi/Marathi details."
+  },
+  {
+   "family": "Tiro Gurmukhi",
+   "fontsource": "@fontsource/tiro-gurmukhi@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "gurmukhi",
+    "latin"
+   ],
+   "role": "gurmukhi-text",
+   "missing_glyphs": [],
+   "layout_features": [
+    "calt",
+    "liga",
+    "lnum"
+   ],
+   "notes": "Best Gurmukhi serif; ੴ and ☬ present."
+  },
+  {
+   "family": "Noto Serif Gurmukhi",
+   "fontsource": "@fontsource/noto-serif-gurmukhi@5.3.0",
+   "fontsource_variable": "@fontsource-variable/noto-serif-gurmukhi@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "gurmukhi",
+    "latin"
+   ],
+   "role": "gurmukhi-text",
+   "missing_glyphs": [],
+   "layout_features": [],
+   "notes": "Alternative; variable weights."
+  },
+  {
+   "family": "Mukta Mahee",
+   "fontsource": "@fontsource/mukta-mahee@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "gurmukhi",
+    "latin"
+   ],
+   "role": "gurmukhi-sans",
+   "missing_glyphs": [
+    "khanda_symbol"
+   ],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "Lacks ☬ (U+262C)."
+  },
+  {
+   "family": "Amiri",
+   "fontsource": "@fontsource/amiri@5.3.1",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "arabic",
+    "latin"
+   ],
+   "role": "arabic-naskh",
+   "missing_glyphs": [],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "Bismillah, verses, dua. Full Quranic marks incl. U+08F0-08F2. Its U+FDFD is a very wide stretched form. Line-height 2.0."
+  },
+  {
+   "family": "Scheherazade New",
+   "fontsource": "@fontsource/scheherazade-new@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "arabic",
+    "latin"
+   ],
+   "role": "arabic-naskh",
+   "missing_glyphs": [],
+   "layout_features": [
+    "calt",
+    "liga"
+   ],
+   "notes": "Alternative for verses; compact U+FDFD; full Urdu letters."
+  },
+  {
+   "family": "Noto Naskh Arabic",
+   "fontsource": "@fontsource/noto-naskh-arabic@5.3.1",
+   "fontsource_variable": "@fontsource-variable/noto-naskh-arabic@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "arabic"
+   ],
+   "role": "arabic-naskh",
+   "missing_glyphs": [],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "Plain Naskh; wide U+FDFD."
+  },
+  {
+   "family": "Noto Nastaliq Urdu",
+   "fontsource": "@fontsource/noto-nastaliq-urdu@5.3.0",
+   "fontsource_variable": "@fontsource-variable/noto-nastaliq-urdu@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "arabic"
+   ],
+   "role": "urdu-nastaliq",
+   "missing_glyphs": [],
+   "layout_features": [],
+   "notes": "Urdu text; needs line-height 2.2+ and 34 px+ (the specimen at 1.6 collided)."
+  },
+  {
+   "family": "Gulzar",
+   "fontsource": "@fontsource/gulzar@5.3.1",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "arabic",
+    "latin"
+   ],
+   "role": "urdu-nastaliq-display",
+   "missing_glyphs": [
+    "allah_ligature"
+   ],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "Display Nastaliq; lacks only ﷲ (U+FDF2); stacked U+FDFD."
+  },
+  {
+   "family": "Noto Serif Tamil",
+   "fontsource": "@fontsource/noto-serif-tamil@5.3.0",
+   "fontsource_variable": "@fontsource-variable/noto-serif-tamil@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "tamil",
+    "latin"
+   ],
+   "role": "tamil-text",
+   "missing_glyphs": [],
+   "layout_features": [],
+   "notes": "Body Tamil; danda present."
+  },
+  {
+   "family": "Tiro Tamil",
+   "fontsource": "@fontsource/tiro-tamil@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "tamil",
+    "latin"
+   ],
+   "role": "tamil-text",
+   "missing_glyphs": [],
+   "layout_features": [
+    "liga",
+    "lnum"
+   ],
+   "notes": "Matches Tiro family."
+  },
+  {
+   "family": "Arima",
+   "fontsource": "@fontsource/arima@5.3.1",
+   "fontsource_variable": "@fontsource-variable/arima@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "tamil",
+    "malayalam",
+    "latin"
+   ],
+   "role": "tamil-display",
+   "missing_glyphs": [],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "Rounded display for Tamil/Malayalam headings."
+  },
+  {
+   "family": "Tiro Telugu",
+   "fontsource": "@fontsource/tiro-telugu@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "telugu",
+    "latin"
+   ],
+   "role": "telugu-text",
+   "missing_glyphs": [],
+   "layout_features": [
+    "liga",
+    "lnum"
+   ],
+   "notes": "Matches Tiro family."
+  },
+  {
+   "family": "Noto Serif Telugu",
+   "fontsource": "@fontsource/noto-serif-telugu@5.3.0",
+   "fontsource_variable": "@fontsource-variable/noto-serif-telugu@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "telugu",
+    "latin"
+   ],
+   "role": "telugu-text",
+   "missing_glyphs": [],
+   "layout_features": [],
+   "notes": "Alternative."
+  },
+  {
+   "family": "Ramaraja",
+   "fontsource": "@fontsource/ramaraja@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "telugu",
+    "latin"
+   ],
+   "role": "telugu-display",
+   "missing_glyphs": [],
+   "layout_features": [],
+   "notes": "Traditional display; headings only."
+  },
+  {
+   "family": "Tiro Kannada",
+   "fontsource": "@fontsource/tiro-kannada@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "kannada",
+    "latin"
+   ],
+   "role": "kannada-text",
+   "missing_glyphs": [],
+   "layout_features": [
+    "liga",
+    "lnum"
+   ],
+   "notes": "Matches Tiro family."
+  },
+  {
+   "family": "Noto Serif Kannada",
+   "fontsource": "@fontsource/noto-serif-kannada@5.3.0",
+   "fontsource_variable": "@fontsource-variable/noto-serif-kannada@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "kannada",
+    "latin"
+   ],
+   "role": "kannada-text",
+   "missing_glyphs": [],
+   "layout_features": [],
+   "notes": "Alternative."
+  },
+  {
+   "family": "Noto Serif Malayalam",
+   "fontsource": "@fontsource/noto-serif-malayalam@5.3.0",
+   "fontsource_variable": "@fontsource-variable/noto-serif-malayalam@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "malayalam",
+    "latin"
+   ],
+   "role": "malayalam-text",
+   "missing_glyphs": [],
+   "layout_features": [],
+   "notes": "Atomic chillus present; danda present."
+  },
+  {
+   "family": "Manjari",
+   "fontsource": "@fontsource/manjari@5.3.1",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "malayalam",
+    "latin"
+   ],
+   "role": "malayalam-display",
+   "missing_glyphs": [],
+   "layout_features": [],
+   "notes": "Rounded; lacks the danda (rarely needed in Malayalam)."
+  },
+  {
+   "family": "Tiro Bangla",
+   "fontsource": "@fontsource/tiro-bangla@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "bengali",
+    "latin"
+   ],
+   "role": "bengali-text",
+   "missing_glyphs": [],
+   "layout_features": [
+    "calt",
+    "liga",
+    "lnum"
+   ],
+   "notes": "Matches Tiro family."
+  },
+  {
+   "family": "Noto Serif Bengali",
+   "fontsource": "@fontsource/noto-serif-bengali@5.3.0",
+   "fontsource_variable": "@fontsource-variable/noto-serif-bengali@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "bengali",
+    "latin"
+   ],
+   "role": "bengali-text",
+   "missing_glyphs": [],
+   "layout_features": [],
+   "notes": "Alternative."
+  },
+  {
+   "family": "Galada",
+   "fontsource": "@fontsource/galada@5.3.1",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "bengali",
+    "latin"
+   ],
+   "role": "bengali-display",
+   "missing_glyphs": [],
+   "layout_features": [],
+   "notes": "Brush display for Bengali headings."
+  },
+  {
+   "family": "Noto Serif Gujarati",
+   "fontsource": "@fontsource/noto-serif-gujarati@5.3.0",
+   "fontsource_variable": "@fontsource-variable/noto-serif-gujarati@5.3.0",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "gujarati",
+    "latin"
+   ],
+   "role": "gujarati-text",
+   "missing_glyphs": [],
+   "layout_features": [
+    "calt"
+   ],
+   "notes": "Body Gujarati; ૐ present."
+  },
+  {
+   "family": "Rasa",
+   "fontsource": "@fontsource/rasa@5.3.1",
+   "fontsource_variable": "@fontsource-variable/rasa@5.3.1",
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "gujarati",
+    "latin"
+   ],
+   "role": "gujarati-text",
+   "missing_glyphs": [],
+   "layout_features": [
+    "calt",
+    "liga",
+    "lnum"
+   ],
+   "notes": "One family for Gujarati + Latin (Yrsa)."
+  },
+  {
+   "family": "Shrikhand",
+   "fontsource": "@fontsource/shrikhand@5.3.0",
+   "fontsource_variable": null,
+   "google_fonts": true,
+   "canva": "unverified: search the Canva font menu; if missing, upload the OFL file to the Brand Kit (needs owner/admin/brand-designer role on a paid plan)",
+   "scripts": [
+    "gujarati",
+    "latin"
+   ],
+   "role": "gujarati-display",
+   "missing_glyphs": [],
+   "layout_features": [
+    "liga"
+   ],
+   "notes": "Playful heavy display for Haldi/Sangeet headings."
+  }
+ ],
+ "avoid_fonts": [
+  {
+   "family": "Kurale",
+   "why": "Devanagari has no reph or श्र conjunct: श्री renders as शरी, सूर्य with a visible halant. Never use for Hindi/Sanskrit."
+  },
+  {
+   "family": "Great Vibes / Allura / Alex Brush / Parisienne",
+   "why": "Canva-default wedding scripts; read as template, not crafted."
+  },
+  {
+   "family": "Montserrat",
+   "why": "Default UI sans; fine technically, but a template tell on wedding cards."
+  },
+  {
+   "family": "Amiri Quran",
+   "why": "Arabic only: no Urdu letters (ہ ے ٹ ڈ ڑ ں ھ) and no ﷲ; use for Quranic text only."
+  },
+  {
+   "family": "Markazi Text / Mirza / Aref Ruqaa / Reem Kufi / El Messiri",
+   "why": "No U+FDFD; a fallback font draws the ligature in a different style."
+  },
+  {
+   "family": "Hind Guntur / Anek Telugu / Catamaran / Hind Madurai / Mukta Malar / Meera Inimai / Anek Tamil / Hubballi / Akaya Kanadaka",
+   "why": "No danda: ॥ in చి॥ or after a shloka falls back to another font."
+  },
+  {
+   "family": "Gurajada / Suravaram / Sree Krushnadevaraya / NTR / Kavivanar / Pavanam / Kumar One / Farsan",
+   "why": "Missing dotted circle or ZWNJ; Farsan also lacks ૐ."
+  }
+ ],
+ "pairings": [
+  {
+   "id": "P01",
+   "name": "Rajwada classic",
+   "use": [
+    "WEDDING",
+    "PHERAS",
+    "ENGAGEMENT"
+   ],
+   "traditions": [
+    "HINDU",
+    "JAIN",
+    "UNIVERSAL"
+   ],
+   "names": "Pinyon Script 150-200 px",
+   "text": "Cormorant Garamond 500, 32-36 px, lnum for dates",
+   "smallcaps": "Cormorant SC 600, 30-34 px, +0.08-0.12em",
+   "indic": "Tiro Devanagari Hindi 32-36 px, line-height 1.55, letter-spacing 0",
+   "note": "The pilot stack, with real small caps instead of CSS-faked ones."
+  },
+  {
+   "id": "P02",
+   "name": "Evening formal",
+   "use": [
+    "RECEPTION",
+    "ENGAGEMENT",
+    "COCKTAIL"
+   ],
+   "traditions": [
+    "HINDU",
+    "UNIVERSAL",
+    "CHRISTIAN"
+   ],
+   "names": "Bodoni Moda 400 caps 90-130 px (or mixed case 110-150 px)",
+   "text": "Jost 400, 28-32 px, caps tracked 0.14em",
+   "indic": "Noto Serif Devanagari 34 px",
+   "note": "Two Latin families only; hairlines need size, never below 60 px for Bodoni."
+  },
+  {
+   "id": "P03",
+   "name": "Haldi daylight",
+   "use": [
+    "HALDI"
+   ],
+   "traditions": [
+    "HINDU",
+    "UNIVERSAL"
+   ],
+   "names": "Mrs Saint Delafield 150-190 px",
+   "text": "Alegreya 400/500, 32-36 px",
+   "indic": "Eczar 500, 36-44 px for the Hindi heading; Tiro Devanagari Hindi for Hindi text",
+   "note": "Warm and handwritten without being jokey."
+  },
+  {
+   "id": "P04",
+   "name": "Mehendi garden",
+   "use": [
+    "MEHENDI"
+   ],
+   "traditions": [
+    "HINDU",
+    "MUSLIM",
+    "UNIVERSAL"
+   ],
+   "names": "Corinthia 160-200 px",
+   "text": "Spectral 400, 30-34 px",
+   "indic": "Martel (lang=hi only) or Tiro Devanagari Hindi 32 px",
+   "note": "For Muslim mehndi swap the Hindi line for Urdu (Noto Nastaliq Urdu)."
+  },
+  {
+   "id": "P05",
+   "name": "Sangeet night",
+   "use": [
+    "SANGEET",
+    "COCKTAIL"
+   ],
+   "traditions": [
+    "HINDU",
+    "UNIVERSAL"
+   ],
+   "names": "Italiana 90-130 px caps (or Bodoni Moda italic)",
+   "text": "Josefin Sans 400, 28-32 px, tracked 0.12em",
+   "indic": "Mukta 500, 32 px; Rozha One for a Hindi headline",
+   "note": "Dark grounds allowed here; keep body copy at 30 px+ on dark."
+  },
+  {
+   "id": "P06",
+   "name": "Chapel",
+   "use": [
+    "WEDDING",
+    "ENGAGEMENT",
+    "RECEPTION"
+   ],
+   "traditions": [
+    "CHRISTIAN"
+   ],
+   "names": "Cormorant Upright 120-160 px",
+   "text": "EB Garamond 400/italic, 30-34 px",
+   "smallcaps": "Cormorant SC for 'LORD' and host lines",
+   "indic": "Noto Serif Malayalam (Kerala) or Tiro Devanagari Hindi",
+   "note": "Draw the cross as vector art; never use the dagger † as a cross."
+  },
+  {
+   "id": "P07",
+   "name": "Hindi-first",
+   "use": [
+    "WEDDING",
+    "RECEPTION",
+    "SAVE_THE_DATE"
+   ],
+   "traditions": [
+    "HINDU",
+    "JAIN"
+   ],
+   "names": "Rozha One 90-140 px (Devanagari names)",
+   "text": "Tiro Devanagari Hindi 34-38 px, line-height 1.6",
+   "latin": "Cormorant Garamond for any English line",
+   "note": "Hindi-only cards; Devanagari digits optional (hi-IN-u-nu-deva)."
+  },
+  {
+   "id": "P08",
+   "name": "Marathi lagna",
+   "use": [
+    "WEDDING",
+    "PHERAS"
+   ],
+   "traditions": [
+    "HINDU"
+   ],
+   "names": "Pinyon Script or Tiro Devanagari Marathi at 90-120 px",
+   "text": "Tiro Devanagari Marathi 34 px, lang=mr",
+   "details": "Mukta 500 28-32 px",
+   "note": "Never Martel with lang=mr. Devanagari digits by default (Intl mr-IN)."
+  },
+  {
+   "id": "P09",
+   "name": "Gurmukhi",
+   "use": [
+    "ANAND_KARAJ",
+    "WEDDING",
+    "SANGEET"
+   ],
+   "traditions": [
+    "SIKH"
+   ],
+   "names": "Pinyon Script 150-190 px",
+   "text": "Cormorant Garamond 32-36 px",
+   "indic": "Tiro Gurmukhi 34-38 px (ੴ alone at 48-64 px)",
+   "note": "Prata is popular here but its 1 reads as l; prefer Cormorant."
+  },
+  {
+   "id": "P10",
+   "name": "Nikah",
+   "use": [
+    "NIKAH",
+    "WALIMA",
+    "MEHENDI"
+   ],
+   "traditions": [
+    "MUSLIM"
+   ],
+   "arabic": "Amiri 34-44 px, line-height 2.0 (Bismillah, verse, dua)",
+   "urdu": "Noto Nastaliq Urdu 34-40 px, line-height 2.2 (or Gulzar for the headline)",
+   "latin": "Gilda Display 32-36 px; names Imperial Script 140-180 px or Gilda caps",
+   "note": "Three families max: drop the script if Urdu is present."
+  },
+  {
+   "id": "P11",
+   "name": "South Indian",
+   "use": [
+    "WEDDING",
+    "PHERAS",
+    "RECEPTION"
+   ],
+   "traditions": [
+    "HINDU",
+    "CHRISTIAN"
+   ],
+   "tamil": "Noto Serif Tamil or Tiro Tamil 32-36 px; Arima for headings",
+   "telugu": "Tiro Telugu 32-36 px; Ramaraja for headings",
+   "kannada": "Tiro Kannada 32-36 px",
+   "malayalam": "Noto Serif Malayalam 32-36 px; Manjari for headings",
+   "latin": "EB Garamond or Libre Caslon Text 30-34 px",
+   "note": "Line-height 1.6-1.7 (tall vowel signs); one script per card plus Latin."
+  },
+  {
+   "id": "P12",
+   "name": "East and West",
+   "use": [
+    "WEDDING",
+    "HALDI",
+    "RECEPTION"
+   ],
+   "traditions": [
+    "HINDU",
+    "JAIN"
+   ],
+   "bengali": "Tiro Bangla 32-36 px; Galada for the headline",
+   "gujarati": "Rasa (covers Gujarati and Latin) 32-36 px; Shrikhand for Haldi/Sangeet headlines",
+   "latin": "Spectral 30-34 px (Bengali cards)",
+   "note": "Bengali digits by default in Intl bn-IN; decide explicitly."
+  }
+ ],
+ "date_time": {
+  "en": {
+   "date": "Saturday, 27 February 2027 (Intl en-IN, weekday long)",
+   "time": "7:30 pm (Intl en-IN gives lowercase pm); 'onwards' for open-ended events, 'at' for muhurat",
+   "range": "9.00 – 10.30 am (en dash; Tamil Nadu and Kerala write 9.00, North writes 9:00)"
+  },
+  "hi": {
+   "date": "शनिवार, 27 फ़रवरी 2027 (Intl hi-IN; Latin digits by default, hi-IN-u-nu-deva gives २७)",
+   "time": "सायं 7:30 बजे; प्रातः / दोपहर / सायं / रात्रि + बजे. Intl hi-IN time gives '7:30 pm' (Latin 'pm' on a Hindi card): format time yourself."
+  },
+  "mr": {
+   "date": "शनिवार, दि. २७ फेब्रुवारी २०२७ (Intl mr-IN defaults to Devanagari digits)",
+   "time": "सकाळी ११ वा. ३५ मि. (Intl gives '७:३० PM': format yourself)"
+  },
+  "pa": {
+   "date": "ਸ਼ਨੀਵਾਰ, 27 ਫ਼ਰਵਰੀ 2027 (Intl pa-IN)",
+   "time": "ਸਵੇਰੇ 9:30 ਵਜੇ / ਸ਼ਾਮ 7:30 ਵਜੇ (Intl gives '7:30 PM': format yourself)"
+  },
+  "ur": {
+   "date": "بتاریخ ۵ فروری ۲۰۲۷ء بروز جمعہ (Intl ur-IN defaults to Extended Arabic-Indic digits; ur-PK to Latin)",
+   "time": "بعد نمازِ عصر / بوقت آٹھ بجے شب (Intl gives '۷:۳۰ PM': format yourself)"
+  },
+  "bn": {
+   "date": "শনিবার, ২৭ ফেব্রুয়ারি ২০২৭ (Intl bn-IN defaults to Bengali digits)",
+   "time": "সন্ধ্যা ৭টা ৩০ মিনিট"
+  },
+  "ta": {
+   "date": "21.02.2027 ஞாயிற்றுக்கிழமை (Intl ta-IN prints the short weekday சனி even for 'long')",
+   "time": "காலை 9.00 மணி முதல் 10.30 மணி வரை"
+  },
+  "muhurat": "Comes from the family’s pandit/priest; show exactly as given (minute precision in Telugu/Marathi/Bengali cards, a window in Tamil cards). Never generated by the app."
+ },
+ "calendar": {
+  "note": "For sample data and for gentle warnings only; families follow their own panchang/priest.",
+  "kharmas": "16 Dec 2026 10:25 am to 14 Jan 2027 9:10 pm: North Indian families avoid weddings, engagements and roka (PanchangBodh, Hindupad).",
+  "vivah_muhurat_feb_2027": {
+   "in_all_three_lists": [
+    2,
+    10,
+    15,
+    21,
+    27,
+    28
+   ],
+   "north_india_lists": [
+    2,
+    3,
+    9,
+    10,
+    11,
+    14,
+    15,
+    21,
+    22,
+    25,
+    26,
+    27,
+    28
+   ],
+   "sources": [
+    "https://panchangbodh.com/vivah-muhurat?year=2027",
+    "https://vedicfeed.com/shubh-marriage-dates/february-2027"
+   ]
+  },
+  "ramadan_2027": "about 9 Feb to 10 Mar 2027 (moon-dependent); Eid al-Fitr about 9-11 Mar 2027; Muslim weddings are rarely held in Ramadan.",
+  "lent_2027": "Ash Wednesday 10 Feb to Easter 28 Mar 2027; Catholic weddings are discouraged in Lent.",
+  "muharram_2027": "1 Muharram about 6 Jun 2027, Ashura about 15 Jun 2027; Shia families avoid weddings in Muharram (and often Safar). IslamQA calls the wider belief a superstition.",
+  "south_monsoon_months": "Aadi (Tamil), Ashada (Kannada/Telugu), Karkidakam (Kerala), roughly mid-July to mid-August: weddings avoided.",
+  "sikh": "No muhurat or horoscope (SGPC Rehat Maryada): any date agreed by both families; morning in a gurdwara."
+ },
+ "sensitivities": [
+  "No deities, people or faces in art (brief); deity images on disposable cards offend some families (Hindu Janajagruti Samiti; seed-ball Ganesha cards exist because people cannot bin Ganesha cards).",
+  "Muslim designs: no figurative art (no birds, elephants, peacocks, people); never use Quranic text as pattern or texture; never pseudo-Arabic squiggles; never mirror, rotate, crop or overlap sacred words.",
+  "Swastika: Hindu/Jain form only, upright, arms turning clockwise, with dots; never at 45 degrees. Consider omitting on cards for international guest lists.",
+  "Sikh: ੴ and the Khanda at the top only, never as a repeat pattern; no Guru images; Gurbani in Gurmukhi only if the family insists (Southall guidance).",
+  "Colour: red, maroon, saffron, yellow, green, gold are auspicious; black-dominant and pure-white-dominant palettes read as inauspicious or mourning for traditional Hindu families (ivory/cream grounds are fine). Kerala Hindu and Christian brides wear white/kasavu; Bengali red-and-white is bridal.",
+  "Alcohol: no cocktail wording on Jain, Muslim, Sikh templates by default.",
+  "Gendered wording: name both parents ('Mrs. Sunita & Mr. Rajesh Sharma'), never 'Mr. & Mrs. Rajesh Sharma'; offer 'Pheras' instead of 'Kanyadaan' in headings; grandparents traditionally paternal only, modern cards list both sides.",
+  "Deceased: 'Late' / स्व. (Hindi) / कै. (Marathi) / مرحوم (male) مرحومہ (female); place in a blessing line ('With the heavenly blessings of …'), not as a host.",
+  "Jain: sect-specific invocation; meals before sunset may matter; 'Jain food available' line."
+ ]
+}
