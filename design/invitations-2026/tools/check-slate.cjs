@@ -1,6 +1,9 @@
 // Check the collection slate against the collection rules (art-direction/SLATE.md explains them).
-//   node design/invitations-2026/tools/check-slate.cjs [path/to/slate.json] [--no-fonts]
+//   node design/invitations-2026/tools/check-slate.cjs [path/to/slate.json ...] [--no-fonts] [--partial]
 // Prints { ok, problems, warnings, counts, table } and exits 1 while there are problems.
+// Several files are read as one slate (their designs joined in id order): a writer can check its half beside the
+// other half. --partial checks a slate that holds only some of the designs: the collection-wide minimums (styles,
+// presets, museum designs, Indian-script designs) become warnings, everything else is checked as usual.
 // --no-fonts skips the Google Fonts lookups (each family is fetched from the Google Fonts CSS API in a real
 // browser, which also tells which scripts a family covers).
 const fs = require('fs');
@@ -8,7 +11,9 @@ const path = require('path');
 
 const IV = path.resolve(__dirname, '..');
 const args = process.argv.slice(2);
-const FILE = path.resolve(args.find((a) => !a.startsWith('--')) || path.join(IV, 'art-direction', 'slate.json'));
+const PARTIAL = args.includes('--partial');
+const FILES = (args.some((a) => !a.startsWith('--')) ? args.filter((a) => !a.startsWith('--')) : [path.join(IV, 'art-direction', 'slate.json')]).map((f) => path.resolve(f));
+const FILE = FILES.join(', ');
 const CATALOG = '/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/catalog.json';
 
 const STYLES = ['ROYAL', 'FLORAL', 'MINIMAL', 'TRADITIONAL', 'MODERN', 'ILLUSTRATED'];
@@ -55,17 +60,26 @@ const HEX = /^#[0-9a-f]{6}$/i;
 const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
-let slate;
-try { slate = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) { console.log(JSON.stringify({ ok: false, problems: [`slate does not parse: ${e.message}`] })); process.exit(1); }
-const D = slate.designs || [];
+const wantIds = ['S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09', 'S10', 'D11', 'D12', 'D13', 'D14', 'D15', 'D16', 'D17', 'D18', 'D19', 'D20'];
+const slate = { designs: [] };
+for (const f of FILES) {
+  try { slate.designs.push(...(JSON.parse(fs.readFileSync(f, 'utf8')).designs || [])); }
+  catch (e) { console.log(JSON.stringify({ ok: false, problems: [`${f} does not parse: ${e.message}`] })); process.exit(1); }
+}
+if (FILES.length > 1) slate.designs.sort((a, b) => wantIds.indexOf(a.id) - wantIds.indexOf(b.id));
+const D = slate.designs;
+// a rule about the whole collection: a warning while only part of the slate is checked
+const PC = (m) => (PARTIAL ? warnings.push(`${m} [collection rule]`) : problems.push(m));
 const catalog = fs.existsSync(CATALOG) ? JSON.parse(fs.readFileSync(CATALOG, 'utf8')) : [];
 const catKey = (c) => `${c.museum}:${c.id}`;
 const cat = new Map(catalog.map((c) => [catKey(c), c]));
 
 // ---- A. structure
-const wantIds = ['S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09', 'S10', 'D11', 'D12', 'D13', 'D14', 'D15', 'D16', 'D17', 'D18', 'D19', 'D20'];
 const ids = D.map((d) => d.id);
-if (JSON.stringify(ids) !== JSON.stringify(wantIds)) problems.push(`designs must be exactly ${wantIds.join(', ')} in that order (got ${ids.join(', ')})`);
+if (PARTIAL) {
+  const odd = ids.filter((x, i) => !wantIds.includes(x) || ids.indexOf(x) !== i);
+  if (odd.length) problems.push(`unknown or repeated design ids: ${odd.join(', ')} (ids are ${wantIds.join(', ')})`);
+} else if (JSON.stringify(ids) !== JSON.stringify(wantIds)) problems.push(`designs must be exactly ${wantIds.join(', ')} in that order (got ${ids.join(', ')})`);
 const seen = { slug: new Map([['rajwada-dusk', 'S01']]), title: new Map([['rajwada dusk', 'S01']]), bride: new Map([['ananya', 'S01']]),
   groom: new Map([['vihaan', 'S01']]), hashtag: new Map([['#ananyawedsvihaan', 'S01']]), pair: new Map([['pinyon script+cormorant garamond', 'S01']]) };
 const uniq = (kind, key, id) => { if (!key) return; const k = key.toLowerCase(); if (seen[kind].has(k)) P(id, `${kind} "${key}" is also used by ${seen[kind].get(k)}`); else seen[kind].set(k, id); };
@@ -98,7 +112,7 @@ for (const d of D) {
 const all = [S01, ...D];
 const count = (f) => all.reduce((m, d) => { const k = f(d); if (k != null) m[k] = (m[k] || 0) + 1; return m; }, {});
 const styles = count((d) => d.site_style);
-for (const s of STYLES) if ((styles[s] || 0) < 2) problems.push(`site style ${s} is used ${styles[s] || 0} times (at least 2 across S01-D20)`);
+for (const s of STYLES) if ((styles[s] || 0) < 2) PC(`site style ${s} is used ${styles[s] || 0} times (at least 2 across S01-D20)`);
 for (const [s, n] of Object.entries(styles)) if (n > 6) warnings.push(`site style ${s} is used ${n} times (spread the styles)`);
 
 // ---- C. fonts (sync part)
@@ -142,7 +156,7 @@ for (const d of D) {
   if (prominent) indicProminent++;
   d._scripts = [...new Set(lines.map((l) => l.script))];
 }
-if (indicProminent < 7) problems.push(`only ${indicProminent} designs set a prominent line (not just the invocation) in an Indian script: at least 7`);
+if (indicProminent < 7) PC(`only ${indicProminent} designs set a prominent line (not just the invocation) in an Indian script: at least 7`);
 
 // ---- E. museum art
 let museumDesigns = 0;
@@ -163,7 +177,7 @@ for (const d of D) {
   }
   if (['museum', 'mixed'].includes(a.kind) && pieces.length) museumDesigns++;
 }
-if (museumDesigns < 4) problems.push(`only ${museumDesigns} designs are built on museum art: at least 4`);
+if (museumDesigns < 4) PC(`only ${museumDesigns} designs are built on museum art: at least 4`);
 
 // ---- F. film
 const presets = count((d) => (d.film || {}).preset || null);
@@ -177,7 +191,7 @@ for (const d of D) {
   if (!/^[A-G](#|b)?$/.test(f.tonic || '')) P(d.id, 'film.tonic must be a note name like D, F# or Bb');
   if (!Number.isInteger(f.seed)) P(d.id, 'film.seed must be an integer');
 }
-for (const p of PRESETS) if (!presets[p]) problems.push(`score preset ${p} is not used: use each preset 1-3 times across S01-D20`);
+for (const p of PRESETS) if (!presets[p]) PC(`score preset ${p} is not used: use each preset 1-3 times across S01-D20`);
 for (const [p, n] of Object.entries(presets)) if (n > 3) problems.push(`score preset ${p} is used ${n} times: at most 3`);
 
 // ---- G. people, dates

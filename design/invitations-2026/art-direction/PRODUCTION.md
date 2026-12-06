@@ -86,6 +86,8 @@ You write the English lines; the facts come from the slate.
   piece of art with a clear area where the text was, because the site sets its own text there.
 - **Canva reads the cards**: lone short lines (a hashtag, a city) at 34 px or more, and no
   low-contrast small text, or Canva's layer separation paints them out of the art (`tools/CANVA.md`).
+  Keep letter-spacing at 0.16em or less on any line that must arrive as text: wider tracking is read
+  letter by letter ("U d a i p u r").
 
 Lessons from the pilot, so you do not repeat them:
 - The `ink` filter (edge wobble) is for organic line art only; on straight rules, arches and geometry it

@@ -51,6 +51,7 @@ function ff(argv) {
 (async () => {
   const server = await serve();
   const url = `http://127.0.0.1:${server.address().port}/${path.relative(ROOT, FILM).split(path.sep).join('/')}/index.html?render=1&fps=${FPS}`;
+  const release = await require('../tools/slot.cjs').acquire();   // shares the render slots with the card renders
   const browser = await chromium.launch();
   const open = async () => {
     const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
@@ -157,6 +158,7 @@ function ff(argv) {
     console.log(JSON.stringify({ film: slug, duration: DUR, frames: f1 - f0, seconds: Math.round((Date.now() - t0) / 1000), mp4: final, size: size(final), whatsapp: size(small) }));
   } finally {
     await browser.close();
+    release();
     server.close();
   }
 })().catch((e) => { console.error(e.stack || e.message); process.exit(1); });

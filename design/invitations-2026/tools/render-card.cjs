@@ -27,6 +27,7 @@ async function main() {
   const outDir = path.resolve(oi >= 0 ? args[oi + 1] : path.dirname(file));
   const base = path.join(outDir, path.basename(file).replace(/\.html?$/, ''));
   fs.mkdirSync(outDir, { recursive: true });
+  const release = await require('./slot.cjs').acquire();   // at most a few renders at once (tools/slot.cjs)
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
@@ -167,6 +168,7 @@ async function main() {
     if (!args.includes('--quiet')) console.log(JSON.stringify({ outputs: report.outputs, problems, warnings }, null, 1));
   } finally {
     await browser.close();
+    release();
   }
 }
 main().catch((e) => { console.error(e.stack || e.message); process.exit(1); });

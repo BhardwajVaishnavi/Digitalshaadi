@@ -16,6 +16,7 @@ const path = require('path');
   const si = args.indexOf('--scale');
   const scale = si >= 0 ? +args[si + 1] : 1;
   fs.mkdirSync(out, { recursive: true });
+  const release = await require('./slot.cjs').acquire();   // at most a few renders at once (tools/slot.cjs)
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: scale });
   await page.goto('file://' + file, { waitUntil: 'networkidle', timeout: 90000 });
@@ -73,4 +74,5 @@ const path = require('path');
   fs.writeFileSync(path.join(out, 'layers.json'), JSON.stringify(result, null, 1));
   console.log(JSON.stringify({ out, layers: result.layers.length, text: result.text.length, rest: !!result.rest }));
   await browser.close();
+  release();
 })().catch((e) => { console.error(e.stack || e.message); process.exit(1); });
