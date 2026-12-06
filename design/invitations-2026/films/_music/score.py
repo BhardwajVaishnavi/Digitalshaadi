@@ -73,6 +73,30 @@ RAGAS = {
         "B": ["P D S' - R' S' D P", "G P D P G - R -", "S R G P D P G R", "G R S .D S - - -"],
         "end": ["G P D S' D P G R", "S - - - - - - -"],
     },
+    "hamsadhwani": {  # Carnatic, auspicious openings (S R G P N): South Indian weddings
+        "alaap": ["S - - - .N - S -", "R - G - R - S -", "G - P - N - P -", "G - R - S - - -"],
+        "A": ["S R G - P - N P", "G - R S - .N S -", "G P N S' - N P G", "R G P G R - S -"],
+        "B": ["P N S' R' S' - N P", "G P N - P G R -", "S R G P N S' N P", "G R S .N S - - -"],
+        "end": ["G P N S' N P G R", "S - - - - - - -"],
+    },
+    "pahadi": {   # hill folk, lilting and romantic (low Pa and Dha)
+        "alaap": [".P - - .D - - S - - R - -", "G - - R - - S - - .D - -", "S - - R - - G - - m - -", "G - - R - - S - - - - -"],
+        "A": [".P - .D S - R G - - R - S", ".D - S R - G R - S .D - -", "G - m P - D P - m G - R", "G - R S - .D S - - - - -"],
+        "B": ["P - D S' - - D - P m - G", "G - m P - D P - G R - -", "S - R G - P D - P G - R", "G - R S - .N .D - S - - -"],
+        "end": ["S - R G - m G - R S - .D", "S - - - - - - - - - - -"],
+    },
+    "charukeshi": {  # komal Dha and Ni over a major lower half: romantic, a little wistful
+        "alaap": ["S - - - R - G -", "m - G R S - - -", "G - m - P - d -", "P - m G R S - -"],
+        "A": ["S R G - m P - -", "d - P m G - R -", "G m P d n - d P", "m G R G R - S -"],
+        "B": ["P d n S' - n d P", "m P d - P m G -", "R G m P d P m G", "R - G R S - - -"],
+        "end": ["G m P d P m G R", "S - - - - - - -"],
+    },
+    "bilawal": {  # the major scale, sung like a hymn: for church weddings and neutral designs
+        "alaap": ["S - - - G - - -", "P - - - G - R -", "S - - - R - G -", "R - - - S - - -"],
+        "A": ["S - G - P - G -", "R - G m G - R -", "S - G - P - D -", "P - m G R - - -"],
+        "B": ["G - P - S' - N -", "D - P m G - - -", "S - G - P m G R", "G - R .N S - - -"],
+        "end": ["G - P m G - R -", "S - - - - - - -"],
+    },
 }
 
 TALAS = {
@@ -83,6 +107,8 @@ TALAS = {
     "dholak": {"mpb": 2, "theka": "dha - ta ge - na ta -", "fill": "ta+ta ge+na dha", "tihai": ["ta+ta", "ge+na", "dha"]},
     "daf": {"mpb": 2, "theka": "dum - tek - dum dum tek -", "fill": "tek+tek tek+tek dum", "tihai": ["tek+tek", "tek", "dum"]},
     "adi": {"mpb": 2, "theka": "tha dhi thom nam tha dhi thom nam", "fill": "ta+ka dhi+mi tha", "tihai": ["ta+ka", "dhi+mi", "tha"]},
+    "dholak6": {"mpb": 3, "theka": "dha - ta ge na - dha - ta ge na -", "fill": "ta+ta ge+na dha", "tihai": ["ta+ta", "ge+na", "dha"]},
+    "none": {"mpb": 2, "theka": "_ _ _ _ _ _ _ _", "fill": "_ _ _", "tihai": ["_", "_", "_"]},
 }
 
 PRESETS = {
@@ -99,6 +125,14 @@ PRESETS = {
                     "drone": "harmonium", "open_bell": None, "accent": None, "run": "qanun", "bpm": 84},
     "mohanam-veena": {"raga": "mohanam", "tala": "adi", "drum": "mridangam", "lead": ("veena", 0), "lead_b": ("bansuri", 1),
                       "drone": "tanpura", "open_bell": "temple", "accent": "manjira", "run": "veena", "bpm": 88},
+    "hamsadhwani-veena": {"raga": "hamsadhwani", "tala": "adi", "drum": "mridangam", "lead": ("veena", 0), "lead_b": ("santoor", 1),
+                          "drone": "tanpura", "open_bell": "temple", "accent": "manjira", "run": "veena", "bpm": 92},
+    "pahadi-bansuri": {"raga": "pahadi", "tala": "dholak6", "drum": "dholak", "lead": ("bansuri", 1), "lead_b": ("santoor", 1),
+                       "drone": "tanpura", "open_bell": "chime", "accent": "ghungroo", "run": "santoor", "bpm": 76},
+    "charukeshi-santoor": {"raga": "charukeshi", "tala": "keherwa", "drum": "tabla", "lead": ("santoor", 1), "lead_b": ("bansuri", 1),
+                           "drone": "tanpura", "open_bell": "chime", "accent": "ghanti", "run": "santoor", "bpm": 78},
+    "bilawal-chimes": {"raga": "bilawal", "tala": "none", "drum": "none", "lead": ("qanun", 1), "lead_b": ("bansuri", 1),
+                       "drone": "harmonium", "open_bell": "chime", "accent": "chime", "run": "qanun", "bpm": 72},
 }
 
 TAIL = 3.0  # seconds after the last bar for the final note and bell to ring out
@@ -285,6 +319,8 @@ def main():
 
     # ---- percussion
     def stroke(name, t, vel):
+        if P["drum"] == "none" or name in ("_", "-"):
+            return None
         if P["drum"] == "tabla":
             return drums.add(I.tabla(name, I.midi_hz(sa), vel), t + rng.normal(0, 0.004), 1.0, -0.05)
         if P["drum"] == "dholak":
