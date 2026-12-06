@@ -41,7 +41,7 @@ function serve() {
   return new Promise((r) => server.listen(0, '127.0.0.1', () => r(server)));
 }
 const BT709 = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
-const LOUD = 'I=-16:TP=-2:LRA=11';   // -2 dBTP leaves room for the AAC encode (it adds about 0.7 dB of inter-sample peak)
+const LOUD = 'I=-16:TP=-3:LRA=11';   // -3 dBTP leaves room for the AAC encode (plucked strings gain up to 1.5 dB of inter-sample peak in it)
 function ff(argv) {
   const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...argv], { encoding: 'utf8', maxBuffer: 1 << 26 });
   if (r.status !== 0) throw new Error(`ffmpeg failed: ${r.stderr}`);
