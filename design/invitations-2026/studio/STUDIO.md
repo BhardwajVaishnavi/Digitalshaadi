@@ -104,6 +104,16 @@ Rules:
 
 ## Render and check
 
+The whole design in one go (every card, plus the studio rules the renderer cannot see: design.json fields,
+fonts per card, remote files, determinism, credits, the wedding card's names and date, stray files):
+
+```bash
+node design/invitations-2026/tools/render-design.cjs design/invitations-2026/designs/<NN-slug> [--only wedding,haldi] [--no-pdf]
+```
+
+It writes `out/sheet.png` (the full cards side by side), `out/sheet-phone.png` (the phone renders side by
+side) and `out/check.json`, and exits non-zero while there are problems. One card on its own:
+
 ```bash
 node design/invitations-2026/tools/render-card.cjs design/invitations-2026/designs/<NN-slug>/wedding.html --out design/invitations-2026/designs/<NN-slug>/out
 ```
