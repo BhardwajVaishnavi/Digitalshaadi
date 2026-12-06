@@ -93,11 +93,13 @@
   "function_names": {
    "invocation": {
     "script": "Bengali",
-    "text": "শ্রী শ্রী প্রজাপতয়ে নমঃ",
-    "transliteration": "Shri Shri Prajapataye Namah",
-    "meaning": "Salutations to Prajapati, the god of marriage",
+    "text": "ওঁ প্রজাপতয়ে নমঃ",
+    "transliteration": "Om Prajapataye Namah",
+    "meaning": "Om, salutations to Prajapati, the god of marriage",
     "role": "invocation",
-    "cards": "wedding card (and optionally every card), once, at the top"
+    "cards": "wedding card (and optionally every card), once, at the top; the form culture-type.md §2.2 verifies (many families write শ্রী শ্রী প্রজাপতয়ে নমঃ instead)",
+    "lang": "bn",
+    "source": "culture-type.md §2.2 (Bengal)"
    },
    "wedding": {
     "headline": "Shubho Bibaho",
@@ -107,7 +109,9 @@
       "text": "শুভ বিবাহ",
       "transliteration": "Shubho Bibaho",
       "meaning": "auspicious wedding",
-      "role": "title"
+      "role": "title",
+      "lang": "bn",
+      "source": "market.md §6 Bengali row (“Shubho Bibaho” header)"
      }
     ]
    },
@@ -119,7 +123,9 @@
       "text": "গায়ে হলুদ",
       "transliteration": "Gaye Holud",
       "meaning": "turmeric on the body",
-      "role": "title"
+      "role": "title",
+      "lang": "bn",
+      "source": "culture-type.md §3.4"
      }
     ]
    },
@@ -131,7 +137,9 @@
       "text": "মেহেন্দি",
       "transliteration": "Mehendi",
       "meaning": "henna",
-      "role": "title"
+      "role": "title",
+      "lang": "bn",
+      "source": "culture-type.md §3.5 (common name, Bengali spelling)"
      }
     ]
    },
@@ -143,7 +151,9 @@
       "text": "সঙ্গীত সন্ধ্যা",
       "transliteration": "Sangeet Sondhya",
       "meaning": "an evening of song",
-      "role": "title"
+      "role": "title",
+      "lang": "bn",
+      "source": "culture-type.md §3.6 (sangeet sandhya, Bengali spelling)"
      }
     ]
    },
@@ -152,10 +162,12 @@
     "lines": [
      {
       "script": "Bengali",
-      "text": "বউভাত",
+      "text": "বৌভাত",
       "transliteration": "Bou Bhaat",
       "meaning": "the bride’s rice (the reception at the groom’s home)",
-      "role": "title"
+      "role": "title",
+      "lang": "bn",
+      "source": "culture-type.md §3.9 (Bengali reception)"
      }
     ]
    }
@@ -222,9 +234,10 @@
   "why_not_ai": "Generators draw alpana as symmetrical mandala clip-art with even strokes and gold glints. Here each line has a finger’s taper and pooled exit, never crosses itself, enters from the paper’s edge off-centre, and lies on flat oxide floors with trowel texture: no gloss, no 3D, no bride, no gold dust.",
   "risks": [
    "Black oxide for the Sangeet Sondhya: some families avoid black on wedding stationery. Fallback in the same system: green-black oxide #1d2b25.",
-   "Galada is display-only: one- to three-word headlines. Check the conjuncts in সঙ্গীত সন্ধ্যা and the reph in শ্রী at 400% before sign-off.",
+   "Galada is display-only: one- to three-word headlines. Check the conjuncts in সঙ্গীত সন্ধ্যা and the candrabindu of ওঁ at 400% before sign-off (ওঁ প্রজাপতয়ে নমঃ, বৌভাত and শুভ বিবাহ shape correctly in Chrome: /tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/spec/invocations.png, invocations-2.png).",
    "Mehendi and Sangeet are borrowed functions in many Bengali families; some will want Aiburobhat on one card. The headline is slate text, so the card system does not change.",
-   "The alpana must read as floor drawing, never as a “mandala pattern”: no radial rosette in the centre of any card."
+   "The alpana must read as floor drawing, never as a “mandala pattern”: no radial rosette in the centre of any card.",
+   "Overlaps cd-a-02 Prajapati Alpana (an alpana line on red with the prajapati, and even the same khamaj-bansuri score and mandala wipe): pick one Bengali suite. This one keeps the alpana a floor drawing that enters from the edges and changes the floor per function; cd-a-02 centres a mirrored emblem."
   ]
  },
  {
@@ -325,7 +338,9 @@
     "transliteration": "Pillaiyar suzhi",
     "meaning": "the auspicious mark written at the head of a Tamil invitation",
     "role": "invocation",
-    "cards": "every card, once, at the top"
+    "cards": "every card, once, at the top",
+    "lang": "ta",
+    "source": "culture-type.md §2.2 (Tamil Nadu)"
    },
    "wedding": {
     "headline": "Muhurtham",
@@ -335,7 +350,9 @@
       "text": "முகூர்த்தம்",
       "transliteration": "Muhurtham",
       "meaning": "the auspicious hour (the wedding ceremony)",
-      "role": "title"
+      "role": "title",
+      "lang": "ta",
+      "source": "market.md §6 Tamil row"
      }
     ]
    },
@@ -347,7 +364,9 @@
       "text": "நலங்கு",
       "transliteration": "Nalangu",
       "meaning": "the turmeric and sandal ceremony (or Mangala Snanam, மங்கள ஸ்நானம், by community)",
-      "role": "title"
+      "role": "title",
+      "lang": "ta",
+      "source": "market.md §6 Tamil row; culture-type.md §3.4 gives Mangala Snanam as the alternative"
      }
     ]
    },
@@ -359,7 +378,9 @@
       "text": "மெஹந்தி",
       "transliteration": "Mehendi",
       "meaning": "henna",
-      "role": "title"
+      "role": "title",
+      "lang": "ta",
+      "source": "culture-type.md §3.5"
      }
     ]
    },
@@ -371,7 +392,9 @@
       "text": "கச்சேரி",
       "transliteration": "Kutcheri",
       "meaning": "a music concert (or சங்கீத், Sangeet)",
-      "role": "title"
+      "role": "title",
+      "lang": "ta",
+      "source": "CD-B: the Carnatic kutcheri as the music evening; culture review to confirm"
      }
     ]
    },
@@ -383,7 +406,9 @@
       "text": "வரவேற்பு",
       "transliteration": "Varaverpu",
       "meaning": "the reception, the welcome",
-      "role": "title"
+      "role": "title",
+      "lang": "ta",
+      "source": "culture-type.md §3.9 (Tamil reception)"
      }
     ]
    }
@@ -452,7 +477,8 @@
    "The Varaverpu is often the evening before the muhurtham: the slate must set reception_before_wedding: true and date it on the eve.",
    "Nalangu differs by community (a pre-wedding turmeric ceremony in many families, a playful post-muhurtham game in Tamil Brahmin weddings): the culture review chooses Nalangu or Mangala Snanam for the haldi card.",
    "Bodoni Moda’s hairlines vanish on phones below about 60 px: names only.",
-   "The border must never become a generic gold frame: one edge, woven, never four sides."
+   "The border must never become a generic gold frame: one edge, woven, never four sides.",
+   "cd-a-05 Kolam & Kaavi is also a Tamil suite on hamsadhwani-veena; the crafts differ (a woven sari border here, a sikku kolam floor drawing there), so both can stand, or the slate keeps one Tamil suite and the other South Indian slot goes to 10 or 11."
   ]
  },
  {
@@ -661,7 +687,9 @@
     "transliteration": "Ik Onkar",
     "meaning": "One Creator",
     "role": "invocation",
-    "cards": "every card, once, at the top, as typed text only"
+    "cards": "every card, once, at the top, as typed text only",
+    "lang": "pa",
+    "source": "culture-type.md §2.4 (recommended default)"
    },
    "wedding": {
     "headline": "Anand Karaj",
@@ -671,7 +699,9 @@
       "text": "ਅਨੰਦ ਕਾਰਜ",
       "transliteration": "Anand Karaj",
       "meaning": "the ceremony of bliss",
-      "role": "title"
+      "role": "title",
+      "lang": "pa",
+      "source": "culture-type.md §3.9 (its draft spells ਆਨੰਦ; see risks)"
      }
     ]
    },
@@ -683,7 +713,9 @@
       "text": "ਮਾਈਆਂ",
       "transliteration": "Maiyan",
       "meaning": "the turmeric (vatna) days before the wedding",
-      "role": "title"
+      "role": "title",
+      "lang": "pa",
+      "source": "culture-type.md §3.4"
      }
     ]
    },
@@ -695,7 +727,9 @@
       "text": "ਮਹਿੰਦੀ",
       "transliteration": "Mehndi",
       "meaning": "henna",
-      "role": "title"
+      "role": "title",
+      "lang": "pa",
+      "source": "culture-type.md §3.5"
      }
     ]
    },
@@ -707,7 +741,9 @@
       "text": "ਜਾਗੋ",
       "transliteration": "Jaggo",
       "meaning": "“wake up” (the night procession with a lamp-lit pot)",
-      "role": "title"
+      "role": "title",
+      "lang": "pa",
+      "source": "culture-type.md §3.6"
      }
     ]
    },
@@ -778,9 +814,11 @@
   "why_not_ai": "The embroidery is a photograph of a real nineteenth-century shawl, shown below native resolution, with its seam, slipped lattice and nazar break; a generator produces a perfect, symmetrical “phulkari pattern”. The stitch has irregular dashes and knotted ends, and nothing glows.",
   "risks": [
    "Never depict the Gurus or the Khanda; ੴ once, as typed text, at the top; no Gurbani in Gurmukhi on the cards (Sikh guidelines).",
+   "Spelling: ਅਨੰਦ ਕਾਰਜ follows Gurbani’s ਅਨੰਦੁ and is the common written form; culture-type.md’s Punjabi draft writes ਆਨੰਦ ਕਾਰਜ. Both shape correctly in Tiro Gurmukhi (/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/spec/invocations-2.png); the culture review chooses one.",
    "The film must not imitate kirtan or the Laavan; some families will want the Anand Karaj scene silent, so the edit must allow muting that scene.",
    "Crop bounds avoid the museum backdrop (measured on 119762: grey at x < 46, y < 36, y > 1908); any new crop must be re-measured.",
-   "Credit line in design.json credits: Head Shawl (Phulkari), Punjab, 1800s, The Cleveland Museum of Art, CC0; no museum name as endorsement."
+   "Credit line in design.json credits: Head Shawl (Phulkari), Punjab, 1800s, The Cleveland Museum of Art, CC0; no museum name as endorsement.",
+   "Overlaps cd-a-03 Phulkari Bagh, which uses the same two Cleveland phulkaris (its selvedge strip, x 300–500, covers most of this design’s Jaggo strip): pick one Sikh suite, since check-slate.cjs warns when a museum piece appears in two designs. A graft that would suit this one: cd-a-03’s darn-stitch diamond, built thread by thread, as the divider."
   ]
  },
  {
@@ -872,12 +910,14 @@
   },
   "function_names": {
    "invocation": {
-    "script": "Urdu",
-    "text": "بسم اللہ الرحمن الرحیم",
+    "script": "Arabic",
+    "text": "بسم الله الرحمن الرحيم",
     "transliteration": "Bismillah ir-Rahman ir-Rahim",
     "meaning": "In the name of God, the Most Gracious, the Most Merciful",
     "role": "invocation",
-    "cards": "every card, once, at the top, as typed text (or 786 if the slate gives it)"
+    "cards": "every card, once, at the top, as typed text in Arabic code points (ه and ي, as culture-type.md §2.5 asks for the Qur’anic Bismillah), never an image; 786 only if the slate gives it",
+    "lang": "ar",
+    "source": "culture-type.md §2.5 (typed Bismillah, Arabic code points)"
    },
    "wedding": {
     "headline": "Nikah",
@@ -887,7 +927,9 @@
       "text": "نکاح",
       "transliteration": "Nikah",
       "meaning": "the marriage contract",
-      "role": "subtitle"
+      "role": "subtitle",
+      "lang": "ur",
+      "source": "culture-type.md §3.8"
      }
     ]
    },
@@ -899,7 +941,9 @@
       "text": "مانجھا",
       "transliteration": "Manjha",
       "meaning": "the turmeric ceremony (Hyderabad and the Deccan; Mayun, مایوں, in Lucknow and Delhi)",
-      "role": "subtitle"
+      "role": "subtitle",
+      "lang": "ur",
+      "source": "culture-type.md §3.4 (Manjha)"
      }
     ]
    },
@@ -911,7 +955,9 @@
       "text": "مہندی",
       "transliteration": "Mehndi",
       "meaning": "henna",
-      "role": "subtitle"
+      "role": "subtitle",
+      "lang": "ur",
+      "source": "culture-type.md §3.5 (رسمِ مہندی)"
      }
     ]
    },
@@ -923,19 +969,23 @@
       "text": "ڈھولکی",
       "transliteration": "Dholki",
       "meaning": "the evening of dholak songs (or Mehfil, محفل)",
-      "role": "subtitle"
+      "role": "subtitle",
+      "lang": "ur",
+      "source": "culture-type.md §3.6 (Dholki)"
      }
     ]
    },
    "reception": {
-    "headline": "Walima",
+    "headline": "Dawat-e-Walima",
     "lines": [
      {
       "script": "Urdu",
-      "text": "ولیمہ",
-      "transliteration": "Walima",
-      "meaning": "the wedding feast given by the groom’s family",
-      "role": "subtitle"
+      "text": "دعوتِ ولیمہ",
+      "transliteration": "Dawat-e-Walima",
+      "meaning": "the Walima feast, hosted by the groom’s family",
+      "role": "subtitle",
+      "lang": "ur",
+      "source": "culture-type.md §3.8 (Dawat-e-Walima headline)"
      }
     ]
    }
@@ -1002,15 +1052,16 @@
   "why_not_ai": "The flower is built from separate flat stones with seams and per-stone mineral texture, not a painted gradient; it is one asymmetric, botanically plausible plant; and there are no lanterns, crescents, glowing domes or gold flakes.",
   "risks": [
    "Parchin kari is best known from mausoleums (the Taj Mahal, I’timad-ud-Daula): never show or name a monument; present it as Agra’s living inlay craft (table tops, plates, boxes). The culture review confirms comfort.",
-   "Urdu: Gulzar shapes the Bismillah and the function names correctly in a Chrome specimen, but every Urdu line needs native verification; never letter-space; line-height 2.2 or more.",
+   "Urdu: Gulzar shapes the Bismillah (in Arabic code points, with its Allah ligature) and the function names correctly in Chrome (/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/spec/invocations.png, invocations-2.png); the full-harakat Bismillah also shapes if a family wants it. Every Urdu line still needs native verification; never letter-space; line-height 2.2 or more.",
    "Engine: names and titles ink in left to right, so every Urdu line must carry role subtitle (the slate assigns roles).",
    "Some families prefer no melody for the Nikah: keep the hijaz-qanun bed replaceable by silence or daf alone.",
-   "No birds, animals or people anywhere, including the film’s particles (leaves only)."
+   "No birds, animals or people anywhere, including the film’s particles (leaves only).",
+   "Both this and cd-a-04 Bidri Inlay are inlay crafts for a Muslim suite (stone flowers on marble here, a silver girih star on gunmetal there): the slate needs only one."
   ]
  },
  {
   "key": "cd-b-05",
-  "title": "Gharchola Grid",
+  "title": "Panetar & Gharchola",
   "fit": "suite",
   "tradition": "HINDU",
   "community": "Gujarati Hindu (Ahmedabad, Surat, Saurashtra, Kutch; Mumbai and the diaspora)",
@@ -1102,11 +1153,13 @@
   "function_names": {
    "invocation": {
     "script": "Gujarati",
-    "text": "શ્રી ગણેશાય નમઃ",
+    "text": "॥ શ્રી ગણેશાય નમઃ ॥",
     "transliteration": "Shri Ganeshaya Namah",
     "meaning": "Salutations to Lord Ganesha",
     "role": "invocation",
-    "cards": "every card, once, at the top (the culture review sets the line for Jain families)"
+    "cards": "every card, once, at the top (the culture review sets the line for Jain families)",
+    "lang": "gu",
+    "source": "culture-type.md §2.2 (Gujarat)"
    },
    "wedding": {
     "headline": "Shubh Lagna",
@@ -1116,7 +1169,9 @@
       "text": "શુભ લગ્ન",
       "transliteration": "Shubh Lagna",
       "meaning": "auspicious wedding",
-      "role": "title"
+      "role": "title",
+      "lang": "gu",
+      "source": "CD-B: kankotri header; culture review to confirm"
      }
     ]
    },
@@ -1128,7 +1183,9 @@
       "text": "પીઠી",
       "transliteration": "Pithi",
       "meaning": "the turmeric paste ceremony",
-      "role": "title"
+      "role": "title",
+      "lang": "gu",
+      "source": "culture-type.md §3.4"
      }
     ]
    },
@@ -1140,7 +1197,9 @@
       "text": "મહેંદી",
       "transliteration": "Mehndi",
       "meaning": "henna",
-      "role": "title"
+      "role": "title",
+      "lang": "gu",
+      "source": "culture-type.md §3.5"
      }
     ]
    },
@@ -1152,19 +1211,23 @@
       "text": "ગરબા",
       "transliteration": "Garba",
       "meaning": "the circle dance night (or Dandiya Raas)",
-      "role": "title"
+      "role": "title",
+      "lang": "gu",
+      "source": "culture-type.md §3.6 (Garba or Dandiya night)"
      }
     ]
    },
    "reception": {
-    "headline": "Reception",
+    "headline": "Sneh Milan",
     "lines": [
      {
       "script": "Gujarati",
-      "text": "સ્વાગત સમારંભ",
-      "transliteration": "Swagat Samarambh",
-      "meaning": "the reception (wording to be confirmed by the culture review)",
-      "role": "subtitle"
+      "text": "સ્નેહ મિલન",
+      "transliteration": "Sneh Milan",
+      "meaning": "a gathering of affection (the Gujarati reception)",
+      "role": "title",
+      "lang": "gu",
+      "source": "culture-type.md §3.9 (Gujarati reception)"
      }
     ]
    }
@@ -1233,7 +1296,8 @@
    "Panetar and Gharchola are worn by Hindu and Jain Gujarati brides; the culture review sets the invocation for Jain families (no Ganesha line).",
    "The 52-square layout is often called bavan bhag; confirm the term before it appears in any copy (it is not on the cards).",
    "Mirror flakes on the Garba card stay sparse (alpha 0.5 or less): confetti is a listed cliche (video.md §11).",
-   "Dot fields can moiré at phone size: pitch 14 px or more, tested at 360 px wide."
+   "Dot fields can moiré at phone size: pitch 14 px or more, tested at 360 px wide.",
+   "Overlaps cd-a-06 Gharchola Grid (the same zari grid with bandhani cells; renamed Panetar & Gharchola here so the titles do not clash): pick one Gujarati suite. This one counts named bandhani patterns and lays the Panetar over the Gharchola; cd-a-06 fills cells with museum textiles (met:448148, cleveland:97425), so choosing it adds a museum design toward the minimum of four, while this one keeps the Gujarati suite fully drawn."
   ]
  },
  {
@@ -1334,7 +1398,9 @@
     "transliteration": "Shri Ganeshaya Namah",
     "meaning": "Salutations to Lord Ganesha",
     "role": "invocation",
-    "cards": "every card, once, at the top"
+    "cards": "every card, once, at the top",
+    "lang": "sa",
+    "source": "culture-type.md §2.1 (hindu-ganesh, the app default)"
    },
    "wedding": {
     "headline": "Shubh Vivah",
@@ -1344,7 +1410,9 @@
       "text": "शुभ विवाह",
       "transliteration": "Shubh Vivah",
       "meaning": "auspicious wedding",
-      "role": "title"
+      "role": "title",
+      "lang": "hi",
+      "source": "culture-type.md §3.7 (शुभ विवाह in the formal Hindi text)"
      }
     ]
    },
@@ -1356,7 +1424,9 @@
       "text": "हल्दी",
       "transliteration": "Haldi",
       "meaning": "turmeric",
-      "role": "title"
+      "role": "title",
+      "lang": "hi",
+      "source": "culture-type.md §3.4"
      }
     ]
    },
@@ -1368,7 +1438,9 @@
       "text": "मेहंदी",
       "transliteration": "Mehendi",
       "meaning": "henna",
-      "role": "title"
+      "role": "title",
+      "lang": "hi",
+      "source": "culture-type.md §3.5"
      }
     ]
    },
@@ -1380,7 +1452,9 @@
       "text": "संगीत",
       "transliteration": "Sangeet",
       "meaning": "music",
-      "role": "title"
+      "role": "title",
+      "lang": "hi",
+      "source": "culture-type.md §3.6"
      }
     ]
    },
@@ -1392,7 +1466,9 @@
       "text": "प्रीतिभोज",
       "transliteration": "Pritibhoj",
       "meaning": "the feast of affection (the reception dinner)",
-      "role": "title"
+      "role": "title",
+      "lang": "hi",
+      "source": "culture-type.md §3.9 (प्रीतिभोज)"
      }
     ]
    }
@@ -1459,7 +1535,8 @@
   "risks": [
    "Sanjhi is devotional (temple floor stencils of Krishna’s lila) and also names the Sanjhi worship of Pitru Paksha; the cards use only its cutting grammar and grove motifs, never Krishna or Radha. If the culture review is uneasy with the name, the fallback title is “Kagaz Kaat” with the same system.",
    "The connectivity test must pass on every card; a floating island is a must-fix.",
-   "Rozha One’s hairlines need 150 px or more for the headline on phones; check the reph and the conjuncts in प्रीतिभोज at 400%."
+   "Rozha One’s hairlines need 150 px or more for the headline on phones; check the reph and the conjuncts in प्रीतिभोज at 400%.",
+   "Shares its display+text pair (Libre Caslon Display + Libre Caslon Text) with cd-a-02; if both are chosen, this design keeps Libre Caslon Display and sets its text in Spectral (lining by default). It is also one of two paper-cut proposals with cd-a-09 Shagun Thaal (a one-piece stencil here, layered planes there)."
   ]
  },
  {
@@ -1661,7 +1738,9 @@
     "transliteration": "Shri Ganeshaya Namah",
     "meaning": "Salutations to Lord Ganesha",
     "role": "invocation",
-    "cards": "wedding card, once, at the top"
+    "cards": "wedding card, once, at the top",
+    "lang": "sa",
+    "source": "culture-type.md §2.1 (hindu-ganesh, the app default)"
    },
    "wedding": {
     "headline": "Shubh Parinay",
@@ -1671,7 +1750,9 @@
       "text": "शुभ परिणय",
       "transliteration": "Shubh Parinay",
       "meaning": "auspicious union",
-      "role": "title"
+      "role": "title",
+      "lang": "hi",
+      "source": "CD-B: a formal Hindi synonym of शुभ विवाह; culture review to confirm"
      }
     ]
    },
@@ -1683,7 +1764,9 @@
       "text": "हल्दी",
       "transliteration": "Haldi",
       "meaning": "turmeric",
-      "role": "title"
+      "role": "title",
+      "lang": "hi",
+      "source": "culture-type.md §3.4"
      }
     ]
    },
@@ -1695,7 +1778,9 @@
       "text": "मेहंदी",
       "transliteration": "Mehendi",
       "meaning": "henna",
-      "role": "title"
+      "role": "title",
+      "lang": "hi",
+      "source": "culture-type.md §3.5"
      }
     ]
    },
@@ -1707,7 +1792,9 @@
       "text": "संगीत संध्या",
       "transliteration": "Sangeet Sandhya",
       "meaning": "an evening of music",
-      "role": "title"
+      "role": "title",
+      "lang": "hi",
+      "source": "culture-type.md §3.6 (संगीत संध्या)"
      }
     ]
    },
@@ -1719,7 +1806,9 @@
       "text": "आशीर्वाद समारोह",
       "transliteration": "Ashirwad Samaroh",
       "meaning": "the blessing ceremony (the reception, as UP and Bihar families call it)",
-      "role": "title"
+      "role": "title",
+      "lang": "hi",
+      "source": "culture-type.md §3.9 (आशीर्वाद समारोह)"
      }
     ]
    }
@@ -1785,7 +1874,8 @@
    "Provenance is uncertain in the museums’ own words (Cleveland: “Benares ?”, and “Surat or Benares ?” for 108171; the Met: “India, 18th century”): the cards never state Banaras as fact, and credits use the museum wording.",
    "The 108090 crop cuts a spray at the edge, as a real swatch would; if reviewers want whole sprays, use the larger crop (900, 186, 2500, 1786).",
    "Boards stay flat and quiet so the swatch leads; only the Haldi and Sangeet boards are dark.",
-   "No museum name as endorsement (Cleveland’s terms); credit lines go in design.json credits."
+   "No museum name as endorsement (Cleveland’s terms); credit lines go in design.json credits.",
+   "Shares a presentation idea with cd-a-07 Phulwari Plates (one real museum piece mounted per function); the sources differ (brocades here, botanical plates there), so both can stand only if the slate wants two museum-mount suites."
   ]
  },
  {
@@ -1883,7 +1973,9 @@
       "text": "शुभ विवाह",
       "transliteration": "Shubh Vivah",
       "meaning": "auspicious wedding (optional line, by family)",
-      "role": "subtitle"
+      "role": "subtitle",
+      "lang": "hi",
+      "source": "culture-type.md §3.7 (शुभ विवाह in the formal Hindi text)"
      }
     ]
    },
@@ -1965,7 +2057,8 @@
    "Avoid the Gatsby look: no black-and-gold fans, no sunburst behind the names.",
    "Limelight is display-only (90 px or more).",
    "Brass on rose plaster is about 4.2:1: brass is for rules and large display only, never small text.",
-   "Generic Bombay Deco only: no recognisable named building."
+   "Generic Bombay Deco only: no recognisable named building.",
+   "Overlaps cd-a-08 Bombay Deco (the same city and period, terrazzo in both); the devices differ (a measured elevation here, a deco sunrise of radiating fins there): pick one Mumbai Deco design."
   ]
  },
  {
@@ -2037,7 +2130,9 @@
     "transliteration": "Shri Ganeshaya Namah",
     "meaning": "Salutations to Lord Ganesha",
     "role": "invocation",
-    "cards": "both cards, once, at the top"
+    "cards": "both cards, once, at the top",
+    "lang": "mr",
+    "source": "culture-type.md §2.1 (hindu-ganesh, the app default)"
    },
    "wedding": {
     "headline": "Shubhvivah",
@@ -2047,7 +2142,9 @@
       "text": "शुभविवाह",
       "transliteration": "Shubhvivah",
       "meaning": "auspicious wedding (set as one word, as Marathi cards do)",
-      "role": "title"
+      "role": "title",
+      "lang": "mr",
+      "source": "market.md §6 Marathi row (“Shubh Vivah”), set as one word as Marathi cards do"
      }
     ]
    },
@@ -2059,7 +2156,9 @@
       "text": "साखरपुडा",
       "transliteration": "Sakharpuda",
       "meaning": "“a packet of sugar” (the Marathi engagement)",
-      "role": "title"
+      "role": "title",
+      "lang": "mr",
+      "source": "culture-type.md §3.3 (Sakharpuda)"
      }
     ]
    }
@@ -2121,7 +2220,8 @@
    "Moiré: test the 2 px shot stripe at 1080 and at 360 px wide; fall back to 3 px.",
    "Never mirror the peacocks.",
    "Confirm the Marathi ल and श in Tiro Devanagari Marathi at 400%; never swap in a Hindi face.",
-   "Some families prefer a yellow or pink Paithani for the wedding: the system holds and only the body colour changes."
+   "Some families prefer a yellow or pink Paithani for the wedding: the system holds and only the body colour changes.",
+   "Near-identical to cd-a-11 Paithani Pallu (a bangdi mor on a stepped weft grid, the same fit and the same score preset): pick one. This one keeps the pallu as a band of peacocks walking one way below a plain shot-silk body; cd-a-11 centres a roundel."
   ]
  },
  {
@@ -2240,7 +2340,9 @@
     "transliteration": "Srirastu Subhamastu Avighnamastu",
     "meaning": "May there be prosperity, auspiciousness and no obstacles",
     "role": "invocation",
-    "cards": "both cards, once, at the top"
+    "cards": "both cards, once, at the top",
+    "lang": "te",
+    "source": "culture-type.md §2.2 (Andhra / Telangana)"
    },
    "wedding": {
     "headline": "Subha Vivaham",
@@ -2250,7 +2352,9 @@
       "text": "శుభ వివాహం",
       "transliteration": "Subha Vivaham",
       "meaning": "auspicious wedding",
-      "role": "title"
+      "role": "title",
+      "lang": "te",
+      "source": "CD-B: Telugu card header; culture review to confirm"
      }
     ]
    },
@@ -2262,7 +2366,9 @@
       "text": "నిశ్చితార్థం",
       "transliteration": "Nischitartham",
       "meaning": "the engagement",
-      "role": "title"
+      "role": "title",
+      "lang": "te",
+      "source": "culture-type.md §3.3 (Nischitartham)"
      }
     ]
    }
@@ -2323,8 +2429,9 @@
   "risks": [
    "Provenance: the Met catalogues the palampore as “India; Chennai (Madras)”, from the Coromandel coast trade, while kalamkari lives today in Srikalahasti and Machilipatnam in Andhra. Credits use the museum wording; the cards describe the craft, not a place.",
    "Birds in the crown crop: right for Telugu Hindu families; never reuse this crop for a Muslim design.",
-   "IM Fell and Suravaram need size: nothing below 34 px; check Suravaram’s conjuncts (శ్రీ, ర్థ) at 400%.",
-   "The mask must follow the palampore’s own outline; a visible rectangle edge is a must-fix."
+   "IM Fell and Suravaram need size: nothing below 34 px. Suravaram has no dotted circle or ZWNJ (culture-type.md §6.1), so no line may rely on a ZWNJ; the invocation and both headlines shape correctly in Chrome (/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/spec/invocations-2.png). If a later line needs ZWNJ, set it in Tiro Telugu.",
+   "The mask must follow the palampore’s own outline; a visible rectangle edge is a must-fix.",
+   "Overlaps cd-a-14 Kalamkari Canopy: the same Met palampore and the same double kalam line, on a save-the-date there and an engagement card here. Pick one (the checker warns on reuse). This one masks its crops along the palampore’s own outlines at 0.56x with no panel; cd-a-14 runs it full-bleed under a cream panel and shifts its colour and contrast."
   ]
  },
  {
@@ -2401,33 +2508,41 @@
       "text": "கல்யாணம்",
       "transliteration": "Kalyanam",
       "meaning": "wedding (Tamil)",
-      "role": "title"
+      "role": "title",
+      "lang": "ta",
+      "source": "CD-B: the shared word for wedding; native proofreading"
      },
      {
       "script": "Malayalam",
       "text": "കല്യാണം",
       "transliteration": "Kalyanam",
       "meaning": "wedding (Malayalam)",
-      "role": "title"
+      "role": "title",
+      "lang": "ml",
+      "source": "CD-B: the shared word for wedding; native proofreading"
      }
     ]
    },
    "engagement": {
-    "headline": "Nichayathartham / Vivaha Nischayam",
+    "headline": "Nischayathartham / Vivaha Nischayam",
     "lines": [
      {
       "script": "Tamil",
       "text": "நிச்சயதார்த்தம்",
-      "transliteration": "Nichayathartham",
+      "transliteration": "Nischayathartham",
       "meaning": "engagement (Tamil)",
-      "role": "title"
+      "role": "title",
+      "lang": "ta",
+      "source": "culture-type.md §3.3 (Nischayathartham)"
      },
      {
       "script": "Malayalam",
       "text": "വിവാഹനിശ്ചയം",
       "transliteration": "Vivaha Nischayam",
       "meaning": "the fixing of the marriage (Malayalam)",
-      "role": "title"
+      "role": "title",
+      "lang": "ml",
+      "source": "CD-B: Malayalam for engagement; native proofreading"
      }
     ]
    }
@@ -2488,7 +2603,8 @@
    "check-slate.cjs accepts one fonts.indic: the Arima pairing (Tamil + Malayalam) passes as is; any other pair needs the Anek variant and a fonts.indic_2 in the checker.",
    "Both scripts need native proofreading; check the Malayalam ല്യ conjunct and the Tamil ர்த்த cluster at 400%.",
    "The specimen notes must be true (script names, weights); fake specimen jargon would read as decoration.",
-   "The two-ink misregistration is fixed, never jittering."
+   "The two-ink misregistration is fixed, never jittering.",
+   "Shares the two-ink idea with cd-a-13 Two Inks (overlapping discs on a save-the-date); the devices and fits differ, so both can stand, though the slate may want only one fusion design."
   ]
  },
  {
@@ -2541,10 +2657,11 @@
    "hero_sizes": {
     "names": "Gilda Display 120 px",
     "date_hero": "Gilda Display 210 px (save-the-date)",
+    "date_and_time_lines": "Gilda Display 48 px",
     "devanagari_headline": "Vesper Libre 120 px, line-height 1.55",
-    "details": "Vesper Libre 38 px"
+    "details": "Vesper Libre 38 px, words only"
    },
-   "figures": "All figures in Gilda Display (lining); Vesper Libre carries words only (checked in the font file: no lnum).",
+   "figures": "All figures in Gilda Display (lining), at 48 px or more because its hairlines need size (culture-type.md §6.2); detail lines carry no figures, and times read as words where they can. Vesper Libre sets words only (its 3, 4, 5 and 9 drop below the baseline and it has no lnum; checked in the font file).",
    "families_per_card": 2
   },
   "art_source": {
@@ -2604,7 +2721,9 @@
     "transliteration": "Shri Ganeshaya Namah",
     "meaning": "Salutations to Lord Ganesha",
     "role": "invocation",
-    "cards": "wedding card only"
+    "cards": "wedding card only",
+    "lang": "sa",
+    "source": "culture-type.md §2.1 (hindu-ganesh, the app default)"
    },
    "wedding": {
     "headline": "Shubh Vivah",
@@ -2614,14 +2733,18 @@
       "text": "शुभ विवाह",
       "transliteration": "Shubh Vivah",
       "meaning": "auspicious wedding",
-      "role": "title"
+      "role": "title",
+      "lang": "hi",
+      "source": "culture-type.md §3.7 (शुभ विवाह in the formal Hindi text)"
      },
      {
       "script": "Devanagari",
       "text": "गोधूलि बेला",
       "transliteration": "Godhuli bela",
       "meaning": "the cow-dust hour (beside the muhurat time)",
-      "role": "subtitle"
+      "role": "subtitle",
+      "lang": "hi",
+      "source": "CD-B: the godhuli hour; spelling (बेला or वेला) for the culture review"
      }
     ]
    },
@@ -2633,7 +2756,9 @@
       "text": "गोधूलि बेला",
       "transliteration": "Godhuli bela",
       "meaning": "the cow-dust hour",
-      "role": "title"
+      "role": "title",
+      "lang": "hi",
+      "source": "CD-B: the godhuli hour; spelling (बेला or वेला) for the culture review"
      }
     ]
    }
@@ -2771,7 +2896,9 @@
       "text": "शनिवार",
       "transliteration": "Shanivar",
       "meaning": "Saturday (an example; it follows the slate’s date)",
-      "role": "day"
+      "role": "day",
+      "lang": "hi",
+      "source": "the weekday of the slate’s date (an example here)"
      }
     ]
    },
@@ -2783,7 +2910,9 @@
       "text": "शनिवार",
       "transliteration": "Shanivar",
       "meaning": "Saturday (an example; it follows the slate’s date)",
-      "role": "day"
+      "role": "day",
+      "lang": "hi",
+      "source": "the weekday of the slate’s date (an example here)"
      }
     ]
    }

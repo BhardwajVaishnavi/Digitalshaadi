@@ -18,7 +18,7 @@ Paths: `research/` is `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02
 | 02 | Kanchi Korvai | suite | HINDU | Tamil Hindu (Chennai, Kanchipuram, Madurai; the Tamil diaspora) | ROYAL | vector | hamsadhwani-veena |
 | 03 | Nani’s Phulkari | suite | SIKH | Punjabi Sikh (Punjab, Delhi, the diaspora) | TRADITIONAL | mixed | pahadi-bansuri |
 | 04 | Parchin Kari | suite | MUSLIM | Indian Muslim (Agra, Lucknow, Delhi, Hyderabad; Urdu-reading families) | FLORAL | vector | hijaz-qanun |
-| 05 | Gharchola Grid | suite | HINDU | Gujarati Hindu (Ahmedabad, Surat, Saurashtra, Kutch; Mumbai and the diaspora) | TRADITIONAL | vector | kafi-dholak |
+| 05 | Panetar & Gharchola | suite | HINDU | Gujarati Hindu (Ahmedabad, Surat, Saurashtra, Kutch; Mumbai and the diaspora) | TRADITIONAL | vector | kafi-dholak |
 | 06 | Sanjhi Cutwork | suite | HINDU | North Indian Hindu (Braj: Mathura and Vrindavan; Delhi NCR; Uttar Pradesh) | ILLUSTRATED | vector | bhupali-santoor |
 | 07 | Kinkhab Swatchbook | suite | HINDU | North Indian Hindu (Varanasi and Purvanchal; Delhi; families with a Banarasi trousseau) | ROYAL | museum | yaman-sitar |
 | 08 | Marine Drive Deco | suite | UNIVERSAL | Mumbai cosmopolitan (any faith; inter-community and NRI couples) | MODERN | vector | charukeshi-santoor |
@@ -39,7 +39,7 @@ Paths: `research/` is `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02
 | North Indian Hindu mainstream, several | 06 Sanjhi Cutwork (Braj, Delhi, UP), 07 Kinkhab Swatchbook (Varanasi, Delhi), 12 Godhuli Bela (Marwari, Rajasthan); 13 carries a Hindi line by default |
 | South Indian, at least 2 (1 a suite) | 02 Kanchi Korvai (Tamil suite), 10 Kalam & Madder (Telugu), 11 Two Scripts (Tamil and Malayalam) |
 | Bengali suite | 01 Lal Mejhe |
-| Gujarati or Marathi, at least 1 | 05 Gharchola Grid (Gujarati suite), 09 Paithani Shot Silk (Marathi) |
+| Gujarati or Marathi, at least 1 | 05 Panetar & Gharchola (Gujarati suite), 09 Paithani Shot Silk (Marathi) |
 | Sikh suite | 03 Nani’s Phulkari |
 | Muslim Nikah suite | 04 Parchin Kari |
 | Christian single, at least 1 | 14 Goan Azulejo |
@@ -48,7 +48,7 @@ Paths: `research/` is `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02
 | CC0 museum art, at least 4 | 03, 07, 10, 12 (03 phulkari, 07 brocades, 10 palampore, 12 pichhwai) |
 | Prominent Indian-script line, at least 7 | 13 designs: 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13 (12 if 08’s optional Devanagari line is left off; 14 is English only) |
 
-Scripts used: 01 Bengali; 02 Tamil; 03 Gurmukhi; 04 Urdu; 05 Gujarati; 06 Devanagari; 07 Devanagari; 08 Devanagari; 09 Devanagari; 10 Telugu; 11 Malayalam, Tamil; 12 Devanagari; 13 Devanagari.
+Scripts used: 01 Bengali; 02 Tamil; 03 Gurmukhi; 04 Arabic, Urdu; 05 Gujarati; 06 Devanagari; 07 Devanagari; 08 Devanagari; 09 Devanagari; 10 Telugu; 11 Malayalam, Tamil; 12 Devanagari; 13 Devanagari.
 
 ## Type budget
 
@@ -56,7 +56,7 @@ Scripts used: 01 Bengali; 02 Tamil; 03 Gurmukhi; 04 Urdu; 05 Gujarati; 06 Devana
 - **Script faces:** no Latin script face anywhere, so the three-designs-per-script-face cap is untouched. Galada (01) is a Bengali calligraphic display face, used once, for Bengali headlines only.
 - **Families per card:** at most three, counted the checker’s way: an SC cut counts with its family, as S01’s Cormorant SC counts with Cormorant Garamond. Only 10 loads an SC cut beside three families (IM Fell French Canon SC); if the art director counts Google families literally, 10 drops it and sets its small-caps lines in IM Fell French Canon capitals at 34 px or more. Every display+text pair is unique and differs from S01’s.
 - **Every family was checked** against the Google Fonts CSS API under its exact name, and every Indic face covers its script.
-- **Figures:** the handbook asks for lining figures in every date and time. I checked the font files: Alegreya, Sorts Mill Goudy and the Tiro faces default to old-style figures but have `lnum`; Marcellus, IM Fell and Vesper Libre have non-lining figures (3, 5 and 9 drop below the baseline) and no `lnum`, so they never set a number. Bodoni Moda, Libre Caslon Display and Yeseva One are lining, with a 5 or 7 whose flag rises a little above the caps. The table names the face that sets the dates.
+- **Figures:** the handbook asks for lining figures in every date and time. I checked the font files: Alegreya, Sorts Mill Goudy and the Tiro faces default to old-style figures but have `lnum`; Marcellus, IM Fell and Vesper Libre have non-lining figures (3, 5 and 9 drop below the baseline) and no `lnum`, so they never set a number. Bodoni Moda, Libre Caslon Display and Yeseva One are lining, with a 5 or 7 whose flag rises a little above the caps. The woff2 files Google serves to Chrome keep `lnum` (checked for Alegreya, Sorts Mill Goudy, Tiro Bangla, Tiro Tamil and Tiro Devanagari Marathi: all ten digits map to lining forms). The table names the face that sets the dates.
 
 | # | Display | Text | Indic | Families | Figures (lining in every date and time) |
 |---|---|---|---|---|---|
@@ -71,7 +71,7 @@ Scripts used: 01 Bengali; 02 Tamil; 03 Gurmukhi; 04 Urdu; 05 Gujarati; 06 Devana
 | 09 | Yeseva One | Tiro Devanagari Marathi | Tiro Devanagari Marathi | 2 | Tiro Devanagari Marathi with font-variant-numeric: lining-nums (lnum present); a hero date may be in Yeseva One (lining). |
 | 10 | IM Fell French Canon (+ IM Fell French Canon SC) | Sorts Mill Goudy | Suravaram | 3 | Sorts Mill Goudy with font-variant-numeric: lining-nums (its default figures are old-style and “11” reads as “ıı” without it). IM Fell has old-style figures only and no lnum, so no figure is ever set in IM Fell (checked in the font files). |
 | 11 | Arima | Arima | Arima | 1 | Arima (lining by default). |
-| 12 | Gilda Display | Vesper Libre | Vesper Libre | 2 | All figures in Gilda Display (lining); Vesper Libre carries words only (checked in the font file: no lnum). |
+| 12 | Gilda Display | Vesper Libre | Vesper Libre | 2 | All figures in Gilda Display (lining), at 48 px or more because its hairlines need size (culture-type.md §6.2); detail lines carry no figures, and times read as words where they can. Vesper Libre sets words only (its 3, 4, 5 and 9 drop below the baseline and it has no lnum; checked in the font file). |
 | 13 | Big Shoulders Display | Hind | Hind | 2 | Big Shoulders Display and Hind (both lining). |
 | 14 | Gloock | Crimson Pro | — | 2 | Gloock and Crimson Pro (both lining). |
 
@@ -112,7 +112,26 @@ Preset use across the fourteen: bhupali-santoor 2, bilawal-chimes 1, charukeshi-
 - **One catalogue note is wrong:** cc0-art.md says met:65576 shows no deity; the full pichhwai has figures. 12’s crops were checked by eye and hold only cows and the border.
 - **Museum crops** avoid the photographs’ grey studio backdrops (measured), are shown at 0.39–1.0x of native size, are never recoloured beyond levels, and are extended only with flat sampled colour. `proof-03.png`, `proof-07.png`, `proof-10.png` and `proof-12.png` (and `proof-03-edges.png` for the phulkari edges) render the exact final crops from the coordinates in this file.
 - **Provenance stays the museums’ own:** Cleveland catalogues the brocades as “Benares ?” (108171 as “Surat or Benares ?”), the Met the palampore as “India; Chennai (Madras)” and the pichhwai as “India, Deccan, Aurangabad (?)”. Credit lines use that wording, and no card copy names a place of making.
+- **Script lines follow culture-type.md:** the invocations are its §2 forms (ওঁ প্রজাপতয়ে নমঃ for Bengal, ॥ શ્રી ગણેશાય નમઃ ॥ with its dandas for Gujarat, ॥ श्री गणेश प्रसन्न ॥ for Maharashtra, உ, ੴ alone, శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు, and the Bismillah in Arabic code points), the function names are its §3 regional names where it gives one, and every line carries the `lang` and `source` that SLATE-SPEC.md asks of `script_lines`. Lines that are my own choice say so in their source. The revised lines were shaped in Chrome with their fonts and `lang` (`/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/spec/invocations.png`, `invocations-2.png`).
 - **Fallback names:** 06 can be “Kagaz Kaat” if the culture review is uneasy with sanjhi’s devotional ties, and 12 can be “Gau Frieze” if the slate wants no second dusk title beside S01.
+
+## Overlap with CD-A
+
+I read `cd-a.json` after these were written. Seven of my fourteen meet a CD-A proposal on the same craft or idea, which suggests the crafts are the right ones; the slate needs only one of most pairs, so this is where the art director chooses.
+
+| CD-B | CD-A | Shared | Where they differ | My view |
+|---|---|---|---|---|
+| 01 Lal Mejhe | cd-a-02 Prajapati Alpana | an alpana line on red, the prajapati, khamaj-bansuri with a mandala wipe | here the alpana is a floor drawing entering from the edges, and each function is a different oxide floor; there the prajapati is a centred emblem in the upper third, its wing filling changing per function, over a laal paar band | either is right for Bengal; 01 makes the colour change per function, cd-a-02 the motif |
+| 03 Nani’s Phulkari | cd-a-03 Phulkari Bagh | the same two Cleveland phulkaris (cleveland:119762, cleveland:107844) | here a different, measured part of the textile per card; there a full-height selvedge strip and a vector darn-stitch diamond | one of them; 03 could graft the darn-stitch diamond as its divider |
+| 05 Panetar & Gharchola | cd-a-06 Gharchola Grid | a zari grid with bandhani cells (05 was renamed so the titles do not clash) | here counted, named dot patterns and the Panetar laid over the Gharchola; there museum textiles (met:448148, cleveland:97425) fill cells, with plain silk as the text window | one of them; cd-a-06 also counts toward the four museum designs, 05 stays fully drawn |
+| 08 Marine Drive Deco | cd-a-08 Bombay Deco | Mumbai Art Deco, terrazzo | here an orthographic elevation with a ship-rail and terrazzo plinth; there a deco sunrise of radiating fins | one of them |
+| 09 Paithani Shot Silk | cd-a-11 Paithani Pallu | a bangdi mor on a stepped weft grid, the same fit and score preset | here a pallu band of peacocks below a plain shot-silk body; there a centred roundel | one of them: the closest pair of all |
+| 10 Kalam & Madder | cd-a-14 Kalamkari Canopy | met:446817 and a double kalam line | here an engagement card with masked crops and no panel; there a save-the-date, full bleed under a cream panel | one of them (the checker warns when a piece is reused) |
+| 11 Two Scripts | cd-a-13 Two Inks | two inks for an inter-community couple | here a two-script type specimen on the engagement card; there overlapping discs on the save-the-date | both can stand if the slate wants two fusion designs |
+
+Looser overlaps: 04 Parchin Kari and cd-a-04 Bidri Inlay are both inlay crafts for the Muslim suite; 06 Sanjhi Cutwork and cd-a-09 Shagun Thaal are both cut paper, and 06 shares cd-a-02’s Libre Caslon Display + Libre Caslon Text pair (if both are chosen, 06 sets its text in Spectral); 07 Kinkhab Swatchbook and cd-a-07 Phulwari Plates both mount one museum piece per function. 02 Kanchi Korvai and cd-a-05 Kolam & Kaavi are both Tamil suites on hamsadhwani-veena but different crafts (a woven border, a kolam floor drawing), so both can stand. Only CD-B has a pichhwai (12 Godhuli Bela) and a calendar (13 Calendar Leaf), and 14 Goan Azulejo (Goan Catholic) complements cd-a-10 Kasavu & Cross (Kerala Christian). Each overlap is also written into the proposal’s risks in the JSON.
+
+One slate note: list each museum piece once per design, with all its crops in `use`, because check-slate.cjs warns on any repeated catalog id, even within one design (03, 10 and 12 use one piece for several crops).
 
 ---
 
@@ -161,15 +180,17 @@ Preset use across the fourteen: bhupali-santoor 2, bilawal-chimes 1, charukeshi-
 
 **Function names and moods.**
 
-Invocation, in Bengali: শ্রী শ্রী প্রজাপতয়ে নমঃ — *Shri Shri Prajapataye Namah*, Salutations to Prajapati, the god of marriage. Where: wedding card (and optionally every card), once, at the top.
+Invocation, in Bengali (`lang="bn"`): ওঁ প্রজাপতয়ে নমঃ — *Om Prajapataye Namah*, Om, salutations to Prajapati, the god of marriage. Where: wedding card (and optionally every card), once, at the top; the form culture-type.md §2.2 verifies (many families write শ্রী শ্রী প্রজাপতয়ে নমঃ instead). Source: culture-type.md §2.2 (Bengal).
 
-| Card | Headline | Script line | Transliteration and meaning | Role | Mood |
+| Card | Headline | Script line | Transliteration and meaning | Role, lang | Mood |
 |---|---|---|---|---|---|
-| wedding | Shubho Bibaho | শুভ বিবাহ | *Shubho Bibaho*: auspicious wedding | title | Morning after the alpana: red floor, white line, one butterfly; formal and warm. |
-| haldi | Gaye Holud | গায়ে হলুদ | *Gaye Holud*: turmeric on the body | title | Bright and wet: yellow oxide like turmeric paste, quick paddy strokes; playful. |
-| mehendi | Mehendi | মেহেন্দি | *Mehendi*: henna | title | Cool and leafy: green floor, one creeper winding in from the corner; a relaxed afternoon. |
-| sangeet | Sangeet Sondhya | সঙ্গীত সন্ধ্যা | *Sangeet Sondhya*: an evening of song | title | Night inside the house: black oxide floor, conch spirals in pale gold; music. |
-| reception | Bou Bhaat | বউভাত | *Bou Bhaat*: the bride’s rice (the reception at the groom’s home) | title | Shankha-pola: white marble, alta-red alpana and a pair of fish; the new bride at home. |
+| wedding | Shubho Bibaho | শুভ বিবাহ | *Shubho Bibaho*: auspicious wedding | title, `bn` | Morning after the alpana: red floor, white line, one butterfly; formal and warm. |
+| haldi | Gaye Holud | গায়ে হলুদ | *Gaye Holud*: turmeric on the body | title, `bn` | Bright and wet: yellow oxide like turmeric paste, quick paddy strokes; playful. |
+| mehendi | Mehendi | মেহেন্দি | *Mehendi*: henna | title, `bn` | Cool and leafy: green floor, one creeper winding in from the corner; a relaxed afternoon. |
+| sangeet | Sangeet Sondhya | সঙ্গীত সন্ধ্যা | *Sangeet Sondhya*: an evening of song | title, `bn` | Night inside the house: black oxide floor, conch spirals in pale gold; music. |
+| reception | Bou Bhaat | বৌভাত | *Bou Bhaat*: the bride’s rice (the reception at the groom’s home) | title, `bn` | Shankha-pola: white marble, alta-red alpana and a pair of fish; the new bride at home. |
+
+Sources of the script lines: শুভ বিবাহ: market.md §6 Bengali row (“Shubho Bibaho” header); গায়ে হলুদ: culture-type.md §3.4; মেহেন্দি: culture-type.md §3.5 (common name, Bengali spelling); সঙ্গীত সন্ধ্যা: culture-type.md §3.6 (sangeet sandhya, Bengali spelling); বৌভাত: culture-type.md §3.9 (Bengali reception).
 
 **Film.**
 
@@ -193,9 +214,10 @@ Invocation, in Bengali: শ্রী শ্রী প্রজাপতয়ে
 **Risks.**
 
 - Black oxide for the Sangeet Sondhya: some families avoid black on wedding stationery. Fallback in the same system: green-black oxide #1d2b25.
-- Galada is display-only: one- to three-word headlines. Check the conjuncts in সঙ্গীত সন্ধ্যা and the reph in শ্রী at 400% before sign-off.
+- Galada is display-only: one- to three-word headlines. Check the conjuncts in সঙ্গীত সন্ধ্যা and the candrabindu of ওঁ at 400% before sign-off (ওঁ প্রজাপতয়ে নমঃ, বৌভাত and শুভ বিবাহ shape correctly in Chrome: /tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/spec/invocations.png, invocations-2.png).
 - Mehendi and Sangeet are borrowed functions in many Bengali families; some will want Aiburobhat on one card. The headline is slate text, so the card system does not change.
 - The alpana must read as floor drawing, never as a “mandala pattern”: no radial rosette in the centre of any card.
+- Overlaps cd-a-02 Prajapati Alpana (an alpana line on red with the prajapati, and even the same khamaj-bansuri score and mandala wipe): pick one Bengali suite. This one keeps the alpana a floor drawing that enters from the edges and changes the floor per function; cd-a-02 centres a mirrored emblem.
 
 ---
 
@@ -244,15 +266,17 @@ Invocation, in Bengali: শ্রী শ্রী প্রজাপতয়ে
 
 **Function names and moods.**
 
-Invocation, in Tamil: உ — *Pillaiyar suzhi*, the auspicious mark written at the head of a Tamil invitation. Where: every card, once, at the top.
+Invocation, in Tamil (`lang="ta"`): உ — *Pillaiyar suzhi*, the auspicious mark written at the head of a Tamil invitation. Where: every card, once, at the top. Source: culture-type.md §2.2 (Tamil Nadu).
 
-| Card | Headline | Script line | Transliteration and meaning | Role | Mood |
+| Card | Headline | Script line | Transliteration and meaning | Role, lang | Mood |
 |---|---|---|---|---|---|
-| wedding | Muhurtham | முகூர்த்தம் | *Muhurtham*: the auspicious hour (the wedding ceremony) | title | Temple morning: arakku silk, parrot-green korvai, paired zari; formal, auspicious, unhurried. |
-| haldi | Nalangu | நலங்கு | *Nalangu*: the turmeric and sandal ceremony (or Mangala Snanam, மங்கள ஸ்நானம், by community) | title | Mustard body, arakku border: the turmeric-and-sandal hour; lighter wording. |
-| mehendi | Mehendi | மெஹந்தி | *Mehendi*: henna | title | Bottle green with a rani border: afternoon, the women of the family, chatter. |
-| sangeet | Kutcheri | கச்சேரி | *Kutcheri*: a music concert (or சங்கீத், Sangeet) | title | Peacock-neck blue with a vadamalli border: a music evening, the card as a concert programme. |
-| reception | Varaverpu | வரவேற்பு | *Varaverpu*: the reception, the welcome | title | Vadamalli body with a mambazham border: the formal welcome, often on the eve of the muhurtham. |
+| wedding | Muhurtham | முகூர்த்தம் | *Muhurtham*: the auspicious hour (the wedding ceremony) | title, `ta` | Temple morning: arakku silk, parrot-green korvai, paired zari; formal, auspicious, unhurried. |
+| haldi | Nalangu | நலங்கு | *Nalangu*: the turmeric and sandal ceremony (or Mangala Snanam, மங்கள ஸ்நானம், by community) | title, `ta` | Mustard body, arakku border: the turmeric-and-sandal hour; lighter wording. |
+| mehendi | Mehendi | மெஹந்தி | *Mehendi*: henna | title, `ta` | Bottle green with a rani border: afternoon, the women of the family, chatter. |
+| sangeet | Kutcheri | கச்சேரி | *Kutcheri*: a music concert (or சங்கீத், Sangeet) | title, `ta` | Peacock-neck blue with a vadamalli border: a music evening, the card as a concert programme. |
+| reception | Varaverpu | வரவேற்பு | *Varaverpu*: the reception, the welcome | title, `ta` | Vadamalli body with a mambazham border: the formal welcome, often on the eve of the muhurtham. |
+
+Sources of the script lines: முகூர்த்தம்: market.md §6 Tamil row; நலங்கு: market.md §6 Tamil row; culture-type.md §3.4 gives Mangala Snanam as the alternative; மெஹந்தி: culture-type.md §3.5; கச்சேரி: CD-B: the Carnatic kutcheri as the music evening; culture review to confirm; வரவேற்பு: culture-type.md §3.9 (Tamil reception).
 
 **Film.**
 
@@ -280,6 +304,7 @@ Invocation, in Tamil: உ — *Pillaiyar suzhi*, the auspicious mark written at 
 - Nalangu differs by community (a pre-wedding turmeric ceremony in many families, a playful post-muhurtham game in Tamil Brahmin weddings): the culture review chooses Nalangu or Mangala Snanam for the haldi card.
 - Bodoni Moda’s hairlines vanish on phones below about 60 px: names only.
 - The border must never become a generic gold frame: one edge, woven, never four sides.
+- cd-a-05 Kolam & Kaavi is also a Tamil suite on hamsadhwani-veena; the crafts differ (a woven sari border here, a sikku kolam floor drawing there), so both can stand, or the slate keeps one Tamil suite and the other South Indian slot goes to 10 or 11.
 
 ---
 
@@ -333,15 +358,17 @@ Invocation, in Tamil: உ — *Pillaiyar suzhi*, the auspicious mark written at 
 
 **Function names and moods.**
 
-Invocation, in Gurmukhi: ੴ — *Ik Onkar*, One Creator. Where: every card, once, at the top, as typed text only.
+Invocation, in Gurmukhi (`lang="pa"`): ੴ — *Ik Onkar*, One Creator. Where: every card, once, at the top, as typed text only. Source: culture-type.md §2.4 (recommended default).
 
-| Card | Headline | Script line | Transliteration and meaning | Role | Mood |
+| Card | Headline | Script line | Transliteration and meaning | Role, lang | Mood |
 |---|---|---|---|---|---|
-| wedding | Anand Karaj | ਅਨੰਦ ਕਾਰਜ | *Anand Karaj*: the ceremony of bliss | title | Morning at the gurdwara: surmai ground, cream lattice, kesri stitch; quiet and devout, no ornament but the textile. |
-| haldi | Maiyan | ਮਾਈਆਂ | *Maiyan*: the turmeric (vatna) days before the wedding | title | Undyed khaddar ground and the golden bagh: homely, oil-and-turmeric warmth. |
-| mehendi | Mehndi | ਮਹਿੰਦੀ | *Mehndi*: henna | title | Deep green and golden floss rows: an afternoon of songs and henna. |
-| sangeet | Jaggo | ਜਾਗੋ | *Jaggo*: “wake up” (the night procession with a lamp-lit pot) | title | Night: one tall triangle border like a lit procession route; loud, but drawn calm. |
+| wedding | Anand Karaj | ਅਨੰਦ ਕਾਰਜ | *Anand Karaj*: the ceremony of bliss | title, `pa` | Morning at the gurdwara: surmai ground, cream lattice, kesri stitch; quiet and devout, no ornament but the textile. |
+| haldi | Maiyan | ਮਾਈਆਂ | *Maiyan*: the turmeric (vatna) days before the wedding | title, `pa` | Undyed khaddar ground and the golden bagh: homely, oil-and-turmeric warmth. |
+| mehendi | Mehndi | ਮਹਿੰਦੀ | *Mehndi*: henna | title, `pa` | Deep green and golden floss rows: an afternoon of songs and henna. |
+| sangeet | Jaggo | ਜਾਗੋ | *Jaggo*: “wake up” (the night procession with a lamp-lit pot) | title, `pa` | Night: one tall triangle border like a lit procession route; loud, but drawn calm. |
 | reception | Reception | — | English only | — | Madder red and the wide lattice with its saw-tooth end: celebration, formal. |
+
+Sources of the script lines: ਅਨੰਦ ਕਾਰਜ: culture-type.md §3.9 (its draft spells ਆਨੰਦ; see risks); ਮਾਈਆਂ: culture-type.md §3.4; ਮਹਿੰਦੀ: culture-type.md §3.5; ਜਾਗੋ: culture-type.md §3.6.
 
 **Film.**
 
@@ -365,9 +392,11 @@ Invocation, in Gurmukhi: ੴ — *Ik Onkar*, One Creator. Where: every card, onc
 **Risks.**
 
 - Never depict the Gurus or the Khanda; ੴ once, as typed text, at the top; no Gurbani in Gurmukhi on the cards (Sikh guidelines).
+- Spelling: ਅਨੰਦ ਕਾਰਜ follows Gurbani’s ਅਨੰਦੁ and is the common written form; culture-type.md’s Punjabi draft writes ਆਨੰਦ ਕਾਰਜ. Both shape correctly in Tiro Gurmukhi (/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/spec/invocations-2.png); the culture review chooses one.
 - The film must not imitate kirtan or the Laavan; some families will want the Anand Karaj scene silent, so the edit must allow muting that scene.
 - Crop bounds avoid the museum backdrop (measured on 119762: grey at x < 46, y < 36, y > 1908); any new crop must be re-measured.
 - Credit line in design.json credits: Head Shawl (Phulkari), Punjab, 1800s, The Cleveland Museum of Art, CC0; no museum name as endorsement.
+- Overlaps cd-a-03 Phulkari Bagh, which uses the same two Cleveland phulkaris (its selvedge strip, x 300–500, covers most of this design’s Jaggo strip): pick one Sikh suite, since check-slate.cjs warns when a museum piece appears in two designs. A graft that would suit this one: cd-a-03’s darn-stitch diamond, built thread by thread, as the divider.
 
 ---
 
@@ -416,15 +445,17 @@ Invocation, in Gurmukhi: ੴ — *Ik Onkar*, One Creator. Where: every card, onc
 
 **Function names and moods.**
 
-Invocation, in Urdu: بسم اللہ الرحمن الرحیم — *Bismillah ir-Rahman ir-Rahim*, In the name of God, the Most Gracious, the Most Merciful. Where: every card, once, at the top, as typed text (or 786 if the slate gives it).
+Invocation, in Arabic (`lang="ar"`): بسم الله الرحمن الرحيم — *Bismillah ir-Rahman ir-Rahim*, In the name of God, the Most Gracious, the Most Merciful. Where: every card, once, at the top, as typed text in Arabic code points (ه and ي, as culture-type.md §2.5 asks for the Qur’anic Bismillah), never an image; 786 only if the slate gives it. Source: culture-type.md §2.5 (typed Bismillah, Arabic code points).
 
-| Card | Headline | Script line | Transliteration and meaning | Role | Mood |
+| Card | Headline | Script line | Transliteration and meaning | Role, lang | Mood |
 |---|---|---|---|---|---|
-| wedding | Nikah | نکاح | *Nikah*: the marriage contract | subtitle | White marble and one carnelian-and-jade flowering plant: calm, devout, formal; generous margins. |
-| haldi | Manjha | مانجھا | *Manjha*: the turmeric ceremony (Hyderabad and the Deccan; Mayun, مایوں, in Lucknow and Delhi) | subtitle | Yellow jasper and a small lapis-and-white plant: homely, the women’s afternoon. |
-| mehendi | Mehndi | مہندی | *Mehndi*: henna | subtitle | Green serpentine and a carnelian plant: festive. |
-| sangeet | Dholki | ڈھولکی | *Dholki*: the evening of dholak songs (or Mehfil, محفل) | subtitle | Black marble and a white-and-gold narcissus: evening songs and the dholak. |
-| reception | Walima | ولیمہ | *Walima*: the wedding feast given by the groom’s family | subtitle | Red sandstone with white inlay: the feast, warm and grand. |
+| wedding | Nikah | نکاح | *Nikah*: the marriage contract | subtitle, `ur` | White marble and one carnelian-and-jade flowering plant: calm, devout, formal; generous margins. |
+| haldi | Manjha | مانجھا | *Manjha*: the turmeric ceremony (Hyderabad and the Deccan; Mayun, مایوں, in Lucknow and Delhi) | subtitle, `ur` | Yellow jasper and a small lapis-and-white plant: homely, the women’s afternoon. |
+| mehendi | Mehndi | مہندی | *Mehndi*: henna | subtitle, `ur` | Green serpentine and a carnelian plant: festive. |
+| sangeet | Dholki | ڈھولکی | *Dholki*: the evening of dholak songs (or Mehfil, محفل) | subtitle, `ur` | Black marble and a white-and-gold narcissus: evening songs and the dholak. |
+| reception | Dawat-e-Walima | دعوتِ ولیمہ | *Dawat-e-Walima*: the Walima feast, hosted by the groom’s family | subtitle, `ur` | Red sandstone with white inlay: the feast, warm and grand. |
+
+Sources of the script lines: نکاح: culture-type.md §3.8; مانجھا: culture-type.md §3.4 (Manjha); مہندی: culture-type.md §3.5 (رسمِ مہندی); ڈھولکی: culture-type.md §3.6 (Dholki); دعوتِ ولیمہ: culture-type.md §3.8 (Dawat-e-Walima headline).
 
 **Film.**
 
@@ -448,14 +479,15 @@ Invocation, in Urdu: بسم اللہ الرحمن الرحیم — *Bismillah ir
 **Risks.**
 
 - Parchin kari is best known from mausoleums (the Taj Mahal, I’timad-ud-Daula): never show or name a monument; present it as Agra’s living inlay craft (table tops, plates, boxes). The culture review confirms comfort.
-- Urdu: Gulzar shapes the Bismillah and the function names correctly in a Chrome specimen, but every Urdu line needs native verification; never letter-space; line-height 2.2 or more.
+- Urdu: Gulzar shapes the Bismillah (in Arabic code points, with its Allah ligature) and the function names correctly in Chrome (/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/spec/invocations.png, invocations-2.png); the full-harakat Bismillah also shapes if a family wants it. Every Urdu line still needs native verification; never letter-space; line-height 2.2 or more.
 - Engine: names and titles ink in left to right, so every Urdu line must carry role subtitle (the slate assigns roles).
 - Some families prefer no melody for the Nikah: keep the hijaz-qanun bed replaceable by silence or daf alone.
 - No birds, animals or people anywhere, including the film’s particles (leaves only).
+- Both this and cd-a-04 Bidri Inlay are inlay crafts for a Muslim suite (stone flowers on marble here, a silver girih star on gunmetal there): the slate needs only one.
 
 ---
 
-## 05 · Gharchola Grid (`cd-b-05`)
+## 05 · Panetar & Gharchola (`cd-b-05`)
 
 *suite · HINDU · Gujarati Hindu (Ahmedabad, Surat, Saurashtra, Kutch; Mumbai and the diaspora) · TRADITIONAL*
 
@@ -500,15 +532,17 @@ Invocation, in Urdu: بسم اللہ الرحمن الرحیم — *Bismillah ir
 
 **Function names and moods.**
 
-Invocation, in Gujarati: શ્રી ગણેશાય નમઃ — *Shri Ganeshaya Namah*, Salutations to Lord Ganesha. Where: every card, once, at the top (the culture review sets the line for Jain families).
+Invocation, in Gujarati (`lang="gu"`): ॥ શ્રી ગણેશાય નમઃ ॥ — *Shri Ganeshaya Namah*, Salutations to Lord Ganesha. Where: every card, once, at the top (the culture review sets the line for Jain families). Source: culture-type.md §2.2 (Gujarat).
 
-| Card | Headline | Script line | Transliteration and meaning | Role | Mood |
+| Card | Headline | Script line | Transliteration and meaning | Role, lang | Mood |
 |---|---|---|---|---|---|
-| wedding | Shubh Lagna | શુભ લગ્ન | *Shubh Lagna*: auspicious wedding | title | Red-and-zari grid under a white Panetar: the most formal card, the ritual times (mandap muhurat, hasta melap) listed like a kankotri. |
-| haldi | Pithi | પીઠી | *Pithi*: the turmeric paste ceremony | title | Turmeric grid, red dots, a haldi-washed panel: sunny, messy, family. |
-| mehendi | Mehndi | મહેંદી | *Mehndi*: henna | title | Green grid with white and yellow dots: a relaxed afternoon of songs. |
-| sangeet | Garba | ગરબા | *Garba*: the circle dance night (or Dandiya Raas) | title | Indigo grid with mirror dots: a night of circles. |
-| reception | Reception | સ્વાગત સમારંભ | *Swagat Samarambh*: the reception (wording to be confirmed by the culture review) | subtitle | Maroon grid with gold dots: the formal dinner. |
+| wedding | Shubh Lagna | શુભ લગ્ન | *Shubh Lagna*: auspicious wedding | title, `gu` | Red-and-zari grid under a white Panetar: the most formal card, the ritual times (mandap muhurat, hasta melap) listed like a kankotri. |
+| haldi | Pithi | પીઠી | *Pithi*: the turmeric paste ceremony | title, `gu` | Turmeric grid, red dots, a haldi-washed panel: sunny, messy, family. |
+| mehendi | Mehndi | મહેંદી | *Mehndi*: henna | title, `gu` | Green grid with white and yellow dots: a relaxed afternoon of songs. |
+| sangeet | Garba | ગરબા | *Garba*: the circle dance night (or Dandiya Raas) | title, `gu` | Indigo grid with mirror dots: a night of circles. |
+| reception | Sneh Milan | સ્નેહ મિલન | *Sneh Milan*: a gathering of affection (the Gujarati reception) | title, `gu` | Maroon grid with gold dots: the formal dinner. |
+
+Sources of the script lines: શુભ લગ્ન: CD-B: kankotri header; culture review to confirm; પીઠી: culture-type.md §3.4; મહેંદી: culture-type.md §3.5; ગરબા: culture-type.md §3.6 (Garba or Dandiya night); સ્નેહ મિલન: culture-type.md §3.9 (Gujarati reception).
 
 **Film.**
 
@@ -536,6 +570,7 @@ Invocation, in Gujarati: શ્રી ગણેશાય નમઃ — *Shri Gan
 - The 52-square layout is often called bavan bhag; confirm the term before it appears in any copy (it is not on the cards).
 - Mirror flakes on the Garba card stay sparse (alpha 0.5 or less): confetti is a listed cliche (video.md §11).
 - Dot fields can moiré at phone size: pitch 14 px or more, tested at 360 px wide.
+- Overlaps cd-a-06 Gharchola Grid (the same zari grid with bandhani cells; renamed Panetar & Gharchola here so the titles do not clash): pick one Gujarati suite. This one counts named bandhani patterns and lays the Panetar over the Gharchola; cd-a-06 fills cells with museum textiles (met:448148, cleveland:97425), so choosing it adds a museum design toward the minimum of four, while this one keeps the Gujarati suite fully drawn.
 
 ---
 
@@ -584,15 +619,17 @@ Invocation, in Gujarati: શ્રી ગણેશાય નમઃ — *Shri Gan
 
 **Function names and moods.**
 
-Invocation, in Devanagari: ॥ श्री गणेशाय नमः ॥ — *Shri Ganeshaya Namah*, Salutations to Lord Ganesha. Where: every card, once, at the top.
+Invocation, in Devanagari (`lang="sa"`): ॥ श्री गणेशाय नमः ॥ — *Shri Ganeshaya Namah*, Salutations to Lord Ganesha. Where: every card, once, at the top. Source: culture-type.md §2.1 (hindu-ganesh, the app default).
 
-| Card | Headline | Script line | Transliteration and meaning | Role | Mood |
+| Card | Headline | Script line | Transliteration and meaning | Role, lang | Mood |
 |---|---|---|---|---|---|
-| wedding | Shubh Vivah | शुभ विवाह | *Shubh Vivah*: auspicious wedding | title | White cut sheet over sindoor red: a grove in bloom; formal and bright. |
-| haldi | Haldi | हल्दी | *Haldi*: turmeric | title | Over turmeric: marigold bushes and a pond; sunny and quick. |
-| mehendi | Mehendi | मेहंदी | *Mehendi*: henna | title | Over henna: creepers and parrots; an afternoon garden. |
-| sangeet | Sangeet | संगीत | *Sangeet*: music | title | Over night indigo: the grove at night with a cut crescent moon; music. |
-| reception | Pritibhoj | प्रीतिभोज | *Pritibhoj*: the feast of affection (the reception dinner) | title | Over aubergine: the grove with a row of cut diyas; the evening feast. |
+| wedding | Shubh Vivah | शुभ विवाह | *Shubh Vivah*: auspicious wedding | title, `hi` | White cut sheet over sindoor red: a grove in bloom; formal and bright. |
+| haldi | Haldi | हल्दी | *Haldi*: turmeric | title, `hi` | Over turmeric: marigold bushes and a pond; sunny and quick. |
+| mehendi | Mehendi | मेहंदी | *Mehendi*: henna | title, `hi` | Over henna: creepers and parrots; an afternoon garden. |
+| sangeet | Sangeet | संगीत | *Sangeet*: music | title, `hi` | Over night indigo: the grove at night with a cut crescent moon; music. |
+| reception | Pritibhoj | प्रीतिभोज | *Pritibhoj*: the feast of affection (the reception dinner) | title, `hi` | Over aubergine: the grove with a row of cut diyas; the evening feast. |
+
+Sources of the script lines: शुभ विवाह: culture-type.md §3.7 (शुभ विवाह in the formal Hindi text); हल्दी: culture-type.md §3.4; मेहंदी: culture-type.md §3.5; संगीत: culture-type.md §3.6; प्रीतिभोज: culture-type.md §3.9 (प्रीतिभोज).
 
 **Film.**
 
@@ -618,6 +655,7 @@ Invocation, in Devanagari: ॥ श्री गणेशाय नमः ॥ —
 - Sanjhi is devotional (temple floor stencils of Krishna’s lila) and also names the Sanjhi worship of Pitru Paksha; the cards use only its cutting grammar and grove motifs, never Krishna or Radha. If the culture review is uneasy with the name, the fallback title is “Kagaz Kaat” with the same system.
 - The connectivity test must pass on every card; a floating island is a must-fix.
 - Rozha One’s hairlines need 150 px or more for the headline on phones; check the reph and the conjuncts in प्रीतिभोज at 400%.
+- Shares its display+text pair (Libre Caslon Display + Libre Caslon Text) with cd-a-02; if both are chosen, this design keeps Libre Caslon Display and sets its text in Spectral (lining by default). It is also one of two paper-cut proposals with cd-a-09 Shagun Thaal (a one-piece stencil here, layered planes there).
 
 ---
 
@@ -671,15 +709,17 @@ Invocation, in Devanagari: ॥ श्री गणेशाय नमः ॥ —
 
 **Function names and moods.**
 
-Invocation, in Devanagari: ॥ श्री गणेशाय नमः ॥ — *Shri Ganeshaya Namah*, Salutations to Lord Ganesha. Where: wedding card, once, at the top.
+Invocation, in Devanagari (`lang="sa"`): ॥ श्री गणेशाय नमः ॥ — *Shri Ganeshaya Namah*, Salutations to Lord Ganesha. Where: wedding card, once, at the top. Source: culture-type.md §2.1 (hindu-ganesh, the app default).
 
-| Card | Headline | Script line | Transliteration and meaning | Role | Mood |
+| Card | Headline | Script line | Transliteration and meaning | Role, lang | Mood |
 |---|---|---|---|---|---|
-| wedding | Shubh Parinay | शुभ परिणय | *Shubh Parinay*: auspicious union | title | Crimson silk with gold plants on a stone-grey board: the grandest page. |
-| haldi | Haldi | हल्दी | *Haldi*: turmeric | title | Saffron brocade on an indigo board: warm and bright. |
-| mehendi | Mehendi | मेहंदी | *Mehendi*: henna | title | Bottle-green silk with pink bouquets on a blush board: a garden afternoon. |
-| sangeet | Sangeet Sandhya | संगीत संध्या | *Sangeet Sandhya*: an evening of music | title | Blue brocade on a charcoal board: evening. |
-| reception | Ashirwad Samaroh | आशीर्वाद समारोह | *Ashirwad Samaroh*: the blessing ceremony (the reception, as UP and Bihar families call it) | title | Crimson roundels on an ivory board: the blessing evening. |
+| wedding | Shubh Parinay | शुभ परिणय | *Shubh Parinay*: auspicious union | title, `hi` | Crimson silk with gold plants on a stone-grey board: the grandest page. |
+| haldi | Haldi | हल्दी | *Haldi*: turmeric | title, `hi` | Saffron brocade on an indigo board: warm and bright. |
+| mehendi | Mehendi | मेहंदी | *Mehendi*: henna | title, `hi` | Bottle-green silk with pink bouquets on a blush board: a garden afternoon. |
+| sangeet | Sangeet Sandhya | संगीत संध्या | *Sangeet Sandhya*: an evening of music | title, `hi` | Blue brocade on a charcoal board: evening. |
+| reception | Ashirwad Samaroh | आशीर्वाद समारोह | *Ashirwad Samaroh*: the blessing ceremony (the reception, as UP and Bihar families call it) | title, `hi` | Crimson roundels on an ivory board: the blessing evening. |
+
+Sources of the script lines: शुभ परिणय: CD-B: a formal Hindi synonym of शुभ विवाह; culture review to confirm; हल्दी: culture-type.md §3.4; मेहंदी: culture-type.md §3.5; संगीत संध्या: culture-type.md §3.6 (संगीत संध्या); आशीर्वाद समारोह: culture-type.md §3.9 (आशीर्वाद समारोह).
 
 **Film.**
 
@@ -706,6 +746,7 @@ Invocation, in Devanagari: ॥ श्री गणेशाय नमः ॥ —
 - The 108090 crop cuts a spray at the edge, as a real swatch would; if reviewers want whole sprays, use the larger crop (900, 186, 2500, 1786).
 - Boards stay flat and quiet so the swatch leads; only the Haldi and Sangeet boards are dark.
 - No museum name as endorsement (Cleveland’s terms); credit lines go in design.json credits.
+- Shares a presentation idea with cd-a-07 Phulwari Plates (one real museum piece mounted per function); the sources differ (brocades here, botanical plates there), so both can stand only if the slate wants two museum-mount suites.
 
 ---
 
@@ -754,13 +795,15 @@ Invocation, in Devanagari: ॥ श्री गणेशाय नमः ॥ —
 
 **Function names and moods.**
 
-| Card | Headline | Script line | Transliteration and meaning | Role | Mood |
+| Card | Headline | Script line | Transliteration and meaning | Role, lang | Mood |
 |---|---|---|---|---|---|
-| wedding | The Wedding | शुभ विवाह | *Shubh Vivah*: auspicious wedding (optional line, by family) | subtitle | Rose plaster, brass rail, grey-red terrazzo: city glamour, restrained. |
+| wedding | The Wedding | शुभ विवाह | *Shubh Vivah*: auspicious wedding (optional line, by family) | subtitle, `hi` | Rose plaster, brass rail, grey-red terrazzo: city glamour, restrained. |
 | haldi | Haldi | — | English only | — | Lemon plaster: a sunny terrace morning. |
 | mehendi | Mehendi | — | English only | — | Mint plaster: an afternoon on the verandah. |
 | sangeet | Sangeet | — | English only | — | Ink-blue night plaster with brass catching the light: the party. |
 | reception | Reception | — | English only | — | Sea-grey plaster and white terrazzo: the sea-facing hall. |
+
+Sources of the script lines: शुभ विवाह: culture-type.md §3.7 (शुभ विवाह in the formal Hindi text).
 
 **Film.**
 
@@ -787,6 +830,7 @@ Invocation, in Devanagari: ॥ श्री गणेशाय नमः ॥ —
 - Limelight is display-only (90 px or more).
 - Brass on rose plaster is about 4.2:1: brass is for rules and large display only, never small text.
 - Generic Bombay Deco only: no recognisable named building.
+- Overlaps cd-a-08 Bombay Deco (the same city and period, terrazzo in both); the devices differ (a measured elevation here, a deco sunrise of radiating fins there): pick one Mumbai Deco design.
 
 ---
 
@@ -832,12 +876,14 @@ Invocation, in Devanagari: ॥ श्री गणेशाय नमः ॥ —
 
 **Function names and moods.**
 
-Invocation, in Devanagari: ॥ श्री गणेशाय नमः ॥ — *Shri Ganeshaya Namah*, Salutations to Lord Ganesha. Where: both cards, once, at the top.
+Invocation, in Devanagari (`lang="mr"`): ॥ श्री गणेशाय नमः ॥ — *Shri Ganeshaya Namah*, Salutations to Lord Ganesha. Where: both cards, once, at the top. Source: culture-type.md §2.1 (hindu-ganesh, the app default).
 
-| Card | Headline | Script line | Transliteration and meaning | Role | Mood |
+| Card | Headline | Script line | Transliteration and meaning | Role, lang | Mood |
 |---|---|---|---|---|---|
-| wedding | Shubhvivah | शुभविवाह | *Shubhvivah*: auspicious wedding (set as one word, as Marathi cards do) | title | Green shot silk with a gold-and-rani pallu: auspicious, rich and calm; the muhurt time is the main detail. |
-| engagement | Sakharpuda | साखरपुडा | *Sakharpuda*: “a packet of sugar” (the Marathi engagement) | title | Rani shot silk and a narrower pallu: the first sari; lighter and quicker to read. |
+| wedding | Shubhvivah | शुभविवाह | *Shubhvivah*: auspicious wedding (set as one word, as Marathi cards do) | title, `mr` | Green shot silk with a gold-and-rani pallu: auspicious, rich and calm; the muhurt time is the main detail. |
+| engagement | Sakharpuda | साखरपुडा | *Sakharpuda*: “a packet of sugar” (the Marathi engagement) | title, `mr` | Rani shot silk and a narrower pallu: the first sari; lighter and quicker to read. |
+
+Sources of the script lines: शुभविवाह: market.md §6 Marathi row (“Shubh Vivah”), set as one word as Marathi cards do; साखरपुडा: culture-type.md §3.3 (Sakharpuda).
 
 **Film.**
 
@@ -864,6 +910,7 @@ Invocation, in Devanagari: ॥ श्री गणेशाय नमः ॥ —
 - Never mirror the peacocks.
 - Confirm the Marathi ल and श in Tiro Devanagari Marathi at 400%; never swap in a Hindi face.
 - Some families prefer a yellow or pink Paithani for the wedding: the system holds and only the body colour changes.
+- Near-identical to cd-a-11 Paithani Pallu (a bangdi mor on a stepped weft grid, the same fit and the same score preset): pick one. This one keeps the pallu as a band of peacocks walking one way below a plain shot-silk body; cd-a-11 centres a roundel.
 
 ---
 
@@ -911,12 +958,14 @@ Invocation, in Devanagari: ॥ श्री गणेशाय नमः ॥ —
 
 **Function names and moods.**
 
-Invocation, in Telugu: శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు — *Srirastu Subhamastu Avighnamastu*, May there be prosperity, auspiciousness and no obstacles. Where: both cards, once, at the top.
+Invocation, in Telugu (`lang="te"`): శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు — *Srirastu Subhamastu Avighnamastu*, May there be prosperity, auspiciousness and no obstacles. Where: both cards, once, at the top. Source: culture-type.md §2.2 (Andhra / Telangana).
 
-| Card | Headline | Script line | Transliteration and meaning | Role | Mood |
+| Card | Headline | Script line | Transliteration and meaning | Role, lang | Mood |
 |---|---|---|---|---|---|
-| wedding | Subha Vivaham | శుభ వివాహం | *Subha Vivaham*: auspicious wedding | title | The palampore’s flowering crown on cotton: abundant, festive, warm madder; the muhurtham (jeelakarra bellam) time is the key detail. |
-| engagement | Nischitartham | నిశ్చితార్థం | *Nischitartham*: the engagement | title | The mound and trunk at the foot and an indigo second line: quieter, a promise; quick to read. |
+| wedding | Subha Vivaham | శుభ వివాహం | *Subha Vivaham*: auspicious wedding | title, `te` | The palampore’s flowering crown on cotton: abundant, festive, warm madder; the muhurtham (jeelakarra bellam) time is the key detail. |
+| engagement | Nischitartham | నిశ్చితార్థం | *Nischitartham*: the engagement | title, `te` | The mound and trunk at the foot and an indigo second line: quieter, a promise; quick to read. |
+
+Sources of the script lines: శుభ వివాహం: CD-B: Telugu card header; culture review to confirm; నిశ్చితార్థం: culture-type.md §3.3 (Nischitartham).
 
 **Film.**
 
@@ -941,8 +990,9 @@ Invocation, in Telugu: శ్రీరస్తు శుభమస్తు అ�
 
 - Provenance: the Met catalogues the palampore as “India; Chennai (Madras)”, from the Coromandel coast trade, while kalamkari lives today in Srikalahasti and Machilipatnam in Andhra. Credits use the museum wording; the cards describe the craft, not a place.
 - Birds in the crown crop: right for Telugu Hindu families; never reuse this crop for a Muslim design.
-- IM Fell and Suravaram need size: nothing below 34 px; check Suravaram’s conjuncts (శ్రీ, ర్థ) at 400%.
+- IM Fell and Suravaram need size: nothing below 34 px. Suravaram has no dotted circle or ZWNJ (culture-type.md §6.1), so no line may rely on a ZWNJ; the invocation and both headlines shape correctly in Chrome (/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/spec/invocations-2.png). If a later line needs ZWNJ, set it in Tiro Telugu.
 - The mask must follow the palampore’s own outline; a visible rectangle edge is a must-fix.
+- Overlaps cd-a-14 Kalamkari Canopy: the same Met palampore and the same double kalam line, on a save-the-date there and an engagement card here. Pick one (the checker warns on reuse). This one masks its crops along the palampore’s own outlines at 0.56x with no panel; cd-a-14 runs it full-bleed under a cream panel and shifts its colour and contrast.
 
 ---
 
@@ -987,12 +1037,14 @@ Invocation, in Telugu: శ్రీరస్తు శుభమస్తు అ�
 
 **Function names and moods.**
 
-| Card | Headline | Script line | Transliteration and meaning | Role | Mood |
+| Card | Headline | Script line | Transliteration and meaning | Role, lang | Mood |
 |---|---|---|---|---|---|
-| wedding | Kalyanam | கல்யாணம் | *Kalyanam*: wedding (Tamil) | title | Two scripts, one word, one grid: calm and intelligent, warm in its two inks. |
-|  |  | കല്യാണം | *Kalyanam*: wedding (Malayalam) | title |  |
-| engagement | Nichayathartham / Vivaha Nischayam | நிச்சயதார்த்தம் | *Nichayathartham*: engagement (Tamil) | title | The promise: the shared root nischaya in both scripts; fewer lines, more air. |
-|  |  | വിവാഹനിശ്ചയം | *Vivaha Nischayam*: the fixing of the marriage (Malayalam) | title |  |
+| wedding | Kalyanam | கல்யாணம் | *Kalyanam*: wedding (Tamil) | title, `ta` | Two scripts, one word, one grid: calm and intelligent, warm in its two inks. |
+|  |  | കല്യാണം | *Kalyanam*: wedding (Malayalam) | title, `ml` |  |
+| engagement | Nischayathartham / Vivaha Nischayam | நிச்சயதார்த்தம் | *Nischayathartham*: engagement (Tamil) | title, `ta` | The promise: the shared root nischaya in both scripts; fewer lines, more air. |
+|  |  | വിവാഹനിശ്ചയം | *Vivaha Nischayam*: the fixing of the marriage (Malayalam) | title, `ml` |  |
+
+Sources of the script lines: கல்யாணம்: CD-B: the shared word for wedding; native proofreading; കല്യാണം: CD-B: the shared word for wedding; native proofreading; நிச்சயதார்த்தம்: culture-type.md §3.3 (Nischayathartham); വിവാഹനിശ്ചയം: CD-B: Malayalam for engagement; native proofreading.
 
 **Film.**
 
@@ -1019,6 +1071,7 @@ Invocation, in Telugu: శ్రీరస్తు శుభమస్తు అ�
 - Both scripts need native proofreading; check the Malayalam ല്യ conjunct and the Tamil ர்த்த cluster at 400%.
 - The specimen notes must be true (script names, weights); fake specimen jargon would read as decoration.
 - The two-ink misregistration is fixed, never jittering.
+- Shares the two-ink idea with cd-a-13 Two Inks (overlapping discs on a save-the-date); the devices and fits differ, so both can stand, though the slate may want only one fusion design.
 
 ---
 
@@ -1056,8 +1109,8 @@ Invocation, in Telugu: శ్రీరస్తు శుభమస్తు అ�
 - Indic: Vesper Libre
 - Families per card: 2
 - Why: Gilda Display is a calm high-contrast roman with lining figures, used for the names and every number; Vesper Libre is a Devanagari and Latin text face with a sturdy, slightly calligraphic serif that holds up on a dark ground. Vesper Libre’s figures are partly old-style and it has no lnum, so it sets words only.
-- Hero sizes (1080 × 1920 card): names: Gilda Display 120 px; date hero: Gilda Display 210 px (save-the-date); devanagari headline: Vesper Libre 120 px, line-height 1.55; details: Vesper Libre 38 px.
-- Figures: All figures in Gilda Display (lining); Vesper Libre carries words only (checked in the font file: no lnum).
+- Hero sizes (1080 × 1920 card): names: Gilda Display 120 px; date hero: Gilda Display 210 px (save-the-date); date and time lines: Gilda Display 48 px; devanagari headline: Vesper Libre 120 px, line-height 1.55; details: Vesper Libre 38 px, words only.
+- Figures: All figures in Gilda Display (lining), at 48 px or more because its hairlines need size (culture-type.md §6.2); detail lines carry no figures, and times read as words where they can. Vesper Libre sets words only (its 3, 4, 5 and 9 drop below the baseline and it has no lnum; checked in the font file).
 
 **Art source.** museum. One CC0 pichhwai (the Met), two crops; the catalogue note “no deity shown” is wrong for the full piece, so both crops were checked by eye to hold only cows and the border.
 
@@ -1066,13 +1119,15 @@ Invocation, in Telugu: శ్రీరస్తు శుభమస్తు అ�
 
 **Function names and moods.**
 
-Invocation, in Devanagari: ॥ श्री गणेशाय नमः ॥ — *Shri Ganeshaya Namah*, Salutations to Lord Ganesha. Where: wedding card only.
+Invocation, in Devanagari (`lang="sa"`): ॥ श्री गणेशाय नमः ॥ — *Shri Ganeshaya Namah*, Salutations to Lord Ganesha. Where: wedding card only. Source: culture-type.md §2.1 (hindu-ganesh, the app default).
 
-| Card | Headline | Script line | Transliteration and meaning | Role | Mood |
+| Card | Headline | Script line | Transliteration and meaning | Role, lang | Mood |
 |---|---|---|---|---|---|
-| wedding | Shubh Vivah | शुभ विवाह | *Shubh Vivah*: auspicious wedding | title | Deep indigo, a gold border and the herd below: dusk, devotion and warmth; formal. |
-|  |  | गोधूलि बेला | *Godhuli bela*: the cow-dust hour (beside the muhurat time) | subtitle |  |
-| save-the-date | Save the Date | गोधूलि बेला | *Godhuli bela*: the cow-dust hour | title | The herd alone and a big date: quiet, quick, a promise of the evening. |
+| wedding | Shubh Vivah | शुभ विवाह | *Shubh Vivah*: auspicious wedding | title, `hi` | Deep indigo, a gold border and the herd below: dusk, devotion and warmth; formal. |
+|  |  | गोधूलि बेला | *Godhuli bela*: the cow-dust hour (beside the muhurat time) | subtitle, `hi` |  |
+| save-the-date | Save the Date | गोधूलि बेला | *Godhuli bela*: the cow-dust hour | title, `hi` | The herd alone and a big date: quiet, quick, a promise of the evening. |
+
+Sources of the script lines: शुभ विवाह: culture-type.md §3.7 (शुभ विवाह in the formal Hindi text); गोधूलि बेला: CD-B: the godhuli hour; spelling (बेला or वेला) for the culture review.
 
 **Film.**
 
@@ -1145,10 +1200,12 @@ Invocation, in Devanagari: ॥ श्री गणेशाय नमः ॥ —
 
 **Function names and moods.**
 
-| Card | Headline | Script line | Transliteration and meaning | Role | Mood |
+| Card | Headline | Script line | Transliteration and meaning | Role, lang | Mood |
 |---|---|---|---|---|---|
-| wedding | (the date) | शनिवार | *Shanivar*: Saturday (an example; it follows the slate’s date) | day | Practical and affectionate: the day everyone has marked, its details printed like the leaf’s notes. |
-| save-the-date | Save the Date | शनिवार | *Shanivar*: Saturday (an example; it follows the slate’s date) | day | One red numeral and the weekday: read in a second, a little funny, very Indian. |
+| wedding | (the date) | शनिवार | *Shanivar*: Saturday (an example; it follows the slate’s date) | day, `hi` | Practical and affectionate: the day everyone has marked, its details printed like the leaf’s notes. |
+| save-the-date | Save the Date | शनिवार | *Shanivar*: Saturday (an example; it follows the slate’s date) | day, `hi` | One red numeral and the weekday: read in a second, a little funny, very Indian. |
+
+Sources of the script lines: शनिवार: the weekday of the slate’s date (an example here).
 
 **Film.**
 
@@ -1218,7 +1275,7 @@ Invocation, in Devanagari: ॥ श्री गणेशाय नमः ॥ —
 
 **Function names and moods.**
 
-| Card | Headline | Script line | Transliteration and meaning | Role | Mood |
+| Card | Headline | Script line | Transliteration and meaning | Role, lang | Mood |
 |---|---|---|---|---|---|
 | wedding | Holy Matrimony | — | Nuptial Mass details; an optional Romi Konkani line in Latin script, “Dev borem korum” (literally “may God do good”, said as “thank you”), proofread by a Goan speaker. | — | Sunday morning in Goa: white lime, cobalt, a church bell; formal and joyful. |
 | save-the-date | Save the Date | — | English only | — | One tile, one date: bright, simple, a little nostalgic. |
