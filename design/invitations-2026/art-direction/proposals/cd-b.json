@@ -1,0 +1,2981 @@
+[
+ {
+  "key": "cd-b-01",
+  "title": "Lal Mejhe",
+  "fit": "suite",
+  "tradition": "HINDU",
+  "community": "Bengali Hindu (Kolkata and West Bengal; the Bengali diaspora)",
+  "site_style": "TRADITIONAL",
+  "concept": "A Kolkata house on the morning of the Biye. The women of the family have drawn alpana in rice paste on the polished oxide floors, as Bengali homes do for every auspicious day. Each function is a different floor of the same house: red oxide for the Biye, yellow oxide for the Gaye Holud, green oxide for the Mehendi, black oxide for the Sangeet Sondhya, and white marble with alta-red alpana for the Bou Bhaat, in the colours of the shankha-pola bangles. The floor is the paper, the alpana is the only ornament, and the prajapati butterfly (Prajapati is the god of marriage, and prajapati is also the Bengali word for butterfly) is the one emblem.",
+  "signature_device": "Finger-drawn alpana: each motif is one continuous rice-paste line with a tapered entry and a pooled exit where the finger lifts, laid on a flat polished oxide floor that meets a narrow black skirting band at the foot of the card; motifs come only from the alpana vocabulary (lotus, dhaner shish paddy sheaf, conch, a head-to-tail pair of fish, the prajapati butterfly).",
+  "craft_system": "Alpana is generated as centre-line paths and stroked by a finger model, not a constant stroke: the width wanders between 9 and 14 px along the path (Craft.rng), the entry tapers over 30 px, and the exit ends in a pooled dot 1.4 times the line width. Paste is #f7efe2 at 92% with a 2% lighter dry core and the ink filter’s rough edge (organic line, so the filter is allowed). Lines never cross, and each loop is drawn in one pass, as a hand would. Composition: the alpana enters only from the top edge (a half lotus cropped by the paper) and runs down the left edge as a paddy-sheaf border, so about 60% of the floor is open for text; never a centred mandala. The floor is flat colour with a 2–3% trowel-swirl texture (low-frequency noise) and no highlight or gloss; the skirting is a flat 64 px band with a 2 px fillet. Every card keeps the same hand and gets one motif of its own: paddy and paisley (Gaye Holud), a leafy creeper (Mehendi), conch spirals (Sangeet Sondhya), the fish pair and lotus in alta red (Bou Bhaat). One motif script (assets/alpana.js) serves the five cards.",
+  "palette": {
+   "paper": "#8b2a1e",
+   "ink": "#f7efe2",
+   "accent": "#f0cf7a",
+   "others": [
+    "#211f1c",
+    "#3d5e45",
+    "#c48b2b",
+    "#b4232b"
+   ],
+   "names": {
+    "paper": "red oxide floor",
+    "ink": "rice paste",
+    "accent": "turmeric gold",
+    "#211f1c": "black oxide skirting",
+    "#3d5e45": "green oxide",
+    "#c48b2b": "brass",
+    "#b4232b": "alta red"
+   },
+   "per_function": {
+    "haldi": {
+     "ground": "#c8902f",
+     "ink": "#2a170c",
+     "accent": "#7a2416",
+     "alpana": "#f7efe2",
+     "note": "yellow oxide floor; rice-white alpana; dark text"
+    },
+    "mehendi": {
+     "ground": "#3d5e45",
+     "ink": "#f5eedf",
+     "accent": "#f0cf7a",
+     "alpana": "#f5eedf",
+     "note": "green oxide floor"
+    },
+    "sangeet": {
+     "ground": "#211f1c",
+     "ink": "#efe7d7",
+     "accent": "#e3c27a",
+     "alpana": "#e3c27a",
+     "note": "black oxide floor, alpana in pale gold"
+    },
+    "reception": {
+     "ground": "#f1eee8",
+     "ink": "#3a1512",
+     "accent": "#b4232b",
+     "alpana": "#b4232b",
+     "note": "white marble, alta-red alpana: the shankha-pola inversion (the only light card)"
+    }
+   },
+   "contrast": {
+    "paper/ink": 7.52,
+    "paper/accent": 5.68,
+    "haldi ground/ink": 6.1,
+    "haldi ground/accent": 3.58,
+    "mehendi ground/ink": 6.3,
+    "mehendi ground/accent": 4.82,
+    "sangeet ground/ink": 13.37,
+    "sangeet ground/accent": 9.6,
+    "reception ground/ink": 13.99,
+    "reception ground/accent": 5.64
+   }
+  },
+  "type": {
+   "display": "Fraunces",
+   "text": "Tiro Bangla",
+   "indic": "Galada",
+   "why": "Fraunces (variable: opsz, wght, SOFT) has the soft, ink-swollen terminals of old Calcutta jobbing type, and its SOFT axis echoes the pooled ends of the rice-paste line; at its text optical size it also sets the English details, so the card needs no fourth face. Tiro Bangla is a Bengali book face in the letterpress tradition for the Bengali details. Galada is a calligraphic Bengali display face for শুভ বিবাহ and the function names: a second hand beside the alpana, used only at headline size.",
+   "hero_sizes": {
+    "names": "Fraunces 150 px, opsz 144, wght 360, SOFT 100",
+    "bengali_headline": "Galada 170 px, line-height 1.55 (function cards, event emphasis: 220 px)",
+    "invocation": "Tiro Bangla 44 px",
+    "details": "Fraunces 36–40 px at opsz 24 (English); Tiro Bangla 38 px (Bengali)",
+    "minimum": "no lone line under 34 px"
+   },
+   "figures": "Dates and times in Fraunces (lining by default). If a Bengali line carries Latin digits, Tiro Bangla with font-variant-numeric: lining-nums (it has lnum).",
+   "families_per_card": 3
+  },
+  "art_source": {
+   "kind": "vector",
+   "notes": "All alpana is drawn in SVG by the studio from the finger model above; no museum art and no photographs."
+  },
+  "function_names": {
+   "invocation": {
+    "script": "Bengali",
+    "text": "শ্রী শ্রী প্রজাপতয়ে নমঃ",
+    "transliteration": "Shri Shri Prajapataye Namah",
+    "meaning": "Salutations to Prajapati, the god of marriage",
+    "role": "invocation",
+    "cards": "wedding card (and optionally every card), once, at the top"
+   },
+   "wedding": {
+    "headline": "Shubho Bibaho",
+    "lines": [
+     {
+      "script": "Bengali",
+      "text": "শুভ বিবাহ",
+      "transliteration": "Shubho Bibaho",
+      "meaning": "auspicious wedding",
+      "role": "title"
+     }
+    ]
+   },
+   "haldi": {
+    "headline": "Gaye Holud",
+    "lines": [
+     {
+      "script": "Bengali",
+      "text": "গায়ে হলুদ",
+      "transliteration": "Gaye Holud",
+      "meaning": "turmeric on the body",
+      "role": "title"
+     }
+    ]
+   },
+   "mehendi": {
+    "headline": "Mehendi",
+    "lines": [
+     {
+      "script": "Bengali",
+      "text": "মেহেন্দি",
+      "transliteration": "Mehendi",
+      "meaning": "henna",
+      "role": "title"
+     }
+    ]
+   },
+   "sangeet": {
+    "headline": "Sangeet Sondhya",
+    "lines": [
+     {
+      "script": "Bengali",
+      "text": "সঙ্গীত সন্ধ্যা",
+      "transliteration": "Sangeet Sondhya",
+      "meaning": "an evening of song",
+      "role": "title"
+     }
+    ]
+   },
+   "reception": {
+    "headline": "Bou Bhaat",
+    "lines": [
+     {
+      "script": "Bengali",
+      "text": "বউভাত",
+      "transliteration": "Bou Bhaat",
+      "meaning": "the bride’s rice (the reception at the groom’s home)",
+      "role": "title"
+     }
+    ]
+   }
+  },
+  "function_moods": {
+   "wedding": "Morning after the alpana: red floor, white line, one butterfly; formal and warm.",
+   "haldi": "Bright and wet: yellow oxide like turmeric paste, quick paddy strokes; playful.",
+   "mehendi": "Cool and leafy: green floor, one creeper winding in from the corner; a relaxed afternoon.",
+   "sangeet": "Night inside the house: black oxide floor, conch spirals in pale gold; music.",
+   "reception": "Shankha-pola: white marble, alta-red alpana and a pair of fish; the new bride at home."
+  },
+  "film": {
+   "treatment": "Alpana floors: the floor and its alpana are complete at frame 0 (the poster); the text arrives the way the line was drawn, left to right, and the house changes floor between functions.",
+   "preset": "khamaj-bansuri",
+   "tonic": "G",
+   "seed": 23,
+   "transition": "mandala",
+   "arch": null,
+   "particles": {
+    "open": "none",
+    "wedding": "jasmine",
+    "haldi": "marigold",
+    "mehendi": "leaf",
+    "sangeet": "none",
+    "reception": "none",
+    "close": "none"
+   },
+   "extras": {
+    "parallax": 0.15,
+    "particle_alpha": 0.55,
+    "particle_size": 0.8,
+    "vignette": 0.05,
+    "grain": 0.035,
+    "shimmer": 0,
+    "text_blur": 0,
+    "paper": "#8b2a1e",
+    "gold": "#f0cf7a"
+   },
+   "what_moves": "Floor and skirting are one plane (depth 0) and the alpana lies on it (depth 0.05); only the prajapati butterfly, on its own layer at depth 0.5, breathes a pixel with the parallax, as if it had just landed. Names ink in left to right, the Bengali headline inks in as a title, the divider draws out like a finger line (ruleReveal), details fade up. Sparse jasmine on the Biye, a few marigold petals on the Gaye Holud, leaves on the Mehendi; the Sangeet Sondhya and Bou Bhaat hold still. The mandala wipe is the alpana’s own circle."
+  },
+  "references": [
+   {
+    "file": "research/notes/pin-wedding.md",
+    "where": "§8.3 Ritual geometry generated by rule",
+    "lesson": "Kolam, alpana and mandana are drawn by their rules, not as clip-art; here the rules are a finger’s, not a compass’s."
+   },
+   {
+    "file": "research/notes/market.md",
+    "where": "§6, Bengali row",
+    "lesson": "Bengali function names (Gaye Holud, Biye, Bou Bhaat), the “Shubho Bibaho” header, and alpana as the Bengali motif."
+   },
+   {
+    "file": "research/notes/pin-wedding.md",
+    "where": "§9 ref 10 (wed-bengali/pins/007.jpg)",
+    "lesson": "Place-specific wit and a bold poster palette: take the idea of a place (a Kolkata floor), not the people."
+   },
+   {
+    "file": "research/notes/pin-haldi-mehendi.md",
+    "where": "§7.1 Turmeric as ink, not wallpaper",
+    "lesson": "The Gaye Holud card uses turmeric as the floor colour with one line on it, not a yellow wash with props."
+   }
+  ],
+  "market_evidence": "market.md §10.3 lists Bengali among the regional systems that template libraries get wrong or skip, and §6 gives the Bengali card its own language (alpana, Shubho Bibaho, Bou Bhaat). The Bengali Pinterest reference (pin-wedding §9 ref 10) shows the appetite for bold, place-specific Bengali cards; none of the references draws the alpana as a real line.",
+  "why_not_ai": "Generators draw alpana as symmetrical mandala clip-art with even strokes and gold glints. Here each line has a finger’s taper and pooled exit, never crosses itself, enters from the paper’s edge off-centre, and lies on flat oxide floors with trowel texture: no gloss, no 3D, no bride, no gold dust.",
+  "risks": [
+   "Black oxide for the Sangeet Sondhya: some families avoid black on wedding stationery. Fallback in the same system: green-black oxide #1d2b25.",
+   "Galada is display-only: one- to three-word headlines. Check the conjuncts in সঙ্গীত সন্ধ্যা and the reph in শ্রী at 400% before sign-off.",
+   "Mehendi and Sangeet are borrowed functions in many Bengali families; some will want Aiburobhat on one card. The headline is slate text, so the card system does not change.",
+   "The alpana must read as floor drawing, never as a “mandala pattern”: no radial rosette in the centre of any card."
+  ]
+ },
+ {
+  "key": "cd-b-02",
+  "title": "Kanchi Korvai",
+  "fit": "suite",
+  "tradition": "HINDU",
+  "community": "Tamil Hindu (Chennai, Kanchipuram, Madurai; the Tamil diaspora)",
+  "site_style": "ROYAL",
+  "concept": "At a Tamil wedding the silk sari is the language of colour: arakku red, mambazham mango yellow, vadamalli purple, mayil kazhuthu peacock-neck blue. The card is a Kanchipuram silk seen flat. The body is the paper, and a contrast border woven separately (the korvai technique) runs down the left edge, joined to the body by interlocking temple teeth. Each function changes the sari, the way a family’s trunk of silks does across the wedding days.",
+  "signature_device": "An asymmetric korvai border: a wide contrast band down the left edge only, joined to the body by a row of interlocking temple (gopuram) teeth, with its zari laid as paired fine lines (never a single gold stroke) and a thin double line on the opposite edge.",
+  "craft_system": "Woven, not drawn: border and body sit on a 4 px warp grid, so every zari line and tooth edge steps by whole picks. Body teeth sit inside border notches with a 2 px gap of contrast colour showing through, as the korvai interlock shows on the back of the sari. Zari is a pair of 3 px lines 4 px apart, with a one-pick break every 120–180 px where the weaver’s zari changed (Craft.rng). Silk sheen is a 3% vertical warp-stripe texture, not a gradient; geometry gets grain and Craft.misregister, never the ink filter. Text sits on the body, ranged left against the border (the border is the card’s spine). The border takes 22% of the card width; the right edge has only the double line. No black anywhere.",
+  "palette": {
+   "paper": "#7a1b25",
+   "ink": "#f6ebd5",
+   "accent": "#d1aa55",
+   "others": [
+    "#2e7d4f",
+    "#b8235a",
+    "#dca52b",
+    "#0f4c52"
+   ],
+   "names": {
+    "paper": "arakku (lac red) silk",
+    "ink": "raw silk",
+    "accent": "zari gold",
+    "#2e7d4f": "kili pachai (parrot green) border",
+    "#b8235a": "rani pink",
+    "#dca52b": "mambazham (mango) yellow",
+    "#0f4c52": "mayil kazhuthu (peacock neck) blue"
+   },
+   "per_function": {
+    "haldi": {
+     "ground": "#dca52b",
+     "ink": "#4a0f16",
+     "accent": "#7a1b25",
+     "border": "#7a1b25",
+     "note": "mambazham body, arakku border; dark text is arakku-brown, never black"
+    },
+    "mehendi": {
+     "ground": "#2f6f38",
+     "ink": "#f4ead3",
+     "accent": "#e7c36b",
+     "border": "#b8235a",
+     "note": "bottle-green body, rani border"
+    },
+    "sangeet": {
+     "ground": "#0f4c52",
+     "ink": "#f1e8d4",
+     "accent": "#d1aa55",
+     "border": "#6b2c6e",
+     "note": "peacock-neck body, vadamalli border"
+    },
+    "reception": {
+     "ground": "#5a2350",
+     "ink": "#f5ead6",
+     "accent": "#e2b95c",
+     "border": "#dca52b",
+     "note": "vadamalli body, mambazham border"
+    }
+   },
+   "contrast": {
+    "paper/ink": 8.83,
+    "paper/accent": 4.77,
+    "haldi ground/ink": 6.9,
+    "haldi ground/accent": 4.7,
+    "mehendi ground/ink": 5.09,
+    "mehendi ground/accent": 3.6,
+    "sangeet ground/ink": 7.92,
+    "sangeet ground/accent": 4.41,
+    "reception ground/ink": 9.84,
+    "reception ground/accent": 6.32
+   }
+  },
+  "type": {
+   "display": "Bodoni Moda",
+   "text": "Tiro Tamil",
+   "indic": "Tiro Tamil",
+   "why": "Bodoni Moda’s hairline-to-thick contrast is the zari against the silk, and its optical-size axis keeps the hairlines alive at 140 px. Tiro Tamil is a calm, letterpress-rooted Tamil book face that also carries the English details (its Latin has lining figures through lnum), so the card uses two families.",
+   "hero_sizes": {
+    "names": "Bodoni Moda 140 px, opsz 96, wght 500; italic ampersand",
+    "tamil_headline": "Tiro Tamil 150 px, line-height 1.65",
+    "invocation": "உ in Tiro Tamil 72 px, centred over the text column",
+    "details": "Tiro Tamil 36–40 px (Latin); the muhurtham time 46 px",
+    "minimum": "nothing under 34 px; Bodoni never below 60 px"
+   },
+   "figures": "Dates and the muhurtham time in Tiro Tamil with font-variant-numeric: lining-nums (lnum present; its default figures are old-style).",
+   "families_per_card": 2
+  },
+  "art_source": {
+   "kind": "vector",
+   "notes": "Border, teeth and zari are generated in SVG on a warp grid; no museum art."
+  },
+  "function_names": {
+   "invocation": {
+    "script": "Tamil",
+    "text": "உ",
+    "transliteration": "Pillaiyar suzhi",
+    "meaning": "the auspicious mark written at the head of a Tamil invitation",
+    "role": "invocation",
+    "cards": "every card, once, at the top"
+   },
+   "wedding": {
+    "headline": "Muhurtham",
+    "lines": [
+     {
+      "script": "Tamil",
+      "text": "முகூர்த்தம்",
+      "transliteration": "Muhurtham",
+      "meaning": "the auspicious hour (the wedding ceremony)",
+      "role": "title"
+     }
+    ]
+   },
+   "haldi": {
+    "headline": "Nalangu",
+    "lines": [
+     {
+      "script": "Tamil",
+      "text": "நலங்கு",
+      "transliteration": "Nalangu",
+      "meaning": "the turmeric and sandal ceremony (or Mangala Snanam, மங்கள ஸ்நானம், by community)",
+      "role": "title"
+     }
+    ]
+   },
+   "mehendi": {
+    "headline": "Mehendi",
+    "lines": [
+     {
+      "script": "Tamil",
+      "text": "மெஹந்தி",
+      "transliteration": "Mehendi",
+      "meaning": "henna",
+      "role": "title"
+     }
+    ]
+   },
+   "sangeet": {
+    "headline": "Kutcheri",
+    "lines": [
+     {
+      "script": "Tamil",
+      "text": "கச்சேரி",
+      "transliteration": "Kutcheri",
+      "meaning": "a music concert (or சங்கீத், Sangeet)",
+      "role": "title"
+     }
+    ]
+   },
+   "reception": {
+    "headline": "Varaverpu",
+    "lines": [
+     {
+      "script": "Tamil",
+      "text": "வரவேற்பு",
+      "transliteration": "Varaverpu",
+      "meaning": "the reception, the welcome",
+      "role": "title"
+     }
+    ]
+   }
+  },
+  "function_moods": {
+   "wedding": "Temple morning: arakku silk, parrot-green korvai, paired zari; formal, auspicious, unhurried.",
+   "haldi": "Mustard body, arakku border: the turmeric-and-sandal hour; lighter wording.",
+   "mehendi": "Bottle green with a rani border: afternoon, the women of the family, chatter.",
+   "sangeet": "Peacock-neck blue with a vadamalli border: a music evening, the card as a concert programme.",
+   "reception": "Vadamalli body with a mambazham border: the formal welcome, often on the eve of the muhurtham."
+  },
+  "film": {
+   "treatment": "Zari in lamplight (video.md T5, Kolam & Lamp, without the lamps or gopurams): the silk is complete at frame 0; the names catch the light once, as zari turns under a lamp.",
+   "preset": "hamsadhwani-veena",
+   "tonic": "C",
+   "seed": 31,
+   "transition": "fade",
+   "arch": null,
+   "particles": {
+    "open": "none",
+    "wedding": "jasmine",
+    "haldi": "none",
+    "mehendi": "leaf",
+    "sangeet": "none",
+    "reception": "jasmine",
+    "close": "none"
+   },
+   "extras": {
+    "parallax": 0.1,
+    "shimmer": 0.25,
+    "particle_alpha": 0.5,
+    "particle_size": 0.8,
+    "vignette": 0,
+    "grain": 0.03,
+    "paper": "#7a1b25",
+    "gold": "#d1aa55"
+   },
+   "what_moves": "Body and border are one cloth (depth 0; the zari pairs at 0.05), so nothing slides. Names ink in left to right, then one shimmer pass (0.25) like zari turning in lamplight; the Tamil headline inks in as a title (Tamil reads left to right); details fade up. Sparse jasmine (malli) on the Muhurtham and Varaverpu only. Fades between functions; Hamsadhwani is the auspicious opening raga of the South (video.md §13.3)."
+  },
+  "references": [
+   {
+    "file": "research/notes/video.md",
+    "where": "§10 T5 Kolam & Lamp",
+    "lesson": "South Indian motion vocabulary: Tamil text arriving word by word, the zari-border sweep, the getti melam swell at the muhurtham."
+   },
+   {
+    "file": "research/notes/pin-haldi-mehendi.md",
+    "where": "§7.4 Sari-pallu bands: a textile per tradition",
+    "lesson": "One textile per tradition as the whole suite system."
+   },
+   {
+    "file": "research/notes/market.md",
+    "where": "§6 Tamil row; §10.3",
+    "lesson": "Tamil function names (Nichayathartham, Nalangu, Muhurtham, Reception) and the gap in accurate South Indian systems."
+   },
+   {
+    "file": "research/notes/pin-haldi-mehendi.md",
+    "where": "§9 ref 6 (hm-haldi-handdrawn/pins/003.jpg)",
+    "lesson": "South Indian vocabulary with strong motifs and default type: exactly the gap this suite fills."
+   }
+  ],
+  "market_evidence": "market.md §10.3: accurate Tamil systems and function names are scarce in template libraries. The strongest South Indian Pinterest reference (pin-haldi-mehendi §9 ref 6) has good motifs and default type. Kanjeevaram colour names are how Tamil families already talk about colour, so the per-function shift needs no explanation.",
+  "why_not_ai": "AI “South Indian” cards are 3D gopurams, brass lamps and banana leaves under a gold gradient. This card has no illustration at all: it is a woven structure with whole-pick steps, interlocking teeth, paired zari and the odd zari joint, details only someone who has turned a korvai sari over would draw.",
+  "risks": [
+   "No black anywhere (inauspicious at Tamil weddings): text on light grounds is arakku-brown #4a0f16.",
+   "The Varaverpu is often the evening before the muhurtham: the slate must set reception_before_wedding: true and date it on the eve.",
+   "Nalangu differs by community (a pre-wedding turmeric ceremony in many families, a playful post-muhurtham game in Tamil Brahmin weddings): the culture review chooses Nalangu or Mangala Snanam for the haldi card.",
+   "Bodoni Moda’s hairlines vanish on phones below about 60 px: names only.",
+   "The border must never become a generic gold frame: one edge, woven, never four sides."
+  ]
+ },
+ {
+  "key": "cd-b-03",
+  "title": "Nani’s Phulkari",
+  "fit": "suite",
+  "tradition": "SIKH",
+  "community": "Punjabi Sikh (Punjab, Delhi, the diaspora)",
+  "site_style": "TRADITIONAL",
+  "concept": "Phulkari was embroidered by the women of a Punjabi family for a daughter’s wedding, and many brides still carry their nani’s bagh. Each card has a piece of a real nineteenth-century phulkari from the Cleveland Museum of Art (CC0), tacked on like a keepsake and cropped so the hand shows: the seam where two khaddar widths were joined, with the lattice slipping out of register across it, and the single break an embroiderer leaves against the evil eye. Everything else is quiet: a surmai (kohl blue-grey) ground, kesri (saffron) thread, and ੴ as typed text.",
+  "signature_device": "A real phulkari panel (museum photograph, CC0) tacked onto the card with a visible kesri running stitch, cropped so the embroiderer’s marks stay in: the offset seam where two khaddar widths meet and the one nazar break in the lattice.",
+  "craft_system": "The panel is a straight rectangular crop, never warped or AI-upscaled and always shown at or below native size (0.49–1.0x), set flat on the ground with a 1 px contact shadow. The running stitch is a vector dashed path 10–14 px inside the panel edge (dashes 9–12 px, gaps 7–9 px from Craft.rng; a 3 px kesri thread with a 1 px darker twist line), entering and leaving through the ground with a small knot at each end. Text never sits on embroidery; it sits on the ground beside or below the panel. The only other ornament is a short kesri stitch line used as the divider. Each function shows a different part of the two shawls: the lattice with its seam and nazar break (Anand Karaj), the golden bagh panel (Maiyan), the golden floss rows (Mehndi), the multicoloured triangle border as a tall strip (Jaggo), the wide lattice with its saw-tooth end band (Reception).",
+  "palette": {
+   "paper": "#29324a",
+   "ink": "#f3ead7",
+   "accent": "#e4a03c",
+   "others": [
+    "#7c1f1a",
+    "#d9a640",
+    "#efe3c8"
+   ],
+   "names": {
+    "paper": "surmai (kohl grey-blue)",
+    "ink": "unbleached khaddar",
+    "accent": "kesri thread",
+    "#7c1f1a": "madder khaddar",
+    "#d9a640": "golden floss",
+    "#efe3c8": "cream floss"
+   },
+   "per_function": {
+    "haldi": {
+     "ground": "#ebe2cc",
+     "ink": "#4b1712",
+     "accent": "#a5651a",
+     "note": "undyed khaddar ground for the Maiyan"
+    },
+    "mehendi": {
+     "ground": "#2d4630",
+     "ink": "#f2e9d6",
+     "accent": "#e4a03c",
+     "note": "deep green"
+    },
+    "sangeet": {
+     "ground": "#1b1e2b",
+     "ink": "#efe5d1",
+     "accent": "#e4a03c",
+     "note": "night for the Jaggo"
+    },
+    "reception": {
+     "ground": "#6b1b1a",
+     "ink": "#f6ecda",
+     "accent": "#e9b84a",
+     "note": "madder khaddar red"
+    }
+   },
+   "contrast": {
+    "paper/ink": 10.65,
+    "paper/accent": 5.69,
+    "haldi ground/ink": 11.38,
+    "haldi ground/accent": 3.64,
+    "mehendi ground/ink": 8.57,
+    "mehendi ground/accent": 4.63,
+    "sangeet ground/ink": 13.26,
+    "sangeet ground/accent": 7.41,
+    "reception ground/ink": 9.98,
+    "reception ground/accent": 6.36
+   }
+  },
+  "type": {
+   "display": "Alegreya SC",
+   "text": "Alegreya",
+   "indic": "Tiro Gurmukhi",
+   "why": "Alegreya was drawn from calligraphy and keeps a hand-made rhythm that sits beside embroidery without looking digital; its SC family gives true small caps for the names and labels (never faked), and Alegreya has lnum for lining dates. The checker counts Alegreya SC with Alegreya, so the card uses two families, Alegreya and Tiro Gurmukhi (three Google families with the SC cut). Tiro Gurmukhi is a traditional book Gurmukhi with careful tippi, bindi and addak placement.",
+   "hero_sizes": {
+    "names": "Alegreya SC Medium 120 px, tracked 0.04em (Latin only)",
+    "gurmukhi_headline": "Tiro Gurmukhi 150 px, line-height 1.55 (function cards: 190 px)",
+    "invocation": "ੴ in Tiro Gurmukhi 110 px",
+    "details": "Alegreya 38 px with lining figures",
+    "small_caps": "Alegreya SC at 34 px or more"
+   },
+   "figures": "Alegreya with font-variant-numeric: lining-nums (lnum present; its default figures are old-style).",
+   "families_per_card": 2
+  },
+  "art_source": {
+   "kind": "mixed",
+   "notes": "Two CC0 phulkari head shawls (Cleveland Museum of Art) as photographs; the stitch, ground and type are vector. Crop bounds avoid the museum’s grey backdrop, measured on 119762 at x < 46, y < 36 and y > 1908.",
+   "museum": [
+    {
+     "catalog_id": "cleveland:119762",
+     "card": "wedding",
+     "title": "Head Shawl (“Phulkari”), India, Punjab, 1800s",
+     "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/119762.jpg",
+     "crop": [
+      392,
+      420,
+      1412,
+      1100
+     ],
+     "crop_size": "1020 x 680",
+     "display": "860 x 573 px (0.84x), centred, 110 px from the top",
+     "tone": "Levels only: black point at the darkest khaddar, white point at the brightest floss; no hue, saturation or sharpening change.",
+     "mask": "Straight rectangle with a 1 px contact shadow; the kesri running stitch 12 px inside the edge; no feathering.",
+     "use": "The cream floss lattice with the seam where two khaddar widths meet (the lattice slips out of register about 80% down) and one nazar diamond; the triangle border runs down its left edge.",
+     "checked": [
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/phul-119762-center.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/g-119762.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/z-119762-bottom.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/proof-03.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/proof-03-edges.png"
+     ]
+    },
+    {
+     "catalog_id": "cleveland:119762",
+     "card": "haldi",
+     "title": "Head Shawl (“Phulkari”), India, Punjab, 1800s",
+     "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/119762.jpg",
+     "crop": [
+      52,
+      450,
+      388,
+      1250
+     ],
+     "crop_size": "336 x 800",
+     "display": "336 x 800 px (1.0x), 64 px from the right edge, the Gurmukhi headline to its left",
+     "tone": "Levels only; the two golds stay as they are.",
+     "mask": "Rectangle tacked on all four sides; it starts at x 52 to clear the grey backdrop and ends at x 388 before the herringbone band.",
+     "use": "The golden bagh panel for the Maiyan: stacked hexagonal blocks of golden floss.",
+     "checked": [
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/phul-119762-left.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/z-119762-edge.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/proof-03.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/proof-03-edges.png"
+     ]
+    },
+    {
+     "catalog_id": "cleveland:107844",
+     "card": "mehendi",
+     "title": "Head Shawl (Phulkari), India, Punjab, 1800s",
+     "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/107844.jpg",
+     "crop": [
+      1000,
+      900,
+      2000,
+      1500
+     ],
+     "crop_size": "1000 x 600",
+     "display": "860 x 516 px (0.86x), upper third",
+     "tone": "Levels only.",
+     "mask": "Straight rectangle, stitched on all four sides.",
+     "use": "Rows of golden floss diamonds running through the cream lattice.",
+     "checked": [
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/phul-107844-center.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/g-107844.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/proof-03.png"
+     ]
+    },
+    {
+     "catalog_id": "cleveland:119762",
+     "card": "sangeet",
+     "title": "Head Shawl (“Phulkari”), India, Punjab, 1800s",
+     "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/119762.jpg",
+     "crop": [
+      392,
+      40,
+      512,
+      1905
+     ],
+     "crop_size": "120 x 1865",
+     "display": "120 x 1865 px (1.0x), a tall strip 56 px from the left edge, tacked at top and bottom",
+     "tone": "Levels only.",
+     "mask": "Straight strip; y 40–1905 clears the backdrop at both ends.",
+     "use": "The triangle border (purple, green, black and white triangles between two herringbone bands) as the route of the Jaggo’s lamp-lit procession.",
+     "checked": [
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/z-119762-edge.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/proof-03.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/proof-03-edges.png"
+     ]
+    },
+    {
+     "catalog_id": "cleveland:107844",
+     "card": "reception",
+     "title": "Head Shawl (Phulkari), India, Punjab, 1800s",
+     "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/107844.jpg",
+     "crop": [
+      600,
+      1350,
+      2800,
+      1800
+     ],
+     "crop_size": "2200 x 450",
+     "display": "1080 x 221 px (0.49x) across the foot, bleeding off both sides and the bottom; stitch along its top edge only",
+     "tone": "Levels only.",
+     "mask": "Band; the stitch runs along the top edge only.",
+     "use": "The wide lattice ending in its saw-tooth golden end band.",
+     "checked": [
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/g-107844.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/proof-03.png"
+     ]
+    }
+   ]
+  },
+  "function_names": {
+   "invocation": {
+    "script": "Gurmukhi",
+    "text": "ੴ",
+    "transliteration": "Ik Onkar",
+    "meaning": "One Creator",
+    "role": "invocation",
+    "cards": "every card, once, at the top, as typed text only"
+   },
+   "wedding": {
+    "headline": "Anand Karaj",
+    "lines": [
+     {
+      "script": "Gurmukhi",
+      "text": "ਅਨੰਦ ਕਾਰਜ",
+      "transliteration": "Anand Karaj",
+      "meaning": "the ceremony of bliss",
+      "role": "title"
+     }
+    ]
+   },
+   "haldi": {
+    "headline": "Maiyan",
+    "lines": [
+     {
+      "script": "Gurmukhi",
+      "text": "ਮਾਈਆਂ",
+      "transliteration": "Maiyan",
+      "meaning": "the turmeric (vatna) days before the wedding",
+      "role": "title"
+     }
+    ]
+   },
+   "mehendi": {
+    "headline": "Mehndi",
+    "lines": [
+     {
+      "script": "Gurmukhi",
+      "text": "ਮਹਿੰਦੀ",
+      "transliteration": "Mehndi",
+      "meaning": "henna",
+      "role": "title"
+     }
+    ]
+   },
+   "sangeet": {
+    "headline": "Jaggo",
+    "lines": [
+     {
+      "script": "Gurmukhi",
+      "text": "ਜਾਗੋ",
+      "transliteration": "Jaggo",
+      "meaning": "“wake up” (the night procession with a lamp-lit pot)",
+      "role": "title"
+     }
+    ]
+   },
+   "reception": {
+    "headline": "Reception",
+    "lines": []
+   }
+  },
+  "function_moods": {
+   "wedding": "Morning at the gurdwara: surmai ground, cream lattice, kesri stitch; quiet and devout, no ornament but the textile.",
+   "haldi": "Undyed khaddar ground and the golden bagh: homely, oil-and-turmeric warmth.",
+   "mehendi": "Deep green and golden floss rows: an afternoon of songs and henna.",
+   "sangeet": "Night: one tall triangle border like a lit procession route; loud, but drawn calm.",
+   "reception": "Madder red and the wide lattice with its saw-tooth end: celebration, formal."
+  },
+  "film": {
+   "treatment": "A keepsake, already stitched: at frame 0 the panel is tacked on; light and text do the moving.",
+   "preset": "pahadi-bansuri",
+   "tonic": "D",
+   "seed": 37,
+   "transition": "arch",
+   "arch": "cusped",
+   "particles": {
+    "open": "none",
+    "wedding": "none",
+    "haldi": "marigold",
+    "mehendi": "leaf",
+    "sangeet": "none",
+    "reception": "rose",
+    "close": "none"
+   },
+   "extras": {
+    "parallax": 0.3,
+    "particle_alpha": 0.5,
+    "particle_size": 0.9,
+    "vignette": 0.05,
+    "grain": 0.03,
+    "shimmer": 0,
+    "text_blur": 0,
+    "paper": "#29324a",
+    "gold": "#e4a03c"
+   },
+   "what_moves": "Ground at depth 0; the phulkari panel and its stitch share one layer at depth 0.4, so the cloth lifts a hair off the ground as the camera breathes. ੴ is there from frame 0 and is never animated playfully; names ink in left to right; the Gurmukhi headline inks in as a title (Gurmukhi reads left to right); the stitch divider draws out (ruleReveal). No petals on the Anand Karaj; a few marigold petals on the Maiyan, leaves on the Mehndi, a light fall of rose on the Reception. Cusped-arch wipes between functions."
+  },
+  "references": [
+   {
+    "file": "research/museum/catalog.json",
+    "where": "cleveland:119762 and cleveland:107844",
+    "lesson": "Two CC0 Punjab phulkari head shawls of the 1800s (share_license_status = CC0); credit lines are stored per item."
+   },
+   {
+    "file": "research/notes/market.md",
+    "where": "§6 Punjabi / Sikh row; §10.4",
+    "lesson": "Maiyan/Vatna, Jaggo, Anand Karaj; phulkari bagh; Ik Onkar as an app glyph, never as art; Sikh sets are thin."
+   },
+   {
+    "file": "research/notes/pin-wedding.md",
+    "where": "§8.5 Museum fragments; §9 ref 2 (wed-pichwai/pins/011.jpg)",
+    "lesson": "A heritage textile with only an old-style serif: restraint as luxury."
+   },
+   {
+    "file": "research/notes/cc0-art.md",
+    "where": "Cautions",
+    "lesson": "Credit every piece, never use a museum name as endorsement, never AI-upscale."
+   }
+  ],
+  "market_evidence": "market.md §10.4: Sikh sets are thin in Indian template libraries while diaspora sites prove the demand, and §6 names phulkari as the Punjabi motif. A real phulkari is the premium signal the research asks for (market.md §10.2 and §11.4: real heritage texture over generated pattern).",
+  "why_not_ai": "The embroidery is a photograph of a real nineteenth-century shawl, shown below native resolution, with its seam, slipped lattice and nazar break; a generator produces a perfect, symmetrical “phulkari pattern”. The stitch has irregular dashes and knotted ends, and nothing glows.",
+  "risks": [
+   "Never depict the Gurus or the Khanda; ੴ once, as typed text, at the top; no Gurbani in Gurmukhi on the cards (Sikh guidelines).",
+   "The film must not imitate kirtan or the Laavan; some families will want the Anand Karaj scene silent, so the edit must allow muting that scene.",
+   "Crop bounds avoid the museum backdrop (measured on 119762: grey at x < 46, y < 36, y > 1908); any new crop must be re-measured.",
+   "Credit line in design.json credits: Head Shawl (Phulkari), Punjab, 1800s, The Cleveland Museum of Art, CC0; no museum name as endorsement."
+  ]
+ },
+ {
+  "key": "cd-b-04",
+  "title": "Parchin Kari",
+  "fit": "suite",
+  "tradition": "MUSLIM",
+  "community": "Indian Muslim (Agra, Lucknow, Delhi, Hyderabad; Urdu-reading families)",
+  "site_style": "FLORAL",
+  "concept": "Parchin kari, the stone inlay still cut by Agra’s craftsmen, sets flowering plants of carnelian, lapis lazuli, jade and malachite into white Makrana marble. The card is a marble slab with one inlaid plant: every petal and leaf is a separate flat stone with a hairline seam, the text sits in a black-marble line cartouche, and there are no birds, animals or figures, only the aniconic Mughal flower that suits a Nikah. The functions change the stone: yellow jasper for the Manjha, green serpentine for the Mehndi, black marble for the Dholki, red sandstone for the Walima.",
+  "signature_device": "Pietra-dura inlay: one Mughal flowering plant in which every petal and leaf is a separate flat stone (carnelian, lapis, jade, malachite) set into white marble with hairline seams, and the text held in a rectangular black-marble line cartouche.",
+  "craft_system": "Each stone is a closed flat shape cut from a shared outline, with a 1.2 px seam of darker marble showing between stones; no outline is drawn on top. Each stone gets its own mineral texture at 4–7% from Craft.rng: banding in carnelian, 6–10 pyrite flecks (#c9b27a, 1–2 px) in lapis, concentric bands in malachite, soft mottling in jade. The marble has a 3% grey vein and no polish highlight. One plant per card, asymmetric and botanical (it leans; leaves alternate), at the scale of Mughal botanical studies. The cartouche is a rectangle with chamfered corners inlaid as a 6 px black-marble line, never an arch or niche (that is S01’s territory).",
+  "palette": {
+   "paper": "#f0efea",
+   "ink": "#1d1c21",
+   "accent": "#a4372c",
+   "others": [
+    "#2b4f91",
+    "#5f8f6c",
+    "#1e6a50",
+    "#a8864a"
+   ],
+   "names": {
+    "paper": "Makrana marble",
+    "ink": "black marble",
+    "accent": "carnelian",
+    "#2b4f91": "lapis lazuli",
+    "#5f8f6c": "jade",
+    "#1e6a50": "malachite",
+    "#a8864a": "yellow stone"
+   },
+   "per_function": {
+    "haldi": {
+     "ground": "#d6b15d",
+     "ink": "#2a1c0d",
+     "accent": "#2b4f91",
+     "note": "yellow jasper slab for the Manjha / Mayun"
+    },
+    "mehendi": {
+     "ground": "#2d4a3d",
+     "ink": "#f0ece2",
+     "accent": "#e2c07a",
+     "note": "green serpentine"
+    },
+    "sangeet": {
+     "ground": "#19181c",
+     "ink": "#ece7dc",
+     "accent": "#c9a45c",
+     "note": "black marble for the Dholki"
+    },
+    "reception": {
+     "ground": "#8a3e2e",
+     "ink": "#f5f1ea",
+     "accent": "#f0d9a8",
+     "note": "red sandstone with white marble inlay, as on Mughal gateways"
+    }
+   },
+   "contrast": {
+    "paper/ink": 14.71,
+    "paper/accent": 5.77,
+    "haldi ground/ink": 8.11,
+    "haldi ground/accent": 3.92,
+    "mehendi ground/ink": 8.25,
+    "mehendi ground/accent": 5.58,
+    "sangeet ground/ink": 14.33,
+    "sangeet ground/accent": 7.53,
+    "reception ground/ink": 6.64,
+    "reception ground/accent": 5.41
+   }
+  },
+  "type": {
+   "display": "Marcellus",
+   "text": "Spectral",
+   "indic": "Gulzar",
+   "why": "Marcellus is an inscriptional roman, so the names read as letters cut in stone beside stone inlay; Spectral is a quiet text serif with lining figures for the details; Gulzar is a true Nastaliq for Urdu, and the Bismillah and the function names shaped correctly in a Chrome specimen.",
+   "hero_sizes": {
+    "names": "Marcellus 110 px capitals, tracked 0.06em (Latin only)",
+    "urdu_headline": "Gulzar 120 px, line-height 2.3, never tracked",
+    "bismillah": "Gulzar 64 px, line-height 2.2",
+    "details": "Spectral 36 px",
+    "minimum": "Urdu never below 44 px"
+   },
+   "figures": "All figures in Spectral (lining by default); Marcellus sets names only (its figures are not lining: 3, 5 and 9 drop below the baseline).",
+   "families_per_card": 3
+  },
+  "art_source": {
+   "kind": "vector",
+   "notes": "Inlay plants are drawn in SVG from Mughal botanical forms; no museum art (and no monument)."
+  },
+  "function_names": {
+   "invocation": {
+    "script": "Urdu",
+    "text": "بسم اللہ الرحمن الرحیم",
+    "transliteration": "Bismillah ir-Rahman ir-Rahim",
+    "meaning": "In the name of God, the Most Gracious, the Most Merciful",
+    "role": "invocation",
+    "cards": "every card, once, at the top, as typed text (or 786 if the slate gives it)"
+   },
+   "wedding": {
+    "headline": "Nikah",
+    "lines": [
+     {
+      "script": "Urdu",
+      "text": "نکاح",
+      "transliteration": "Nikah",
+      "meaning": "the marriage contract",
+      "role": "subtitle"
+     }
+    ]
+   },
+   "haldi": {
+    "headline": "Manjha",
+    "lines": [
+     {
+      "script": "Urdu",
+      "text": "مانجھا",
+      "transliteration": "Manjha",
+      "meaning": "the turmeric ceremony (Hyderabad and the Deccan; Mayun, مایوں, in Lucknow and Delhi)",
+      "role": "subtitle"
+     }
+    ]
+   },
+   "mehendi": {
+    "headline": "Mehndi",
+    "lines": [
+     {
+      "script": "Urdu",
+      "text": "مہندی",
+      "transliteration": "Mehndi",
+      "meaning": "henna",
+      "role": "subtitle"
+     }
+    ]
+   },
+   "sangeet": {
+    "headline": "Dholki",
+    "lines": [
+     {
+      "script": "Urdu",
+      "text": "ڈھولکی",
+      "transliteration": "Dholki",
+      "meaning": "the evening of dholak songs (or Mehfil, محفل)",
+      "role": "subtitle"
+     }
+    ]
+   },
+   "reception": {
+    "headline": "Walima",
+    "lines": [
+     {
+      "script": "Urdu",
+      "text": "ولیمہ",
+      "transliteration": "Walima",
+      "meaning": "the wedding feast given by the groom’s family",
+      "role": "subtitle"
+     }
+    ]
+   }
+  },
+  "function_moods": {
+   "wedding": "White marble and one carnelian-and-jade flowering plant: calm, devout, formal; generous margins.",
+   "haldi": "Yellow jasper and a small lapis-and-white plant: homely, the women’s afternoon.",
+   "mehendi": "Green serpentine and a carnelian plant: festive.",
+   "sangeet": "Black marble and a white-and-gold narcissus: evening songs and the dholak.",
+   "reception": "Red sandstone with white inlay: the feast, warm and grand."
+  },
+  "film": {
+   "treatment": "Inlay at rest (video.md T6 Girih Construct, translated from geometry to stone): the slab is complete at frame 0; the only motion is text, in the direction of its script.",
+   "preset": "hijaz-qanun",
+   "tonic": "D",
+   "seed": 47,
+   "transition": "arch",
+   "arch": "pointed",
+   "particles": {
+    "open": "none",
+    "wedding": "none",
+    "haldi": "none",
+    "mehendi": "leaf",
+    "sangeet": "none",
+    "reception": "none",
+    "close": "none"
+   },
+   "extras": {
+    "parallax": 0.1,
+    "particle_alpha": 0.45,
+    "particle_size": 0.8,
+    "vignette": 0,
+    "grain": 0.025,
+    "shimmer": 0,
+    "text_blur": 0,
+    "paper": "#f0efea",
+    "gold": "#a8864a"
+   },
+   "what_moves": "Marble at depth 0 and the inlaid plant at 0.05 (inlay is flush with the stone). The Bismillah is there from frame 0 and never animated. Latin names ink in left to right; every Urdu line carries role subtitle so it fades up and never wipes left to right, until the engine gains a right-to-left wipe. Pointed-arch wipes between functions; only a few leaves on the Mehndi."
+  },
+  "references": [
+   {
+    "file": "research/notes/video.md",
+    "where": "§10 T6 Girih Construct",
+    "lesson": "Urdu lines move right to left; the Bismillah is present from frame 0 and never animated playfully; no figures at all."
+   },
+   {
+    "file": "research/notes/pin-other-functions.md",
+    "where": "§8.1 Walima; §12 ref 14 (oth-walima/pins/004.jpg)",
+    "lesson": "Walima naming and order (“Dinner & reception to follow”); keep the palette, drop the figures."
+   },
+   {
+    "file": "research/notes/pin-wedding.md",
+    "where": "§9 ref 14 (wed-x-islamic-geo/pins/001.jpg, AVOID)",
+    "lesson": "AI zellige, glowing lanterns, gold-flake splatter and a Latin “Bismillah”: everything this design refuses."
+   },
+   {
+    "file": "research/notes/market.md",
+    "where": "§6 Muslim row; §10.4",
+    "lesson": "Mangni, Manjha/Mayun, Mehndi, Nikah, Walima; no figurative images; respectful Muslim sets are thin."
+   }
+  ],
+  "market_evidence": "market.md §10.4: respectful Muslim sets (Nikah and Walima without figures) are thin in Indian libraries, and Pinterest’s Islamic boards are dominated by AI zellige and lanterns (pin-wedding §9 ref 14). Mughal floral inlay reads at once as Indian-Muslim heritage without using calligraphy as ornament.",
+  "why_not_ai": "The flower is built from separate flat stones with seams and per-stone mineral texture, not a painted gradient; it is one asymmetric, botanically plausible plant; and there are no lanterns, crescents, glowing domes or gold flakes.",
+  "risks": [
+   "Parchin kari is best known from mausoleums (the Taj Mahal, I’timad-ud-Daula): never show or name a monument; present it as Agra’s living inlay craft (table tops, plates, boxes). The culture review confirms comfort.",
+   "Urdu: Gulzar shapes the Bismillah and the function names correctly in a Chrome specimen, but every Urdu line needs native verification; never letter-space; line-height 2.2 or more.",
+   "Engine: names and titles ink in left to right, so every Urdu line must carry role subtitle (the slate assigns roles).",
+   "Some families prefer no melody for the Nikah: keep the hijaz-qanun bed replaceable by silence or daf alone.",
+   "No birds, animals or people anywhere, including the film’s particles (leaves only)."
+  ]
+ },
+ {
+  "key": "cd-b-05",
+  "title": "Gharchola Grid",
+  "fit": "suite",
+  "tradition": "HINDU",
+  "community": "Gujarati Hindu (Ahmedabad, Surat, Saurashtra, Kutch; Mumbai and the diaspora)",
+  "site_style": "TRADITIONAL",
+  "concept": "A Gujarati wedding is told by two saris: the white Panetar with its red border, given by the bride’s mama, and the red Gharchola with its zari grid, from her new family, draped over her during the ceremony. Each card is that moment: a white Panetar panel lying over a Gharchola grid whose squares hold counted bandhani dots. The grid changes colour with the function; the panel carries the words.",
+  "signature_device": "A white Panetar panel with a red border laid over a Gharchola zari grid whose squares are filled with counted bandhani dot patterns (ekdali, trikunti, chaubundi, satbundi): dots and grid only, no figures.",
+  "craft_system": "Bandhani is counted, never scattered: each grid square is a 9×9 dot lattice and its motif is built by rule from the named dot types (ekdali one dot, trikunti three in a triangle, chaubundi four in a square, satbundi seven in a flower). Each dot is a tied-and-dyed ring, an irregular 2–3 px light ring around a tinted centre, its size and roundness varied ±12% by Craft.rng, so the field shimmers the way resist dots do. Zari grid lines are paired 3 px lines on a strict grid with a 1 px plate offset. The Panetar panel is flat white silk with a 1 px shadow and a red border band dotted with tiny white trikunti. Dot pitch is at least 14 px so phones do not moiré. No putli (dancing figures): the dots carry the identity.",
+  "palette": {
+   "paper": "#f3eee3",
+   "ink": "#3b0e0f",
+   "accent": "#b21f1f",
+   "others": [
+    "#9b1b1f",
+    "#c99a3e",
+    "#2f7d3b",
+    "#1f2c55"
+   ],
+   "names": {
+    "paper": "Panetar white silk",
+    "ink": "kumkum brown",
+    "accent": "Panetar red border",
+    "#9b1b1f": "Gharchola red",
+    "#c99a3e": "zari",
+    "#2f7d3b": "bandhani green",
+    "#1f2c55": "garba-night indigo"
+   },
+   "per_function": {
+    "haldi": {
+     "ground": "#f6e7b8",
+     "ink": "#3b1d0b",
+     "accent": "#9b1b1f",
+     "field": "#d9a21f",
+     "note": "haldi-washed panel over a turmeric grid with red dots"
+    },
+    "mehendi": {
+     "ground": "#eef0e2",
+     "ink": "#1f3a22",
+     "accent": "#2f7d3b",
+     "field": "#2f7d3b",
+     "note": "green grid with white and yellow dots"
+    },
+    "sangeet": {
+     "ground": "#f3eee3",
+     "ink": "#1f2c55",
+     "accent": "#1f2c55",
+     "field": "#1f2c55",
+     "note": "indigo grid with mirror-work dots for the Garba"
+    },
+    "reception": {
+     "ground": "#f3eee3",
+     "ink": "#4a1028",
+     "accent": "#6b1736",
+     "field": "#6b1736",
+     "note": "maroon grid with gold dots"
+    }
+   },
+   "contrast": {
+    "paper/ink": 14.45,
+    "paper/accent": 5.84,
+    "haldi ground/ink": 12.47,
+    "haldi ground/accent": 6.63,
+    "mehendi ground/ink": 10.79,
+    "mehendi ground/accent": 4.42,
+    "sangeet ground/ink": 11.71,
+    "sangeet ground/accent": 11.71,
+    "reception ground/ink": 13.0,
+    "reception ground/accent": 10.08
+   }
+  },
+  "type": {
+   "display": "Shrikhand",
+   "text": "Rasa",
+   "indic": "Shrikhand",
+   "why": "Shrikhand is a Gujarati-first display face whose Latin follows the Gujarati, so ગરબા and “Garba” match in weight and swing, like the painted headers of a kankotri. Rasa is a Gujarati and Latin text face with lining figures for the ritual list and the names. Two families.",
+   "hero_sizes": {
+    "gujarati_headline": "Shrikhand 190 px, line-height 1.5 (function cards); 150 px on the wedding card",
+    "latin_function_word": "Shrikhand 110 px",
+    "names": "Rasa SemiBold 120 px",
+    "invocation": "Rasa 44 px",
+    "details": "Rasa 38 px"
+   },
+   "figures": "Rasa (lining by default) for every date and ritual time.",
+   "families_per_card": 2
+  },
+  "art_source": {
+   "kind": "vector",
+   "notes": "Grid, dots and panel are generated in SVG; no museum art."
+  },
+  "function_names": {
+   "invocation": {
+    "script": "Gujarati",
+    "text": "શ્રી ગણેશાય નમઃ",
+    "transliteration": "Shri Ganeshaya Namah",
+    "meaning": "Salutations to Lord Ganesha",
+    "role": "invocation",
+    "cards": "every card, once, at the top (the culture review sets the line for Jain families)"
+   },
+   "wedding": {
+    "headline": "Shubh Lagna",
+    "lines": [
+     {
+      "script": "Gujarati",
+      "text": "શુભ લગ્ન",
+      "transliteration": "Shubh Lagna",
+      "meaning": "auspicious wedding",
+      "role": "title"
+     }
+    ]
+   },
+   "haldi": {
+    "headline": "Pithi",
+    "lines": [
+     {
+      "script": "Gujarati",
+      "text": "પીઠી",
+      "transliteration": "Pithi",
+      "meaning": "the turmeric paste ceremony",
+      "role": "title"
+     }
+    ]
+   },
+   "mehendi": {
+    "headline": "Mehndi",
+    "lines": [
+     {
+      "script": "Gujarati",
+      "text": "મહેંદી",
+      "transliteration": "Mehndi",
+      "meaning": "henna",
+      "role": "title"
+     }
+    ]
+   },
+   "sangeet": {
+    "headline": "Garba",
+    "lines": [
+     {
+      "script": "Gujarati",
+      "text": "ગરબા",
+      "transliteration": "Garba",
+      "meaning": "the circle dance night (or Dandiya Raas)",
+      "role": "title"
+     }
+    ]
+   },
+   "reception": {
+    "headline": "Reception",
+    "lines": [
+     {
+      "script": "Gujarati",
+      "text": "સ્વાગત સમારંભ",
+      "transliteration": "Swagat Samarambh",
+      "meaning": "the reception (wording to be confirmed by the culture review)",
+      "role": "subtitle"
+     }
+    ]
+   }
+  },
+  "function_moods": {
+   "wedding": "Red-and-zari grid under a white Panetar: the most formal card, the ritual times (mandap muhurat, hasta melap) listed like a kankotri.",
+   "haldi": "Turmeric grid, red dots, a haldi-washed panel: sunny, messy, family.",
+   "mehendi": "Green grid with white and yellow dots: a relaxed afternoon of songs.",
+   "sangeet": "Indigo grid with mirror dots: a night of circles.",
+   "reception": "Maroon grid with gold dots: the formal dinner."
+  },
+  "film": {
+   "treatment": "Cloth over cloth, and the garba ring (video.md T4 Block-Print Press restraint): panel and grid are complete at frame 0; functions arrive through a circular wipe like a ring of dancers.",
+   "preset": "kafi-dholak",
+   "tonic": "A",
+   "seed": 52,
+   "transition": "mandala",
+   "arch": null,
+   "particles": {
+    "open": "none",
+    "wedding": "marigold",
+    "haldi": "marigold",
+    "mehendi": "leaf",
+    "sangeet": "flakes",
+    "reception": "none",
+    "close": "none"
+   },
+   "extras": {
+    "parallax": 0.3,
+    "particle_alpha": 0.5,
+    "particle_size": 0.9,
+    "vignette": 0.05,
+    "grain": 0.03,
+    "shimmer": 0,
+    "paper": "#f3eee3",
+    "gold": "#c99a3e"
+   },
+   "what_moves": "The grid at depth 0 and the Panetar panel at depth 0.4, so the panel slips a pixel over the grid, cloth over cloth. The Gujarati headline inks in as a title, names ink in, the ritual times fade up as a list. Mandala wipes between functions; marigold on the Shubh Lagna and Pithi, leaves on the Mehndi, sparse mirror flakes on the Garba."
+  },
+  "references": [
+   {
+    "file": "research/notes/pin-wedding.md",
+    "where": "§9 ref 13 (wed-x-kankotri/pins/005.jpg)",
+    "lesson": "The Gujarati kankotri’s information architecture (ritual boxes, family lists): take the structure, not the clutter."
+   },
+   {
+    "file": "research/notes/pin-haldi-mehendi.md",
+    "where": "§9 ref 5 (hm-pithi/pins/008.jpg)",
+    "lesson": "Gujarati “Mandvo & Pithi”: one motif per cell, regional naming done well."
+   },
+   {
+    "file": "research/notes/market.md",
+    "where": "§6 Gujarati row",
+    "lesson": "Pithi, Mandap Mahurat, Garba/Dandiya, the kankotri; bandhani dot grids and mirror-work dots."
+   },
+   {
+    "file": "research/notes/pin-wedding.md",
+    "where": "§8.3 Ritual geometry generated by rule",
+    "lesson": "Patterns built by rule in code: here the counted dot types of bandhani."
+   }
+  ],
+  "market_evidence": "market.md §6 names bandhani dot grids and the kankotri as the Gujarati card’s own language and §10.3 says accurate Gujarati systems are scarce; the two Gujarati Pinterest references (pin-wedding §9 ref 13, pin-haldi-mehendi §9 ref 5) show the structure families expect, with weak drawing.",
+  "why_not_ai": "Generators scatter random dots or paint a blurry tie-dye texture. Here every dot is a counted resist ring in a named bandhani pattern on a strict zari grid, and the card’s idea (the mama’s Panetar under the in-laws’ Gharchola) is a ritual fact, not a style prompt.",
+  "risks": [
+   "Shrikhand is loud: headlines only, names in Rasa. Check ગ્ન, ણે and the anusvara in મહેંદી at 400%.",
+   "Panetar and Gharchola are worn by Hindu and Jain Gujarati brides; the culture review sets the invocation for Jain families (no Ganesha line).",
+   "The 52-square layout is often called bavan bhag; confirm the term before it appears in any copy (it is not on the cards).",
+   "Mirror flakes on the Garba card stay sparse (alpha 0.5 or less): confetti is a listed cliche (video.md §11).",
+   "Dot fields can moiré at phone size: pitch 14 px or more, tested at 360 px wide."
+  ]
+ },
+ {
+  "key": "cd-b-06",
+  "title": "Sanjhi Cutwork",
+  "fit": "suite",
+  "tradition": "HINDU",
+  "community": "North Indian Hindu (Braj: Mathura and Vrindavan; Delhi NCR; Uttar Pradesh)",
+  "site_style": "ILLUSTRATED",
+  "concept": "Sanjhi is the paper-stencil art of Mathura and Vrindavan, cut freehand with scissors from a single sheet. Each card is one such sheet: a flowering grove with a pond, parrots and a kadamb tree cut from white paper, laid over a flat colour that shows only through the cuts. The sheet stays white across the suite while the colour underneath changes: sindoor for the wedding, turmeric for the Haldi, henna for the Mehendi, night indigo for the Sangeet, aubergine for the Pritibhoj.",
+  "signature_device": "One continuous scissor-cut sheet (every positive shape bridged to the next, checked in code) with an asymmetric flowering grove cut into it, lying over a flat coloured underlay that shows only through the cuts, with a 1–2 px honest shadow.",
+  "craft_system": "The sheet is one SVG path with even-odd holes, built from motif cut-outs and then validated: a connectivity test on a 2 px raster proves the sheet is a single piece (a stencil with a floating island would fall apart), and every bridge is at least 3 px. Scissor marks: curves are runs of short, nearly straight 8–14 px segments, with 1–2 px over-cut nicks at sharp inner corners from Craft.rng. Shadow: one 1.5 px offset, 2 px blur, 22% of the underlay’s darkest tone, nothing more. Text sits on an uncut field of the sheet, never over cuts. The grove grows from the bottom-left corner and the right edge only; nothing is mirrored.",
+  "palette": {
+   "paper": "#f3f1ea",
+   "ink": "#3a120e",
+   "accent": "#b5281f",
+   "others": [
+    "#e0a524",
+    "#5b6b2f",
+    "#1f2a44",
+    "#4a2340"
+   ],
+   "names": {
+    "paper": "white sanjhi paper",
+    "ink": "kattha brown",
+    "accent": "sindoor underlay",
+    "#e0a524": "turmeric",
+    "#5b6b2f": "henna",
+    "#1f2a44": "night indigo",
+    "#4a2340": "aubergine"
+   },
+   "per_function": {
+    "haldi": {
+     "ground": "#f3f1ea",
+     "ink": "#3a1d0a",
+     "accent": "#9a5a06",
+     "underlay": "#e0a524",
+     "note": "text sits on the white sheet; turmeric shows through the cuts"
+    },
+    "mehendi": {
+     "ground": "#f3f1ea",
+     "ink": "#2c3317",
+     "accent": "#5b6b2f",
+     "underlay": "#5b6b2f",
+     "note": "henna underlay"
+    },
+    "sangeet": {
+     "ground": "#f3f1ea",
+     "ink": "#1f2a44",
+     "accent": "#1f2a44",
+     "underlay": "#1f2a44",
+     "note": "night indigo underlay; a crescent moon among the cuts"
+    },
+    "reception": {
+     "ground": "#f3f1ea",
+     "ink": "#4a2340",
+     "accent": "#4a2340",
+     "underlay": "#4a2340",
+     "note": "aubergine underlay; a row of cut diyas"
+    }
+   },
+   "contrast": {
+    "paper/ink": 14.6,
+    "paper/accent": 5.65,
+    "haldi ground/ink": 13.66,
+    "haldi ground/accent": 4.84,
+    "mehendi ground/ink": 11.66,
+    "mehendi ground/accent": 5.18,
+    "sangeet ground/ink": 12.62,
+    "sangeet ground/accent": 12.62,
+    "reception ground/ink": 11.57,
+    "reception ground/accent": 11.57
+   }
+  },
+  "type": {
+   "display": "Libre Caslon Display",
+   "text": "Libre Caslon Text",
+   "indic": "Rozha One",
+   "why": "Rozha One is a high-contrast Devanagari display face whose thick-thin strokes look cut rather than written; Libre Caslon Display matches that contrast for the names, and Libre Caslon Text (the same design at text size) keeps the details readable with lining figures.",
+   "hero_sizes": {
+    "names": "Libre Caslon Display 130 px",
+    "devanagari_headline": "Rozha One 170 px, line-height 1.55 (function cards: 210 px)",
+    "invocation": "Rozha One 52 px",
+    "details": "Libre Caslon Text 36 px",
+    "minimum": "Rozha One never below 60 px"
+   },
+   "figures": "Libre Caslon Text (lining by default).",
+   "families_per_card": 3
+  },
+  "art_source": {
+   "kind": "vector",
+   "notes": "The sheet is generated and validated in code. met:454343 (Album Page with Cut-Paper Decoration, India, ca. 1625–50, CC0) was studied for its cutting grammar only and is not used as art (contact sheet: /tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/cutpaper.png)."
+  },
+  "function_names": {
+   "invocation": {
+    "script": "Devanagari",
+    "text": "॥ श्री गणेशाय नमः ॥",
+    "transliteration": "Shri Ganeshaya Namah",
+    "meaning": "Salutations to Lord Ganesha",
+    "role": "invocation",
+    "cards": "every card, once, at the top"
+   },
+   "wedding": {
+    "headline": "Shubh Vivah",
+    "lines": [
+     {
+      "script": "Devanagari",
+      "text": "शुभ विवाह",
+      "transliteration": "Shubh Vivah",
+      "meaning": "auspicious wedding",
+      "role": "title"
+     }
+    ]
+   },
+   "haldi": {
+    "headline": "Haldi",
+    "lines": [
+     {
+      "script": "Devanagari",
+      "text": "हल्दी",
+      "transliteration": "Haldi",
+      "meaning": "turmeric",
+      "role": "title"
+     }
+    ]
+   },
+   "mehendi": {
+    "headline": "Mehendi",
+    "lines": [
+     {
+      "script": "Devanagari",
+      "text": "मेहंदी",
+      "transliteration": "Mehendi",
+      "meaning": "henna",
+      "role": "title"
+     }
+    ]
+   },
+   "sangeet": {
+    "headline": "Sangeet",
+    "lines": [
+     {
+      "script": "Devanagari",
+      "text": "संगीत",
+      "transliteration": "Sangeet",
+      "meaning": "music",
+      "role": "title"
+     }
+    ]
+   },
+   "reception": {
+    "headline": "Pritibhoj",
+    "lines": [
+     {
+      "script": "Devanagari",
+      "text": "प्रीतिभोज",
+      "transliteration": "Pritibhoj",
+      "meaning": "the feast of affection (the reception dinner)",
+      "role": "title"
+     }
+    ]
+   }
+  },
+  "function_moods": {
+   "wedding": "White cut sheet over sindoor red: a grove in bloom; formal and bright.",
+   "haldi": "Over turmeric: marigold bushes and a pond; sunny and quick.",
+   "mehendi": "Over henna: creepers and parrots; an afternoon garden.",
+   "sangeet": "Over night indigo: the grove at night with a cut crescent moon; music.",
+   "reception": "Over aubergine: the grove with a row of cut diyas; the evening feast."
+  },
+  "film": {
+   "treatment": "Two planes of paper (pin-wedding §8.7, cut-paper planes): the underlay and the cut sheet are real layers, and the film’s only depth is the gap between them.",
+   "preset": "bhupali-santoor",
+   "tonic": "F",
+   "seed": 61,
+   "transition": "fade",
+   "arch": null,
+   "particles": {
+    "open": "none",
+    "wedding": "none",
+    "haldi": "marigold",
+    "mehendi": "leaf",
+    "sangeet": "none",
+    "reception": "none",
+    "close": "none"
+   },
+   "extras": {
+    "parallax": 0.5,
+    "particle_alpha": 0.5,
+    "particle_size": 0.8,
+    "vignette": 0,
+    "grain": 0.03,
+    "shimmer": 0,
+    "paper": "#f3f1ea",
+    "gold": "#b5281f"
+   },
+   "what_moves": "Underlay at depth 0 and the cut sheet at depth 1.0 with parallax 0.5, so the colour shifts about a pixel behind the cuts and the shadow edge moves with it: real paper depth, no lighting effects. Names ink in left to right; the Devanagari headline inks in as a title; details fade up. A few marigold petals on the Haldi and leaves on the Mehendi; nothing else falls."
+  },
+  "references": [
+   {
+    "file": "research/notes/pin-wedding.md",
+    "where": "§8.7 Cut-paper planes",
+    "lesson": "Two or three flat tones with at most a 1–2 px honest shadow."
+   },
+   {
+    "file": "research/notes/pin-haldi-mehendi.md",
+    "where": "§7.6 Paper-cut poster",
+    "lesson": "Paper-cut as a young, poster-like direction for Haldi and Mehendi."
+   },
+   {
+    "file": "research/notes/market.md",
+    "where": "§11.3 Use ornament from named traditions, drawn with geometry",
+    "lesson": "Tie the paper-cut look to a named Indian craft and its rules."
+   },
+   {
+    "file": "research/museum/catalog.json",
+    "where": "met:454343",
+    "lesson": "Cut-paper decoration, India, ca. 1625–50: studied for how cut shapes bridge; not used as art."
+   }
+  ],
+  "market_evidence": "Paper-cut is a live Pinterest direction for wedding and haldi cards (pin-wedding §8.7, pin-haldi-mehendi §7.6), but what is there is laser-cut lookalikes with mirrored symmetry; sanjhi grammar ties the look to a named Braj craft, as market.md §11.3 asks.",
+  "why_not_ai": "Generators fake paper-cut with soft drop shadows, floating islands and perfect symmetry. This sheet is provably one piece, cut asymmetrically with scissor nicks and short straight runs, and casts a 1–2 px shadow.",
+  "risks": [
+   "Sanjhi is devotional (temple floor stencils of Krishna’s lila) and also names the Sanjhi worship of Pitru Paksha; the cards use only its cutting grammar and grove motifs, never Krishna or Radha. If the culture review is uneasy with the name, the fallback title is “Kagaz Kaat” with the same system.",
+   "The connectivity test must pass on every card; a floating island is a must-fix.",
+   "Rozha One’s hairlines need 150 px or more for the headline on phones; check the reph and the conjuncts in प्रीतिभोज at 400%."
+  ]
+ },
+ {
+  "key": "cd-b-07",
+  "title": "Kinkhab Swatchbook",
+  "fit": "suite",
+  "tradition": "HINDU",
+  "community": "North Indian Hindu (Varanasi and Purvanchal; Delhi; families with a Banarasi trousseau)",
+  "site_style": "ROYAL",
+  "concept": "Before a North Indian wedding the family sits with a Banaras weaver and turns the pages of his swatch book. Each card is a page of that book: a pinked swatch of real eighteenth- or nineteenth-century brocade (Cleveland Museum of Art and the Met, CC0) tipped onto a plain board with two linen hinge tapes, set very slightly off square, with the function written beside it as a label. Five functions, five brocades: crimson with gold flowering plants, saffron with gold sprays, bottle green with pink bouquets, blue with pink-and-gold plants, crimson with sun-over-water roundels.",
+  "signature_device": "A pinked-edge swatch of real brocade (museum photograph, CC0) tipped onto a plain board with two linen hinge tapes and set 0.6–1.2° off square, like a page of a weaver’s sample book.",
+  "craft_system": "Crops are square (1200–1800 px of source) shown at 0.6x or less (about 700 px), so the weave is sharper than the screen. The pinked edge is an SVG clip with a 14 px zigzag pitch and ±1 px Craft.rng variation; two linen hinge tapes (90×36 px, #e9e2d0 with a 4% weave texture) cross the top corners; a 2 px contact shadow; the rotation comes from Craft.rng between 0.6 and 1.2°. Boards are flat with a 3% pulp grain. Text sits on the board below the swatch in a catalogue-label hierarchy (function large, details small). No other ornament: the brocade is the ornament.",
+  "palette": {
+   "paper": "#e3e0d8",
+   "ink": "#2b1416",
+   "accent": "#8a1832",
+   "others": [
+    "#c8a45a",
+    "#9b1c31",
+    "#e9e2d0"
+   ],
+   "names": {
+    "paper": "stone-grey board",
+    "ink": "aubergine-black",
+    "accent": "Banarasi crimson",
+    "#c8a45a": "zari gold",
+    "#9b1c31": "crimson silk",
+    "#e9e2d0": "linen hinge tape"
+   },
+   "per_function": {
+    "haldi": {
+     "ground": "#24324f",
+     "ink": "#f3e7cf",
+     "accent": "#e0a25a",
+     "note": "indigo board under the saffron brocade"
+    },
+    "mehendi": {
+     "ground": "#ecd6d0",
+     "ink": "#2b2224",
+     "accent": "#1f3b33",
+     "note": "blush board under the bottle-green fragment"
+    },
+    "sangeet": {
+     "ground": "#262629",
+     "ink": "#efe6d6",
+     "accent": "#d9a3a9",
+     "note": "charcoal board under the blue brocade"
+    },
+    "reception": {
+     "ground": "#efe9dd",
+     "ink": "#3a1420",
+     "accent": "#9b1c31",
+     "note": "ivory board under the roundel brocade"
+    }
+   },
+   "contrast": {
+    "paper/ink": 13.11,
+    "paper/accent": 7.05,
+    "haldi ground/ink": 10.43,
+    "haldi ground/accent": 5.77,
+    "mehendi ground/ink": 11.12,
+    "mehendi ground/accent": 8.72,
+    "sangeet ground/ink": 12.19,
+    "sangeet ground/accent": 7.01,
+    "reception ground/ink": 13.35,
+    "reception ground/accent": 6.67
+   }
+  },
+  "type": {
+   "display": "Eczar",
+   "text": "EB Garamond",
+   "indic": "Eczar",
+   "why": "Eczar’s Devanagari and Latin share a weight and a slightly brushed edge, so शुभ परिणय and the couple’s names read as one hand on the label; EB Garamond is a quiet catalogue voice for the details, with lining figures by default.",
+   "hero_sizes": {
+    "names": "Eczar SemiBold 120 px",
+    "devanagari_headline": "Eczar 150 px, line-height 1.55",
+    "details": "EB Garamond 38 px",
+    "caption": "EB Garamond italic 34 px (an optional textile caption under the swatch)"
+   },
+   "figures": "EB Garamond (lining by default) for dates and times.",
+   "families_per_card": 2
+  },
+  "art_source": {
+   "kind": "museum",
+   "notes": "Five CC0 textiles, one per function; levels only, never recoloured, never upscaled. Credits use the museums’ own wording.",
+   "museum": [
+    {
+     "catalog_id": "cleveland:107863",
+     "card": "wedding",
+     "title": "Brocade, India, Benares ?, 18th–19th century",
+     "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/107863.jpg",
+     "crop": [
+      1100,
+      330,
+      2300,
+      1530
+     ],
+     "crop_size": "1200 x 1200",
+     "display": "700 x 700 px (0.58x), top half, centred",
+     "tone": "Levels only: black and white points from the swatch’s own deepest shadow and brightest zari; no hue or saturation change.",
+     "mask": "Pinked square clip (14 px zigzag), two hinge tapes, 0.6–1.2° rotation, 2 px contact shadow.",
+     "use": "Crimson silk with rows of gold flowering-plant butis.",
+     "checked": [
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/kinkhab-swatches.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/proof-07.png"
+     ]
+    },
+    {
+     "catalog_id": "cleveland:108090",
+     "card": "haldi",
+     "title": "Brocade, India, Benares ?, 19th century",
+     "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/108090.jpg",
+     "crop": [
+      1100,
+      386,
+      2300,
+      1586
+     ],
+     "crop_size": "1200 x 1200",
+     "display": "700 x 700 px (0.58x); alternative crop (900, 186, 2500, 1786) at 0.44x for whole sprays",
+     "tone": "Levels only; the orange stays orange.",
+     "mask": "As the wedding swatch.",
+     "use": "Saffron-orange silk with large gold flowering sprays, cut by the swatch edge as a real swatch is.",
+     "checked": [
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/kinkhab-swatches.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/proof-07.png"
+     ]
+    },
+    {
+     "catalog_id": "met:698602",
+     "card": "mehendi",
+     "title": "Textile Fragment, India, 18th century",
+     "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/698602.jpg",
+     "crop": [
+      790,
+      1100,
+      2590,
+      2900
+     ],
+     "crop_size": "1800 x 1800",
+     "display": "700 x 700 px (0.39x)",
+     "tone": "Levels only.",
+     "mask": "As the wedding swatch.",
+     "use": "Bottle-green ground with pink-and-red bouquets and blue leaves (cc0-art.md §3 #13, “a ready Mehendi ground”).",
+     "checked": [
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/brocade-698602.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/kinkhab-swatches.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/proof-07.png"
+     ]
+    },
+    {
+     "catalog_id": "cleveland:108099",
+     "card": "sangeet",
+     "title": "Brocade, India, Benares ?, 19th century",
+     "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/108099.jpg",
+     "crop": [
+      468,
+      900,
+      2068,
+      2500
+     ],
+     "crop_size": "1600 x 1600",
+     "display": "700 x 700 px (0.44x)",
+     "tone": "Levels only.",
+     "mask": "As the wedding swatch.",
+     "use": "Blue silk with pink-and-gold flowering plants.",
+     "checked": [
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/kinkhab-swatches.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/proof-07.png"
+     ]
+    },
+    {
+     "catalog_id": "cleveland:108171",
+     "card": "reception",
+     "title": "Brocade, India, Surat or Benares ?, 18th or 19th century",
+     "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/cleveland/108171.jpg",
+     "crop": [
+      630,
+      1000,
+      2030,
+      2400
+     ],
+     "crop_size": "1400 x 1400",
+     "display": "700 x 700 px (0.5x)",
+     "tone": "Levels only.",
+     "mask": "As the wedding swatch.",
+     "use": "Crimson silk with rows of sun-over-water roundels in gold, rose and grey.",
+     "checked": [
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/kinkhab-swatches.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/proof-07.png"
+     ]
+    }
+   ]
+  },
+  "function_names": {
+   "invocation": {
+    "script": "Devanagari",
+    "text": "॥ श्री गणेशाय नमः ॥",
+    "transliteration": "Shri Ganeshaya Namah",
+    "meaning": "Salutations to Lord Ganesha",
+    "role": "invocation",
+    "cards": "wedding card, once, at the top"
+   },
+   "wedding": {
+    "headline": "Shubh Parinay",
+    "lines": [
+     {
+      "script": "Devanagari",
+      "text": "शुभ परिणय",
+      "transliteration": "Shubh Parinay",
+      "meaning": "auspicious union",
+      "role": "title"
+     }
+    ]
+   },
+   "haldi": {
+    "headline": "Haldi",
+    "lines": [
+     {
+      "script": "Devanagari",
+      "text": "हल्दी",
+      "transliteration": "Haldi",
+      "meaning": "turmeric",
+      "role": "title"
+     }
+    ]
+   },
+   "mehendi": {
+    "headline": "Mehendi",
+    "lines": [
+     {
+      "script": "Devanagari",
+      "text": "मेहंदी",
+      "transliteration": "Mehendi",
+      "meaning": "henna",
+      "role": "title"
+     }
+    ]
+   },
+   "sangeet": {
+    "headline": "Sangeet Sandhya",
+    "lines": [
+     {
+      "script": "Devanagari",
+      "text": "संगीत संध्या",
+      "transliteration": "Sangeet Sandhya",
+      "meaning": "an evening of music",
+      "role": "title"
+     }
+    ]
+   },
+   "reception": {
+    "headline": "Ashirwad Samaroh",
+    "lines": [
+     {
+      "script": "Devanagari",
+      "text": "आशीर्वाद समारोह",
+      "transliteration": "Ashirwad Samaroh",
+      "meaning": "the blessing ceremony (the reception, as UP and Bihar families call it)",
+      "role": "title"
+     }
+    ]
+   }
+  },
+  "function_moods": {
+   "wedding": "Crimson silk with gold plants on a stone-grey board: the grandest page.",
+   "haldi": "Saffron brocade on an indigo board: warm and bright.",
+   "mehendi": "Bottle-green silk with pink bouquets on a blush board: a garden afternoon.",
+   "sangeet": "Blue brocade on a charcoal board: evening.",
+   "reception": "Crimson roundels on an ivory board: the blessing evening."
+  },
+  "film": {
+   "treatment": "Turning the swatch book: each function is a page, and the swatch is a real object lying on it.",
+   "preset": "yaman-sitar",
+   "tonic": "E",
+   "seed": 79,
+   "transition": "fade",
+   "arch": null,
+   "particles": {
+    "open": "none",
+    "wedding": "none",
+    "haldi": "none",
+    "mehendi": "none",
+    "sangeet": "none",
+    "reception": "none",
+    "close": "none"
+   },
+   "extras": {
+    "parallax": 0.4,
+    "shimmer": 0.1,
+    "vignette": 0.04,
+    "grain": 0.03,
+    "paper": "#e3e0d8",
+    "gold": "#c8a45a"
+   },
+   "what_moves": "Board at depth 0; the swatch and its tapes share one layer at depth 0.8, so the swatch lifts a pixel off the page. Names ink in with a faint shimmer (0.1); the Devanagari headline inks in; details fade up. No particles: the brocade is rich enough. Fades between pages."
+  },
+  "references": [
+   {
+    "file": "research/notes/pin-wedding.md",
+    "where": "§8.5 Museum fragments; §9 ref 2 (wed-pichwai/pins/011.jpg)",
+    "lesson": "A heritage textile with only a serif: restraint as luxury."
+   },
+   {
+    "file": "research/notes/cc0-art.md",
+    "where": "§3 #13 (met/698602)",
+    "lesson": "Pink and blue bouquets on bottle green: a ready Mehendi ground."
+   },
+   {
+    "file": "research/notes/market.md",
+    "where": "§11.4 Bring in real heritage texture from CC0 museum collections",
+    "lesson": "Real textile beats generated pattern."
+   },
+   {
+    "file": "research/notes/cc0-art.md",
+    "where": "Cautions",
+    "lesson": "Credits, no endorsement, no AI upscaling."
+   }
+  ],
+  "market_evidence": "market.md §10.2 and §11.4: in a market flooded with AI art, real heritage texture is the visible differentiator. Banarasi silk is the bridal textile most North Indian families already buy, so a real Banaras brocade needs no explanation.",
+  "why_not_ai": "The swatches are photographs of real woven silk with real zari irregularities and floats, shown below native resolution; the pinked edge, hinge tapes and off-square tipping are the details of a physical object that a generator smooths away.",
+  "risks": [
+   "Provenance is uncertain in the museums’ own words (Cleveland: “Benares ?”, and “Surat or Benares ?” for 108171; the Met: “India, 18th century”): the cards never state Banaras as fact, and credits use the museum wording.",
+   "The 108090 crop cuts a spray at the edge, as a real swatch would; if reviewers want whole sprays, use the larger crop (900, 186, 2500, 1786).",
+   "Boards stay flat and quiet so the swatch leads; only the Haldi and Sangeet boards are dark.",
+   "No museum name as endorsement (Cleveland’s terms); credit lines go in design.json credits."
+  ]
+ },
+ {
+  "key": "cd-b-08",
+  "title": "Marine Drive Deco",
+  "fit": "suite",
+  "tradition": "UNIVERSAL",
+  "community": "Mumbai cosmopolitan (any faith; inter-community and NRI couples)",
+  "site_style": "MODERN",
+  "concept": "Mumbai’s Art Deco, the pastel apartment blocks of Marine Drive and Oval Maidan, drawn as a measured front elevation. The wall carries the text; a brass ship-rail rule runs across the top, as on the old balconies; a terrazzo band with brass divider strips runs along the foot. Each function repaints the plaster, the way the buildings along the Queen’s Necklace differ from one another: rose for the wedding, lemon, mint, ink-blue at night, sea-grey.",
+  "signature_device": "A flat Bombay-Deco front elevation: a pastel plaster wall that carries the text, a brass ship-rail rule across the top, and a terrazzo band at the foot with angular marble chips in three sieve sizes between brass divider strips.",
+  "craft_system": "Elevation rules: everything orthographic (no perspective), proportions on a 12-unit module, streamline corners at one module, and three incised 2 px speed-line grooves. Terrazzo chips are irregular convex polygons (4–7 sides) in three size classes (6–10, 12–18 and 22–30 px), packed by Poisson-disc sampling with Craft.rng in four stone colours on a cement matrix, with a brass strip every 360 px. Plaster has a 3% float texture; brass is flat ochre with a 1 px highlight line, never a foil gradient. Geometry gets grain and plate offset, never the ink filter.",
+  "palette": {
+   "paper": "#efd3cf",
+   "ink": "#1d1b1e",
+   "accent": "#8a5a26",
+   "others": [
+    "#b9473a",
+    "#e9e4da",
+    "#2f4a43",
+    "#1d2a48"
+   ],
+   "names": {
+    "paper": "rose lime plaster",
+    "ink": "Deco black",
+    "accent": "brass",
+    "#b9473a": "red terrazzo chips",
+    "#e9e4da": "white marble chips",
+    "#2f4a43": "green chips",
+    "#1d2a48": "ink-blue"
+   },
+   "per_function": {
+    "haldi": {
+     "ground": "#f2e2a0",
+     "ink": "#1d1b1e",
+     "accent": "#8a5a26",
+     "note": "lemon plaster"
+    },
+    "mehendi": {
+     "ground": "#cfe2d2",
+     "ink": "#1d1b1e",
+     "accent": "#8a5a26",
+     "note": "mint plaster"
+    },
+    "sangeet": {
+     "ground": "#1d2a48",
+     "ink": "#f1e9d8",
+     "accent": "#c99a5b",
+     "note": "ink-blue night plaster, brass catching the light"
+    },
+    "reception": {
+     "ground": "#c8d1da",
+     "ink": "#1d1b1e",
+     "accent": "#7a4f22",
+     "note": "sea-grey plaster, white terrazzo"
+    }
+   },
+   "contrast": {
+    "paper/ink": 12.13,
+    "paper/accent": 4.17,
+    "haldi ground/ink": 13.16,
+    "haldi ground/accent": 4.53,
+    "mehendi ground/ink": 12.59,
+    "mehendi ground/accent": 4.33,
+    "sangeet ground/ink": 11.77,
+    "sangeet ground/accent": 5.59,
+    "reception ground/ink": 11.07,
+    "reception ground/accent": 4.58
+   }
+  },
+  "type": {
+   "display": "Limelight",
+   "text": "Jost",
+   "indic": "Khand",
+   "why": "Limelight has the stepped, high-waisted capitals of Bombay’s Deco cinema signs; Jost has the geometric proportions of the period’s building lettering and lining figures; Khand is a condensed, geometric Devanagari that matches Deco signage for an optional Hindi or Marathi line.",
+   "hero_sizes": {
+    "names": "Limelight 110 px",
+    "function_headline": "Limelight 150 px",
+    "devanagari_line": "Khand SemiBold 90 px, line-height 1.5 (optional)",
+    "details": "Jost 36 px; labels in Jost capitals tracked 0.08em at 32 px or more"
+   },
+   "figures": "Jost (lining).",
+   "families_per_card": 3
+  },
+  "art_source": {
+   "kind": "vector",
+   "notes": "Elevation and terrazzo generated in SVG; a generic Bombay-Deco building, never a recognisable named one."
+  },
+  "function_names": {
+   "wedding": {
+    "headline": "The Wedding",
+    "lines": [
+     {
+      "script": "Devanagari",
+      "text": "शुभ विवाह",
+      "transliteration": "Shubh Vivah",
+      "meaning": "auspicious wedding (optional line, by family)",
+      "role": "subtitle"
+     }
+    ]
+   },
+   "haldi": {
+    "headline": "Haldi",
+    "lines": []
+   },
+   "mehendi": {
+    "headline": "Mehendi",
+    "lines": []
+   },
+   "sangeet": {
+    "headline": "Sangeet",
+    "lines": []
+   },
+   "reception": {
+    "headline": "Reception",
+    "lines": []
+   }
+  },
+  "function_moods": {
+   "wedding": "Rose plaster, brass rail, grey-red terrazzo: city glamour, restrained.",
+   "haldi": "Lemon plaster: a sunny terrace morning.",
+   "mehendi": "Mint plaster: an afternoon on the verandah.",
+   "sangeet": "Ink-blue night plaster with brass catching the light: the party.",
+   "reception": "Sea-grey plaster and white terrazzo: the sea-facing hall."
+  },
+  "film": {
+   "treatment": "Editorial elevation (video.md T3 Editorial Type, set against architecture): the building is complete at frame 0 and only type moves.",
+   "preset": "charukeshi-santoor",
+   "tonic": "Bb",
+   "seed": 88,
+   "transition": "fade",
+   "arch": null,
+   "particles": {
+    "open": "none",
+    "wedding": "none",
+    "haldi": "none",
+    "mehendi": "none",
+    "sangeet": "none",
+    "reception": "none",
+    "close": "none"
+   },
+   "extras": {
+    "parallax": 0,
+    "vignette": 0,
+    "grain": 0.025,
+    "shimmer": 0,
+    "paper": "#efd3cf",
+    "gold": "#8a5a26"
+   },
+   "what_moves": "Nothing in the art moves: wall, rail and terrazzo are one elevation (parallax 0), with only the gentle push-in. Names ink in, the function headline inks in, dividers draw out like the incised grooves (ruleReveal), details fade up. No particles, fades only."
+  },
+  "references": [
+   {
+    "file": "research/notes/pin-wedding.md",
+    "where": "§8.1 Measured elevations",
+    "lesson": "Monoline architectural fragments by region rather than landmarks."
+   },
+   {
+    "file": "research/notes/pin-other-functions.md",
+    "where": "§11.5 City marks",
+    "lesson": "A city as the mark for the reception, save-the-date and wedding cards."
+   },
+   {
+    "file": "research/notes/pin-wedding.md",
+    "where": "§9 ref 6 (wed-minimalist/pins/002.jpg)",
+    "lesson": "Two flat colours and Indo-deco line geometry: the simplest premium system."
+   },
+   {
+    "file": "research/notes/video.md",
+    "where": "§11 Motion cliches to avoid",
+    "lesson": "No confetti, gold dust or glitter on a “glam” design."
+   }
+  ],
+  "market_evidence": "pin-wedding §9 ref 6 shows Indo-deco geometry as a simple premium system that already sells, and pin-other-functions §11.5 points to city marks for urban couples. A UNIVERSAL design that belongs to a place rather than a religion serves inter-faith, inter-community and NRI couples.",
+  "why_not_ai": "AI “Art Deco” is Gatsby fans, champagne and glossy black-and-gold gradients. This is a measured, orthographic Mumbai elevation with real terrazzo grammar (three sieve sizes, brass strips) and lime-plaster pastels, with no gold glow.",
+  "risks": [
+   "Avoid the Gatsby look: no black-and-gold fans, no sunburst behind the names.",
+   "Limelight is display-only (90 px or more).",
+   "Brass on rose plaster is about 4.2:1: brass is for rules and large display only, never small text.",
+   "Generic Bombay Deco only: no recognisable named building."
+  ]
+ },
+ {
+  "key": "cd-b-09",
+  "title": "Paithani Shot Silk",
+  "fit": "single-engagement",
+  "tradition": "HINDU",
+  "community": "Marathi Hindu (Pune, Mumbai, Nashik; Maharashtra)",
+  "site_style": "ROYAL",
+  "concept": "The Paithani is the Marathi bride’s heirloom sari, woven in Paithan and Yeola: a shot-silk body (warp and weft in different colours, so it changes colour as it moves) and a tapestry-woven pallu of peacocks in bangles, parrots and creepers. The wedding card is a green Paithani; the Sakharpuda card is the rani Paithani that the groom’s family often brings to the engagement with the sugar.",
+  "signature_device": "A tapestry-woven Paithani pallu drawn on a true weave grid, so every curve of the bangdi mor (peacock in a bangle), the munia parrot and the asawali creeper steps along the weft in 6 px picks, below a plain shot-silk body that carries the text.",
+  "craft_system": "Pallu motifs are drawn as vector outlines and then quantised onto a 6 px weave grid (each cell a rect), so curves step the way tapestry weave does; colours change only at cell boundaries, and the interlocked colour joins show as one-cell offsets. The shot-silk body is two flat colours interleaved in a fine 2 px warp-and-weft stripe: one colour at phone size, weave when zoomed. Zari is flat gold cells, never a gradient. Peacocks walk one way in a row, never mirrored into a facing pair. The pallu fills the bottom 30% of the card, with a narrow border up both sides.",
+  "palette": {
+   "paper": "#24502f",
+   "ink": "#f6ead1",
+   "accent": "#e0b04c",
+   "others": [
+    "#b0245e",
+    "#1d5a8a",
+    "#4c9a3c",
+    "#5c1f45"
+   ],
+   "names": {
+    "paper": "hirva (green) shot silk",
+    "ink": "raw silk",
+    "accent": "zari",
+    "#b0245e": "rani pink",
+    "#1d5a8a": "peacock blue",
+    "#4c9a3c": "parrot green",
+    "#5c1f45": "rani shot with purple"
+   },
+   "per_function": {
+    "engagement": {
+     "ground": "#5c1f45",
+     "ink": "#f6e8d0",
+     "accent": "#e0b04c",
+     "note": "rani Paithani for the Sakharpuda; a narrower pallu, fewer lines"
+    }
+   },
+   "contrast": {
+    "paper/ink": 7.78,
+    "paper/accent": 4.63,
+    "engagement ground/ink": 10.0,
+    "engagement ground/accent": 6.04
+   }
+  },
+  "type": {
+   "display": "Yeseva One",
+   "text": "Tiro Devanagari Marathi",
+   "indic": "Tiro Devanagari Marathi",
+   "why": "Marathi has its own forms of some letters (the Marathi ल and श), and Tiro Devanagari Marathi draws them where Hindi-first faces do not; it also sets the English details. Yeseva One’s warm high contrast echoes zari against silk for the names, without being a script.",
+   "hero_sizes": {
+    "names": "Yeseva One 120 px",
+    "marathi_headline": "Tiro Devanagari Marathi 150 px, line-height 1.55",
+    "invocation": "Tiro Devanagari Marathi 46 px",
+    "details": "Tiro Devanagari Marathi 36 px (Latin)"
+   },
+   "figures": "Tiro Devanagari Marathi with font-variant-numeric: lining-nums (lnum present); a hero date may be in Yeseva One (lining).",
+   "families_per_card": 2
+  },
+  "art_source": {
+   "kind": "vector",
+   "notes": "Pallu motifs drawn and quantised to a weave grid in SVG; no museum art."
+  },
+  "function_names": {
+   "invocation": {
+    "script": "Devanagari",
+    "text": "॥ श्री गणेशाय नमः ॥",
+    "transliteration": "Shri Ganeshaya Namah",
+    "meaning": "Salutations to Lord Ganesha",
+    "role": "invocation",
+    "cards": "both cards, once, at the top"
+   },
+   "wedding": {
+    "headline": "Shubhvivah",
+    "lines": [
+     {
+      "script": "Devanagari",
+      "text": "शुभविवाह",
+      "transliteration": "Shubhvivah",
+      "meaning": "auspicious wedding (set as one word, as Marathi cards do)",
+      "role": "title"
+     }
+    ]
+   },
+   "engagement": {
+    "headline": "Sakharpuda",
+    "lines": [
+     {
+      "script": "Devanagari",
+      "text": "साखरपुडा",
+      "transliteration": "Sakharpuda",
+      "meaning": "“a packet of sugar” (the Marathi engagement)",
+      "role": "title"
+     }
+    ]
+   }
+  },
+  "function_moods": {
+   "wedding": "Green shot silk with a gold-and-rani pallu: auspicious, rich and calm; the muhurt time is the main detail.",
+   "engagement": "Rani shot silk and a narrower pallu: the first sari; lighter and quicker to read."
+  },
+  "film": {
+   "treatment": "Shot silk turning: the pallu is complete at frame 0; the only “light” is the silk’s own two colours and one pass over the names.",
+   "preset": "bhupali-santoor",
+   "tonic": "E",
+   "seed": 91,
+   "transition": "fade",
+   "arch": null,
+   "particles": {
+    "open": "none",
+    "wedding": "jasmine",
+    "engagement": "none",
+    "close": "none"
+   },
+   "extras": {
+    "parallax": 0.15,
+    "shimmer": 0.2,
+    "particle_alpha": 0.5,
+    "particle_size": 0.8,
+    "vignette": 0,
+    "grain": 0.03,
+    "paper": "#24502f",
+    "gold": "#e0b04c"
+   },
+   "what_moves": "Body and pallu are one cloth (depth 0 and 0.1). Names ink in, then one shimmer pass (0.2) as if the silk turned; the Marathi headline inks in as a title; details fade up. Sparse mogra (jasmine) on the wedding card only."
+  },
+  "references": [
+   {
+    "file": "research/notes/market.md",
+    "where": "§6 Marathi row",
+    "lesson": "Sakharpuda, Halad, Lagna; Paithani-style borders (peacock or lotus); “Shubh Vivah”."
+   },
+   {
+    "file": "research/notes/pin-wedding.md",
+    "where": "§5 Motif vocabulary and the cliches",
+    "lesson": "Mirrored peacock pairs are a listed cliche: these peacocks walk one way."
+   },
+   {
+    "file": "research/notes/pin-haldi-mehendi.md",
+    "where": "§7.4 Sari-pallu bands: a textile per tradition",
+    "lesson": "A regional textile as the system."
+   },
+   {
+    "file": "research/notes/pin-other-functions.md",
+    "where": "§5 Engagement / Ring Ceremony (also Sakharpuda)",
+    "lesson": "Engagement cards are lighter than wedding cards, and Sakharpuda is a named function."
+   }
+  ],
+  "market_evidence": "market.md §6 names Paithani borders as the Marathi motif and §10.3 says accurate Marathi systems are scarce; the engagement research names Sakharpuda as a function of its own (pin-other-functions §5).",
+  "why_not_ai": "Generators draw smooth, mirrored, gradient-feathered peacocks. Here every curve steps on a 6 px weave grid, colours change only at cell joins, the peacocks walk one way, and the iridescence is a real two-colour weave.",
+  "risks": [
+   "Moiré: test the 2 px shot stripe at 1080 and at 360 px wide; fall back to 3 px.",
+   "Never mirror the peacocks.",
+   "Confirm the Marathi ल and श in Tiro Devanagari Marathi at 400%; never swap in a Hindi face.",
+   "Some families prefer a yellow or pink Paithani for the wedding: the system holds and only the body colour changes."
+  ]
+ },
+ {
+  "key": "cd-b-10",
+  "title": "Kalam & Madder",
+  "fit": "single-engagement",
+  "tradition": "HINDU",
+  "community": "Telugu Hindu (coastal Andhra Pradesh, Hyderabad; the Telugu diaspora)",
+  "site_style": "FLORAL",
+  "concept": "Kalamkari, painting on cotton with a bamboo pen (kalam), iron-black outlines and madder reds, is the craft of Srikalahasti and Machilipatnam. The cards use a real early-eighteenth-century Coromandel palampore (the Met, CC0): the wedding card shows its flowering crown, the engagement card its mound and trunk. The engagement plants the tree; the wedding is its flowering. Every rule and border on the cards is drawn the kalamkari way: two black lines with madder filling the channel between them.",
+  "signature_device": "The kalam double outline: every rule, border and divider on the card is two hand-wobbled iron-black lines with a madder-red channel between them, framing a hand-masked crop of a real palampore tree (the crown for the wedding, the mound and trunk for the engagement).",
+  "craft_system": "Kalam line: two parallel paths 7 px apart, each 2–3 px with the ink filter’s organic wobble (these are hand lines, so the filter is allowed), joined at the ends with a small blot; the channel is flat madder #93362a at 85% with uneven coverage (Craft.rng dye pooling at 4%). The museum crop is masked by a vector path that follows the palampore’s own outer outline, so the tree sits on the card’s own sampled cotton. Indigo appears only as the second line colour on the engagement card.",
+  "palette": {
+   "paper": "#e3c9a0",
+   "ink": "#2a1f1a",
+   "accent": "#93362a",
+   "others": [
+    "#2d3b5a",
+    "#c9963f",
+    "#6b4a2b"
+   ],
+   "names": {
+    "paper": "cotton (sampled from the palampore; re-sample at build, ±3)",
+    "ink": "iron black (kasimi)",
+    "accent": "madder (chay root)",
+    "#2d3b5a": "indigo",
+    "#c9963f": "pomegranate yellow",
+    "#6b4a2b": "iron brown"
+   },
+   "per_function": {
+    "engagement": {
+     "ground": "#e3c9a0",
+     "ink": "#2a1f1a",
+     "accent": "#2d3b5a",
+     "note": "same cotton (the crop’s ground must match); indigo replaces madder as the accent"
+    }
+   },
+   "contrast": {
+    "paper/ink": 10.03,
+    "paper/accent": 4.69,
+    "engagement ground/ink": 10.03,
+    "engagement ground/accent": 6.97
+   }
+  },
+  "type": {
+   "display": "IM Fell French Canon",
+   "sc": "IM Fell French Canon SC",
+   "text": "Sorts Mill Goudy",
+   "indic": "Suravaram",
+   "why": "IM Fell French Canon, a seventeenth-century type cut for large sizes, has a rough, inky edge like a kalam line on cotton; its SC cut gives true small caps for labels and counts with it, so the card stays at three families. Sorts Mill Goudy is a warm old-style text face with an lnum feature, so dates and the muhurtham time are set in lining figures. Suravaram is a Telugu face with a pen-drawn stroke that matches the kalam.",
+   "hero_sizes": {
+    "names": "IM Fell French Canon 130 px (italic ampersand)",
+    "telugu_headline": "Suravaram 150 px, line-height 1.7",
+    "invocation": "Suravaram 56 px",
+    "details": "Sorts Mill Goudy 38 px, lining figures",
+    "labels": "IM Fell French Canon SC at 34 px or more"
+   },
+   "figures": "Sorts Mill Goudy with font-variant-numeric: lining-nums (its default figures are old-style and “11” reads as “ıı” without it). IM Fell has old-style figures only and no lnum, so no figure is ever set in IM Fell (checked in the font files).",
+   "families_per_card": 3
+  },
+  "art_source": {
+   "kind": "mixed",
+   "notes": "One CC0 palampore from the Met (two crops) plus vector kalam lines.",
+   "museum": [
+    {
+     "catalog_id": "met:446817",
+     "card": "wedding",
+     "title": "Bed Cover (Palampore), India; Chennai (Madras), early 18th century",
+     "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/446817.jpg",
+     "crop": [
+      480,
+      430,
+      2420,
+      1650
+     ],
+     "crop_size": "1940 x 1220",
+     "display": "1080 x 679 px (0.56x), top of the card",
+     "tone": "Levels only; keep the madder and indigo hues; if the photograph’s lighting varies by more than 4% across the crop, even it with a linear levels gradient (no AI).",
+     "mask": "Vector mask along the palampore’s own black outlines (branch tips), so its cotton meets the card’s flat sampled cotton with no visible rectangle; mask lines run on outlines, never through a flower.",
+     "use": "The flowering crown: madder and pink blossoms and indigo-green leaves on cotton (a bird or two: fine for Hindu families).",
+     "checked": [
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/palampore-446817-crown.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/g-446817.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/proof-10.png"
+     ]
+    },
+    {
+     "catalog_id": "met:446817",
+     "card": "engagement",
+     "title": "Bed Cover (Palampore), India; Chennai (Madras), early 18th century",
+     "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/446817.jpg",
+     "crop": [
+      480,
+      2350,
+      2420,
+      3480
+     ],
+     "crop_size": "1940 x 1130",
+     "display": "1080 x 629 px (0.56x), foot of the card, bleeding off the bottom",
+     "tone": "As the wedding crop.",
+     "mask": "The same rule along the mound’s outline and the branch tips.",
+     "use": "The trunk rising from the rocky mound, with low flowering branches.",
+     "checked": [
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/palampore-446817-detail.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/g-446817.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/proof-10.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/z-446817-mound-tr.png"
+     ]
+    }
+   ]
+  },
+  "function_names": {
+   "invocation": {
+    "script": "Telugu",
+    "text": "శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు",
+    "transliteration": "Srirastu Subhamastu Avighnamastu",
+    "meaning": "May there be prosperity, auspiciousness and no obstacles",
+    "role": "invocation",
+    "cards": "both cards, once, at the top"
+   },
+   "wedding": {
+    "headline": "Subha Vivaham",
+    "lines": [
+     {
+      "script": "Telugu",
+      "text": "శుభ వివాహం",
+      "transliteration": "Subha Vivaham",
+      "meaning": "auspicious wedding",
+      "role": "title"
+     }
+    ]
+   },
+   "engagement": {
+    "headline": "Nischitartham",
+    "lines": [
+     {
+      "script": "Telugu",
+      "text": "నిశ్చితార్థం",
+      "transliteration": "Nischitartham",
+      "meaning": "the engagement",
+      "role": "title"
+     }
+    ]
+   }
+  },
+  "function_moods": {
+   "wedding": "The palampore’s flowering crown on cotton: abundant, festive, warm madder; the muhurtham (jeelakarra bellam) time is the key detail.",
+   "engagement": "The mound and trunk at the foot and an indigo second line: quieter, a promise; quick to read."
+  },
+  "film": {
+   "treatment": "Painted cotton: the tree is complete at frame 0; the kalam’s double lines are the motion.",
+   "preset": "mohanam-veena",
+   "tonic": "G",
+   "seed": 103,
+   "transition": "fade",
+   "arch": null,
+   "particles": {
+    "open": "none",
+    "wedding": "jasmine",
+    "engagement": "leaf",
+    "close": "none"
+   },
+   "extras": {
+    "parallax": 0.3,
+    "particle_alpha": 0.5,
+    "particle_size": 0.8,
+    "vignette": 0.04,
+    "grain": 0.035,
+    "shimmer": 0,
+    "paper": "#e3c9a0",
+    "gold": "#93362a"
+   },
+   "what_moves": "Cotton at depth 0; the palampore crop and its kalam frame at depth 0.5, moving together. The kalam dividers draw out from their centres (ruleReveal), so the double line appearing is the design’s gesture; names ink in; the Telugu headline inks in as a title; details fade up. Sparse jasmine (malle) on the wedding card, a few leaves on the engagement."
+  },
+  "references": [
+   {
+    "file": "research/notes/pin-wedding.md",
+    "where": "§9 ref 11 (wed-minimalist/pins/008.jpg)",
+    "lesson": "Chintz on mint with a cusped cartouche and the date in words: chintz already sells; here it is real."
+   },
+   {
+    "file": "research/notes/market.md",
+    "where": "§6 Telugu row; §10.3",
+    "lesson": "Telugu names (Pellikuthuru, Pelli) and motifs (lotus, peacock, kalash); Telugu is under-served."
+   },
+   {
+    "file": "research/notes/cc0-art.md",
+    "where": "Cautions",
+    "lesson": "Birds appear in palampores: never for Muslim designs."
+   },
+   {
+    "file": "research/notes/video.md",
+    "where": "§13.3 Raga and scale guide",
+    "lesson": "Mohanam, the Carnatic counterpart of Bhupali, for a South Indian wedding."
+   }
+  ],
+  "market_evidence": "Chintz and kalamkari read as premium on Pinterest (pin-wedding §9 ref 11), but they are faked with foil and clip-art; market.md §6 and §10.3 show Telugu as under-served. A real palampore with true kalamkari line grammar answers both.",
+  "why_not_ai": "The tree is real hand-painted eighteenth-century cotton shown below native resolution, with its mordant blotches and outline wobble; the kalam lines are double lines with dye pooling between them, not uniform vector strokes; there is no gold foil.",
+  "risks": [
+   "Provenance: the Met catalogues the palampore as “India; Chennai (Madras)”, from the Coromandel coast trade, while kalamkari lives today in Srikalahasti and Machilipatnam in Andhra. Credits use the museum wording; the cards describe the craft, not a place.",
+   "Birds in the crown crop: right for Telugu Hindu families; never reuse this crop for a Muslim design.",
+   "IM Fell and Suravaram need size: nothing below 34 px; check Suravaram’s conjuncts (శ్రీ, ర్థ) at 400%.",
+   "The mask must follow the palampore’s own outline; a visible rectangle edge is a must-fix."
+  ]
+ },
+ {
+  "key": "cd-b-11",
+  "title": "Two Scripts",
+  "fit": "single-engagement",
+  "tradition": "UNIVERSAL",
+  "community": "Inter-community couples; set here for a Tamil and Malayali couple (any faith)",
+  "site_style": "MINIMAL",
+  "concept": "When two language communities marry, the cards are usually two separate designs, or one language squeezed under the other. Here the two scripts are the design: the same word, kalyanam, set in Tamil and in Malayalam from one type family (Arima, drawn for both scripts), at matched weights on one hairline baseline grid with crop marks, like a page from a typefounder’s specimen. It is printed in two inks, indigo and vermilion, with the plates slightly out of register. On the engagement card the shared root nischaya stands in both scripts. The system serves any couple whose two languages meet.",
+  "signature_device": "A bilingual type-specimen grid: the couple’s shared word for marriage set in two scripts of one family at matched weights on a hairline baseline grid with corner crop marks, printed as a two-ink (indigo and vermilion) plate with a fixed 1–2 px misregistration.",
+  "craft_system": "A strict specimen grid: 12 columns, an 8 px baseline unit, hairline baselines (1 px, 25% of the ink) across the whole card, each script line on its own baseline with its own line-height (Tamil and Malayalam 1.65). The two headlines are sized so their visual heights match, measured from the rendered glyph bounds rather than the font size. Small specimen notes in Latin give each script’s name and the weight used: real information, not decoration. Two inks only: indigo for one script and the Latin, vermilion for the other script and the crop marks, with the vermilion plate offset 1.5 px by Craft.misregister. No ornament at all.",
+  "palette": {
+   "paper": "#f5f5f1",
+   "ink": "#1f2d5c",
+   "accent": "#cf4128",
+   "others": [
+    "#8f97b8",
+    "#ef9f8d"
+   ],
+   "names": {
+    "paper": "specimen white",
+    "ink": "indigo plate",
+    "accent": "vermilion plate",
+    "#8f97b8": "indigo screen (hairlines, notes)",
+    "#ef9f8d": "vermilion screen"
+   },
+   "per_function": {
+    "engagement": {
+     "ground": "#f3efe6",
+     "ink": "#1f2d5c",
+     "accent": "#cf4128",
+     "note": "a warmer stock; fewer lines, more air"
+    }
+   },
+   "contrast": {
+    "paper/ink": 12.1,
+    "paper/accent": 4.33,
+    "engagement ground/ink": 11.52,
+    "engagement ground/accent": 4.12
+   }
+  },
+  "type": {
+   "display": "Arima",
+   "text": "Arima",
+   "indic": "Arima",
+   "why": "Arima is one family drawn for Tamil, Malayalam and Latin, so the two scripts are matched by their designer rather than by eye, and the whole card uses a single family (weights 400, 500 and 600) with lining figures. It is also the configuration that passes check-slate.cjs as it stands, because one fonts.indic covers both scripts.",
+   "hero_sizes": {
+    "script_headlines": "Arima 500, about 150 px each, line-height 1.65, adjusted so both reach the same visual height",
+    "names": "Arima 600, 96 px",
+    "specimen_notes": "Arima 400, 34 px",
+    "details": "Arima 400, 36 px"
+   },
+   "figures": "Arima (lining by default).",
+   "variant": {
+    "display": "Anek Latin",
+    "text": "Anek Latin",
+    "indic": "Anek Tamil",
+    "indic_2": "Anek Gurmukhi",
+    "note": "For any other script pair, swap in the matching Anek script family (for example Anek Tamil with Anek Gurmukhi: திருமணம் / ਵਿਆਹ). Google’s Indian families almost always cover one script each (Arima, with Tamil and Malayalam, is the exception this design uses), so another pair needs a fonts.indic_2 in check-slate.cjs, which is the art director’s call. Three families per card."
+   },
+   "families_per_card": 1
+  },
+  "art_source": {
+   "kind": "type",
+   "notes": "No artwork: grid, hairlines, crop marks and two inks only."
+  },
+  "function_names": {
+   "wedding": {
+    "headline": "Kalyanam",
+    "lines": [
+     {
+      "script": "Tamil",
+      "text": "கல்யாணம்",
+      "transliteration": "Kalyanam",
+      "meaning": "wedding (Tamil)",
+      "role": "title"
+     },
+     {
+      "script": "Malayalam",
+      "text": "കല്യാണം",
+      "transliteration": "Kalyanam",
+      "meaning": "wedding (Malayalam)",
+      "role": "title"
+     }
+    ]
+   },
+   "engagement": {
+    "headline": "Nichayathartham / Vivaha Nischayam",
+    "lines": [
+     {
+      "script": "Tamil",
+      "text": "நிச்சயதார்த்தம்",
+      "transliteration": "Nichayathartham",
+      "meaning": "engagement (Tamil)",
+      "role": "title"
+     },
+     {
+      "script": "Malayalam",
+      "text": "വിവാഹനിശ്ചയം",
+      "transliteration": "Vivaha Nischayam",
+      "meaning": "the fixing of the marriage (Malayalam)",
+      "role": "title"
+     }
+    ]
+   }
+  },
+  "function_moods": {
+   "wedding": "Two scripts, one word, one grid: calm and intelligent, warm in its two inks.",
+   "engagement": "The promise: the shared root nischaya in both scripts; fewer lines, more air."
+  },
+  "film": {
+   "treatment": "Proof sheet (video.md T3 Editorial Type): the grid is printed at frame 0; the two scripts ink in one after the other.",
+   "preset": "mohanam-veena",
+   "tonic": "F",
+   "seed": 117,
+   "transition": "fade",
+   "arch": null,
+   "particles": {
+    "open": "none",
+    "wedding": "none",
+    "engagement": "none",
+    "close": "none"
+   },
+   "extras": {
+    "parallax": 0,
+    "vignette": 0,
+    "grain": 0.03,
+    "shimmer": 0,
+    "text_blur": 0,
+    "paper": "#f5f5f1",
+    "gold": "#cf4128"
+   },
+   "what_moves": "Grid, hairlines and crop marks are static (parallax 0). The Tamil word inks in left to right, then the Malayalam word (both titles in data-group 3), then the names; specimen notes and details fade up. No particles."
+  },
+  "references": [
+   {
+    "file": "research/notes/pin-wedding.md",
+    "where": "§8.4 Type and script as the hero",
+    "lesson": "The artwork is almost nothing; the type is the design."
+   },
+   {
+    "file": "research/notes/pin-other-functions.md",
+    "where": "§11.10 Indic script as the headline",
+    "lesson": "The function in its own script as the headline."
+   },
+   {
+    "file": "research/notes/market.md",
+    "where": "§10.5 Script typography",
+    "lesson": "Clean bilingual layouts are a gap: competitors advertise languages but rarely set them well."
+   },
+   {
+    "file": "research/notes/pin-other-functions.md",
+    "where": "§12 ref 8 (oth-x-engagement-minimal/pins/018.jpg)",
+    "lesson": "A type-only engagement card with precise wording."
+   }
+  ],
+  "market_evidence": "market.md §10.5 names bilingual script typography as a gap that competitors fail at. Inter-community couples need a card that gives both languages equal weight, and nothing in the research shows a template built for that.",
+  "why_not_ai": "Image generators cannot set Indian scripts reliably (they invent letterforms) and do not make typographic specimen sheets. Every word here is live text in a real font, matched by measurement, with honest print marks.",
+  "risks": [
+   "check-slate.cjs accepts one fonts.indic: the Arima pairing (Tamil + Malayalam) passes as is; any other pair needs the Anek variant and a fonts.indic_2 in the checker.",
+   "Both scripts need native proofreading; check the Malayalam ല്യ conjunct and the Tamil ர்த்த cluster at 400%.",
+   "The specimen notes must be true (script names, weights); fake specimen jargon would read as decoration.",
+   "The two-ink misregistration is fixed, never jittering."
+  ]
+ },
+ {
+  "key": "cd-b-12",
+  "title": "Godhuli Bela",
+  "fit": "single-save-the-date",
+  "tradition": "HINDU",
+  "community": "Marwari and Rajasthani Hindu (Vaishnav families; Rajasthan, Kolkata, Mumbai)",
+  "site_style": "ILLUSTRATED",
+  "concept": "Godhuli bela, the hour when the cows come home and raise the dust, is one of the most auspicious times for a Hindu wedding in Rajasthan and across the Hindi belt. The cards use the frieze of cows from a real late-eighteenth-century pichhwai painted for the festival of cows (the Met, CC0): rows of gold-leaf and silver cows on a deep indigo ground. The wedding card adds the painting’s own gold floral border at the top; the save-the-date is the herd alone, with the date.",
+  "signature_device": "A frieze of gold-leaf and silver cows on deep indigo, cropped from a real pichhwai so that only cows walk across the card (cut between animals, never through one), extended at the sides with flat colour sampled from the painting’s own ground.",
+  "craft_system": "The crop is shown at 0.59x of native (no upscaling) and extended to the card’s width with flat sampled indigo, never with generated texture. The gold is the painting’s own gold leaf (levels only, no foil effect, no shimmer across it). Text sits on flat indigo above the frieze; one hairline gold rule (a straight rule, so its foil needs a box, per the pilot lessons) separates the blocks. The wedding card carries the painting’s own floral border strip at the top (0.41x). No other ornament, and no new cows are drawn.",
+  "palette": {
+   "paper": "#1b1f2d",
+   "ink": "#f0e4c7",
+   "accent": "#c99b4f",
+   "others": [
+    "#8e9095",
+    "#b58a55",
+    "#e8e1d0"
+   ],
+   "names": {
+    "paper": "pichhwai indigo",
+    "ink": "cow-white",
+    "accent": "gold leaf",
+    "#8e9095": "tarnished silver",
+    "#b58a55": "godhuli ochre",
+    "#e8e1d0": "cream"
+   },
+   "per_function": {
+    "save-the-date": {
+     "ground": "#1b1f2d",
+     "ink": "#f0e4c7",
+     "accent": "#b58a55",
+     "note": "same indigo (the crop’s ground); ochre takes over from gold as the accent"
+    }
+   },
+   "contrast": {
+    "paper/ink": 12.98,
+    "paper/accent": 6.47,
+    "save-the-date ground/ink": 12.98,
+    "save-the-date ground/accent": 5.26
+   }
+  },
+  "type": {
+   "display": "Gilda Display",
+   "text": "Vesper Libre",
+   "indic": "Vesper Libre",
+   "why": "Gilda Display is a calm high-contrast roman with lining figures, used for the names and every number; Vesper Libre is a Devanagari and Latin text face with a sturdy, slightly calligraphic serif that holds up on a dark ground. Vesper Libre’s figures are partly old-style and it has no lnum, so it sets words only.",
+   "hero_sizes": {
+    "names": "Gilda Display 120 px",
+    "date_hero": "Gilda Display 210 px (save-the-date)",
+    "devanagari_headline": "Vesper Libre 120 px, line-height 1.55",
+    "details": "Vesper Libre 38 px"
+   },
+   "figures": "All figures in Gilda Display (lining); Vesper Libre carries words only (checked in the font file: no lnum).",
+   "families_per_card": 2
+  },
+  "art_source": {
+   "kind": "museum",
+   "notes": "One CC0 pichhwai (the Met), two crops; the catalogue note “no deity shown” is wrong for the full piece, so both crops were checked by eye to hold only cows and the border.",
+   "museum": [
+    {
+     "catalog_id": "met:65576",
+     "card": "both",
+     "title": "Pichhwai for the Festival of Cows, India, Deccan, Aurangabad (?), late 18th century",
+     "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/65576.jpg",
+     "crop": [
+      1000,
+      1960,
+      2840,
+      2800
+     ],
+     "crop_size": "1840 x 840",
+     "display": "1080 x 493 px (0.59x); lower third on the wedding card, centre-low on the save-the-date",
+     "tone": "Levels only; the gold stays the painting’s own gold-brown and the silver its tarnished grey; no foil, no shimmer.",
+     "mask": "Straight top and bottom edges; left and right edges meet flat indigo sampled from the painting’s ground (five samples averaged); the extension is a flat fill.",
+     "use": "Rows of gold-leaf and silver cows on indigo, cut only between animals; the herders and the sky band are outside the crop.",
+     "checked": [
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/g-65576.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/pichhwai-65576-mid.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/proof-12.png"
+     ]
+    },
+    {
+     "catalog_id": "met:65576",
+     "card": "wedding",
+     "title": "Pichhwai for the Festival of Cows, India, Deccan, Aurangabad (?), late 18th century",
+     "file": "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/met/65576.jpg",
+     "crop": [
+      600,
+      225,
+      3250,
+      410
+     ],
+     "crop_size": "2650 x 185",
+     "display": "1080 x 75 px (0.41x), across the top of the wedding card",
+     "tone": "Levels only.",
+     "mask": "Straight band; flat indigo above and below.",
+     "use": "The painting’s own gold floral border strip.",
+     "checked": [
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/g-65576-top.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/pichhwai-65576-tl.png",
+      "/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/cdb-work/sheets/proof-12.png"
+     ]
+    }
+   ]
+  },
+  "function_names": {
+   "invocation": {
+    "script": "Devanagari",
+    "text": "॥ श्री गणेशाय नमः ॥",
+    "transliteration": "Shri Ganeshaya Namah",
+    "meaning": "Salutations to Lord Ganesha",
+    "role": "invocation",
+    "cards": "wedding card only"
+   },
+   "wedding": {
+    "headline": "Shubh Vivah",
+    "lines": [
+     {
+      "script": "Devanagari",
+      "text": "शुभ विवाह",
+      "transliteration": "Shubh Vivah",
+      "meaning": "auspicious wedding",
+      "role": "title"
+     },
+     {
+      "script": "Devanagari",
+      "text": "गोधूलि बेला",
+      "transliteration": "Godhuli bela",
+      "meaning": "the cow-dust hour (beside the muhurat time)",
+      "role": "subtitle"
+     }
+    ]
+   },
+   "save-the-date": {
+    "headline": "Save the Date",
+    "lines": [
+     {
+      "script": "Devanagari",
+      "text": "गोधूलि बेला",
+      "transliteration": "Godhuli bela",
+      "meaning": "the cow-dust hour",
+      "role": "title"
+     }
+    ]
+   }
+  },
+  "function_moods": {
+   "wedding": "Deep indigo, a gold border and the herd below: dusk, devotion and warmth; formal.",
+   "save-the-date": "The herd alone and a big date: quiet, quick, a promise of the evening."
+  },
+  "film": {
+   "treatment": "Cows coming home: the painting is still; only the dust of the hour moves, sparsely.",
+   "preset": "pahadi-bansuri",
+   "tonic": "A",
+   "seed": 131,
+   "transition": "fade",
+   "arch": null,
+   "particles": {
+    "open": "none",
+    "wedding": "dust",
+    "save-the-date": "dust",
+    "close": "none"
+   },
+   "extras": {
+    "parallax": 0.2,
+    "particle_alpha": 0.35,
+    "particle_size": 0.8,
+    "vignette": 0.08,
+    "grain": 0.03,
+    "shimmer": 0,
+    "paper": "#1b1f2d",
+    "gold": "#b58a55"
+   },
+   "what_moves": "Indigo at depth 0 and the frieze at depth 0.3, so the herd breathes a pixel. A sparse ochre dust (particle dust at alpha 0.35 and size 0.8, coloured by film.gold, here ochre) drifts low across the frieze: the godhuli itself, kept away from the gold-dust cliche by colour, count and size. Names ink in, the Devanagari headline inks in, details fade up."
+  },
+  "references": [
+   {
+    "file": "research/notes/cc0-art.md",
+    "where": "§3 #16 (met/65576)",
+    "lesson": "Rows of gold cows on a dark ground inside a gold floral border, for Hindu weddings; the note says no deity is shown, but the full piece has figures, so the crops keep cows only."
+   },
+   {
+    "file": "research/notes/pin-wedding.md",
+    "where": "§1 style family 7 (Pichwai revival); §9 refs 2 and 9 (wed-pichwai/pins/011.jpg, 007.jpg)",
+    "lesson": "Pichwai is a live wedding style; a heritage ground with a calm serif works."
+   },
+   {
+    "file": "research/notes/pin-other-functions.md",
+    "where": "§7 Save the Date; §11.11",
+    "lesson": "Save-the-date order, and an edge-cropped subject with the text block."
+   },
+   {
+    "file": "research/notes/video.md",
+    "where": "§11 Motion cliches to avoid",
+    "lesson": "Floating gold dust is a cliche: here the dust is ochre, sparse and low."
+   }
+  ],
+  "market_evidence": "Pichwai revival is one of the named wedding style families on Pinterest (pin-wedding §1, family 7; §9 refs 2 and 9), and Marwari and Gujarati families know the pichhwai cows (pin-wedding §5, Gujarati/Marwari motifs). Nearly every pichwai card online is redrawn or AI-made; a real one is rare.",
+  "why_not_ai": "The cows are an eighteenth-century painter’s gold leaf, with its tarnish and brush marks, shown below native resolution and cut between animals; a generator produces glossy identical cows with red handprints and a lotus pond. Nothing is invented: even the border is the painting’s own.",
+  "risks": [
+   "The catalogue note is wrong: cc0-art.md says no deity is shown, but the full pichhwai has figures; both crops (checked) hold only cows and the border.",
+   "A pichhwai is a temple hanging; some Vaishnav families will love the link, others may not want a temple textile cut. The culture review decides.",
+   "The dust stays ochre, low and sparse (alpha 0.35): gold dust is a listed cliche.",
+   "It shares the dusk hour with S01 Rajwada Dusk in idea only (no arch, no window, indigo rather than rose); if the slate wants no second dusk title, rename it “Gau Frieze”.",
+   "The spelling गोधूलि बेला (also written वेला) is for the culture review to confirm.",
+   "Provenance: the Met attributes the pichhwai to the Deccan (Aurangabad, with a query), not Nathdwara; credits use the museum wording and no copy calls it a Nathdwara or Rajasthani painting."
+  ]
+ },
+ {
+  "key": "cd-b-13",
+  "title": "Calendar Leaf",
+  "fit": "single-save-the-date",
+  "tradition": "UNIVERSAL",
+  "community": "Any Indian couple (Hindi-speaking families by default; the weekday line follows the family’s language)",
+  "site_style": "MODERN",
+  "concept": "Every Indian kitchen and shop has a tear-off day calendar: one thin leaf a day, a giant numeral, the weekday in English and an Indian language, the month at the top, and under the staples the torn stubs of the days already gone. Holidays are printed in red. The save-the-date is the leaf for the wedding day, printed in red: a red-letter day, which is where the English phrase comes from. The wedding card is the same leaf with the day’s details printed below.",
+  "signature_device": "A single tear-off day-calendar leaf: one giant condensed numeral printed in calendar red, the weekday in English and Devanagari, a perforated top edge under two staples, and the torn stubs of the previous days stacked above it on a grey board.",
+  "craft_system": "Printed like a cheap calendar pad: two inks (black and calendar red) on thin newsprint-white stock, the red plate 1 px out of register (Craft.misregister). A row of 3×6 px perforation slots, two staples drawn flat (grey with a 1 px highlight), and three to five torn stubs made from Craft.rng torn-edge paths with a 0.5 px lighter fibre fringe, on a grey chipboard backing. The numeral is the hero: Big Shoulders Display Black, about 900 px tall on the save-the-date and 520 px on the wedding card. No panchang or tithi data is invented; the leaf carries only the real date, weekday and month and the couple’s details.",
+  "palette": {
+   "paper": "#f3f1eb",
+   "ink": "#151515",
+   "accent": "#c71f1c",
+   "others": [
+    "#8a8985",
+    "#c9c6bd",
+    "#1f3f8a"
+   ],
+   "names": {
+    "paper": "calendar newsprint",
+    "ink": "press black",
+    "accent": "holiday red",
+    "#8a8985": "chipboard",
+    "#c9c6bd": "perforation grey",
+    "#1f3f8a": "month band blue"
+   },
+   "per_function": {
+    "save-the-date": {
+     "ground": "#f3f1eb",
+     "ink": "#151515",
+     "accent": "#c71f1c",
+     "numeral": "#c71f1c",
+     "note": "the whole numeral in red: the red-letter day; on the wedding card the numeral is black and the weekday red"
+    }
+   },
+   "contrast": {
+    "paper/ink": 16.17,
+    "paper/accent": 5.11,
+    "save-the-date ground/ink": 16.17,
+    "save-the-date ground/accent": 5.11
+   }
+  },
+  "type": {
+   "display": "Big Shoulders Display",
+   "text": "Hind",
+   "indic": "Hind",
+   "why": "Big Shoulders Display is a condensed grotesque with lining figures that reads like the numerals of a printed calendar pad; Hind is a sturdy Devanagari and Latin workhorse, like the small print of the leaf.",
+   "hero_sizes": {
+    "numeral": "Big Shoulders Display Black, 900 px tall (save-the-date), 520 px (wedding)",
+    "month_year": "Big Shoulders Display Bold 90 px",
+    "weekday": "Hind SemiBold 72 px in English and in Devanagari (line-height 1.5)",
+    "names": "Big Shoulders Display ExtraBold 110 px",
+    "details": "Hind 36 px"
+   },
+   "figures": "Big Shoulders Display and Hind (both lining).",
+   "families_per_card": 2
+  },
+  "art_source": {
+   "kind": "vector",
+   "notes": "Leaf, perforation, staples, stubs and board are generated in SVG; no publisher’s name or logo."
+  },
+  "function_names": {
+   "wedding": {
+    "headline": "(the date)",
+    "lines": [
+     {
+      "script": "Devanagari",
+      "text": "शनिवार",
+      "transliteration": "Shanivar",
+      "meaning": "Saturday (an example; it follows the slate’s date)",
+      "role": "day"
+     }
+    ]
+   },
+   "save-the-date": {
+    "headline": "Save the Date",
+    "lines": [
+     {
+      "script": "Devanagari",
+      "text": "शनिवार",
+      "transliteration": "Shanivar",
+      "meaning": "Saturday (an example; it follows the slate’s date)",
+      "role": "day"
+     }
+    ]
+   }
+  },
+  "function_moods": {
+   "wedding": "Practical and affectionate: the day everyone has marked, its details printed like the leaf’s notes.",
+   "save-the-date": "One red numeral and the weekday: read in a second, a little funny, very Indian."
+  },
+  "film": {
+   "treatment": "A red-letter day (video.md T3 Editorial Type with a printed object): the leaf hangs from the pad; the numeral is the event.",
+   "preset": "kafi-dholak",
+   "tonic": "C",
+   "seed": 149,
+   "transition": "fade",
+   "arch": null,
+   "particles": {
+    "open": "none",
+    "wedding": "none",
+    "save-the-date": "none",
+    "close": "none"
+   },
+   "extras": {
+    "parallax": 0.3,
+    "vignette": 0,
+    "grain": 0.04,
+    "shimmer": 0,
+    "paper": "#f3f1eb",
+    "gold": "#c71f1c"
+   },
+   "what_moves": "Board and stubs at depth 0 and the leaf at depth 0.5, so it hangs a pixel proud of the pad. The numeral is on the poster from frame 0; names ink in; the weekday lines and details fade up. No particles, no countdown."
+  },
+  "references": [
+   {
+    "file": "research/notes/pin-other-functions.md",
+    "where": "§11.6 Calendar as typography",
+    "lesson": "The date as the design for save-the-date and engagement cards."
+   },
+   {
+    "file": "research/notes/pin-wedding.md",
+    "where": "§8.6 Indian print heritage",
+    "lesson": "Matchbox-label and calendar-print graphics: two or three flat inks with a slight misregistration."
+   },
+   {
+    "file": "research/notes/pin-other-functions.md",
+    "where": "§12 ref 8 (oth-x-engagement-minimal/pins/018.jpg)",
+    "lesson": "Type only, a week-strip date, precise wording."
+   },
+   {
+    "file": "research/notes/pin-other-functions.md",
+    "where": "§7 Save the Date",
+    "lesson": "Save-the-date order: names, “Save the date”, the date as hero, the city, “Invitation to follow”."
+   }
+  ],
+  "market_evidence": "Calendar-as-typography is a named save-the-date direction (pin-other-functions §11.6) and Indian print ephemera a named original direction (pin-wedding §8.6); the tear-off leaf is a calendar every Indian family owns, so the idea lands at a glance.",
+  "why_not_ai": "Generators make glossy desk calendars with spiral bindings. This is the Indian tear-off pad, with perforations, staples, torn stubs and two flat inks out of register, and a real weekday that the slate checker verifies.",
+  "risks": [
+   "No publisher’s name, logo or panchang data: it must not imitate a real calendar brand.",
+   "The weekday must match the date in both scripts (the checker verifies the English weekday; the Devanagari is proofread).",
+   "Keep the red-letter idea gentle: no countdown or flip-clock motion (a listed cliche)."
+  ]
+ },
+ {
+  "key": "cd-b-14",
+  "title": "Goan Azulejo",
+  "fit": "single-save-the-date",
+  "tradition": "CHRISTIAN",
+  "community": "Goan Catholic (Goa, Mumbai, the Gulf and the diaspora)",
+  "site_style": "MINIMAL",
+  "concept": "Goan houses carry their names on hand-painted azulejo nameplates set into lime-washed walls: Casa D’Souza, Villa Fernandes. The card is that wall: the couple’s names painted in cobalt on a small panel of tiles with a small plain cross on the top tile, the Nuptial Mass and reception details below on the lime wash, and a strip of red laterite at the foot. The save-the-date is a single tile with the date.",
+  "signature_device": "A hand-painted cobalt azulejo nameplate (a small panel of square tiles with grout lines and a painted border that turns its corners properly) set into a lime-washed wall above a laterite plinth, with the couple’s names painted on it and a small plain cross on the top tile.",
+  "craft_system": "Tiles are 180 px squares with 4 px grout; each tile has a faint glaze unevenness (2% lighter pools), and its cobalt is painted in two passes (a #2051a3 wash under a #1b2d5a line) with brush-end blobs. The border is a true repeat with separately drawn corner tiles; one tile carries a hairline crackle. The wall is flat lime wash with a 3% brushed texture; the laterite plinth is flat #a0533a with pitted dots from Craft.rng. The cross is a small plain Latin cross drawn as a vector shape on the top tile: never a crucifix, and never the dagger †, which in print marks a death.",
+  "palette": {
+   "paper": "#f1efe9",
+   "ink": "#1b2d5a",
+   "accent": "#2051a3",
+   "others": [
+    "#7f9bcd",
+    "#a0533a",
+    "#d5d1c8"
+   ],
+   "names": {
+    "paper": "lime wash",
+    "ink": "cobalt line",
+    "accent": "cobalt wash",
+    "#7f9bcd": "pale cobalt",
+    "#a0533a": "laterite",
+    "#d5d1c8": "grout"
+   },
+   "per_function": {
+    "save-the-date": {
+     "ground": "#f4f3ee",
+     "ink": "#1b2d5a",
+     "accent": "#2051a3",
+     "note": "a single glazed tile carries the date"
+    }
+   },
+   "contrast": {
+    "paper/ink": 11.64,
+    "paper/accent": 6.6,
+    "save-the-date ground/ink": 12.04,
+    "save-the-date ground/accent": 6.83
+   }
+  },
+  "type": {
+   "display": "Gloock",
+   "text": "Crimson Pro",
+   "indic": null,
+   "why": "Gloock’s soft, swollen, high-contrast strokes read like a brush-painted roman on a tile and have lining figures for the date; Crimson Pro is a calm book face, like a missal, for the Mass and reception details, also with lining figures. Two families, no script face.",
+   "hero_sizes": {
+    "names": "Gloock 110 px, painted on the tile panel",
+    "date_hero": "Gloock 200 px (save-the-date tile)",
+    "holy_matrimony": "Crimson Pro SemiBold capitals tracked 0.08em, 38 px (real capitals; Crimson Pro has no small caps)",
+    "details": "Crimson Pro 38 px",
+    "konkani_line": "Crimson Pro italic 40 px"
+   },
+   "figures": "Gloock and Crimson Pro (both lining).",
+   "families_per_card": 2
+  },
+  "art_source": {
+   "kind": "vector",
+   "notes": "Tiles, wall and plinth are drawn in SVG; no museum art. cleveland:95648 (a Goa spread with a floral medallion, cc0-art.md §4 #19) is noted for a future border, not used."
+  },
+  "function_names": {
+   "wedding": {
+    "headline": "Holy Matrimony",
+    "lines": [],
+    "note": "Nuptial Mass details; an optional Romi Konkani line in Latin script, “Dev borem korum” (literally “may God do good”, said as “thank you”), proofread by a Goan speaker."
+   },
+   "save-the-date": {
+    "headline": "Save the Date",
+    "lines": []
+   }
+  },
+  "function_moods": {
+   "wedding": "Sunday morning in Goa: white lime, cobalt, a church bell; formal and joyful.",
+   "save-the-date": "One tile, one date: bright, simple, a little nostalgic."
+  },
+  "film": {
+   "treatment": "Paper & Light, in cobalt (video.md T8): white on white with one accent; text arrives from a slight blur to sharp.",
+   "preset": "bilawal-chimes",
+   "tonic": "F",
+   "seed": 163,
+   "transition": "arch",
+   "arch": "round",
+   "particles": {
+    "open": "none",
+    "wedding": "jasmine",
+    "save-the-date": "none",
+    "close": "none"
+   },
+   "extras": {
+    "parallax": 0.2,
+    "text_blur": 4,
+    "particle_alpha": 0.45,
+    "particle_size": 0.8,
+    "vignette": 0,
+    "grain": 0.03,
+    "shimmer": 0,
+    "paper": "#f1efe9",
+    "gold": "#2051a3"
+   },
+   "what_moves": "Wall and plinth at depth 0, the tile panel at depth 0.3 (it is set into the wall, so barely). Names ink in; details fade up from a 4 px blur to sharp (text_blur 4, after T8); a few jasmine petals on the wedding card. The round-arch wipe is the arch of a Goan church door."
+  },
+  "references": [
+   {
+    "file": "research/notes/video.md",
+    "where": "§10 T8 Paper & Light (Christian / white)",
+    "lesson": "White on white with one accent; text from a small blur to sharp; at most a few motes."
+   },
+   {
+    "file": "research/notes/market.md",
+    "where": "§6 Christian row; §10.4",
+    "lesson": "Goan and Kerala Christian names; the cross as the most important symbol; Christian sets are thin."
+   },
+   {
+    "file": "research/notes/pin-wedding.md",
+    "where": "§9 ref 12 (wed-x-christian/pins/004.jpg)",
+    "lesson": "Christian information structure: house names, grandparents, “Deo Volente”."
+   },
+   {
+    "file": "research/notes/cc0-art.md",
+    "where": "§4 #19 (cleveland/95648)",
+    "lesson": "A Goa spread with a floral medallion, the best Christian frame in the library; noted for a future border."
+   }
+  ],
+  "market_evidence": "market.md §10.4 lists Christian (Goan, Kerala) sets as thin in Indian libraries, and §6 gives the cross as the most important symbol; Goan house nameplates are a beloved, specific image that no template library uses.",
+  "why_not_ai": "AI Christian cards are glowing crosses, doves and soft-focus lilies. This is a painted tile with real glaze, grout, brush-end blobs, a true repeat border and a plain cross, set into a lime wall: specific to Goa and made by rules a tile painter would recognise.",
+  "risks": [
+   "Never a crucifix, never the dagger glyph (†), and no glowing or 3D cross.",
+   "Wedding dates must avoid Lent and Advent (the slate checker warns).",
+   "The Konkani line must be proofread by a Goan speaker; it is optional.",
+   "Kerala and Mangalorean Catholics need other cues (kasavu, church facades): this design is Goan."
+  ]
+ }
+]
