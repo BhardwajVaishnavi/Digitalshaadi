@@ -266,6 +266,10 @@ text colour: the website fills its couple-photo placeholder with it, so pick a q
 own art, such as its wall or paper tint). The text zone is
 measured automatically from where your text sits; the site pack widens it to the importer's minimum
 (55×45% of the card, or 50×30% for event-led cards) and says so, so keep that area clear of busy art.
+The website sets its first line at the zone's top and spreads its lines to the bottom, wider than your own
+text may run: if the art crowds the measured zone (an arch head narrowing above your first line, a frame
+close to the sides), set `"textZone": {"x", "y", "w", "h"}` (percent of the card) in the card's `site` block
+to the area that is really clear (the pilot's wedding uses `{"x": 20, "y": 29, "w": 60, "h": 50}`).
 
 The `film` block (optional) sets the e-invitation film: `preset` (the score: yaman-sitar,
 bhupali-santoor, khamaj-bansuri, kafi-dholak, hijaz-qanun, mohanam-veena, hamsadhwani-veena,
