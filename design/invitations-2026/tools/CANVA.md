@@ -16,12 +16,20 @@ and the text as editable text in matching fonts (Devanagari, Gurmukhi and Urdu i
    ```
    The response holds the asset id: `{"mediaId": "M…"}` for an image. A used or expired URL fails:
    ask for a new one, never retry the same URL.
-4. `separate-image-layers` with `asset_id` = that id and `title` = `S03 Rajwada Dusk · Haldi`
-   (suite number, design name, function). It returns `job_id` + `continuation_token`.
+4. `separate-image-layers` with `asset_id` = that id and `title` = `S01 Rajwada Dusk · Haldi`
+   (design number from the folder name, design name, function; e.g. `D14 Kerala Kasavu · Wedding` for a
+   single design numbered 11–20). It returns `job_id` + `continuation_token`.
 5. Poll `get-separate-image-layers-job` with both, waiting `polling_policy.wait_seconds` between calls,
    until it completes. It returns the new design's id and edit URL.
-6. `read-design` on the new design: check that every line of the card came through as text and nothing
-   is missing or merged wrongly. If a line was flattened into the image, note it in the import log.
+6. `read-design` on the new design (fields `design_metadata`, `design_content`, `thumbnails`) and check
+   that every line came through as text:
+   `node tools/canva-textcheck.cjs designs/<NN-slug>/out/<fn>.qa.json '<design_content>'`
+   If a line is missing, look at the thumbnail: the separation sometimes paints a small, low-luminance
+   line out of the art and drops it (the S01 sangeet's 30 px gold hashtag, twice). Retrying the same image
+   gives the same result; enlarge or strengthen that line in the card (34 px or more for a lone short
+   line), re-render, upload and separate again. Move the superseded design into the
+   `zz Replaced imports (safe to delete)` folder. Never fix an import by editing the Canva design
+   (edits need the user's approval before they are saved).
 7. `move-item-to-folder` into the function's folder (below). Also file the uploaded source image into
    the folder's `_sources` subfolder, or leave it in Uploads.
 
@@ -36,7 +44,9 @@ DigitalShaadi Invitations · Season 2026-27
   05 Reception
   06 Engagement & Save the Date
   07 E-invite videos    the MP4 films (uploaded as video assets)
+  zz Replaced imports (safe to delete)
 ```
+Folder ids are in `tools/canva-folders.json`.
 
 ## Import log
 

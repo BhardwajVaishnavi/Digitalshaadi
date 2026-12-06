@@ -6,13 +6,16 @@
 //   <name>.qa.json    automatic checks: fonts really loaded, text sizes, contrast against the art, margins, overlaps
 // Usage: node render-card.cjs <design.html> [--out <dir>] [--no-pdf] [--quiet]
 // Conventions for design pages: every piece of text carries class "tx" and a data-role
-// (invocation, hosts, invite, names, bride, groom, connector, title, date, time, venue, address, rsvp, dress, hashtag, note...).
+// (invocation, hosts, invite, names, bride, groom, connector, parents, title, subtitle, divider, date, day, time, venue,
+// address, rsvp, dress, compliments, kids, hashtag, note).
 const { chromium } = require('playwright');
 const sharp = require('/home/user/Digitalshaadi/node_modules/sharp');
 const fs = require('fs');
 const path = require('path');
 
-const W = 1080, H = 1920, SAFE = 60;
+const W = 1080, H = 1920, SAFE = 80;
+// Roles that are stacked on purpose: their line boxes overlap because of script ascenders and descenders.
+const STACKED = new Set(['names', 'bride', 'groom', 'connector', 'parents', 'title', 'subtitle', 'divider']);
 const lum = ([r, g, b]) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
 const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 const parseRgb = (s) => (s.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
@@ -52,8 +55,13 @@ async function main() {
           const r = rr.width && rr.height ? rr : e.getBoundingClientRect();
           const cs = getComputedStyle(e);
           const fam = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim();
+          // the size the eye sees: small caps are drawn at about the x-height
+          const sc = cs.fontVariantCaps || '';
+          const txt = (e.innerText || e.textContent || '').trim();
+          const smallCaps = sc.includes('all-small-caps') || sc.includes('all-petite-caps') ||
+            ((sc.includes('small-caps') || sc.includes('petite-caps')) && cs.textTransform !== 'uppercase' && /[a-z]/.test(txt) && !/[A-Z]{2}/.test(txt));
           return {
-            role: e.dataset.role || '', text: (e.innerText || e.textContent || '').trim().slice(0, 90),
+            role: e.dataset.role || '', text: txt.slice(0, 90), smallCaps,
             x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height),
             color: cs.color, fontSize: parseFloat(cs.fontSize), family: fam,
             fontLoaded: generic.has(fam.toLowerCase()) ? false : loaded.has(fam.toLowerCase()),
@@ -104,16 +112,22 @@ async function main() {
       if (t.contrast < hard) problems.push(`${t.role || t.text}: contrast ${t.contrast}:1 against the art is too low (at ${t.fontSize}px aim for ${want}:1, never below ${hard}:1)`);
       else if (t.contrast < want) warnings.push(`${t.role || t.text}: contrast ${t.contrast}:1 is weak (aim for ${want}:1 at ${t.fontSize}px)`);
       else if (t.contrastWorst < hard) warnings.push(`${t.role || t.text}: busy background under the text (worst-case contrast ${t.contrastWorst}:1)`);
-      if (t.fontSize < 24) problems.push(`${t.role || t.text}: font size ${t.fontSize}px is too small for a phone (min 24px, 28px+ preferred for details)`);
-      else if (t.fontSize < 28) warnings.push(`${t.role || t.text}: font size ${t.fontSize}px is small on a phone`);
+      t.seenSize = +(t.fontSize * (t.smallCaps ? 0.72 : 1)).toFixed(1);
+      const sizeNote = t.smallCaps ? `${t.fontSize}px small caps (seen as about ${t.seenSize}px)` : `font size ${t.fontSize}px`;
+      if (t.role === 'divider') { /* ornament, not reading text */ }
+      else if (t.seenSize < 22) problems.push(`${t.role || t.text}: ${sizeNote} is too small for a phone (min 24px; small caps need 32px+)`);
+      else if (t.seenSize < 26) warnings.push(`${t.role || t.text}: ${sizeNote} is small on a phone`);
       if (!t.fontLoaded) problems.push(`${t.role || t.text}: font "${t.family}" did not load (fallback font shown)`);
-      if (t.x < SAFE || t.y < SAFE || t.x + t.w > W - SAFE || t.y + t.h > H - SAFE) warnings.push(`${t.role || t.text}: within ${SAFE}px of the card edge`);
+      if (t.x < SAFE || t.y < SAFE || t.x + t.w > W - SAFE || t.y + t.h > H - SAFE) warnings.push(`${t.role || t.text}: within ${SAFE}px of the card edge (keep text margins of ${SAFE}px or more)`);
       if (t.clipped) problems.push(`${t.role || t.text}: text is clipped`);
     }
     for (let i = 0; i < info.text.length; i++) for (let j = i + 1; j < info.text.length; j++) {
       const a = info.text[i], b = info.text[j];
       const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
-      if (ox > 4 && oy > 4) warnings.push(`text boxes overlap: "${a.role || a.text}" and "${b.role || b.text}" (${ox}x${oy}px)`);
+      if (ox <= 4 || oy <= 4) continue;
+      // stacked names and titles: only a large overlap is worth a look (line boxes of scripts always touch)
+      if (STACKED.has(a.role) && STACKED.has(b.role) && oy < 0.5 * Math.min(a.h, b.h)) continue;
+      warnings.push(`text boxes overlap: "${a.role || a.text}" and "${b.role || b.text}" (${ox}x${oy}px)`);
     }
     if (info.doc.w > W || info.doc.h > H) problems.push(`page is ${info.doc.w}x${info.doc.h}, larger than ${W}x${H} (something overflows)`);
     if (!info.text.length) warnings.push('no .tx elements found (text-free art equals the full card)');

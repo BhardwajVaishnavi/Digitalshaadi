@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Rajwada Dusk · Reception</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/rajwada.js"></script>
+<style>
+  :root{ --paper:#4e1322; --ink:#f1e4d0; --hero:#f3ead8; --rose:#dfa894; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--paper)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--ink);
+      font-family:'Cormorant Garamond',serif;font-weight:500;font-size:36px;line-height:1.2;
+      font-kerning:normal;font-variant-ligatures:common-ligatures;font-variant-numeric:oldstyle-nums}
+  .sc{font-variant-caps:all-small-caps;font-weight:600;letter-spacing:.12em;font-variant-numeric:lining-nums}
+  .it{font-style:italic}
+  .script{font-family:'Pinyon Script',cursive;font-weight:400;font-size:172px;line-height:1.1;color:var(--hero)}
+</style></head><body>
+<main id="card" data-function="RECEPTION">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <!-- the view through the window is the farthest plane: it stays with the sky while the frame moves over it -->
+  <svg class="layer" id="moon" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="lake" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="jharokha" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="foil" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx sc" data-role="names" data-group="3" style="top:604px;font-size:36px;letter-spacing:.16em;color:var(--rose)">Ananya &amp; Vihaan</div>
+  <div class="tx script" data-role="title" data-group="3" style="top:700px">Reception</div>
+  <div class="tx it" data-role="note" data-group="4" style="top:960px;font-size:37px;line-height:1.3">Join us to celebrate the newlyweds<br>with dinner under the stars</div>
+  <div class="tx" data-role="divider" data-group="4" style="top:1094px"></div>
+  <div class="tx sc" data-role="date" data-group="4" style="top:1158px;font-size:38px">Sunday, 14 February 2027</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1220px">8:00 in the evening onwards</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1292px">The Terrace, Kesar Bagh Palace</div>
+  <div class="tx sc" data-role="address" data-group="4" style="top:1340px;font-size:33px;letter-spacing:.24em">Udaipur</div>
+  <div class="tx" data-role="hashtag" data-group="4" style="top:1406px;font-size:34px;letter-spacing:.04em;color:var(--rose)">#AnanyaWedsVihaan</div>
+</main>
+<script>
+(function () {
+  const C = Craft, P = { paper: '#4e1322', field: '#43101d', line: '#c98b78', quiet: '#6a2535', moon: '#ecd7ab',
+    palace: '#360b16', lit: '#e3b977', water: '#c98b78', rose: '#dfa894' };
+  const LW = RD.LW;
+  document.getElementById('bg').innerHTML = RD.paper(P.paper, 25, '#e6cdb8', 0.05);
+
+  const J = RD.jharokha({});
+  document.getElementById('jharokha').innerHTML =
+    `<defs>${RD.defs('j', 35, { grain: 0.12 })}</defs>` +
+    `<g fill="${P.field}" filter="url(#j-grain)">${C.misregister(J.field, 1.2, -0.9)}</g>` +
+    `<g fill="none" stroke="${P.quiet}" stroke-width="${LW.hair}">${RD._panels.map((b, i) => RD.jaali(b, 13, 'jl' + i)).join('')}</g>` +
+    `<g fill="none" stroke="${P.line}" stroke-width="${LW.rule}" stroke-linejoin="round">${J.line}</g>` +
+    `<g fill="none" stroke="${P.line}" stroke-width="${LW.hair}" stroke-linejoin="round">${J.hair}</g>` +
+    `<g fill="${P.line}">${J.solid}</g>`;
+
+  document.getElementById('foil').innerHTML =
+    `<defs>${RD.defs('f', 55, { grain: 0.12, foil: RD.foilStops })}</defs>` +
+    `<g filter="url(#f-grain)"><path d="${RD.archD(0, true)}" fill="none" stroke="url(#f-foil)" stroke-width="${LW.foil}"/></g>`;
+
+  // through the window: the lake palace on still water, the moon's path broken on the ripples
+  const LP = RD.lakePalace(540, 1612, 0.8);
+  let path = '';
+  [21, 15, 10, 6].forEach((w, i) => { path += `M${540 - w} ${1620 + i * 8} H${540 + w} `; });
+  document.getElementById('lake').innerHTML =
+    `<defs>${RD.defs('k', 65, { grain: 0.14 })}</defs>` +
+    `<g filter="url(#k-grain)"><path fill="${P.palace}" fill-rule="evenodd" d="${LP.body} ${LP.holes}"/></g>` +
+    `<path fill="${P.lit}" d="${LP.lit}"/>` +
+    `<path fill="none" stroke="${P.water}" stroke-width="${LW.hair}" stroke-linecap="round" d="${RD.water(540, 1620, 4, { w: 520, gap: 8, seed: 14 })}"/>` +
+    `<path fill="none" stroke="${P.moon}" stroke-width="2" stroke-linecap="round" d="${path}"/>`;
+
+  document.getElementById('moon').innerHTML =
+    `<defs>${RD.defs('m', 75, { grain: 0.14 })}</defs>` +
+    `<g filter="url(#m-grain)"><path transform="translate(540 488) rotate(-28)" fill="${P.moon}" fill-rule="evenodd" d="${RD.crescent(33, 0.82, 0.34)}"/></g>`;
+  document.querySelector('.tx[data-role="divider"]').innerHTML = RD.dividerSVG({ ink: P.line, fill: P.rose });
+  window.ready = Promise.resolve();
+})();
+</script>
+</body></html>

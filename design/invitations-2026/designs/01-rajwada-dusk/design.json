@@ -1,0 +1,137 @@
+{
+ "slug": "rajwada-dusk",
+ "title": "Rajwada Dusk",
+ "kind": "suite",
+ "concept": "A Mewar lake-palace jharokha at dusk, printed rather than painted. Every card is the same balcony window: an ogee arch under a ribbed chhatri dome and two corner kiosks, with a three-panel jaali parapet on stepped brackets. It is drawn once in a single stroke family (2.4 px rule, 1.15 px hairline, 7 px double-rule gap) and printed in a different colourway for each function, as if one plate set had been run five times on handmade cotton paper. The colour field is its own flat plate, misregistered about a pixel against the line work, and the only metallic is the foil rule on the arch. Each function puts one thing in or around the window: Sanganeri two-impression butis for the wedding, a marigold toran for the Haldi, henna line-work (scalloped edging, keri and a crown drop) for the Mehendi, kandil lanterns and a lit jaali for the Sangeet, and the lake palace under a crescent moon for the Reception. The references are used as principles, not copied: the proportions of Udaipur's palace jharokhas, the spacing and stamp-to-stamp variation of Sanganeri block prints, and letterpress restraint (flat inks, grain inside shapes, no gradient except the narrow foil swing). It does not read as AI-made because it is built from constructed geometry with deliberate, consistent weights. Each card holds one idea and leaves generous empty paper inside the arch. The text uses real small caps, small-cap and old-style figures and a true italic ampersand. Its only imperfections are those of print (grain, misregistration, stamp jitter), never painterly noise, and there are no glows, sparkles, people or drawn deities.",
+ "style": "ROYAL",
+ "traditions": [
+  "HINDU"
+ ],
+ "region": "Rajasthan / North India",
+ "fonts": [
+  "Pinyon Script",
+  "Cormorant Garamond",
+  "Tiro Devanagari Hindi"
+ ],
+ "palette": {
+  "paper": "#f3ead8",
+  "ink": "#6e1a2b",
+  "accent": "#b48a46",
+  "others": [
+   "#c98b78",
+   "#e9d1bc",
+   "#a8604f",
+   "#efc96c",
+   "#e5761f",
+   "#5f7a3a",
+   "#55632a",
+   "#c2366b",
+   "#22284a",
+   "#d4ae68",
+   "#4e1322",
+   "#ecd7ab"
+  ]
+ },
+ "cards": [
+  {
+   "function": "WEDDING",
+   "file": "wedding.html",
+   "headline": "Ananya & Vihaan",
+   "site": {
+    "lettering": "script",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#5a1522",
+     "soft": "#8b4a3e",
+     "accent": "#6e1a2b",
+     "accent2": "#e9d1bc"
+    }
+   }
+  },
+  {
+   "function": "HALDI",
+   "file": "haldi.html",
+   "headline": "Haldi",
+   "site": {
+    "lettering": "script",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#6e1a2b",
+     "soft": "#8a4b26",
+     "accent": "#b04d17",
+     "accent2": "#efc96c"
+    }
+   }
+  },
+  {
+   "function": "MEHENDI",
+   "file": "mehendi.html",
+   "headline": "Mehendi",
+   "site": {
+    "lettering": "script",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#46521f",
+     "soft": "#a82a5a",
+     "accent": "#55632a",
+     "accent2": "#d9d6b0"
+    }
+   }
+  },
+  {
+   "function": "SANGEET",
+   "file": "sangeet.html",
+   "headline": "Sangeet",
+   "site": {
+    "lettering": "script",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#efe4cf",
+     "soft": "#d4ae68",
+     "accent": "#e2b4a2",
+     "accent2": "#1a1f3c"
+    }
+   }
+  },
+  {
+   "function": "RECEPTION",
+   "file": "reception.html",
+   "headline": "Reception",
+   "site": {
+    "lettering": "script",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#f1e4d0",
+     "soft": "#dfa894",
+     "accent": "#f3ead8",
+     "accent2": "#43101d"
+    }
+   }
+  }
+ ],
+ "film": {
+  "preset": "yaman-sitar",
+  "tonic": "D",
+  "seed": 11,
+  "transition": "arch",
+  "arch": "ogee",
+  "paper": "#f3ead8",
+  "gold": "#b48a46",
+  "particles": {
+   "wedding": "rose",
+   "sangeet": "flakes",
+   "reception": "none"
+  }
+ },
+ "credits": []
+}

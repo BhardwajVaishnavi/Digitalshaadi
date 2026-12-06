@@ -65,7 +65,7 @@ Each card is one static HTML page, exactly 1080×1920, that renders the same eve
   <svg class="layer" id="bg"  data-depth="0" width="1080" height="1920">…paper, washes…</svg>
   <svg class="layer" id="art" data-depth="1" width="1080" height="1920">…frame, ornament…</svg>
   <div class="tx" data-role="invocation" data-group="1" style="top:300px">॥ श्री गणेशाय नमः ॥</div>
-  <div class="tx" data-role="names" data-group="2" style="top:700px">…</div>
+  <div class="tx" data-role="names" data-group="3" style="top:700px">…</div>
   …
 </main>
 <script> /* optional: build SVG with Craft (seeded), then */ window.ready = Promise.resolve(); </script>
@@ -74,19 +74,31 @@ Each card is one static HTML page, exactly 1080×1920, that renders the same eve
 
 Rules:
 - **Every piece of text** is an element with class `tx` and a `data-role`: `invocation`, `hosts`, `invite`,
-  `names` (or `bride`, `connector`, `groom`), `title` (function name), `subtitle`, `date`, `day`, `time`,
-  `venue`, `address`, `dress`, `rsvp`, `compliments`, `kids`, `hashtag`, `note`. The renderer hides `.tx`
-  to make the text-free artwork for the website, and the video step animates text by role and `data-group`
-  (the order text groups appear in: 1 = blessing, 2 = hosts/invite line, 3 = names/title, 4 = details).
+  `names` (or `bride`, `connector`, `groom`), `parents` (a "daughter of…" line under a name), `title`
+  (function name), `subtitle`, `date`, `day`, `time`, `venue`, `address`, `dress`, `rsvp`, `compliments`,
+  `kids`, `hashtag`, `note`, and `divider` for a typographic ornament or rule that sits between text lines
+  (it belongs to the text layout, so it must not stay in the website's text-free art; the film draws it
+  outwards from its centre). The renderer hides `.tx` to make the text-free artwork for the website, and
+  the video step animates text by role and `data-group` (the order text groups appear in: 1 = blessing,
+  2 = hosts/invite line, 3 = names/title/parents, 4 = details and dividers between them; set `data-group`
+  to override, e.g. a divider between the invocation and the hosts is group 1).
 - **Text is live HTML text**, never drawn into SVG paths or images: Canva turns it into editable text.
   Keep each logical line (a name, a date line) as its own element or `<br>`-separated block.
 - **Art in layers.** Background (paper, colour fields, textures) in `#bg`; frames and ornament in one or
-  more `.layer` elements with `data-depth` 1..3 (front-most highest). The video step moves layers by depth.
-  Put anything that should move separately (a garland, a moon, a pair of birds) in its own group with an id.
+  more `.layer` elements with `data-depth` 1..3. **DOM order sets the drawing order**, not depth. The film
+  keeps the card one printed object: every layer shares the camera, and depth adds only a small
+  separation (a few px at the push-in, and a staggered ink-in at the opening). So anything that hangs
+  from, hugs or sits on a frame (a toran on an arch, henna edging, a lantern cord) must be in the same
+  layer as that frame, or at the same depth; put only free-floating things (a moon behind a window, a
+  pair of birds, a far skyline) at other depths.
+- **Several SVG layers share one document**, so ids must be unique across them: give each layer's
+  `Craft.defs` its own `prefix` (`Craft.defs({prefix: 'art-', paper: {...}})` makes `art-paper`).
 - **Fonts** come from Google Fonts (every family there is also in Canva, which keeps the Canva import
   faithful). Use `display=block` and at most three families per card (one may be a non-Latin script face).
 - **Images** are local files in `assets/` only (no remote URLs). Prepare crops at the size used
-  (≤ 2160 px on the long side, JPEG quality ~85, PNG only when transparency is needed).
+  (≤ 2160 px on the long side, JPEG quality ~85, PNG only when transparency is needed). A suite may also
+  keep one shared motif script in `assets/` (e.g. `assets/motifs.js`, loaded by every card) so the five
+  cards draw their ornament with the same hand; it must be deterministic like everything else.
 - **Deterministic.** No `Math.random`, no time-dependent code. Use `Craft.rng(seed)`.
 - If the page builds SVG with JavaScript, set `window.ready` to a promise that resolves when it is done.
 
@@ -97,10 +109,19 @@ node design/invitations-2026/tools/render-card.cjs design/invitations-2026/desig
 ```
 
 It writes `wedding.full.png` (goes to Canva), `wedding.art.png` (text-free, goes to the website),
-`wedding.phone.png` (phone width), `wedding.pdf` (vector text over the art) and `wedding.qa.json`.
-The QA lists **problems** (must fix: fonts that did not load, contrast too low, text under 24 px,
-clipped or overflowing text, page errors) and **warnings** (look and decide: weak contrast, busy
-background under text, text near the edge, overlapping text boxes).
+`wedding.phone.png` (phone width), `wedding.pdf` (a proof with vector text over the art; print files
+are exported from Canva, because Chromium embeds variable Google fonts as Type 3) and `wedding.qa.json`.
+The QA lists **problems** (must fix: fonts that did not load, contrast too low, text that reads under
+22 px (small caps count at about 0.72 of their CSS size), clipped or overflowing text, page errors) and
+**warnings** (look and decide: weak contrast, busy background under text, text within 80 px of the edge,
+overlapping text boxes; stacked names and titles are only flagged when they overlap by half a line).
+The QA cannot judge script shaping or spacing (Devanagari matras, the visarga, Gurmukhi, Urdu): check
+those in a zoomed crop yourself.
+
+To see the card move, run the film on your own suite (it writes only to `films/<NN-slug>/`, which is
+yours too, and mostly gitignored):
+`node design/invitations-2026/films/make-film.cjs design/invitations-2026/designs/<NN-slug> --contact-only`
+and look at `films/<NN-slug>/out/contact.png` (one frame a second).
 
 Look at every render yourself with the Read tool: the full card, the phone render, and zoomed crops of
 details (`sharp(...).extract(...)`). A design is judged by eye; the QA only catches the measurable faults.
@@ -114,8 +135,14 @@ details (`sharp(...).extract(...)`). A design is judged by eye; the QA only catc
   0.12–0.3em letter-spacing. Line length for body lines ≤ 34 characters.
 - Scripts only for names or a single headline word. Never set whole sentences or capitals in a script.
 - Pair one script or display face with one text serif or sans. Use true italics and real small caps
-  (or `font-variant-caps`) rather than faking them. Use old-style figures where the face has them.
+  (or `font-variant-caps`) rather than faking them.
+- Figures: dates and times are read at a glance on a phone, so use **lining figures**
+  (`font-variant-numeric: lining-nums`). Old-style figures are only for running lowercase text, and never
+  in Cormorant: its old-style 1 is an x-height stroke, so "11 FEBRUARY" reads "II FEBRUARY" and "10:00"
+  reads "io:oo". Inside all-small-caps, `lining-nums` gives figures that match the small caps.
 - Proper punctuation: ’ “ ” – — ·, and a beautiful ampersand (many serifs have one in italic).
+- A lone short line (a hashtag, a city under a venue) needs 34 px or more: below that it is hard to read
+  on a phone, and Canva's layer separation can paint it out of the art instead of making it text.
 - Devanagari, Gurmukhi, Urdu (Nastaliq/Naskh), Tamil, Telugu, Bengali: use a face designed for the
   script, give it 1.4–1.7 line-height so matras and descenders are not clipped, and check the shaping
   in a zoomed crop. Never mix a Latin script face with Devanagari letters.
@@ -129,11 +156,15 @@ The look of real printed stationery comes from slight imperfection and from rest
 - **Paper**: fill the card with the paper colour and apply `Craft.defs({paper:{...}})` (fine tooth, mottle,
   sparse flecks). Keep it subtle; it should be felt, not seen.
 - **Ink and print**: flat ink colours with `grain` (tiny speckle inside the shape) instead of gradients;
-  a light `ink` filter (displacement 1.5–2.5) on line art so edges are not CAD-perfect; two-colour block
-  prints with `Craft.misregister` (1–2 px offset) and seeded jitter in repeated motifs (each stamp a
-  little different: ±3% scale, ±2° rotation).
+  two-colour block prints with `Craft.misregister` (1–2 px plate offset) and seeded jitter in repeated
+  motifs (each stamp a little different: ±3% scale, ±2° rotation). The `ink` filter (edge wobble) is
+  only for organic line art (vines, henna, petals) at `scale` ≤ 1.2; on straight rules, arches and
+  geometric frames it turns into 1 px stair-steps at 1× that look like a rendering bug, so give those
+  their printed feel with plate offset and grain instead.
 - **Foil**: flat metallic gradients (`foil`) with grain, used sparingly (a rule, a monogram, a border).
-  No glows, bevels, lens flares, sparkles or bokeh, ever.
+  For straight horizontal or vertical rules pass `box: {x, y, w, h}` (the area the foil spans), because
+  a bounding-box gradient paints nothing on a line with no height. Foil rules need about 5 px or more to
+  read on a phone. No glows, bevels, lens flares, sparkles or bokeh, ever, in the card or in the film.
 - **Ornament**: build from real traditions: jharokha and cusped arches (`Craft.arch`), jaali lattices,
   block-print buti, kolam and rangoli geometry, phulkari and bandhani patterns, Islamic geometric stars,
   temple silhouettes, toran and marigold strings, lotus, mango leaves, paisley (keri), kalash, diya.
@@ -144,7 +175,12 @@ The look of real printed stationery comes from slight imperfection and from rest
   with the museum, object id, title and licence field/value. Avoid deities and people as focal crops.
 - **Colour**: natural pigments: turmeric, kumkum red, henna green, indigo, peacock, ivory, rani pink,
   marigold, vermilion, ochre, kohl. Tinted darks (never pure #000). 3–5 colours per card.
-- **Texture of motion** (for video later): keep moving parts as separate groups.
+- **Texture of motion** (for the film): keep free-floating parts as separate groups; see "Art in layers".
+  The film's petals and flakes are chosen per function in `design.json` `film.particles` (marigold, rose,
+  leaf, jasmine, flakes, dust, none); choose what the tradition throws (no rose petals at a Nikah if
+  the family would not, jasmine or none for a church wedding).
+- **Arches**: `Craft.arch(type, box)` closes the bottom; pass `open: true` for a line that stops at the
+  sill, and `Craft.inset(type, box, by, {toSill: true})` for an inner rule that reaches the same sill.
 
 What reads as AI and is forbidden: glossy 3-D, airbrushed people, plastic gradients, glowing auras behind
 text, random sparkles, over-symmetric clutter with meaningless detail, inconsistent stroke weights,
@@ -173,7 +209,7 @@ Each card must work alone and must look like part of the set.
   "kind": "suite",
   "concept": "one paragraph: the idea, the references it draws on as principles, why it does not look AI-made",
   "style": "ROYAL",
-  "traditions": ["HINDU", "SIKH"],
+  "traditions": ["HINDU"],
   "region": "Rajasthan / North India",
   "fonts": ["Pinyon Script", "Cormorant Garamond", "Tiro Devanagari Hindi"],
   "palette": { "paper": "#f1e8d8", "ink": "#4a1820", "accent": "#a8823f", "others": ["#…"] },
@@ -190,11 +226,20 @@ Each card must work alone and must look like part of the set.
 `site` describes how the website should draw its own text on the text-free art (see
 `docs/template-packs.md` in the repo: `lettering` is script | serif | playful | royal | bold,
 `emphasis` is names | event, `backdrop` is none | soft | panel; `palette.ink/soft/accent/accent2` are the
-site's text colours). The text zone is measured automatically from where your text sits.
+site's text colours, each at least 4.5:1 against the art inside the text zone). The text zone is
+measured automatically from where your text sits; the site pack widens it to the importer's minimum
+(55×45% of the card, or 50×30% for event-led cards) and says so, so keep that area clear of busy art.
+
+The `film` block (optional) sets the e-invitation film: `preset` (the score: yaman-sitar,
+bhupali-santoor, khamaj-bansuri, kafi-dholak, hijaz-qanun, mohanam-veena, hamsadhwani-veena,
+pahadi-bansuri, charukeshi-santoor, bilawal-chimes), `tonic`, `seed`, `transition` (arch | doors | fade |
+mandala), `arch` (the arch shape for the transition), `particles`, `paper`, `gold`, `shimmer` (0 by
+default; 0.3 for foil names), `parallax` (0.25 default; 0 locks all layers). See `films/make-film.cjs`.
 
 ## Process for every card
 
-1. Read your brief, the research files it names, and look at the reference sheets it names.
+1. Read your brief, the research files it names, and look at the reference sheets it names. Work only
+   in your own `designs/<NN-slug>/` folder (and its film folder, `films/<NN-slug>/`).
 2. Sketch the layout in words first: grid, hierarchy, where the art sits, what moves in the video.
 3. Build, render, look (full + phone + zoomed details), fix. At least three rounds.
 4. Self-review against the AI-look and premium-craft checklists in `brief.md`. Fix every failure.

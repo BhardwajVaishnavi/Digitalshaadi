@@ -4,15 +4,18 @@
  *
  *   Craft.rng(seed)                      -> () => number in [0,1)
  *   Craft.defs({...})                    -> string of <filter>/<linearGradient> defs to drop inside <svg><defs>
+ *        prefix: 'wall-'                               prefixes every id (several layer SVGs share one document)
  *        paper:  {id, seed, strength, tint}            fine paper tooth + long fibres (apply to a filled rect)
  *        grain:  {id, seed, strength}                  print grain inside a shape's own alpha (flat ink stops looking vector)
- *        ink:    {id, seed, scale, freq}               slightly irregular edges for line art and shapes
- *        foil:   {id, colors:[...]}                    flat metallic gradient (use with grain, never with glows)
+ *        ink:    {id, seed, scale, freq}               slightly irregular edges for organic line art (scale <= 1.2;
+ *                                                      never on straight rules or arches: at 1x they turn into stair-steps)
+ *        foil:   {id, colors:[...], angle, box}       flat metallic gradient (use with grain, never with glows);
+ *                                                      box {x,y,w,h} = user-space gradient (required for straight rules)
  *        wash:   {id, seed, color, strength}           soft watercolour-like wash with pigment pooling at the edges
- *   Craft.arch(type, {x, y, w, h, spring, lobes})      -> SVG path d for a door/window arch
+ *   Craft.arch(type, {x, y, w, h, spring, lobes, open}) -> SVG path d for a door/window arch (open: no bottom chord)
  *        type: 'round' | 'pointed' | 'ogee' | 'cusped' | 'segmental' ; x,y = top-left of bounding box, h = full height,
  *        spring = height (from the top) where the curve meets the straight sides
- *   Craft.inset(type, box, by)            -> same arch shrunk by `by` px on every side (for double rules)
+ *   Craft.inset(type, box, by, {toSill, open}) -> same arch shrunk by `by` px (toSill keeps the bottom line)
  *   Craft.polar(n, cx, cy, svg, {offset}) -> n rotated copies of an SVG fragment drawn around 0,0
  *   Craft.along(d, n, svgFn, {seed, jitter, rotate}) -> copies placed along a path (needs the DOM: call after load)
  *   Craft.dots(box, gap, r, {seed, jitter}) -> a row/frame of beads around a rectangle
@@ -33,6 +36,8 @@
 
   C.defs = function (o = {}) {
     let s = '';
+    const pre = o.prefix || '';
+    for (const k of ['paper', 'grain', 'ink', 'foil', 'wash']) if (o[k]) o = { ...o, [k]: { id: pre + k, ...o[k], ...(o[k].id ? { id: pre + o[k].id } : {}) } };
     if (o.paper) {
       const p = { id: 'paper', seed: 3, strength: 0.09, tint: '#4a3a26', ...o.paper };
       const [r, g, b] = hexToRgb01(p.tint);
@@ -43,7 +48,8 @@
   <feColorMatrix in="f" type="matrix" values="0 0 0 0 ${r} 0 0 0 0 ${g} 0 0 0 0 ${b} 0 0 0 ${p.strength * 6} ${-p.strength * 4.3}" result="fibre"/>
   <feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="3" seed="${p.seed + 13}" result="m"/>
   <feColorMatrix in="m" type="matrix" values="0 0 0 0 ${r} 0 0 0 0 ${g} 0 0 0 0 ${b} 0 0 0 ${p.strength * 0.8} ${-p.strength * 0.3}" result="mottle"/>
-  <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="mottle"/><feMergeNode in="fibre"/><feMergeNode in="tooth"/></feMerge>
+  <feMerge result="all"><feMergeNode in="SourceGraphic"/><feMergeNode in="mottle"/><feMergeNode in="fibre"/><feMergeNode in="tooth"/></feMerge>
+  <feComposite in="all" in2="SourceAlpha" operator="in"/>
 </filter>`;
     }
     if (o.grain) {
@@ -57,7 +63,7 @@
 </filter>`;
     }
     if (o.ink) {
-      const p = { id: 'ink', seed: 5, scale: 2.2, freq: 0.05, ...o.ink };
+      const p = { id: 'ink', seed: 5, scale: 1.1, freq: 0.04, ...o.ink };   // organic line art only: on straight rules it stair-steps
       s += `<filter id="${p.id}" x="-5%" y="-5%" width="110%" height="110%">
   <feTurbulence type="fractalNoise" baseFrequency="${p.freq}" numOctaves="2" seed="${p.seed}" result="w"/>
   <feDisplacementMap in="SourceGraphic" in2="w" scale="${p.scale}" xChannelSelector="R" yChannelSelector="G"/>
@@ -68,7 +74,14 @@
       const rad = (p.angle * Math.PI) / 180;
       const x2 = (0.5 + Math.cos(rad) / 2).toFixed(3), y2 = (0.5 + Math.sin(rad) / 2).toFixed(3);
       const x1 = (1 - x2).toFixed(3), y1 = (1 - y2).toFixed(3);
-      s += `<linearGradient id="${p.id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${p.colors.map((c, i) => `<stop offset="${(i / (p.colors.length - 1)).toFixed(3)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+      const stops = p.colors.map((c, i) => `<stop offset="${(i / (p.colors.length - 1)).toFixed(3)}" stop-color="${c}"/>`).join('');
+      if (p.box) {   // {x, y, w, h} in user space: needed for straight rules, whose bounding box has no height or width
+        const { x, y, w, h } = p.box;
+        const cx = x + w / 2, cy = y + h / 2, L = Math.hypot(w, h) / 2;
+        s += `<linearGradient id="${p.id}" gradientUnits="userSpaceOnUse" x1="${(cx - Math.cos(rad) * L).toFixed(1)}" y1="${(cy - Math.sin(rad) * L).toFixed(1)}" x2="${(cx + Math.cos(rad) * L).toFixed(1)}" y2="${(cy + Math.sin(rad) * L).toFixed(1)}">${stops}</linearGradient>`;
+      } else {
+        s += `<linearGradient id="${p.id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${stops}</linearGradient>`;
+      }
     }
     if (o.wash) {
       const p = { id: 'wash', seed: 9, color: '#d9a441', strength: 0.55, ...o.wash };
@@ -91,6 +104,10 @@
 
   // Arches. Box = {x, y, w, h}; spring = distance from the top of the box to where the curve meets the sides.
   C.arch = function (type, o) {
+    const d = arch0(type, o);
+    return o.open ? d.replace(/ ?Z$/, '') : d;
+  };
+  function arch0(type, o) {
     const { x, y, w, h } = o;
     const spring = o.spring ?? Math.min(h, w * 0.75);
     const x0 = x, x1 = x + w, xc = x + w / 2, ys = y + spring, yb = y + h, rise = spring;
@@ -128,8 +145,10 @@
       return d + ` V${f(yb)} Z`;
     }
     throw new Error('unknown arch type ' + type);
-  };
-  C.inset = (type, o, by) => C.arch(type, { ...o, x: o.x + by, y: o.y + by, w: o.w - 2 * by, h: o.h - 2 * by, spring: (o.spring ?? Math.min(o.h, o.w * 0.75)) - by * 0.6 });
+  }
+  // toSill: keep the bottom on the same line as the outer arch (a door, not a window frame)
+  C.inset = (type, o, by, opts = {}) => C.arch(type, { ...o, ...opts, x: o.x + by, y: o.y + by, w: o.w - 2 * by,
+    h: o.h - (opts.toSill ? by : 2 * by), spring: (o.spring ?? Math.min(o.h, o.w * 0.75)) - by * 0.6 });
 
   C.polar = function (n, cx, cy, svg, { offset = 0 } = {}) {
     let s = '';

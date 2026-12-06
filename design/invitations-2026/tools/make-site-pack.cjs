@@ -23,8 +23,9 @@ const FN = { wedding: 'WEDDING', haldi: 'HALDI', mehendi: 'MEHENDI', sangeet: 'S
   engagement: 'ENGAGEMENT', roka: 'ROKA', 'save-the-date': 'SAVE_THE_DATE', cocktail: 'SANGEET' };
 const STYLES = new Set(['ROYAL', 'FLORAL', 'MINIMAL', 'TRADITIONAL', 'MODERN', 'PHOTO', 'ILLUSTRATED']);
 
-function zone(qa, emphasis) {
+function zone(qa, emphasis, note) {
   let z = qa.textZone ? { ...qa.textZone } : { x: 14, y: 16, w: 72, h: 68 };
+  const was = { ...z };
   const minW = emphasis === 'event' ? 50 : 55, minH = emphasis === 'event' ? 30 : 45;
   const grow = (pos, size, min) => {
     if (size >= min) return [pos, size];
@@ -34,6 +35,7 @@ function zone(qa, emphasis) {
   };
   [z.x, z.w] = grow(z.x, z.w, minW);
   [z.y, z.h] = grow(z.y, z.h, minH);
+  if (z.w !== was.w || z.h !== was.h) note(`text zone widened to the importer minimum: ${was.w}x${was.h}% -> ${z.w}x${z.h}% at ${z.x},${z.y} (check the corners stay clear of ornament)`);
   return z;
 }
 
@@ -54,7 +56,7 @@ for (const dir of dirs) {
       functions: [FN[fn] || (c.function || 'OTHER').toUpperCase()],
       background: file,
       palette: site.palette,
-      textZone: zone(qa, site.emphasis),
+      textZone: zone(qa, site.emphasis, (m) => report.push(`${meta.slug}: ${fn}: ${m}`)),
       lettering: site.lettering || 'script',
       emphasis: site.emphasis || (fn === 'wedding' ? 'names' : 'event'),
       align: site.align || 'center',

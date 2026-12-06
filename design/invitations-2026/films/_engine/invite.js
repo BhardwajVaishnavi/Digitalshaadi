@@ -48,8 +48,8 @@ async function img(src) {
 const ROLE_GROUP = {
   invocation: 1, blessing: 1,
   hosts: 2, invite: 2, compliments: 2,
-  names: 3, bride: 3, groom: 3, connector: 3, title: 3, subtitle: 3,
-  date: 4, day: 4, time: 4, venue: 4, address: 4, dress: 4, rsvp: 4, kids: 4, hashtag: 4, note: 4,
+  names: 3, bride: 3, groom: 3, connector: 3, title: 3, subtitle: 3, parents: 3,
+  divider: 4, date: 4, day: 4, time: 4, venue: 4, address: 4, dress: 4, rsvp: 4, kids: 4, hashtag: 4, note: 4,
 };
 const NAME_ROLES = new Set(['names', 'bride', 'groom']);
 async function loadCard(dir) {
@@ -139,31 +139,43 @@ function drawParticles(ctx, kind, t, list, alpha = 1, gold = '#d8b56a', style_sc
       const s = (kind === 'leaf' ? 17 : kind === 'jasmine' ? 12 : 16) * p.size * (style_scale || 1);
       petal(ctx, p, x, y, s, a, pal[Math.floor(p.hue * pal.length)], kind === 'leaf' ? 'leaf' : 'petal');
     }
-  } else if (kind === 'sparkle' || kind === 'dust') {
+  } else if (kind === 'flakes' || kind === 'sparkle') {
+    // flat foil flakes, as thrown at a sangeet: small cut squares turning over; the face that catches
+    // the light is a lighter flat tint (no glow, no gradient)
+    const shades = [gold, mix(gold, '#ffffff', 0.35), mix(gold, '#000000', 0.25)];
     for (const p of list) {
-      const rise = kind === 'dust' ? 14 * p.sp : 0;
-      const y = ((p.y - rise * t) % (H + 300) + H + 300) % (H + 300) - 150;
-      const x = p.x + Math.sin(t * 0.4 * p.tw + p.ph) * (kind === 'dust' ? p.sway * 0.4 : 3);
-      const tw = kind === 'sparkle' ? Math.max(0, Math.sin(t * 1.6 * p.tw + p.ph)) ** 6 : 0.35 + 0.35 * Math.sin(t * p.tw + p.ph);
-      if (tw < 0.02) continue;
-      const s = (kind === 'sparkle' ? 7 : 2.6) * p.size;
-      const g = ctx.createRadialGradient(x, y, 0, x, y, s * 3);
-      g.addColorStop(0, `rgba(255,248,225,${0.9 * tw})`);
-      g.addColorStop(0.25, hexA(gold, 0.55 * tw));
-      g.addColorStop(1, hexA(gold, 0));
-      ctx.fillStyle = g;
-      ctx.fillRect(x - s * 3, y - s * 3, s * 6, s * 6);
-      if (kind === 'sparkle') {   // a four-point glint
-        ctx.strokeStyle = `rgba(255,250,235,${0.75 * tw})`;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(x - s * 2.2, y); ctx.lineTo(x + s * 2.2, y);
-        ctx.moveTo(x, y - s * 2.2); ctx.lineTo(x, y + s * 2.2);
-        ctx.stroke();
-      }
+      const fall = 48 * p.sp;
+      const y = ((p.y + fall * t) % (H + 300) + H + 300) % (H + 300) - 150;
+      const bias = p.edge < 0.5 ? p.x * 0.3 : W - (W - p.x) * 0.3;
+      const x = (p.edge < 0.8 ? bias : p.x) + Math.sin(t * 0.6 * p.tw + p.ph) * p.sway * 0.6;
+      const turn = Math.cos(t * 2.2 * p.tw + p.ph);
+      const s = 7 * p.size * (style_scale || 1);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(p.rot + t * p.spin * 0.6);
+      ctx.scale(1, Math.max(0.12, Math.abs(turn)));
+      ctx.fillStyle = shades[turn > 0.6 ? 1 : turn < -0.4 ? 2 : 0];
+      ctx.fillRect(-s / 2, -s / 2, s, s);
+      ctx.restore();
+    }
+  } else if (kind === 'dust') {
+    // flat specks of pigment drifting up, never glowing
+    ctx.fillStyle = gold;
+    for (const p of list) {
+      const y = ((p.y - 14 * p.sp * t) % (H + 300) + H + 300) % (H + 300) - 150;
+      const x = p.x + Math.sin(t * 0.4 * p.tw + p.ph) * p.sway * 0.4;
+      ctx.globalAlpha = alpha * (0.18 + 0.14 * Math.sin(t * p.tw + p.ph));
+      ctx.beginPath();
+      ctx.arc(x, y, 1.6 * p.size, 0, Math.PI * 2);
+      ctx.fill();
     }
   }
   ctx.restore();
+}
+function mix(a, b, k) {
+  const A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16);
+  const c = (sh) => Math.round(((A >> sh) & 255) * (1 - k) + ((B >> sh) & 255) * k);
+  return `rgb(${c(16)},${c(8)},${c(0)})`;
 }
 function hexA(hex, a) {
   const n = parseInt(hex.slice(1), 16);
@@ -191,8 +203,8 @@ export async function run() {
     const t0 = sec.t, t1 = i + 1 < grid.sections.length ? grid.sections[i + 1].t : DURATION;
     const card = s.card || (s.scene === 'open' ? (film.open_card || 'wedding') : s.scene === 'close' ? (film.close_card || film.open_card || 'wedding') : null);
     const fn = s.card || card;
-    const parts = s.particles ?? style.particles[s.scene] ?? style.particles[fn] ?? DEFAULT_PARTICLES[s.scene === 'card' ? fn : s.scene] ?? 'dust';
-    return { ...s, i, t0, t1, card, cardData: cards[card], particles: parts, list: makeParticles(parts, 1000 + i * 77, parts === 'dust' ? 40 : parts === 'sparkle' ? 30 : 13) };
+    const parts = s.particles ?? style.particles[s.scene === 'card' ? fn : s.scene] ?? DEFAULT_PARTICLES[s.scene === 'card' ? fn : s.scene] ?? 'none';
+    return { ...s, i, t0, t1, card, cardData: cards[card], particles: parts, list: makeParticles(parts, 1000 + i * 77, parts === 'dust' ? 40 : parts === 'flakes' || parts === 'sparkle' ? 22 : 13) };
   });
   const transLen = (style.transition_beats || 1.25) * beat;
 
@@ -233,11 +245,14 @@ export async function run() {
     if (sc.scene === 'open') zoom = lerp(1.075, 1.0, E.inOutCubic(prog(u, -0.5, 5.5)));
     else if (sc.scene === 'close') zoom = lerp(1.035, 1.0, E.outCubic(prog(u, -1, 6)));
     else zoom = lerp(1.0, 1.035, E.inOutSine(prog(local, -transLen, len)));
+    // The card is one printed object: every layer shares the camera, and depth adds only a whisper of
+    // separation (style.parallax, 0 = none) so ornaments drawn to touch the frame stay touching it.
+    const PAR = style.parallax ?? 0.25;
     const layerXf = (depth) => {
-      const par = 1 + depth * 0.32;                // deeper layers move more
-      const z = 1 + (zoom - 1) * par + depth * 0.008;
-      const dx = Math.sin(t * 0.31 + depth * 1.7) * 2.2 * depth;
-      const dy = Math.cos(t * 0.27 + depth * 0.9) * 2.6 * depth;
+      const dd = depth * PAR;
+      const z = 1 + (zoom - 1) * (1 + dd * 0.3) + dd * 0.006;
+      const dx = Math.sin(t * 0.31) * 2.0 * dd;
+      const dy = Math.cos(t * 0.27) * 2.4 * dd;
       return { z, dx, dy };
     };
     // layers
@@ -245,11 +260,11 @@ export async function run() {
       const d = L.depth || 0;
       const { z, dx, dy } = layerXf(d);
       let a = 1, rise = 0, extra = 0;
-      if (sc.scene === 'open' && d > 0) {          // ornament settles in, back to front
+      if (sc.scene === 'open' && d > 0) {          // ornament inks in, back to front, barely moving
         const k = E.outCubic(prog(u, 0.1 + 0.45 * d, 1.9 + 0.45 * d));
-        a = lerp(0.55, 1, k);
-        rise = (1 - k) * 18 * d;
-        extra = (1 - k) * 0.02 * d;
+        a = lerp(0.3, 1, k);
+        rise = (1 - k) * 6 * d * PAR * 4;
+        extra = (1 - k) * 0.006 * d * PAR * 4;
       }
       g.save();
       g.globalAlpha = a;
@@ -277,7 +292,9 @@ export async function run() {
     const card = sc.cardData;
     let items = card.text;
     if (sc.scene === 'open') items = items.filter((x) => x.group <= 3);
-    if (sc.scene === 'close') items = items.filter((x) => x.group === 3 || x.role === 'date' || x.role === 'hashtag');
+    // the close is a quiet sign-off: the couple (or the title), the date and the hashtag; parentage and
+    // subtitles stay with the full card
+    if (sc.scene === 'close') items = items.filter((x) => (x.group === 3 && x.role !== 'parents' && x.role !== 'subtitle') || x.role === 'date' || x.role === 'hashtag');
     const pace = sc.scene === 'open' ? { start: 0.7, gap: 1.35, stagger: 0.35, names: 0.55 } :
       sc.scene === 'close' ? { start: 0.35, gap: 0.6, stagger: 0.2, names: 0.4 } :
         { start: 0.15, gap: 0.42, stagger: 0.12, names: 0.22 };
@@ -302,6 +319,7 @@ export async function run() {
       const p = prog(u, at, at + dur);
       if (p <= 0) continue;
       if (NAME_ROLES.has(x.role) || (x.role === 'title' && sc.scene === 'card')) inkReveal(g, x, p, u - at - dur);
+      else if (x.role === 'divider') ruleReveal(g, x, p);
       else fadeUp(g, x, p);
     }
   }
@@ -309,9 +327,21 @@ export async function run() {
     const k = E.outCubic(p);
     g.save();
     g.globalAlpha = clamp(p * 1.6);
-    const blur = (1 - k) * 5;
+    const blur = (1 - k) * (style.text_blur ?? 0);
     if (blur > 0.3) g.filter = `blur(${blur.toFixed(2)}px)`;
-    g.drawImage(x.img, x.x, x.y + (1 - k) * 16, x.w, x.h);
+    g.drawImage(x.img, x.x, x.y + (1 - k) * 12, x.w, x.h);
+    g.restore();
+  }
+  // A rule or small ornament draws outwards from its centre.
+  function ruleReveal(g, x, p) {
+    const k = E.inOutSine(p);
+    const half = (x.w / 2) * k;
+    g.save();
+    g.globalAlpha = clamp(p * 2.5);
+    g.beginPath();
+    g.rect(x.x + x.w / 2 - half, x.y - 2, half * 2, x.h + 4);
+    g.clip();
+    g.drawImage(x.img, x.x, x.y, x.w, x.h);
     g.restore();
   }
   // A soft-edged wipe left to right, as if written, then a pass of light across the letters.
@@ -329,12 +359,12 @@ export async function run() {
     s.fillRect(0, 0, x.w, x.h);
     // shimmer: one band of light after the reveal
     const sh = prog(after, 0.0, 1.4);
-    if (sh > 0 && sh < 1) {
+    if ((style.shimmer ?? 0) > 0 && sh > 0 && sh < 1) {
       s.globalCompositeOperation = 'source-atop';
       const bx = lerp(-x.w * 0.4, x.w * 1.4, E.inOutSine(sh));
       const band = s.createLinearGradient(bx - x.w * 0.18, 0, bx + x.w * 0.18, x.h);
       band.addColorStop(0, 'rgba(255,248,228,0)');
-      band.addColorStop(0.5, `rgba(255,248,228,${style.shimmer ?? 0.55})`);
+      band.addColorStop(0.5, `rgba(255,248,228,${style.shimmer})`);
       band.addColorStop(1, 'rgba(255,248,228,0)');
       s.fillStyle = band;
       s.fillRect(0, 0, x.w, x.h);
@@ -409,10 +439,12 @@ export async function run() {
     ctx.drawImage(next, 0, 0);
     ctx.restore();
     ctx.save();
-    ctx.strokeStyle = hexA(style.gold, 0.9 * (1 - E.inCubic(p)));
-    ctx.lineWidth = 5;
-    ctx.shadowColor = hexA(style.gold, 0.5);
-    ctx.shadowBlur = 18;
+    const fadeEdge = 1 - E.inCubic(p);
+    ctx.strokeStyle = hexA(style.gold, 0.95 * fadeEdge);   // a printed double rule: gold, paper, gold
+    ctx.lineWidth = 8;
+    ctx.stroke(path);
+    ctx.strokeStyle = hexA(style.paper || '#f4ecdc', 0.95 * fadeEdge);
+    ctx.lineWidth = 3.5;
     ctx.stroke(path);
     ctx.restore();
   }
@@ -464,8 +496,10 @@ export async function run() {
   if (!RENDER) preview(main, DURATION);
 }
 
-const DEFAULT_PARTICLES = { open: 'dust', close: 'dust', haldi: 'marigold', mehendi: 'leaf', sangeet: 'sparkle', wedding: 'rose',
-  reception: 'sparkle', engagement: 'sparkle', roka: 'marigold', 'save-the-date': 'dust', cocktail: 'sparkle' };
+// Defaults stay flat and physical (petals, leaves, foil flakes); a design overrides them per scene or
+// function in design.json film.particles, e.g. jasmine for a Christian wedding, none for a Nikah.
+const DEFAULT_PARTICLES = { open: 'none', close: 'none', haldi: 'marigold', mehendi: 'leaf', sangeet: 'flakes', wedding: 'rose',
+  reception: 'flakes', engagement: 'flakes', roka: 'marigold', 'save-the-date': 'none', cocktail: 'flakes' };
 
 // A minimal player for looking at a film in a browser (not used when rendering).
 function preview(cv, dur) {

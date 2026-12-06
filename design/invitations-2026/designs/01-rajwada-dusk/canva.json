@@ -1,0 +1,14 @@
+{
+ "wedding":   { "design_id": "DAHc9CbCSVI", "edit_url": "https://www.canva.com/d/9up_z0XNbwEbDBo", "asset_id": "MAHc9HpGC0A", "folder": "WEDDING",
+                "title": "S01 Rajwada Dusk · Wedding", "text_ok": true, "notes": "all 11 lines live, Devanagari invocation included" },
+ "haldi":     { "design_id": "DAHc9FuPVpI", "edit_url": "https://www.canva.com/d/pIlh4HNlHXeqW7D", "asset_id": "MAHc9J6muZk", "folder": "HALDI",
+                "title": "S01 Rajwada Dusk · Haldi", "text_ok": true, "notes": "" },
+ "mehendi":   { "design_id": "DAHc9KzS-Hs", "edit_url": "https://www.canva.com/d/GhTFWtQhagQsfBE", "asset_id": "MAHc9IiIzww", "folder": "MEHENDI",
+                "title": "S01 Rajwada Dusk · Mehendi", "text_ok": true, "notes": "" },
+ "sangeet":   { "design_id": "DAHc9CcjxZs", "edit_url": "https://www.canva.com/d/u_we9Z-HDFOVzYw", "asset_id": "MAHc9Jqu7S0", "folder": "SANGEET",
+                "title": "S01 Rajwada Dusk · Sangeet", "text_ok": true,
+                "notes": "two imports of the 30 px gold hashtag dropped it (DAHc9KYmR2o, DAHc9Mv7NuA, moved to 'zz Replaced imports'); at 34 px it came through" },
+ "reception": { "design_id": "DAHc9Fv_MFU", "edit_url": "https://www.canva.com/d/MNJAX-4jNBVaVA1", "asset_id": "MAHc9IFuSxc", "folder": "RECEPTION",
+                "title": "S01 Rajwada Dusk · Reception", "text_ok": true,
+                "notes": "re-imported after the hashtag went from 30 to 34 px to match the sangeet (old import DAHc9PPHvy8 in 'zz Replaced imports')" }
+}

@@ -12,8 +12,14 @@
 //     "open_card": "wedding", "close_card": "wedding",
 //     "bars": { "open": 2, "card": 2, "close": 2 },
 //     "transition": "arch" | "doors" | "fade" | "mandala",  "arch": "pointed" | "ogee" | "cusped" | "round",
-//     "particles": { "haldi": "marigold", "open": "dust" },  marigold | rose | leaf | jasmine | sparkle | dust | none
-//     "paper": "#f4ecdc", "gold": "#c9a45c", "vignette": 0.1, "grain": 0.035 }
+//     "particles": { "haldi": "marigold", "open": "none" },  marigold | rose | leaf | jasmine | flakes | dust | none
+//         (defaults: haldi marigold, mehendi leaf, wedding rose, sangeet/reception/engagement flakes, open/close none)
+//     "paper": "#f4ecdc", "gold": "#c9a45c", "vignette": 0.1, "grain": 0.035,
+//     "parallax": 0.25,      0 keeps every layer locked together; 1 is the old, loose depth
+//     "shimmer": 0,          a pass of light over the names after they ink in (0.3 suits foil names; off by default)
+//     "text_blur": 0, "particle_size": 1, "particle_alpha": 0.9, "transition_beats": 1.25 }
+// The film is written to films/<NN-slug>/ (the render server is rooted at design/invitations-2026, and
+// films/*/cards, out, audio are gitignored), not inside the design folder.
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
@@ -55,7 +61,8 @@ const film = {
     transition: F.transition || 'arch', arch: F.arch || 'pointed', particles: F.particles || {},
     paper: F.paper || meta.palette?.paper || '#f4ecdc', gold: F.gold || meta.palette?.accent || '#c9a45c',
     ...(F.vignette != null ? { vignette: F.vignette } : {}), ...(F.grain != null ? { grain: F.grain } : {}),
-    ...(F.particle_size != null ? { particle_size: F.particle_size } : {}),
+    ...Object.fromEntries(['particle_size', 'particle_alpha', 'parallax', 'shimmer', 'text_blur', 'transition_beats']
+      .filter((k) => F[k] != null).map((k) => [k, F[k]])),
   },
   timeline,
 };
