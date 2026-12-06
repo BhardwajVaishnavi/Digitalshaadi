@@ -9,7 +9,8 @@
  "music": {
   "preset": "yaman-sitar",
   "tonic": "D",
-  "seed": 11
+  "seed": 11,
+  "bpm": 97
  },
  "style": {
   "transition": "arch",
@@ -25,7 +26,7 @@
   },
   "paper": "#f3ead8",
   "gold": "#b48a46",
-  "transition_s": 0.893,
+  "transition_s": 0.773,
   "vignette": 0,
   "parallax": 0
  },
@@ -37,17 +38,17 @@
   {
    "scene": "card",
    "card": "haldi",
-   "bars": 3
+   "bars": 4
   },
   {
    "scene": "card",
    "card": "mehendi",
-   "bars": 3
+   "bars": 4
   },
   {
    "scene": "card",
    "card": "sangeet",
-   "bars": 3
+   "bars": 4
   },
   {
    "scene": "card",
@@ -57,12 +58,12 @@
   {
    "scene": "card",
    "card": "reception",
-   "bars": 3
+   "bars": 4
   },
   {
    "scene": "close",
    "bars": 2
   }
  ],
- "duration": 63.0
+ "duration": 64.856
 }

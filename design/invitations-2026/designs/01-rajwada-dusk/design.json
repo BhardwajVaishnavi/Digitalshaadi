@@ -137,6 +137,16 @@
   "preset": "yaman-sitar",
   "tonic": "D",
   "seed": 11,
+  "bpm": 97,
+  "bars": {
+   "open": 3,
+   "haldi": 4,
+   "mehendi": 4,
+   "sangeet": 4,
+   "wedding": 4,
+   "reception": 4,
+   "close": 2
+  },
   "transition": "arch",
   "arch": "ogee",
   "paper": "#f3ead8",
