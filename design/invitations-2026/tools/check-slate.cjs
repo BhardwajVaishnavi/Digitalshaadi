@@ -15,6 +15,8 @@ const PARTIAL = args.includes('--partial');
 const FILES = (args.some((a) => !a.startsWith('--')) ? args.filter((a) => !a.startsWith('--')) : [path.join(IV, 'art-direction', 'slate.json')]).map((f) => path.resolve(f));
 const FILE = FILES.join(', ');
 const CATALOG = '/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/museum/catalog.json';
+// verified wedding dates and avoid-windows per region (research/notes/calendar-2027.json); used when present
+const CALENDAR = process.env.IV_CALENDAR || '/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/research/notes/calendar-2027.json';
 
 const STYLES = ['ROYAL', 'FLORAL', 'MINIMAL', 'TRADITIONAL', 'MODERN', 'ILLUSTRATED'];
 const TRADITIONS = ['HINDU', 'SIKH', 'MUSLIM', 'CHRISTIAN', 'UNIVERSAL'];
@@ -39,8 +41,9 @@ BLOCKS.Urdu = BLOCKS.Arabic;
 const SUBSET = { Devanagari: 'devanagari', Bengali: 'bengali', Gurmukhi: 'gurmukhi', Gujarati: 'gujarati', Oriya: 'oriya', Tamil: 'tamil',
   Telugu: 'telugu', Kannada: 'kannada', Malayalam: 'malayalam', Arabic: 'arabic', Urdu: 'arabic' };
 const COMMON = new Set([...'  ‌‍।॥.,:;!?\'"()[]-–—’‘“”&/·•…0123456789|،؛؟۔﷽']);
-// approximate windows when families of a tradition usually avoid weddings (warnings: the culture review confirms them)
-const WINDOWS = [
+// approximate windows when families of a tradition usually avoid weddings (warnings: the culture review confirms them);
+// replaced by the calendar's own windows when calendar-2027.json exists
+let WINDOWS = [
   { t: 'HINDU', a: '2026-12-16', b: '2027-01-14', what: 'Kharmas (Dhanu/Malmas): Hindu weddings are not held' },
   { t: 'HINDU', a: '2027-03-14', b: '2027-03-22', what: 'Holashtak, the eight days before Holi' },
   { t: 'HINDU', a: '2027-07-15', b: '2027-11-10', what: 'Chaturmas (Devshayani to Dev Uthani Ekadashi)' },
@@ -55,6 +58,20 @@ const S01 = { id: 'S01', title: 'Rajwada Dusk', slug: 'rajwada-dusk', site_style
   hashtag: '#AnanyaWedsVihaan', palette: { paper: '#f3ead8', ink: '#6e1a2b' }, signature_device: 'jharokha arch window' };
 
 const problems = [], warnings = [];
+// the calendar: Hindu muhurat lists and windows per region, Muslim and Christian windows
+let calendar = null;
+try { if (fs.existsSync(CALENDAR)) calendar = JSON.parse(fs.readFileSync(CALENDAR, 'utf8')); } catch (e) { warnings.push(`calendar-2027.json does not parse (${e.message}); using the built-in windows`); }
+const REGION_KEYS = [['tamil', /tamil|chennai|madurai|coimbatore|tirunelveli|iyer|iyengar|chettiar/], ['telugu', /telugu|andhra|telangana|vijayawada|visakhapatnam|guntur|tirupati/],
+  ['kerala', /kerala|malayal|kochi|thrissur|thiruvananthapuram|trivandrum|nair/], ['karnataka', /karnataka|kannad|bengaluru|bangalore|mangaluru|mangalore|udupi|mysuru/],
+  ['bengal', /bengal(?!uru)|kolkata|calcutta/], ['gujarat', /gujarat|gujarati|ahmedabad|surat|vadodara|kutch|kathiawad/], ['maharashtra', /maharashtra|marathi|pune|nashik|kolhapur|mumbai/]];
+const regionOf = (d) => { const t = `${d.community || ''} ${d.region || ''}`.toLowerCase(); const hit = REGION_KEYS.find(([, re]) => re.test(t)); return hit ? hit[0] : 'north'; };
+const calRegion = (d) => { const h = (calendar && calendar.hindu) || {}; const k = regionOf(d); return h[k] ? [k, h[k]] : h.north ? ['north', h.north] : [k, null]; };
+const windowsFor = (d) => {
+  if (!calendar) return WINDOWS.filter((w) => w.t === d.tradition).map((w) => ({ a: w.a, b: w.b, what: w.what }));
+  const list = d.tradition === 'HINDU' ? ((calRegion(d)[1] || {}).avoid_windows || []) : d.tradition === 'MUSLIM' ? ((calendar.muslim || {}).avoid_windows || [])
+    : d.tradition === 'CHRISTIAN' ? ((calendar.christian || {}).avoid_windows || []) : [];
+  return list.filter((w) => w && w.from && w.to).map((w) => ({ a: w.from, b: w.to, what: w.what || 'a window this community avoids' }));
+};
 const P = (id, m) => problems.push(`${id}: ${m}`), W = (id, m) => warnings.push(`${id}: ${m}`);
 const HEX = /^#[0-9a-f]{6}$/i;
 const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
@@ -219,8 +236,14 @@ for (const d of D) {
     if (e.iso < '2027-01-15' || e.iso > '2028-02-29') P(d.id, `${name}: ${e.iso} is outside the season (15 Jan 2027 to Feb 2028)`);
     if (!e.time_line && name !== 'save-the-date') P(d.id, `${name}: no time_line`);
     if (!e.venue && name !== 'save-the-date') P(d.id, `${name}: no venue`);
-    for (const w of WINDOWS) if (w.t === d.tradition && e.iso >= w.a && e.iso <= w.b && ['wedding', 'engagement', 'haldi', 'mehendi', 'sangeet', 'reception'].includes(name))
-      W(d.id, `${name} on ${e.iso} falls in ${w.what}: confirm with the culture review or move it`);
+    for (const w of windowsFor(d)) if (e.iso >= w.a && e.iso <= w.b && ['wedding', 'engagement', 'haldi', 'mehendi', 'sangeet', 'reception'].includes(name))
+      W(d.id, `${name} on ${e.iso} falls in ${w.what} (${w.a} to ${w.b}): confirm with the culture review or move it`);
+    if (calendar && d.tradition === 'HINDU' && (name === 'wedding' || name === 'engagement')) {
+      const [k, reg] = calRegion(d);
+      const ok = reg && [...(reg.consensus || []), ...(name === 'engagement' ? reg.engagement_consensus || [] : [])].includes(e.iso);
+      if (!reg) W(d.id, `${name}: calendar-2027.json has no muhurat list for the ${k} region`);
+      else if (!ok) W(d.id, `${name} on ${e.iso} is not on the ${k} ${name === 'wedding' ? 'vivah' : 'engagement or vivah'} muhurat list in calendar-2027.json`);
+    }
   }
   const w = ev.get('wedding');
   if (w && iso(w.iso)) {

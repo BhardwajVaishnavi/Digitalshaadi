@@ -1,0 +1,257 @@
+<title>Invitation Collection 2026–27</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a stationer's lookbook handed to a colleague to review and use
+   IDEA a printer's sample book: each design is one spread, its cards laid side by side with its film at the end
+   PICTURE the opening wall: every wedding card of the collection standing in a row on the maroon band
+   COLOUR DigitalShaadi's own: maroon #7a1f2b band, blush page, gold #e7cf9a on maroon, ink #2a2024
+   TYPE Cormorant Garamond display + Poppins text, the app's own pair
+   LAYOUT laptop: title and counts across the band, the wall beneath; a view bar; one band per design with cards in a row and the film last. Phone: title, wall as a swipe row, designs stacked, cards as swipe rows */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f2,#171113);--ink:light-dark(#2a2024,#f4ebe6);--soft:light-dark(#66555a,#c3b2b6);--line:light-dark(#e8d9d2,#3b2d31);--panel:light-dark(#ffffff,#211a1c);--chip:light-dark(#f3e6e0,#2c2225);--brand:#7a1f2b;--brand-d:#5a1620;--on-brand:#f8ece6;--gold:#e7cf9a;--link:light-dark(#7a1f2b,#f0b9c1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0;font-variant-numeric:lining-nums}
+.nw{white-space:nowrap}
+a{color:var(--link)}
+button{font:inherit;color:inherit;cursor:pointer}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.band{background:var(--brand);color:var(--on-brand);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px));padding-bottom:clamp(24px,3vw,40px)}
+.mark{font-size:15px;opacity:.85;margin:0 0 10px}
+.band h1{font-size:clamp(40px,6vw,72px);max-width:18ch}
+.lede{max-width:62ch;margin:14px 0 0;font-size:16px;opacity:.92}
+.counts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0 0;padding:0;list-style:none}
+.counts li{display:flex;align-items:baseline;gap:7px;white-space:nowrap;font-size:14px}
+.counts b{font:600 30px/1 "Cormorant Garamond",Georgia,serif;color:var(--gold);font-variant-numeric:lining-nums}
+.wallbar{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 12px}
+.wallbar h2{font-size:26px;font-weight:500}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(248,236,230,.45);background:transparent;color:var(--on-brand);font-size:20px}
+.arrows button:hover{background:rgba(248,236,230,.12)}
+.wall{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.wall figure{flex:0 0 clamp(150px,19vw,236px);margin:0;scroll-snap-align:start}
+.wall img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.wall figcaption{font-size:14px;margin-top:8px;opacity:.9}
+.wall button{all:unset;cursor:pointer;display:block}
+.wall button:focus-visible img,.cards button:focus-visible img{outline:3px solid var(--gold);outline-offset:3px}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-block:10px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel)}
+.seg button,.chips button{border:0;background:transparent;border-radius:999px;padding:7px 14px;font-size:14px;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--on-brand)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{background:var(--chip)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{padding-block:12px 40px}
+.design{padding-block:34px;border-bottom:1px solid var(--line)}
+.dhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:6px}
+.dhead .no{font:600 22px/1 "Cormorant Garamond",Georgia,serif;color:var(--soft);font-variant-numeric:lining-nums}
+.dhead h2{font-size:clamp(30px,3.6vw,42px)}
+.meta{color:var(--soft);font-size:14px;margin:0 0 16px}
+.spread{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;max-width:calc(var(--n)*210px)}
+.cards{display:contents}
+.tile{margin:0}
+.tile button{all:unset;cursor:pointer;display:block;width:100%}
+.tile img,.tile video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:3px;background:var(--chip);border:1px solid var(--line)}
+.tile figcaption{font-size:13px;margin-top:7px;line-height:1.35}
+.tile figcaption b{font-weight:600;display:block;font-size:14px}
+.tile figcaption span{color:var(--soft)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:10px 36px;margin-top:18px;max-width:1080px}
+.about p{margin:0;font-size:15px;max-width:70ch}
+.about details{margin-top:8px;font-size:15px;max-width:70ch}
+.about summary{cursor:pointer;color:var(--link);font-size:14px}
+.about details p{margin-top:6px}
+.links{font-size:14px;display:flex;flex-direction:column;gap:6px}
+.links .row{display:flex;flex-wrap:wrap;gap:4px 12px}
+.save{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:14px;min-height:36px}
+.save[hidden]{display:none}
+.status{font-size:13px;color:var(--soft);min-height:1.2em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px;padding-top:28px}
+.empty{padding:40px 0;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding-block:32px 48px;font-size:14px;color:var(--soft)}
+footer p{max-width:72ch;margin:0 0 10px}
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%}
+dialog::backdrop{background:rgba(18,10,12,.92)}
+.lb{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));color:#f4ebe6}
+.lb img{justify-self:center;align-self:center;max-height:100%;max-width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:3px}
+.lbbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;font-size:14px}
+.lbbar button,.lbbar a{border:1px solid rgba(244,235,230,.4);background:transparent;color:#f4ebe6;border-radius:999px;padding:8px 16px;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+.lbbar .t{flex-basis:100%;text-align:center}
+@media(max-width:760px){.spread{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;max-width:none;padding-bottom:6px}.spread .tile{flex:0 0 42vw;scroll-snap-align:start}.about{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<header class="band gut">
+  <div class="wrap">
+    <p class="mark">DigitalShaadi · for the design team</p>
+    <h1>Invitation collection <span class="nw">2026–27</span></h1>
+    <p class="lede" id="lede">Original wedding stationery, drawn by hand in code from India's own crafts and from public-domain museum art, with no AI imagery. Every card opens in Canva with its words editable, and every design has its own film with original music.</p>
+    <ul class="counts" id="counts"></ul>
+    <div class="wallbar"><h2>The wedding cards</h2><div class="arrows"><button type="button" id="prev" aria-label="Previous cards">‹</button><button type="button" id="next" aria-label="Next cards">›</button></div></div>
+    <div class="wall" id="wall" tabindex="0" aria-label="Wedding cards of every design"></div>
+  </div>
+</header>
+
+<nav class="bar gut" aria-label="View">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Arrange"><button type="button" id="v-design" aria-pressed="true">By design</button><button type="button" id="v-fn" aria-pressed="false">By function</button></div>
+    <div class="chips" id="fnchips" role="group" aria-label="Function" hidden></div>
+    <div class="chips" id="tchips" role="group" aria-label="Tradition"></div>
+  </div>
+</nav>
+
+<main class="gut"><div class="wrap" id="list"></div></main>
+
+<footer class="gut">
+  <div class="wrap">
+    <p><b>Sample text.</b> The couples, families, dates and venues on the cards are invented samples; in Canva every line is live text that a family's details replace.</p>
+    <p><b>How they were made.</b> Each card is a web page of hand-built vector ornament and live Google Fonts type, rendered at 1080×1920. Museum pieces are public domain (CC0) and credited under their design. The films use the cards' own layers and original raga-based music; the version here is the 720p WhatsApp cut.</p>
+    <p><b>Where things are.</b> Canva: the "DigitalShaadi Invitations 2026–27" folder, one folder per function. Source files: <code>design/invitations-2026/</code> in the DigitalShaadi repository.</p>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Card">
+  <div class="lb">
+    <img id="lbimg" alt="">
+    <div class="lbbar">
+      <span class="t" id="lbt"></span>
+      <button type="button" id="lbprev">Previous</button>
+      <button type="button" id="lbnext">Next</button>
+      <button type="button" class="save" id="lbsave" hidden>Save image</button>
+      <a id="lbcanva" href="#" target="_blank" rel="noopener">Open in Canva</a>
+      <button type="button" id="lbclose">Close</button>
+      <span class="t status" id="lbstatus"></span>
+    </div>
+  </div>
+</dialog>
+
+<!--DATA-->
+
+<script>
+{
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const FN = { WEDDING: 'Wedding', HALDI: 'Haldi', MEHENDI: 'Mehendi', SANGEET: 'Sangeet', RECEPTION: 'Reception', ENGAGEMENT: 'Engagement', SAVE_THE_DATE: 'Save the date' };
+const TRAD = { HINDU: 'Hindu', SIKH: 'Sikh', MUSLIM: 'Muslim', CHRISTIAN: 'Christian', UNIVERSAL: 'Any community' };
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = (u) => (/^https:\/\//.test(u || '') ? u : '');
+const $ = (id) => document.getElementById(id);
+const all = DATA.designs.flatMap((d) => d.cards.map((c) => ({ ...c, d })));
+const state = { view: 'design', fn: 'WEDDING', trad: 'ALL' };
+let dl = null;
+
+const fnCount = (f) => all.filter((c) => c.fn === f).length;
+const counts = [['designs', DATA.designs.length], ['cards', all.length], ...Object.keys(FN).filter(fnCount).map((f) => [FN[f].toLowerCase(), fnCount(f)]), ['films', DATA.designs.filter((d) => d.film).length]];
+$('counts').innerHTML = counts.map(([k, n]) => `<li><b>${n}</b>${esc(k)}</li>`).join('');
+
+const weds = all.filter((c) => c.fn === 'WEDDING');
+$('wall').innerHTML = weds.map((c) => `<figure><button type="button" data-card="${esc(c.img)}" aria-label="${esc(c.d.title)}, wedding card"><img src="${esc(c.thumb)}" alt="" loading="lazy" width="432" height="768"></button><figcaption>${esc(c.d.title)}</figcaption></figure>`).join('');
+const scrollWall = (dir) => $('wall').scrollBy({ left: dir * $('wall').clientWidth * 0.8, behavior: 'smooth' });
+$('prev').onclick = () => scrollWall(-1);
+$('next').onclick = () => scrollWall(1);
+$('wall').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') scrollWall(-1); if (e.key === 'ArrowRight') scrollWall(1); });
+
+const fns = Object.keys(FN).filter(fnCount);
+$('fnchips').innerHTML = fns.map((f) => `<button type="button" data-fn="${f}">${esc(FN[f])} <span>${fnCount(f)}</span></button>`).join('');
+const trads = ['ALL', ...Object.keys(TRAD).filter((t) => DATA.designs.some((d) => d.tradition === t))];
+$('tchips').innerHTML = trads.length > 2 ? trads.map((t) => `<button type="button" data-trad="${t}">${t === 'ALL' ? 'All communities' : esc(TRAD[t])}</button>`).join('') : '';
+
+const tile = (c, sub) => `<figure class="tile"><button type="button" data-card="${esc(c.img)}" aria-label="${esc(c.d.title)}, ${esc(FN[c.fn] || c.fn)} card"><img src="${esc(c.thumb)}" alt="" loading="lazy" width="432" height="768"></button><figcaption><b>${esc(FN[c.fn] || c.fn)}</b><span>${esc(sub)}</span></figcaption></figure>`;
+const designHtml = (d) => {
+  const film = d.film ? `<figure class="tile"><video controls preload="none" playsinline poster="${esc(d.film.poster)}" src="${esc(d.film.src)}" width="432" height="768"></video><figcaption><b>Film</b><span>${esc(d.film.length || '')}</span></figcaption></figure>` : '';
+  const canva = d.cards.filter((c) => safeUrl(c.canva)).map((c) => `<a href="${esc(safeUrl(c.canva))}" target="_blank" rel="noopener">${esc(FN[c.fn] || c.fn)}</a>`).join('');
+  const credits = (d.credits || []).map((k) => esc(k)).join('; ');
+  const sents = String(d.concept || '').split(/(?<=[.!?])\s+(?=[A-Z“"])/);
+  const lead = sents.slice(0, 2).join(' '), more = sents.slice(2).join(' ');
+  return `<article class="design" id="${esc(d.slug)}"><div class="dhead"><span class="no">${esc(d.id)}</span><h2>${esc(d.title)}</h2></div>
+  <p class="meta">${esc([d.community, d.styleLabel, d.kindLabel].filter(Boolean).join(' · '))}</p>
+  <div class="spread" style="--n:${d.cards.length + (d.film ? 1 : 0)}"><div class="cards">${all.filter((c) => c.d === d).map((c) => tile(c, c.headline)).join('')}</div>${film}</div>
+  <div class="about"><div><p>${esc(lead)}</p>${more ? `<details><summary>The full concept</summary><p>${esc(more)}</p></details>` : ''}</div><div class="links">${canva ? `<div>Open in Canva</div><div class="row">${canva}</div>` : ''}${d.film ? `<div><button type="button" class="save" data-save="${esc(d.film.src)}" data-name="${esc(d.film.name)}" hidden>Save film (MP4)</button></div>` : ''}${credits ? `<div>Art: ${credits}</div>` : ''}<div class="status" data-status></div></div></div></article>`;
+};
+const render = () => {
+  $('v-design').setAttribute('aria-pressed', state.view === 'design');
+  $('v-fn').setAttribute('aria-pressed', state.view === 'fn');
+  $('fnchips').hidden = state.view !== 'fn';
+  document.querySelectorAll('#fnchips button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.fn === state.fn));
+  document.querySelectorAll('#tchips button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.trad === state.trad));
+  const ds = DATA.designs.filter((d) => state.trad === 'ALL' || d.tradition === state.trad);
+  if (state.view === 'design') $('list').innerHTML = ds.map(designHtml).join('') || '<p class="empty">No designs for this community yet.</p>';
+  else {
+    const cs = all.filter((c) => c.fn === state.fn && ds.includes(c.d));
+    $('list').innerHTML = cs.length ? `<div class="grid">${cs.map((c) => tile(c, c.d.title)).join('')}</div>` : '<p class="empty">No cards for this function and community.</p>';
+  }
+  document.querySelectorAll('[data-save]').forEach((b) => { b.hidden = !dl; });
+};
+$('v-design').onclick = () => { state.view = 'design'; render(); };
+$('v-fn').onclick = () => { state.view = 'fn'; render(); };
+$('fnchips').onclick = (e) => { const b = e.target.closest('button'); if (b) { state.fn = b.dataset.fn; render(); } };
+$('tchips').onclick = (e) => { const b = e.target.closest('button'); if (b) { state.trad = b.dataset.trad; render(); } };
+
+let order = [], at = 0;
+const lb = $('lb');
+const show = () => {
+  const c = order[at];
+  $('lbimg').src = c.img;
+  $('lbimg').alt = `${c.d.title}, ${FN[c.fn] || c.fn} card`;
+  $('lbt').textContent = `${c.d.title} · ${FN[c.fn] || c.fn} · ${at + 1} of ${order.length}`;
+  const u = safeUrl(c.canva);
+  $('lbcanva').hidden = !u;
+  $('lbcanva').href = u || '#';
+  $('lbsave').hidden = !dl;
+  $('lbstatus').textContent = '';
+};
+const open = (img, scope) => {
+  order = scope;
+  at = Math.max(0, order.findIndex((c) => c.img === img));
+  show();
+  if (!lb.open) lb.showModal();
+};
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-card]');
+  if (!b) return;
+  const inWall = b.closest('#wall');
+  const inDesign = b.closest('.design');
+  const scope = inWall ? weds : inDesign ? all.filter((c) => c.d.slug === inDesign.id) : all.filter((c) => c.fn === state.fn);
+  open(b.dataset.card, scope);
+});
+const step = (k) => { at = (at + k + order.length) % order.length; show(); };
+$('lbprev').onclick = () => step(-1);
+$('lbnext').onclick = () => step(1);
+$('lbclose').onclick = () => lb.close();
+lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.contains('lb')) lb.close(); });
+
+const save = async (src, name, statusEl) => {
+  if (!dl) return;
+  statusEl.textContent = 'Preparing the file…';
+  try {
+    const r = await fetch(src);
+    if (!r.ok) throw { code: 'missing' };
+    await dl.save({ filename: name, data: await r.blob() });
+    statusEl.textContent = 'Saved.';
+  } catch (err) {
+    const code = (err && err.code) || '';
+    statusEl.textContent = code === 'declined' ? '' : code === 'rate_limited' ? 'Another save is waiting for an answer.' : 'This file could not be saved here.';
+  }
+};
+$('lbsave').onclick = () => { const c = order[at]; save(c.img, c.name, $('lbstatus')); };
+$('list').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-save]');
+  if (b) save(b.dataset.save, b.dataset.name, b.closest('.links').querySelector('[data-status]'));
+});
+
+const route = () => {
+  const h = location.hash.slice(1);
+  if (FN[h.toUpperCase().replace(/-/g, '_')]) { state.view = 'fn'; state.fn = h.toUpperCase().replace(/-/g, '_'); render(); return; }
+  render();
+  if (h && /^[a-z0-9-]+$/.test(h)) { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
+};
+window.addEventListener('hashchange', route);
+route();
+if (window.claude && window.claude.use) window.claude.use('downloads').then((x) => { dl = x; if (dl) render(); }).catch(() => {});
+}
+</script>

@@ -136,7 +136,9 @@ Notes on the fields:
 7. Dates: inside 15 January 2027 – 29 February 2028; the date line matches the date; haldi, mehendi and
    sangeet on or before the wedding, the reception after it (unless `reception_before_wedding`), a
    suite within one week, the engagement before the wedding, the save-the-date on the wedding date;
-   warnings for the windows a tradition avoids (the culture review confirms them).
+   warnings for the windows a tradition avoids, and for a Hindu wedding or engagement that is not on its
+   region's muhurat list, both read from `research/notes/calendar-2027.json` (the region is read from the
+   design's community and region: tamil, telugu, kerala, karnataka, bengal, gujarat, maharashtra, else north).
 8. Palette: hex colours; ink on paper at least 4.5:1 (aim for 7:1); each function's ink on its ground
    at least 4.5:1; no more than ten of the twenty designs on warm ivory or cream paper.
 9. Signature devices that read alike are flagged.
