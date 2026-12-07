@@ -124,6 +124,9 @@ Malayalam, Telugu and Gujarati are not read: see "Limits").
 - **Dropped lines.** A separation can drop a line it read correctly before (the S01 wedding's parents
   line, once, after an unrelated change at the top of the card). That is why every import is checked.
   The visarga came through correctly on the S01 wedding's 6 December import, so it is not a fixed rule.
+  Nor is a light weight the cause by itself: the S10 Haldi's invitation (Jost Light 300, 40 px, 13.1:1 on
+  its lemon wall) was erased with no text box, while the same setting came through on the S10 Wedding and
+  Mehendi (7 December 2026).
 - **Marks kept in the art.** A lone mark can stay in the art instead of becoming text: the S04 wedding's
   invocation ੴ (Tiro Gurmukhi 56 px, saffron), and the plum middle dot between शुभ विवाह and Wedding in the
   D17 wedding's title (Anek Devanagari 56 px), whose line came back as two text boxes, one on each side of
@@ -131,7 +134,11 @@ Malayalam, Telugu and Gujarati are not read: see "Limits").
   line: where the mark is drawn in place, nothing needs doing, so record it in `notes`, not `fix_in_canva`.
 - **Typography is Canva's nearest match.** The words come through exactly, but Canva sets them in its own
   font settings. Small caps from an SC cut (Cormorant SC) come back in roman or as tracked upper and lower
-  case; lining figures come back old-style; a short line set under another (a city under a venue) can be
+  case; lining figures come back old-style; a line typed in capitals can be stored in title case under
+  Canva's uppercase setting, so it still shows in capitals and passes the text check, which ignores case
+  (S10's SEA BREEZE COURT came back as ‘Sea Breeze Court’, D16's cancel JAISALMER as ‘Jaisalmer’), its
+  tracking kept on the S10 Mehendi but lost on the S10 Haldi (about 18 % narrower); a short line set under
+  another (a city under a venue) can be
   merged into one text box in the first line's style, though on the D12 wedding the merged 36 px house lines
   kept their smaller size. The other way round, a line with a word set in another size (D12's names line
   Aleena with Abin, ‘with’ smaller) comes back as one text box per run, placed as on the card. Upright
