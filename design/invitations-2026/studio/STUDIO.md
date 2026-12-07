@@ -86,11 +86,10 @@ Rules:
   Keep each logical line (a name, a date line) as its own element or `<br>`-separated block.
 - **Art in layers.** Background (paper, colour fields, textures) in `#bg`; frames and ornament in one or
   more `.layer` elements with `data-depth` 1..3. **DOM order sets the drawing order**, not depth. The film
-  keeps the card one printed object: every layer shares the camera, and depth adds only a small
-  separation (a few px at the push-in, and a staggered ink-in at the opening). So anything that hangs
-  from, hugs or sits on a frame (a toran on an arch, henna edging, a lantern cord) must be in the same
-  layer as that frame, or at the same depth; put only free-floating things (a moon behind a window, a
-  pair of birds, a far skyline) at other depths.
+  keeps the card one printed object: the camera never moves and every layer stays locked to the card, so
+  depth separates nothing on screen. Keep anything that hangs from, hugs or sits on a frame (a toran on an
+  arch, henna edging, a lantern cord) in the same layer as that frame, and put only free-floating things (a
+  moon behind a window, a pair of birds, a far skyline) in layers of their own.
 - **Several SVG layers share one document**, so ids must be unique across them: give each layer's
   `Craft.defs` its own `prefix` (`Craft.defs({prefix: 'art-', paper: {...}})` makes `art-paper`).
 - **Fonts** come from Google Fonts. They are open-licensed (OFL), so a family that Canva's own library
@@ -130,9 +129,12 @@ overlapping text boxes; stacked names and titles are only flagged when they over
 The QA cannot judge script shaping or spacing (Devanagari matras, the visarga, Gurmukhi, Urdu): check
 those in a zoomed crop yourself.
 
-The film opens on the wedding card as a poster: the couple's names and the `date` line are on screen from
-the very first frame (it is the WhatsApp preview), and the blessing, hosts and parents arrive around them.
-So the wedding card must carry `names` (or `bride`/`groom`) and a `date` element. Each function card then
+The film opens on the wedding card as a poster, held still: the invocation and blessing, the couple's names,
+the `date` line and the `venue` line are on screen from the very first frame (it is the WhatsApp preview), with
+any line the card marks `data-poster`; the hosts, the invitation lines, the parents and the time arrive later, in
+the wedding card's own scene (or, when the film shows the card once, in the open). So the wedding card must carry
+`names` (or `bride`/`groom`), a `date` and a `venue` element. Mark `data-poster` on a line that belongs on the poster
+whatever its role (a title, a word set into the art); a "Save the date" line is always on it. Each function card then
 holds still for 4–6 s (the wedding up to 8 s), timed from how much detail text it carries; long addresses
 belong in the WhatsApp message, not on the card.
 
@@ -210,7 +212,8 @@ The look of real printed stationery comes from slight imperfection and from rest
   with the museum, object id, title and licence field/value. Avoid deities and people as focal crops.
 - **Colour**: natural pigments: turmeric, kumkum red, henna green, indigo, peacock, ivory, rani pink,
   marigold, vermilion, ochre, kohl. Tinted darks (never pure #000). 3–5 colours per card.
-- **Texture of motion** (for the film): keep free-floating parts as separate groups; see "Art in layers".
+- **Texture of motion** (for the film): the art never moves (no camera, no parallax); the film's motion is the
+  text arriving, the transitions and any particles.
   The film's petals and flakes are chosen per function in `design.json` `film.particles` (marigold, rose,
   leaf, jasmine, flakes, dust, none); choose what the tradition throws (no rose petals at a Nikah if
   the family would not, jasmine or none for a church wedding).
@@ -278,8 +281,17 @@ in its `site` block, `"functions": ["ROKA", "ENGAGEMENT"]`; each function may ha
 The `film` block (optional) sets the e-invitation film: `preset` (the score: yaman-sitar,
 bhupali-santoor, khamaj-bansuri, kafi-dholak, hijaz-qanun, mohanam-veena, hamsadhwani-veena,
 pahadi-bansuri, charukeshi-santoor, bilawal-chimes), `tonic`, `seed`, `transition` (arch | doors | fade |
-mandala), `arch` (the arch shape for the transition), `particles`, `paper`, `gold`, `shimmer` (0 by
-default; 0.3 for foil names), `parallax` (0.25 default; 0 locks all layers). See `films/make-film.cjs`.
+mandala), `arch` (the arch shape for the transition), `particles`, `paper` (the film's ground, painted
+under the art; make-film warns when it is missing and the palette's paper differs from the main card's own ground),
+`gold`, `shimmer` (0 by default; 0.3 for foil names; it follows the one ink reveal), `name_reveal` (`main` by default:
+the couple's names ink in once, in the main card's own scene; `close` or `none`; only names in Latin script ink in,
+and a film that shows its card once has no reveal), `order` (the cards the film shows, in order; a single with a
+save-the-date shows its wedding card alone, once, whether `order` is `[]`, `["wedding"]` or left out; a name with no
+card is skipped with a warning), `close_full` (`true` holds the whole card through the close; a single's main film
+and every cut always do) and `bars` (whole bars per scene; without it make-film times every scene from its text and
+the score's tempo, inside brief 6.3's range; bars you set are kept as set, and make-film warns when they leave a card
+more than 0.5 s less still time than its text needs, a note within 0.5 s). `parallax` is no longer read: the camera
+never moves. See `films/make-film.cjs`.
 
 ## Process for every card
 

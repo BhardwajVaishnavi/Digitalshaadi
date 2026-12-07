@@ -479,3 +479,20 @@ There was one ruling, AD1, and it is applied as written. The only source file th
 None found. No slate fact looks wrong. The slate's D16 film block and SLATE.md's film line name no tempo; no slate entry
 records one, and brief 6.7 gives `pahadi-bansuri` at 76 BPM. So the ruled 84 BPM is recorded only in `design.json` and
 in these notes.
+
+## Art director's ruling on the engine's open question 3 (7 December 2026)
+
+Open question 3 of round 3 (`engine-fix-picture.md`) asked whether the save-the-date card's cancel words should be
+marked `data-poster`, as round 3's E2 marked the wedding card's. The ruling is yes. The round-3 engine reads the
+attribute (E2), so the reason V3 gave above for not adding it no longer holds.
+
+### AD2 · save-the-date card (`save-the-date.html`): applied
+
+- **The edit:** `data-poster` added to the two cancel lines, JAISALMER and 2028. Nothing else in the file changed: they
+  keep the role `note`, `data-group="3"`, their class and their position.
+- **The render.** `render-card.cjs` on the save-the-date card after the edit: 0 problems. The full render and the art
+  layer have the same md5 as before the edit (full `c9c7dc20…`, art `21c4b2b3…`): the attribute changes what the film
+  shows at frame 0, not the card.
+- **The films.** The save-the-date cut now has the whole cancel on its poster: the ring with JAISALMER and 2028 at
+  frame 0, as the wedding card's poster already has. The main film shows only the wedding card, so it does not change.
+- **What it closes.** V3 (could, central) for the cut, and the engine's open question 3.

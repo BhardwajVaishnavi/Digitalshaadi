@@ -901,7 +901,7 @@ measure the text's contrast on the toned pixels, not on the hex. The engagement 
   indigo #2c3846 (8.5:1) · old gold #896b42 (rules; 3.5:1, ornament).
 - **Type:** F10b: Imperial Script names, EB Garamond, Amiri for the Bismillah.
 - **Source:** M: `met:448147` (the niche), `met:448587` (engagement plant), `met:457755` (a red-ground alternative).
-- **Film:** T2, recast as dye blooming into cloth; fade; parallax 0 (a flat textile); preset yaman-sitar or the
+- **Film:** T2, recast as dye blooming into cloth; fade; preset yaman-sitar or the
   no-music bed.
 - **Why not AI:** one real object at native size whose pen line wobbles the same way in every frame; the empty field
   is the object's own, not a generated blank; colours are three dyes, not a tonal ramp.
@@ -917,7 +917,7 @@ before 1667, the Taj dado motif) runs along every card's foot to bind the suite.
 - **Palette:** crimson #55111b · ivory text #f3e6c8 (11.4:1) · gold #c19854 (5.3:1) · leaf #4f6b45 (ornament).
 - **Type:** F10: Gilda Display, Amiri (Bismillah), Noto Nastaliq Urdu.
 - **Source:** M: `met:452554`, `met:453343`, `met:453261`, `aic:236225`. Cut the jali photo backgrounds out by hand.
-- **Film:** T6 (with AD05's construction); arch, cusped; parallax 0; preset hijaz-qanun with the no-music version
+- **Film:** T6 (with AD05's construction); arch, cusped; preset hijaz-qanun with the no-music version
   offered (§6.7).
 - **Why not AI:** carved lattices that tessellate because they were carved; a carpet niche with true bilateral
   symmetry; the Bismillah typed in Amiri. Compare the AI geometry in `pinterest/wed-x-islamic-geo/crops/001-tiles.png`
@@ -935,7 +935,7 @@ frames the text, there is no foil and no dusk. The Save the Date shows the same 
 - **Type:** Libre Caslon Display, Libre Caslon Text, Noto Serif Devanagari (lining figures; not Martel).
 - **Source:** H. Style study `met:74716` (a Company-school ink drawing of a domed pavilion, about 1830) for hatching and
   line weight.
-- **Film:** T1, as sunlight moving across stone; fade; parallax 0; preset bhupali-santoor.
+- **Film:** T1, as sunlight moving across stone; fade; preset bhupali-santoor.
 - **Why not AI:** orthographic drawing to a module: brackets identical, eaves level, hatching at one pitch. Generators
   draw perspective palace scenes with glow and drifting detail (see `notes/_oth-work/crops/roka-016-arch.png`).
 
@@ -962,7 +962,7 @@ blackened alloy) uses the same geometry as inlay.
 - **Type:** F10.
 - **Source:** P. Style study `aic:86467` (Timurid twelve-point star tile) and `met:449137` (Nishapur star-and-hexagon
   panel) for proportion and colour only.
-- **Film:** T6; fade; parallax 0.
+- **Film:** T6; fade.
 - **Why not AI:** exact tessellation that survives an overlay test; consistent interlace; no "zellige" that breaks
   apart.
 
@@ -988,7 +988,7 @@ a narrow onyx inlay border. Veining, if any, is three or four seeded paths at 4%
   · jade #4f7a5a (ornament) · onyx #2b2b2b.
 - **Type:** F02: Bodoni Moda, Jost.
 - **Source:** H. Not the Taj Mahal's cenotaph screen: it is funerary (`met:910557` and `aic:210482` are flagged).
-- **Film:** T3; fade; parallax 0; preset charukeshi-santoor.
+- **Film:** T3; fade; preset charukeshi-santoor.
 - **Why not AI:** stone logic: discrete flat pieces and joints, no glossy marble gradient, no fake veins over the inlay.
 
 #### AD08 Mughal Botanical Plates (a suite)
@@ -1411,28 +1411,40 @@ One film per design, made by the studio's engine from the finished cards
 art layers and text images, timed from the text and the score's tempo, scored in a raga composed and synthesised in code
 (no samples, no loops, no licensed track), and rendered frame by frame. Families now expect a 30–60 s WhatsApp video
 invite (`market.md` §1), and the ₹999 Complete Wedding Bundle includes one (`src/lib/pricing.ts`). The film is the
-piece families forward most, so it is held to §2 like a card (A25 and P25 are the film items). A film runs open (the wedding card as a poster) → one scene per card in its `order` → close.
+piece families forward most, so it is held to §2 like a card (A25 and P25 are the film items). A film runs open (the wedding card as a poster) → one scene per card in its `order` → close,
+except that a single's main film (the wedding card alone) shows its card once: the open is the poster, the rest of the
+card arrives in it, and the close holds the whole card to the end. Two scenes in a row on the same card are one card on
+screen: nothing is rebuilt, the lines both show stay still, the lines only the later one shows arrive, and the lines
+only the earlier one shows fade out.
 
-What the engine already does right (measured on the pilot): frame 0 is the composed poster with names and date; text
-arrives line by line as images, so no script is ever revealed letter by letter; each card holds still for
-max(4 s, characters ÷ 17 + 0.5 s), at most 6 s (8 s for the main card); transitions are 0.5–0.9 s and land on bar
-lines; the camera pushes in by 2.5% over a card (about 2 px/s at the edges, inside the 10 px/s limit); the film ends
-on a held frame; audio is −16 LUFS, −2 dBTP.
+What the engine already does right (measured on the pilot): frame 0 is the composed poster, held still: the
+invocation and blessing, the couple's names, the date and the venue, with any line the card marks `data-poster`; text
+arrives line by line as images, so no script is ever revealed letter by letter; once a card's text is complete it holds
+still for max(4 s, characters ÷ 17 + 0.5 s), at most 6 s (8 s for the main card), in whole bars (the pilot's function
+cards hold 6.7–6.8 s and its wedding 7.6 s, 0.4 s short of its 8 s, which make-film reports as a note, as it does any
+hold within 0.5 s of its rule); transitions are 0.5–0.9 s and land on bar lines; the camera never moves (every layer at
+zoom 1.0 with no drift, in every scene and through a fade); a hold is bit-still (one grain tile per scene) and starts
+on a keyframe, so it stays still in the encoded files; the film ends
+on a held frame; audio is −16 LUFS (the `-daf` and `-quiet` versions −17 and −20 LUFS); every delivered file, the WhatsApp copy included, peaks at −2 dBTP or under, measured on its AAC encode (the render stops with an error otherwise); the score rings out by the last frame, and the sound is as long as the picture, to the frame.
 
 ### 6.2 Files and encoding
 
 | File | What the engine writes | Target | Pilot S01 (measured) |
 |---|---|---|---|
-| Master | 1080×1920, 30 fps, H.264 Main, CRF 20, no B-frames, BT.709 tags, AAC 192k, faststart | archive, Instagram, "send in HD" | 63.0 s, 34.5 MB, 4.4 Mbps |
-| WhatsApp | 720×1280, CRF 24, Main, no B-frames, maxrate 3 Mbps, AAC 128k, faststart | **16 MB or less** | 9.1 MB, 1.15 Mbps |
-| Poster | `poster.jpg` | thumbnail and preview | written |
+| Master | 1080×1920, 30 fps, H.264 Main, constant QP 18, no B-frames, keyframes at frame 0, where each scene's text lands and every 2 s, BT.709 tags, AAC 192k, faststart | archive, Instagram, "send in HD" | 64.9 s, 22.3 MB, 2.8 Mbps |
+| WhatsApp | 720×1280, constant QP 23 (26, then 29, while the copy is over 16 MB; two passes only after that), Main, no B-frames, the master's keyframes, AAC 128k, faststart | **16 MB or less** | 4.6 MB, 0.56 Mbps |
+| Poster | `poster.jpg`: frame 0, the composed poster (film.json `poster` can name another time) | thumbnail and preview | written |
 | Contact sheet | `contact.png`, one frame a second | review | written |
-| Status cuts | not built yet | 10–15 s per function, 4 MB or less | – |
+| Status cuts | `make-film.cjs <design> --cut <card>`: that card alone, shown once: its poster lines at frame 0, the other lines arriving from 0.6 s, then held through the close; 3 bars at the fewest (the open 1 bar when its arrivals and 1 s of hold fit in it, else 2; the close at least 1 bar); a master and a WhatsApp copy | 10–15 s per function, 4 MB or less | the wedding's cut: 12.9 s; 4.9 MB, WhatsApp copy 0.95 MB |
 
-At the 3 Mbps cap a 63 s film could reach about 24.6 MB, so busy designs (dense pattern, grain, flakes) can pass
-16 MB. Check every WhatsApp file; if it is over, re-encode two-pass at video kbps ≈ 123,000 ÷ seconds − 128 (about
-1,800 kbps for 63 s). Two small engine improvements are worth making centrally: keyframes every 2 s (`-g 60`) and a
-PNG poster for print proofs. Canva's agent upload rejects MP4, MOV and WebM, so films go out with the gallery page
+At constant QP the size follows the picture: the pilot's 64.9 s WhatsApp copy is 4.6 MB, but a busy design (dense
+pattern, grain, particles) could pass 16 MB. render.cjs checks every WhatsApp file and, while it is over, re-encodes it
+at QP 26 and then QP 29 with the same keyframes (on the pilot, QP 29's video is 0.57 of QP 23's, and every hold stays
+as still); only after that does it re-encode two-pass at video kbps ≈ 123,000 ÷ seconds − 128 (about 1,800 kbps for
+63 s), on which path a still hold can pulse slightly at each keyframe. Every still hold starts on a keyframe (`-g 60`
+then puts one every 2 s), and at constant QP each later keyframe in a hold codes the same picture, so the hold stays
+still in the encode. A PNG poster for print proofs is still worth adding
+centrally. Canva's agent upload rejects MP4, MOV and WebM, so films go out with the gallery page
 (§6.9).
 
 ### 6.3 Structure and length
@@ -1440,12 +1452,18 @@ PNG poster for print proofs. Canva's agent upload rejects MP4, MOV and WebM, so 
 | Film | Target | Notes |
 |---|---|---|
 | Single with an engagement card | 25–35 s | open → engagement → wedding → close: the engagement comes first, as in life |
-| Single with a save-the-date | 20–30 s | the wedding card alone (`order: ["wedding"]`): a save-the-date goes out months earlier, so it gets its own 10–15 s cut once the engine makes cuts (§7.2) |
-| Suite, five cards | 45–65 s | the pilot runs 63 s; shorter holds on cards with short details bring it toward 50 s |
+| Single with a save-the-date | 20–30 s | the wedding card alone, shown once: `order: []`, `order: ["wedding"]` (the main card only) and no `order` make the same film, open → close: the open is the poster, the rest of the card arrives in it, and the close holds the whole card to the end (while the film is under 20 s, make-film gives the open more bars, unless the film block sets them). A save-the-date goes out months earlier, so it gets its own 10–15 s cut (`make-film.cjs <design> --cut save-the-date`) |
+| Suite, five cards | 45–65 s | the pilot runs 64.9 s; shorter holds on cards with short details bring it toward 50 s |
 | Seven or more functions | split | a pre-wedding film (Haldi, Mehendi, Sangeet) and a main film |
 | Any | never over 90 s | attention falls away after about 90 s on WhatsApp |
 
-The names, date and venue are readable in the first 10 s (the open scene does this). The close stops on a held frame
+make-film keeps a film inside its range: while it runs over, a function card that make-film timed gives up a bar, as
+long as it keeps at least 4.5 s of still, complete text. So a function card may hold down to the 4.5 s floor (against
+its 6 s rule) when that is what fits the film into its range (a suite into 65 s); make-film reports each such card as a
+note. The main card, and bars set in `design.json`, are never shortened. make-film warns when a film is still outside
+its range, and when a card holds more than 0.5 s less than its rule for any other reason (a hold within 0.5 s of its
+rule is a note). The names, date and venue are readable in the first 10 s (the open
+scene does this). The close stops on a held frame
 with the names and the date; a small designer credit may sit on it, never a full-screen credit card.
 
 ### 6.4 Type in the film, and safe areas
@@ -1474,7 +1492,8 @@ cut keeps its text inside y 230–1650; a Reels cut inside x 65–1015 and y 270
 1. Frame 0 is the finished poster: names and date present.
 2. Indian and Arabic scripts arrive by line or word, never by letter; a wipe on Urdu or Arabic runs right to left.
 3. Strong ease-out (cubic-bezier(0.16, 1, 0.3, 1)), 600–900 ms a line, 12–24 px of rise; no bounce, no linear moves.
-4. 100–150 ms between lines, 300–400 ms between groups.
+4. 100–150 ms between lines, 300–400 ms between groups; after a names line the next line of its group waits 0.55 of
+   that line's duration (0.5 s), and after the ink reveal (1.2 s) the next line waits 0.66 s, in its group or the next.
 5. A hold is still: no drift, no breathing, no shimmer across text; background motion under text 10 px/s or less.
 6. Text leaves with its scene; numbers never count, flip or roll.
 7. One special name treatment per film (an ink reveal, one glint, a stamp), not one per line.
@@ -1483,11 +1502,15 @@ cut keeps its text inside y 230–1650; a Reels cut inside x 65–1015 and y 270
 10. Particles on at most two scenes, behind the text and biased to the edges; none on Muslim designs except leaves.
 11. No more than three flashes a second and no saturated red flashes (T7).
 
-**Engine settings to set every time** (the defaults are not the brief): `particles` for every scene (the engine
-defaults to rose on the wedding and foil flakes on Sangeet, Reception and Engagement, which read as floating gold);
-`vignette: 0` (the default 0.1 darkens the corners, a photographic effect paper does not have, A2); `parallax: 0` for
-architecture, geometry and textiles (0.25 at most elsewhere); `shimmer` left at its default 0 except on one foil-names
-design (0.3); never `transition: "doors"`.
+**Engine settings** (the defaults now follow the brief): no particles on any scene unless `particles` names them (two
+scenes at most, each with a drawn cause); `vignette` 0; `parallax` is no longer read, because the camera never moves;
+`shimmer` stays at its default 0 except on one foil-names design (0.3), where it follows the film's one ink reveal on
+the couple's names; `name_reveal` puts that reveal in the main card's own scene (`main`, the default), in the close
+(`close`) or nowhere (`none`), and it runs only on names in Latin script (others fade in); there is no reveal in a film
+that shows its card once (a single's main film, a cut), because its names are in the poster, nor in a close that holds
+the whole card (`close_full: true`, which a single's main film and every cut always have); `paper` is the film's ground
+under the art (make-film warns when it is missing and the palette's paper differs from the main card's own ground);
+never `transition: "doors"`.
 
 ### 6.6 Eight treatments
 
@@ -1496,12 +1519,12 @@ not edit `films/_engine/` (PRODUCTION.md), so it is a central decision (§7).
 
 | # | Treatment | Idea | Fits | Engine today | Engine work for the full idea |
 |---|---|---|---|---|---|
-| T1 | Gilded Light (video.md's "Gilded Jharokha"; the jharokha itself is S01's) | Sun or lamp light moves across stone and foil; the camera never moves | Royal and heritage: AD03, AD06, AD12, AD21 | fade or the design's own arch shape; shimmer 0.3 on foil names only; parallax 0–0.1; particles none | a light band multiplied over a foil mask; a jaali shadow drifting 6 px |
-| T2 | Pigment Bloom | Paint and dye settle into paper; petals fall from a drawn plant | Floral and botanical: AD01, AD08, AD09, AD17 | fade; `text_blur` 4 for a soak-in; marigold or rose on one scene; parallax ≤0.25 | wet-edge bloom (a threshold over noise) |
-| T3 | Editorial Type | The motion is typesetting | Minimal and city: AD04, AD07, AD26, AD28 | fade; particles none; parallax 0 | a hairline drawing outward; lines rising from mask slots; a colour-field wipe |
-| T4 | Block-Print Press | Printed or stitched as we watch, slightly out of register | Folk: AD13, AD14, AD16, AD18, AD19, AD20, AD27, AD30 | fade; particles none; parallax 0 | a 2-frame stamp-in; loops drawn on twos; a fabric roll |
-| T5 | Kolam & Lamp | A line drawn at hand speed; lamps that flicker | South and Bengal: AD15, AD22, AD23, AD24, AD25 | mandala with `gold` set to the line colour, or fade; parallax 0 | stroke draw-on; flame sprites; gopuram tiers building |
-| T6 | Girih Construct | Construction lines, then the fill | Muslim: AD02, AD05 | arch (cusped or pointed) or fade; particles none; parallax 0 | construction draw-on; one tile turning; a right-to-left wipe |
+| T1 | Gilded Light (video.md's "Gilded Jharokha"; the jharokha itself is S01's) | Sun or lamp light moves across stone and foil; the camera never moves | Royal and heritage: AD03, AD06, AD12, AD21 | fade or the design's own arch shape; shimmer 0.3 on foil names only; particles none | a light band multiplied over a foil mask; a jaali shadow drifting 6 px |
+| T2 | Pigment Bloom | Paint and dye settle into paper; petals fall from a drawn plant | Floral and botanical: AD01, AD08, AD09, AD17 | fade; `text_blur` 4 for a soak-in; marigold or rose on one scene | wet-edge bloom (a threshold over noise) |
+| T3 | Editorial Type | The motion is typesetting | Minimal and city: AD04, AD07, AD26, AD28 | fade; particles none | a hairline drawing outward; lines rising from mask slots; a colour-field wipe |
+| T4 | Block-Print Press | Printed or stitched as we watch, slightly out of register | Folk: AD13, AD14, AD16, AD18, AD19, AD20, AD27, AD30 | fade; particles none | a 2-frame stamp-in; loops drawn on twos; a fabric roll |
+| T5 | Kolam & Lamp | A line drawn at hand speed; lamps that flicker | South and Bengal: AD15, AD22, AD23, AD24, AD25 | mandala with `gold` set to the line colour, or fade | stroke draw-on; flame sprites; gopuram tiers building |
+| T6 | Girih Construct | Construction lines, then the fill | Muslim: AD02, AD05 | arch (cusped or pointed) or fade; particles none; names in Urdu or Arabic fade in whole (the ink reveal runs only on names in Latin script) | construction draw-on; one tile turning; a right-to-left wipe |
 | T7 | Stage Lights | Bulbs and mirror-work on the beat | Sangeet and night: AD29, the night cards | fade; particles none (the engine's flakes read as floating gold) | bulbs on a beat map; a follow-spot wipe |
 | T8 | Paper & Light | White on white under moving window light | Christian and white: AD10, AD11 | fade; particles none (the engine's 40 dust specks are too many) | window light with mullion shadows; one page turn |
 

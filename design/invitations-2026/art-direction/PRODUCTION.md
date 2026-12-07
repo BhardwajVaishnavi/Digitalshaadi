@@ -83,6 +83,9 @@ You write the English lines; the facts come from the slate.
   element (frame 0 of the film is the wedding card as a poster). Put free-floating art in its own
   layer with a `data-depth`; anything that hangs from or sits on a frame shares that frame's layer.
   `data-group` orders the text's arrival (1 blessing, 2 hosts/invite, 3 hero/names/parents, 4 details).
+  A connective "and" between the parents' lines is role `hosts`, never `connector`: the film shows a `connector`
+  with the couple's names, on the poster from frame 0 and in the close. A line that belongs on the poster
+  whatever its role (a title, a word set into the art) takes `data-poster`; a "Save the date" line is always on it.
 - **The website reads the cards**: `<card>.art.png` (text hidden) must still be a complete, calm
   piece of art with a clear area where the text was, because the site sets its own text there.
 - **Canva reads the cards**: lone short lines (a hashtag, a city) at 34 px or more, and no
@@ -119,17 +122,35 @@ checklist items). In short:
   with a cause drawn on that card (petals from a drawn toran or plant, leaves from a drawn tree); never
   `flakes` or `dust` (they read as floating gold); a Muslim design takes `leaf` or `none`; nothing that the
   family would not throw (no rose petals at a Nikah, jasmine or none at a church wedding). `vignette` stays
-  0. `parallax` is 0 for architecture, geometry and textiles, 0.25 at most elsewhere. `shimmer` (0.3) only
-  on one design whose names are foil. Never `transition: "doors"`. Set `order` only when this community
+  0. `parallax` is no longer read (the camera never moves and every layer stays locked to the
+  card): leave it out. `shimmer` (0.3) only
+  on one design whose names are foil; it follows the film's one ink reveal on the couple's names, which runs in
+  the main card's own scene unless `name_reveal` says `close` (or `none`), and only on names in Latin script (a
+  film that shows its card once, a single's main film or a cut, has no reveal, because its names are on the
+  poster). Never `transition: "doors"`. Set `order` only when this community
   holds its functions in another order (for example a reception before the wedding).
 - **What the film holds** (brief 6.3): a suite's film runs open → its functions → close (45–65 s); a single
   with an engagement card runs open → engagement → wedding → close (25–35 s); a single with a save-the-date
-  has the wedding card alone as its main film (the engine leaves the save-the-date out), and the
-  save-the-date gets its own short cut (`--cut save-the-date`, below).
+  has the wedding card alone as its main film (the engine leaves the save-the-date out), shown once: the open
+  is the poster, the rest of the card arrives in it, and the close holds the whole card to the end; `order: []`,
+  `order: ["wedding"]` and no `order` make the same film. Two scenes in a row on the same card (the wedding
+  last in `order`, then the close) are one card on screen: nothing is rebuilt, the lines both show stay still,
+  the lines only the later one shows arrive, and the lines only the earlier one shows fade out. The
+  save-the-date gets its own short cut (`--cut save-the-date`, below). make-film times every scene from its
+  text and the score's tempo and keeps the film inside its range: a function card may hold down to 4.5 s,
+  against its 6 s rule, to fit it (a note). Bars you set in the film block are kept as you set them, and
+  make-film warns when they leave a card more than 0.5 s less still time than its text needs (within 0.5 s it
+  is a note), or the film outside its range.
 - **Music-free versions** (brief 6.7): a Muslim design's film is also rendered with the daf alone (`-daf`) and with a
   courtyard fountain and no music (`-quiet`), from the same picture, so the family can choose. This is automatic: leave
   `beds` out of the film block.
-- `make-film.cjs` prints a warning for every film-block rule a design breaks: fix them all.
+- `make-film.cjs` prints a warning for every film-block rule a design breaks, and for every card fault the film
+  would show: a name in `order` with no card, a text image that is not transparent at its corners or whose ink
+  touches its edge, an exported `rest.png` (part of the card that is neither a layer nor a text line), no `paper`
+  while the palette's paper differs from the main card's own ground, and a card whose own ground differs from
+  the film's paper where its art leaves the frame open. Fix them all. A note (a hold within 0.5 s of its rule, a
+  function card shortened to fit the range, bars added to a short single, names that cannot take the ink
+  reveal) needs no change.
 - **Engine hooks.** Where your slate entry's `film.engine_work` says "Committed, built centrally", the
   effect is added to the engine after your design is verified, from layers you prepare now, named exactly
   as the entry names them. Each is a top-level `.layer` element with that `id` (export-layers renders every
