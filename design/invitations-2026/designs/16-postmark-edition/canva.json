@@ -1,0 +1,13 @@
+{
+  "wedding": {
+    "design_id": "DAHdDNBia64",
+    "edit_url": "https://canva.link/u5v071xg8uo01bz",
+    "asset_id": "MAHdCzJH7Q4",
+    "folder": "WEDDING",
+    "title": "D16 Postmark Edition · Wedding",
+    "text_ok": true,
+    "notes": "Imported 7 December 2026 at 12:43 UTC (first call of the window) from an upload at 11:46 UTC of out/wedding.full.png as rendered at 04:08. wedding.html was edited at 05:53 (data-poster on the two words of the cancel, an attribute only the film reads), so the card was rendered again before the upload and came out byte-identical. canva-textcheck: every line is live text with its own spacing. The four stamp labels (Mehendi, Sangeet, Wedding, Brunch; Outfit 600, 36 px, blue #23395b) are live text on their stamps. The cancel's two words come back as one text box of two lines: design_content reports them as ‘Jaisalmer’ and ‘2028’, but the thumbnail shows JAISALMER in capitals as on the card (Outfit 600, 36 px, violet-black #3b2f4a at 85 %), still inside the ring over the Wedding stamp. The hosts' ‘and’ keeps its own line, flush left like every line on the card. Seen on the thumbnail, not a text-check failure (CANVA.md, ‘Typography is Canva's nearest match’): Outfit comes back as a similar geometric sans, a little narrower, and Gloock (the title, the names and the date) as a similar high-contrast serif. The stamps, their perforations, the cancel's ring and the wavy cancellation lines are as on the card. Changes in Canva need the user's approval.",
+    "replaced": [],
+    "fix_in_canva": []
+  }
+}
