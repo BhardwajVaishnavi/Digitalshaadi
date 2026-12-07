@@ -1,0 +1,15 @@
+{
+  "wedding": {
+    "design_id": "DAHdCSmFsdY",
+    "edit_url": "https://canva.link/4qaramp9at7l6nf",
+    "asset_id": "MAHdCTHqOYE",
+    "folder": "WEDDING",
+    "title": "S04 Nani’s Phulkari · Wedding",
+    "text_ok": false,
+    "notes": "Imported 7 December 2026 at 09:40 UTC (first call of the window) from an upload at 09:24 UTC of out/wedding.full.png as rendered at 03:32 (the collection critique left the card unchanged). canva-textcheck: every line is live text with its own spacing except two. (1) The invocation ੴ (Tiro Gurmukhi 56 px, saffron #e4a03c, centred on x 540, box y 380–467) did not become text: the separation kept it in the art, and on the thumbnail it is drawn as on the card. It is the same on every Anand Karaj card, so nothing needs doing. (2) The time line came back as ‘M11N1 8:30 am · Anand Karaj 9:30 am’: Canva's text recognition read the small capitals I, L and I of Milni (Alegreya SC) as the digit 1; see fix_in_canva. Seen on the thumbnail, not a text-check failure (CANVA.md, ‘Typography is Canva's nearest match’): the names Gurleen Kaur and Harkirat Singh (Alegreya SC 500, 96 px) and the labels Milni and Anand Karaj (Alegreya SC 400, 40 px, tracked .06em) are small capitals on the card and come back in upper and lower case, and the three italic lines (the hosts, the request, the groom's parents; Alegreya italic 32 px) are set in a narrower italic than the card's. The ੴ, the phulkari band and the diamond are as on the card. Changes in Canva need the user's approval.",
+    "replaced": [],
+    "fix_in_canva": [
+      "Milni, the first word of the time line (Alegreya SC 400, 40 px, tracked .06em, ink #f3ead7; the line is centred on x 540, line box x 213–867 and y 1261–1316): Canva has ‘M11N1’, its text recognition having read the small capitals I, L and I as the digit 1. Retype it as ‘Milni’, with the user's approval; the rest of the line (8:30 am · Anand Karaj 9:30 am) came through right."
+    ]
+  }
+}

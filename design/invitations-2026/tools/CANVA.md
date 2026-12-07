@@ -86,6 +86,10 @@ Malayalam are not read: see "Limits").
   straight U+0027, on some cards and not others (S05). The text check reports the line; record the
   character under `fix_in_canva`. A retry can fix it but has also misread other lines (a name lost a
   letter), so keep the first import unless a retry is right in every line.
+- **Small capitals read as digits.** In a small-caps cut the capital-height I and L can be read as the
+  digit 1: the S04 wedding's label Milni (Alegreya SC 400, 40 px, tracked .06em) came back as ‘M11N1’,
+  while Anand Karaj on the same line and the 96 px names in the same family came through. The text check
+  reports the line. Record the word under `fix_in_canva` rather than spend a second separation on it.
 - **Dropped lines.** A separation can drop a line it read correctly before (the S01 wedding's parents
   line, once, after an unrelated change at the top of the card). That is why every import is checked.
   The visarga came through correctly on the S01 wedding's 6 December import, so it is not a fixed rule.
