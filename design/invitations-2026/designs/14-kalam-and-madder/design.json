@@ -108,11 +108,7 @@
     "grain": 0.025,
     "paper": "#e3c9a0",
     "gold": "#c9963f",
-    "close_full": true,
-    "bars": {
-      "open": 3,
-      "wedding": 3
-    }
+    "close_full": true
   },
   "credits": [
     {

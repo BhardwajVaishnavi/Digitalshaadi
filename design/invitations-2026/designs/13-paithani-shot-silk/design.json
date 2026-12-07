@@ -40,8 +40,8 @@
   }
  ],
  "film": {
-  "preset": "charukeshi-santoor",
-  "bars": { "open": 3, "engagement": 3, "wedding": 3, "close": 2 },
+  "close_full": true,
+  "preset": "charukeshi-santoor", "bpm": 84,
   "tonic": "E",
   "seed": 91,
   "transition": "fade",

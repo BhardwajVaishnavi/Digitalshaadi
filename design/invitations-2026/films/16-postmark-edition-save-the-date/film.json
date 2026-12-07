@@ -16,30 +16,50 @@
  },
  "style": {
   "transition": "fade",
-  "arch": "pointed",
+  "arch": null,
   "particles": {
    "open": "none",
    "wedding": "none",
    "save-the-date": "none",
    "close": "none"
   },
-  "paper": "#2e2440",
+  "paper": "#efe9dd",
   "gold": "#c2452d",
   "transition_s": 0.893,
+  "name_reveal": "none",
+  "pace": {
+   "line": 0.7,
+   "names": 0.9,
+   "reveal": 1.2,
+   "divider": 0.7,
+   "stagger": 0.12,
+   "after_names": 0.55,
+   "group_gap": 0.35,
+   "card_start": 0.2,
+   "close_start": 0.3,
+   "cut_start": 0.6,
+   "rise": 16,
+   "shimmer": 1.4,
+   "ease": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
   "vignette": 0,
   "grain": 0.02,
-  "parallax": 0,
   "shimmer": 0
  },
  "timeline": [
   {
    "scene": "open",
-   "bars": 2
+   "bars": 1
   },
   {
    "scene": "close",
    "bars": 2
   }
  ],
- "duration": 14.429
+ "duration": 11.6
 }

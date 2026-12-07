@@ -82,9 +82,6 @@
   "preset": "kafi-dholak",
   "tonic": "C",
   "seed": 149,
-  "bars": {
-   "open": 3
-  },
   "transition": "fade",
   "arch": null,
   "paper": "#f3f1eb",

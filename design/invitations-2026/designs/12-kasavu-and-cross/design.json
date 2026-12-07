@@ -73,6 +73,7 @@
   }
  ],
  "film": {
+  "close_full": true,
   "preset": "bilawal-chimes",
   "tonic": "D",
   "seed": 127,
@@ -90,12 +91,7 @@
   "parallax": 0,
   "vignette": 0,
   "shimmer": 0,
-  "grain": 0.015,
-  "bars": {
-   "open": 3,
-   "engagement": 3,
-   "wedding": 3
-  }
+  "grain": 0.015
  },
  "credits": []
 }

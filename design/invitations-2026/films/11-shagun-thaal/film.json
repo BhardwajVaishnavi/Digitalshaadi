@@ -6,6 +6,7 @@
  ],
  "open_card": "wedding",
  "close_card": "wedding",
+ "close_full": true,
  "music": {
   "preset": "kafi-dholak",
   "tonic": "G",
@@ -13,7 +14,7 @@
  },
  "style": {
   "transition": "fade",
-  "arch": "pointed",
+  "arch": null,
   "particles": {
    "open": "none",
    "engagement": "none",
@@ -23,15 +24,35 @@
   "paper": "#8e1b2c",
   "gold": "#d4af5a",
   "transition_s": 0.721,
+  "name_reveal": "main",
+  "pace": {
+   "line": 0.7,
+   "names": 0.9,
+   "reveal": 1.2,
+   "divider": 0.7,
+   "stagger": 0.12,
+   "after_names": 0.55,
+   "group_gap": 0.35,
+   "card_start": 0.2,
+   "close_start": 0.3,
+   "cut_start": 0.6,
+   "rise": 16,
+   "shimmer": 1.4,
+   "ease": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
   "vignette": 0,
   "grain": 0.03,
-  "parallax": 0,
   "shimmer": 0
  },
  "timeline": [
   {
    "scene": "open",
-   "bars": 3
+   "bars": 2
   },
   {
    "scene": "card",
@@ -41,12 +62,12 @@
   {
    "scene": "card",
    "card": "wedding",
-   "bars": 4
+   "bars": 2
   },
   {
    "scene": "close",
    "bars": 2
   }
  ],
- "duration": 33.0
+ "duration": 26.1
 }

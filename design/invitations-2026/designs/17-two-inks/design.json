@@ -92,9 +92,6 @@
   "parallax": 0,
   "vignette": 0,
   "shimmer": 0,
-  "grain": 0.015,
-  "bars": {
-   "wedding": 3
-  }
+  "grain": 0.015
  }
 }

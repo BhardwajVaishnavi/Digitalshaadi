@@ -75,6 +75,7 @@
   }
  ],
  "film": {
+  "paper": "#efe9dd",
   "preset": "pahadi-bansuri",
   "tonic": "Bb",
   "seed": 139,

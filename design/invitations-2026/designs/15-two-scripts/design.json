@@ -43,8 +43,8 @@
   }
  ],
  "film": {
+  "close_full": true,
   "preset": "mohanam-veena",
-  "bars": { "open": 2, "engagement": 3, "wedding": 4, "close": 2 },
   "tonic": "F",
   "seed": 117,
   "transition": "fade",

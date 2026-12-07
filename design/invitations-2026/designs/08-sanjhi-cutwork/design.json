@@ -186,9 +186,6 @@
   "preset": "bhupali-santoor",
   "tonic": "F",
   "seed": 61,
-  "bars": {
-   "wedding": 3
-  },
   "transition": "fade",
   "arch": null,
   "particles": {

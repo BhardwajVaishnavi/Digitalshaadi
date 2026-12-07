@@ -114,10 +114,6 @@
   "tonic": "A",
   "seed": 131,
   "order": [],
-  "bars": {
-   "open": 5,
-   "close": 2
-  },
   "transition": "fade",
   "arch": null,
   "particles": {

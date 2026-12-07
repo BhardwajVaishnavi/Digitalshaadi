@@ -77,11 +77,6 @@
   "seed": 163,
   "transition": "arch",
   "arch": "round",
-  "bars": {
-   "open": 3,
-   "wedding": 3,
-   "close": 2
-  },
   "paper": "#f1efe9",
   "gold": "#2051a3",
   "particles": {

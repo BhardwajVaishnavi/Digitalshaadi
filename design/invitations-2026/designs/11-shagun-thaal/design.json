@@ -88,16 +88,11 @@
   }
  ],
  "film": {
+  "close_full": true,
   "treatment": "Cut paper (brief T4): each tray is complete at frame 0 and lies still, the card one printed object (parallax 0, as brief §6.6 gives T4 and §6.5 gives textiles and geometry), while the text arrives by group, with no divider; the Roka card comes first and then the wedding, with fades. The objects settling onto the thaal one by one is the central engine work.",
   "preset": "kafi-dholak",
   "tonic": "G",
   "seed": 113,
-  "bars": {
-   "open": 3,
-   "engagement": 4,
-   "wedding": 4,
-   "close": 2
-  },
   "transition": "fade",
   "arch": null,
   "particles": {

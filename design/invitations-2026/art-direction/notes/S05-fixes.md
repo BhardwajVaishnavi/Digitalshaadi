@@ -431,3 +431,14 @@ Looked at:
 **The type system:**
 - The formal cards use 100 / 52 / 40 / 34 px, pending the sign-off above.
 - The poster cards are unchanged (120 / 52 / 40).
+
+## Art director's ruling after the collection critique (7 December 2026)
+
+The range critic found that the Dholki and the Walima still printed "From 8 at night", the calque the art director
+had ruled out on S10 for an 8 pm start. Both cards (and the Walima's patina alternate) now read "From 8 in the evening";
+the Urdu line under the Walima's, بوقت آٹھ بجے شب, stays as it is. Re-rendered with render-card: 0 problems on all
+three; the new line is 40 px, 356 px wide, centred (x 362), contrast 12.8:1 (Dholki), 12.9:1 (Walima), 9.9:1 (patina).
+The Canva designs of the Dholki and the Walima were imported before this change: canva.json records the retype under
+fix_in_canva. The critic's other S05 point (the Walima reads as the Nikah at chat size; a solid silver band in the
+frame would separate them) is a craft change that no verifier could check this session, so it is left for the next
+pass and listed in the delivery notes.

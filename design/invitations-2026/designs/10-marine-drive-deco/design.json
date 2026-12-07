@@ -160,9 +160,6 @@
   "preset": "charukeshi-santoor",
   "tonic": "Bb",
   "seed": 88,
-  "bars": {
-   "wedding": 3
-  },
   "transition": "fade",
   "particles": {
    "open": "none",

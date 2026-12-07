@@ -1,70 +1,73 @@
 {
- "wedding": {
-  "design_id": "DAHdA41zFas",
-  "edit_url": "https://canva.link/n6rdbmmft9h3hrh",
-  "asset_id": "MAHdA3ieJiM",
-  "folder": "WEDDING",
-  "title": "S05 Bidri Inlay · Wedding",
-  "text_ok": false,
-  "notes": "The Nikah. Imported 7 December 2026 from the render of 01:54 (newer than wedding.html); the separation went through on the first call. Every Latin line came through as text with the card's words except the apostrophe in Insha’Allah (fix_in_canva). The text check also lists the names line, a false positive: Canva set Areeba, with and Adnan as three text boxes and lists 'with' last, but 'with' sits centred between the names as on the card. The Urdu headline دعوتِ نکاح came through with the card's exact code points (keheh U+06A9, kasra U+0650), joined and right to left, but Canva sets it in a naskh, not Noto Nastaliq Urdu, about two-fifths wider than the card's line, its foot 3 px above the hosts' line. The Bismillah is joined and right to left in a plainer naskh about one-sixth wider than Amiri, with the letter changes in fix_in_canva. Text boxes: the hosts, the invitation and the parents are one two-line box each; Insha’Allah and the date are separate boxes; the time and venue lines share one box. Line widths otherwise match the card within a few per cent. Whether Canva keeps lining figures in '18 December 2027' and '4:30 pm' cannot be judged at thumbnail size: check in Canva. If Canva lacks Marcellus, Amiri or Noto Nastaliq Urdu, add them to the Brand Kit. Two retries with the same upload were worse and are in REPLACED: DAHdA-jdkrM got the apostrophe right but read the host's name Mujtaba as 'Mujaba' and moved 'with' out of its place; DAHdA4h4vYs repeated both faults and showed the Urdu headline with broken joining (it reads 'دعوت ن اح' on the thumbnail although its code points are right). The Bismillah came back identically in all three imports, so it is systematic. The card was not changed.",
-  "replaced": [
-   "DAHdA-jdkrM",
-   "DAHdA4h4vYs"
-  ],
-  "fix_in_canva": [
-   "Bismillah, top of the card (Amiri 40 px, ink #ece8e0, centred above the rosette at y 157-227): the card has 'بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ'; Canva has 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ'. It is joined and right to left, but it has plain alef U+0627 for the three alef waslas U+0671, drops the fatha U+064E that the card sets with the dagger alef U+0670 on the lam of ٱللَّٰهِ and on the meem of ٱلرَّحْمَٰنِ, and adds a sukun U+0652 on the ya of ٱلرَّحِيمِ. Retype it as on the card, in Amiri, with the user's approval.",
-   "Insha’Allah, first line of the date block (Amiri 40 px roman, ink #ece8e0, centred at y 1184): Canva has a straight apostrophe U+0027 ('Insha'Allah'); retype it with the right single quotation mark U+2019 as on the card, with the user's approval."
-  ]
- },
- "haldi": {
-  "design_id": "DAHdAzaX7IQ",
-  "edit_url": "https://canva.link/3z14jsuvl7foqyf",
-  "asset_id": "MAHdA9Y7HLw",
-  "folder": "HALDI",
-  "title": "S05 Bidri Inlay · Haldi",
-  "text_ok": true,
-  "notes": "The Manjha. Imported 7 December 2026 from the render of 01:54 (newer than haldi.html); the separation went through after one quota cooldown (a 90 s wait, then the same upload). Every line came through as text with the card's words and the text check passes. Typography is Canva's nearest match: the title comes back as 'Manjha' shown in capitals, in a lighter face than Marcellus with the J sitting on the baseline instead of descending, its caps about a tenth shorter (78 px against 87 px) and more widely spaced at the card's overall width; the italic lines are in a narrower italic than Amiri's; the date keeps its bold; the venue and address share one text box in the venue's style. Line widths match the card within about 6 per cent and positions within 6 px; the brass title and name and the cream lines keep their colours, and the star, frame and vine border are intact. Whether Canva keeps lining figures in '15 December 2027' and '6:30 pm' cannot be judged at thumbnail size: check in Canva. If Canva lacks Marcellus or Amiri, add them to the Brand Kit. The card was not changed.",
-  "replaced": [],
-  "fix_in_canva": []
- },
- "mehendi": {
-  "design_id": "DAHdAzGjnSs",
-  "edit_url": "https://canva.link/ujwsftnt8yt6rlb",
-  "asset_id": "MAHdA71FRtQ",
-  "folder": "MEHENDI",
-  "title": "S05 Bidri Inlay · Mehendi",
-  "text_ok": false,
-  "notes": "The Mehndi. Imported 7 December 2026 from the render of 01:54 (newer than mehendi.html), after three quota cooldowns (90 s waits, the same upload). Every line came through as text with the card's words except two single characters (fix_in_canva): the zer under the meem of رسمِ حنا and the apostrophe in ladies’. A retry of the same upload (DAHdA4biI2Q, in REPLACED) returned exactly the same text, so the first import is kept. The Urdu line is joined and right to left in what looks like a Nastaliq at thumbnail size, about 15 per cent narrower than the card's (114 px against 134 px) and 7 px lower at its top; no stray mark is visible where the zer was. Typography is Canva's nearest match: the title comes back as 'Mehndi' shown in capitals, in a lighter face than Marcellus with caps about 6 per cent shorter and more widely spaced, at the card's width; the italic lines are in a narrower italic than Amiri's; the date keeps its bold; the venue and address share one text box in the venue's style. Other line widths match the card within 5 per cent and positions within 7 px; the silver star, frame and vine border on the green ground are intact. Whether Canva keeps lining figures in '16 December 2027' and '8:30 pm' cannot be judged at thumbnail size: check in Canva. If Canva lacks Marcellus, Amiri or Noto Nastaliq Urdu, add them to the Brand Kit. The card was not changed.",
-  "replaced": [
-   "DAHdA4biI2Q"
-  ],
-  "fix_in_canva": [
-   "رسمِ حنا, the Urdu line under the title (Noto Nastaliq Urdu 52 px, ink #ece8e0, centred at y 768-898): Canva has 'رسم حنا' (U+0631 0633 0645 0020 062D 0646 0627), joined and right to left but without the zer (kasra U+0650) under the meem; the card has U+0631 0633 0645 0650 0020 062D 0646 0627. Retype it as on the card, in Noto Nastaliq Urdu, with the user's approval.",
-   "A ladies’ evening in the courtyard, the italic note at the foot (Amiri italic 40 px, ink #ece8e0, centred at y 1405): Canva has a straight apostrophe U+0027 (ladies'); retype it with the right single quotation mark U+2019 as on the card, with the user's approval."
-  ]
- },
- "sangeet": {
-  "design_id": "DAHdA49yYWo",
-  "edit_url": "https://canva.link/az2x73eu5fjcnsa",
-  "asset_id": "MAHdA08w5G8",
-  "folder": "SANGEET",
-  "title": "S05 Bidri Inlay · Sangeet",
-  "text_ok": true,
-  "notes": "The Dholki. Imported 7 December 2026 from the render of 01:54 (newer than sangeet.html), after two quota cooldowns (90 s waits, the same upload). Every line came through as text with the card's words and the text check passes. Typography is Canva's nearest match: the title comes back as 'Dholki' shown in capitals, in a lighter face than Marcellus with caps about 5 per cent shorter (82 px against 86 px) and more widely spaced, at the card's width; the italic lines are in a narrower italic than Amiri's; the date keeps its bold; the venue and address share one text box in the venue's style. Line widths match the card within about 6 per cent and positions within 5 px; the cream lines keep their colour, and the copper rosette, frame and vine border on the warm black are intact. Whether Canva keeps lining figures in '14 December 2027' and the 8 of 'From 8 at night' cannot be judged at thumbnail size: check in Canva. If Canva lacks Marcellus or Amiri, add them to the Brand Kit. The card was not changed.",
-  "replaced": [],
-  "fix_in_canva": []
- },
- "reception": {
-  "design_id": "DAHdAzteyyo",
-  "edit_url": "https://canva.link/k67yj3envvt3tdn",
-  "asset_id": "MAHdAzJ4hTM",
-  "folder": "RECEPTION",
-  "title": "S05 Bidri Inlay · Reception",
-  "text_ok": false,
-  "notes": "The Walima. Imported 7 December 2026 from the render of 01:54 (newer than reception.html), after four quota cooldowns (90 s waits, the same upload). Every Latin and Urdu line came through as text with the card's words, and Insha’Allah kept its curly apostrophe (U+2019) on this card. Both Urdu lines, the headline دعوتِ ولیمہ (with its zer) and the time بوقت آٹھ بجے شب, came through with the card's exact code points, joined and right to left, in what looks like a Nastaliq at thumbnail size, within 3 per cent of the card's widths and 5 px of its positions. The text check fails only on the Bismillah, which came back with the same letter changes as on the Nikah card (fix_in_canva), joined and right to left in a plainer naskh about one-tenth wider than Amiri; the Nikah's three imports returned it identically, so it was not retried here. Typography is Canva's nearest match: the names come back at the card's size and within 2 per cent of its width, as three text boxes (Adnan, with, Areeba) in the card's order, 'with' a little smaller; the hosts and the invitation are one two-line box each, in a more condensed italic than Amiri's spaced wider, so the lines keep the card's widths within 3 per cent, and the hosts' ampersand takes that italic's plain form instead of Amiri's; Insha’Allah and the date are separate boxes, the date keeping its bold about 4 per cent narrower; the time, its Urdu twin and the venue are separate boxes. Other line widths match the card within about 5 per cent and positions within 5 px; the cream lines keep their colour, and the silver rosette with its interlace cut back to the black, the frame and the vine border on the warm black are intact. Whether Canva keeps lining figures in '19 December 2027' and the 8 of 'From 8 at night' cannot be judged at thumbnail size: check in Canva. If Canva lacks Marcellus, Amiri or Noto Nastaliq Urdu, add them to the Brand Kit. The card was not changed.",
-  "replaced": [],
-  "fix_in_canva": [
-   "Bismillah, top of the card (Amiri 40 px, ink #f2eee6, centred above the rosette at y 157-227): the card has 'بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ'; Canva has 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ'. It is joined and right to left, but it has plain alef U+0627 for the three alef waslas U+0671, drops the fatha U+064E that the card sets with the dagger alef U+0670 on the lam of ٱللَّٰهِ and on the meem of ٱلرَّحْمَٰنِ, and adds a sukun U+0652 on the ya of ٱلرَّحِيمِ. Retype it as on the card, in Amiri, with the user's approval."
-  ]
- }
+  "wedding": {
+    "design_id": "DAHdA41zFas",
+    "edit_url": "https://canva.link/n6rdbmmft9h3hrh",
+    "asset_id": "MAHdA3ieJiM",
+    "folder": "WEDDING",
+    "title": "S05 Bidri Inlay · Wedding",
+    "text_ok": false,
+    "notes": "The Nikah. Imported 7 December 2026 from the render of 01:54 (newer than wedding.html); the separation went through on the first call. Every Latin line came through as text with the card's words except the apostrophe in Insha’Allah (fix_in_canva). The text check also lists the names line, a false positive: Canva set Areeba, with and Adnan as three text boxes and lists 'with' last, but 'with' sits centred between the names as on the card. The Urdu headline دعوتِ نکاح came through with the card's exact code points (keheh U+06A9, kasra U+0650), joined and right to left, but Canva sets it in a naskh, not Noto Nastaliq Urdu, about two-fifths wider than the card's line, its foot 3 px above the hosts' line. The Bismillah is joined and right to left in a plainer naskh about one-sixth wider than Amiri, with the letter changes in fix_in_canva. Text boxes: the hosts, the invitation and the parents are one two-line box each; Insha’Allah and the date are separate boxes; the time and venue lines share one box. Line widths otherwise match the card within a few per cent. Whether Canva keeps lining figures in '18 December 2027' and '4:30 pm' cannot be judged at thumbnail size: check in Canva. If Canva lacks Marcellus, Amiri or Noto Nastaliq Urdu, add them to the Brand Kit. Two retries with the same upload were worse and are in REPLACED: DAHdA-jdkrM got the apostrophe right but read the host's name Mujtaba as 'Mujaba' and moved 'with' out of its place; DAHdA4h4vYs repeated both faults and showed the Urdu headline with broken joining (it reads 'دعوت ن اح' on the thumbnail although its code points are right). The Bismillah came back identically in all three imports, so it is systematic. The card was not changed.",
+    "replaced": [
+      "DAHdA-jdkrM",
+      "DAHdA4h4vYs"
+    ],
+    "fix_in_canva": [
+      "Bismillah, top of the card (Amiri 40 px, ink #ece8e0, centred above the rosette at y 157-227): the card has 'بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ'; Canva has 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ'. It is joined and right to left, but it has plain alef U+0627 for the three alef waslas U+0671, drops the fatha U+064E that the card sets with the dagger alef U+0670 on the lam of ٱللَّٰهِ and on the meem of ٱلرَّحْمَٰنِ, and adds a sukun U+0652 on the ya of ٱلرَّحِيمِ. Retype it as on the card, in Amiri, with the user's approval.",
+      "Insha’Allah, first line of the date block (Amiri 40 px roman, ink #ece8e0, centred at y 1184): Canva has a straight apostrophe U+0027 ('Insha'Allah'); retype it with the right single quotation mark U+2019 as on the card, with the user's approval."
+    ]
+  },
+  "haldi": {
+    "design_id": "DAHdAzaX7IQ",
+    "edit_url": "https://canva.link/3z14jsuvl7foqyf",
+    "asset_id": "MAHdA9Y7HLw",
+    "folder": "HALDI",
+    "title": "S05 Bidri Inlay · Haldi",
+    "text_ok": true,
+    "notes": "The Manjha. Imported 7 December 2026 from the render of 01:54 (newer than haldi.html); the separation went through after one quota cooldown (a 90 s wait, then the same upload). Every line came through as text with the card's words and the text check passes. Typography is Canva's nearest match: the title comes back as 'Manjha' shown in capitals, in a lighter face than Marcellus with the J sitting on the baseline instead of descending, its caps about a tenth shorter (78 px against 87 px) and more widely spaced at the card's overall width; the italic lines are in a narrower italic than Amiri's; the date keeps its bold; the venue and address share one text box in the venue's style. Line widths match the card within about 6 per cent and positions within 6 px; the brass title and name and the cream lines keep their colours, and the star, frame and vine border are intact. Whether Canva keeps lining figures in '15 December 2027' and '6:30 pm' cannot be judged at thumbnail size: check in Canva. If Canva lacks Marcellus or Amiri, add them to the Brand Kit. The card was not changed.",
+    "replaced": [],
+    "fix_in_canva": []
+  },
+  "mehendi": {
+    "design_id": "DAHdAzGjnSs",
+    "edit_url": "https://canva.link/ujwsftnt8yt6rlb",
+    "asset_id": "MAHdA71FRtQ",
+    "folder": "MEHENDI",
+    "title": "S05 Bidri Inlay · Mehendi",
+    "text_ok": false,
+    "notes": "The Mehndi. Imported 7 December 2026 from the render of 01:54 (newer than mehendi.html), after three quota cooldowns (90 s waits, the same upload). Every line came through as text with the card's words except two single characters (fix_in_canva): the zer under the meem of رسمِ حنا and the apostrophe in ladies’. A retry of the same upload (DAHdA4biI2Q, in REPLACED) returned exactly the same text, so the first import is kept. The Urdu line is joined and right to left in what looks like a Nastaliq at thumbnail size, about 15 per cent narrower than the card's (114 px against 134 px) and 7 px lower at its top; no stray mark is visible where the zer was. Typography is Canva's nearest match: the title comes back as 'Mehndi' shown in capitals, in a lighter face than Marcellus with caps about 6 per cent shorter and more widely spaced, at the card's width; the italic lines are in a narrower italic than Amiri's; the date keeps its bold; the venue and address share one text box in the venue's style. Other line widths match the card within 5 per cent and positions within 7 px; the silver star, frame and vine border on the green ground are intact. Whether Canva keeps lining figures in '16 December 2027' and '8:30 pm' cannot be judged at thumbnail size: check in Canva. If Canva lacks Marcellus, Amiri or Noto Nastaliq Urdu, add them to the Brand Kit. The card was not changed.",
+    "replaced": [
+      "DAHdA4biI2Q"
+    ],
+    "fix_in_canva": [
+      "رسمِ حنا, the Urdu line under the title (Noto Nastaliq Urdu 52 px, ink #ece8e0, centred at y 768-898): Canva has 'رسم حنا' (U+0631 0633 0645 0020 062D 0646 0627), joined and right to left but without the zer (kasra U+0650) under the meem; the card has U+0631 0633 0645 0650 0020 062D 0646 0627. Retype it as on the card, in Noto Nastaliq Urdu, with the user's approval.",
+      "A ladies’ evening in the courtyard, the italic note at the foot (Amiri italic 40 px, ink #ece8e0, centred at y 1405): Canva has a straight apostrophe U+0027 (ladies'); retype it with the right single quotation mark U+2019 as on the card, with the user's approval."
+    ]
+  },
+  "sangeet": {
+    "design_id": "DAHdA49yYWo",
+    "edit_url": "https://canva.link/az2x73eu5fjcnsa",
+    "asset_id": "MAHdA08w5G8",
+    "folder": "SANGEET",
+    "title": "S05 Bidri Inlay · Sangeet",
+    "text_ok": true,
+    "notes": "The Dholki. Imported 7 December 2026 from the render of 01:54 (newer than sangeet.html), after two quota cooldowns (90 s waits, the same upload). Every line came through as text with the card's words and the text check passes. Typography is Canva's nearest match: the title comes back as 'Dholki' shown in capitals, in a lighter face than Marcellus with caps about 5 per cent shorter (82 px against 86 px) and more widely spaced, at the card's width; the italic lines are in a narrower italic than Amiri's; the date keeps its bold; the venue and address share one text box in the venue's style. Line widths match the card within about 6 per cent and positions within 5 px; the cream lines keep their colour, and the copper rosette, frame and vine border on the warm black are intact. Whether Canva keeps lining figures in '14 December 2027' and the 8 of 'From 8 at night' cannot be judged at thumbnail size: check in Canva. If Canva lacks Marcellus or Amiri, add them to the Brand Kit. The card was not changed.",
+    "replaced": [],
+    "fix_in_canva": [
+      "Change “From 8 at night” to “From 8 in the evening” (art director’s ruling of 7 December, after the Canva import; the card itself is changed)."
+    ]
+  },
+  "reception": {
+    "design_id": "DAHdAzteyyo",
+    "edit_url": "https://canva.link/k67yj3envvt3tdn",
+    "asset_id": "MAHdAzJ4hTM",
+    "folder": "RECEPTION",
+    "title": "S05 Bidri Inlay · Reception",
+    "text_ok": false,
+    "notes": "The Walima. Imported 7 December 2026 from the render of 01:54 (newer than reception.html), after four quota cooldowns (90 s waits, the same upload). Every Latin and Urdu line came through as text with the card's words, and Insha’Allah kept its curly apostrophe (U+2019) on this card. Both Urdu lines, the headline دعوتِ ولیمہ (with its zer) and the time بوقت آٹھ بجے شب, came through with the card's exact code points, joined and right to left, in what looks like a Nastaliq at thumbnail size, within 3 per cent of the card's widths and 5 px of its positions. The text check fails only on the Bismillah, which came back with the same letter changes as on the Nikah card (fix_in_canva), joined and right to left in a plainer naskh about one-tenth wider than Amiri; the Nikah's three imports returned it identically, so it was not retried here. Typography is Canva's nearest match: the names come back at the card's size and within 2 per cent of its width, as three text boxes (Adnan, with, Areeba) in the card's order, 'with' a little smaller; the hosts and the invitation are one two-line box each, in a more condensed italic than Amiri's spaced wider, so the lines keep the card's widths within 3 per cent, and the hosts' ampersand takes that italic's plain form instead of Amiri's; Insha’Allah and the date are separate boxes, the date keeping its bold about 4 per cent narrower; the time, its Urdu twin and the venue are separate boxes. Other line widths match the card within about 5 per cent and positions within 5 px; the cream lines keep their colour, and the silver rosette with its interlace cut back to the black, the frame and the vine border on the warm black are intact. Whether Canva keeps lining figures in '19 December 2027' and the 8 of 'From 8 at night' cannot be judged at thumbnail size: check in Canva. If Canva lacks Marcellus, Amiri or Noto Nastaliq Urdu, add them to the Brand Kit. The card was not changed.",
+    "replaced": [],
+    "fix_in_canva": [
+      "Bismillah, top of the card (Amiri 40 px, ink #f2eee6, centred above the rosette at y 157-227): the card has 'بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ'; Canva has 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ'. It is joined and right to left, but it has plain alef U+0627 for the three alef waslas U+0671, drops the fatha U+064E that the card sets with the dagger alef U+0670 on the lam of ٱللَّٰهِ and on the meem of ٱلرَّحْمَٰنِ, and adds a sukun U+0652 on the ya of ٱلرَّحِيمِ. Retype it as on the card, in Amiri, with the user's approval.",
+      "Change “From 8 at night” to “From 8 in the evening” (art director’s ruling of 7 December, after the Canva import; the card itself is changed)."
+    ]
+  }
 }
