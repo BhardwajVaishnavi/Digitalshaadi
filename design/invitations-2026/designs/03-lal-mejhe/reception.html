@@ -75,9 +75,10 @@
     `<defs>${LM.defs('al', { seed: 23 })}</defs><g filter="url(#al-grit)">${dr.svg({ fill: P.paste })}</g>`;
 
   // the prajapati between the names, drawn at 88% (264 x 185) so the names get their air: alta wings, a fish pair in
-  // the forewings
+  // the forewings swimming towards the body, with no eye dab (a dot at each head, by the body, read as a pair of
+  // pupils); the gill stays, and the bare head between the gill and the mouth reads as the eye
   document.querySelector('.tx[data-role="connector"]').innerHTML =
-    LM.prajapatiSVG({ fill: 'fishPair', paste: P.paste, prefix: 'pj', seed: 23, scale: 0.88 });
+    LM.prajapatiSVG({ fill: 'fishPair', paste: P.paste, prefix: 'pj', seed: 23, scale: 0.88, fishOpts: { eye: false } });
   window.ready = Promise.resolve();
 })();
 </script>

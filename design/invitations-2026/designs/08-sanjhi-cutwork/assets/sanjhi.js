@@ -572,7 +572,7 @@
         bend: sg * (o.bend || 0) * sc, asym: o.asym }, r2);
       holes.push(...cells);
       const cut = holes.map((h) => SJ.scissor(h, rng));
-      if (SJ.fits(G, cut, [br.name])) { cut.forEach((h) => G.add(h, br.name + '-leaf')); return true; }
+      if (SJ.fits(G, cut, [br.name, ...(G.lace || [])])) { cut.forEach((h) => G.add(h, br.name + '-leaf')); return true; }
       why0 = why0 || G.why;
     }
     G.why = why0;
@@ -635,6 +635,8 @@
     const bR = T('kd-b-right', 65, [[260, 1610], [314, 1604], [372, 1596], [428, 1584], [470, 1568]], 21, 90);
     const cL = T('kd-c-left', 60, [[234, 1502], [200, 1496], [162, 1488], [128, 1476]], 16, 40);
     const cR = T('kd-c-right', 59, [[264, 1504], [306, 1498], [352, 1490], [392, 1478]], 17, 50);
+    // the crown is cut as lace: a leaf may come within a bridge of any other leaf or head of the tree, not a gap
+    G.lace = [trunk, aL, aR, bL, bR, cL, cR].flatMap((br) => [br.name + '-leaf', br.name + '-head']);
     const r = Craft.rng(66);
     const hd = (br, s, sg, o) => headOn(G, br, s, sg, o, r) || (G.missed = G.missed || []).push(`head ${br.name}@${Math.round(s)} (${G.why})`);
     // the round flower heads first, at the tips: they are the tree's focus
@@ -653,11 +655,12 @@
     // a second, smaller round between the first one's nodes fills the crown the way a tree's younger leaves do
     G.quiet = true;
     const young = (br, from, to, len) => dress(G, br, { from, to, step: [18, 24], len, spread: [36, 84], ratio: 0.5, scales: [1, 0.9, 0.8, 0.7] }, rl);
-    for (const len of [[64, 56], [52, 46], [42, 38]]) {
+    for (const len of [[64, 56], [52, 46], [42, 38], [36, 32]]) {
       young(aR, 14, 260, len); young(aL, 12, 110, len); young(bR, 14, 224, len); young(bL, 12, 160, len); young(cR, 10, 140, len);
       young(cL, 10, 116, len); young(trunk, 40, 400, len);
     }
     G.quiet = false;
+    G.lace = null;
   }
 
   // The creeper (lata) down the right edge: it comes over the top edge of the card and forks, one arm curling back
@@ -1054,178 +1057,170 @@
   };
 
   // ------------------------------------------------------------------ haldi: marigold bushes
-  // A marigold (genda) head seen from the front, cut as a stencil cuts a flower, the colour lying where the petals
-  // are: round a softly lobed centre stand one or two rows of fan-shaped petals with rounded tips, every petal its
-  // own cell, the petals of a row parted by straight bridges and the rows by a ring of paper. Each row is turned
-  // half a petal from the next, so the bridges never line up into spokes, and its rounded tips are the ruffle.
-  // o: { rows (1 or 2; two from a radius of 28 px) }
-  SJ.marigold = function (c, r, rng, o = {}) {
-    const b = SJ.CUT.bridge, gap = b + 0.6, N = o.rows ?? (r >= 28 ? 2 : 1);
-    const cd = N === 2 ? 0.16 * r + 1 : 0.3 * r, H = r - cd - N * gap, hs = N === 2 ? [0.55 * H, 0.45 * H] : [H];
-    const lob = rng() * TAU, centre = [];
-    for (let i = 0; i < 30; i++) {
-      const t = (i * TAU) / 30, rr = cd * (0.9 + 0.1 * Math.pow(Math.abs(Math.sin((5 * (t - lob)) / 2)), 0.6));
-      centre.push([c[0] + rr * Math.cos(t), c[1] + rr * Math.sin(t)]);
-    }
+  // A marigold (genda) head seen from the front, cut as the folk genda is drawn: a lobed centre and two concentric
+  // frilled rings round it, every ring's outer edge a row of rounded scallops (the ruffle) and its inner edge
+  // following the scallops of the ring inside, a bridge off, so the paper between the rings is a scalloped line of
+  // even width. A ring is cut as three or four long cells, parted by bridges at scallop valleys, the outer ring's
+  // bridges halfway between the inner ring's, so the colour reads as a dense ruffled ball.
+  SJ.genda = function (c, r, rng, o = {}) {
+    // the bridges a little over the family's 5 px, so the scissors' runs (up to 0.35 px off the line) keep them over 4
+    const b = SJ.CUT.bridge + 0.4, N = o.rings ?? 2;
+    const rc = 0.21 * r + 1.5, d = (r - rc - N * b) / N, lob = rng() * TAU;
+    const cen = (t) => rc * (0.86 + 0.14 * Math.pow(Math.abs(Math.sin((5 * (t - lob)) / 2)), 0.6));
+    const centre = [];
+    for (let i = 0; i < 36; i++) { const t = (i * TAU) / 36; centre.push([c[0] + cen(t) * Math.cos(t), c[1] + cen(t) * Math.sin(t)]); }
     const holes = [centre];
-    let rt = r, off = rng() * TAU;
-    for (const h of hs) {
-      const ri = rt - h, rm = (rt + ri) / 2, n = Math.max(5, Math.round((TAU * rm) / (1.1 * h + b)));
-      const share = [];
-      let sum = 0;
-      for (let j = 0; j < n; j++) { const x = 0.88 + rng() * 0.24; share.push(x); sum += x; }
-      let t0 = off;
-      for (let j = 0; j < n; j++) {
-        const t1 = t0 + (share[j] / sum) * TAU, tip = rt - rng() * 0.8;
-        const A = Math.min(0.6 * h, 0.42 * ((t1 - t0) * tip - b));   // how far the tip is rounded back
-        const so = Math.ceil(((t1 - t0) * tip) / 1.2), si = Math.max(2, Math.ceil(((t1 - t0) * ri) / 1.6)), pts = [];
-        for (let i = 0; i <= so; i++) {
-          const q = i / so, t = t0 + (t1 - t0) * q, rr = tip - A * (1 - Math.pow(Math.sin(Math.PI * q), 0.7));
-          pts.push([c[0] + rr * Math.cos(t), c[1] + rr * Math.sin(t)]);
-        }
-        for (let i = si; i >= 0; i--) { const t = t0 + ((t1 - t0) * i) / si; pts.push([c[0] + ri * Math.cos(t), c[1] + ri * Math.sin(t)]); }
+    // the edge a bridge outside the edge f (radius as a function of angle, near radius rho): f grown by a disc of
+    // radius b, so the paper between them is a bridge wide everywhere, in the scallops' valleys too
+    const grown = (f, rho) => (t) => {
+      let m = -Infinity;
+      for (let i = -8; i <= 8; i++) { const ds = (b * i) / 8; m = Math.max(m, f(t + ds / rho) + Math.sqrt(Math.max(0, b * b - ds * ds))); }
+      return m;
+    };
+    let inner = grown(cen, rc), phase = rng() * TAU, prevCells = 0;
+    for (let k = 1; k <= N; k++) {
+      const Rk = rc + k * (d + b), A = (k === N ? 0.5 : 0.4) * d, mid = Rk - d / 2;
+      const cells = k === N ? 4 : 3, per = Math.max(2, Math.round((TAU * mid) / (cells * (1.15 * d + 3)))), n = cells * per;
+      // the outer ring's bridges fall halfway between the inner ring's
+      const ph = k === 1 ? phase : phase + Math.PI / prevCells, wob = [];
+      for (let j = 0; j < n; j++) wob.push(0.93 + rng() * 0.14);
+      // the scalloped edge: full radius at each scallop's middle, A in at the valleys
+      const outer = (t) => {
+        const u = ((((t - ph) / TAU) * n) % n + n) % n, j = Math.floor(u), f = u - j;
+        return Rk - A * (1 - wob[j] * Math.pow(Math.sin(Math.PI * f), 0.55));
+      };
+      for (let j = 0; j < cells; j++) {
+        const t0 = ph + (j * TAU) / cells, t1 = ph + ((j + 1) * TAU) / cells, pts = [], m = 24 * per;
+        for (let i = 0; i <= m; i++) { const t = t0 + ((t1 - t0) * i) / m, rr = outer(t); pts.push([c[0] + rr * Math.cos(t), c[1] + rr * Math.sin(t)]); }
+        for (let i = m; i >= 0; i--) { const t = t0 + ((t1 - t0) * i) / m, rr = inner(t); pts.push([c[0] + rr * Math.cos(t), c[1] + rr * Math.sin(t)]); }
         const u0 = [Math.cos(t0), Math.sin(t0)], u1 = [Math.cos(t1), Math.sin(t1)];
         let m0 = perp(u0); if (dot(m0, u1) < 0) m0 = mul(m0, -1);
         let m1 = perp(u1); if (dot(m1, u0) < 0) m1 = mul(m1, -1);
         const cell = dedupe(clip(clip(pts, keep(c, m0, b / 2)), keep(c, m1, b / 2)));
         if (sound(cell, 30)) holes.push(cell);
-        t0 = t1;
       }
-      off += (0.5 + (rng() - 0.5) * 0.2) * (TAU / n);   // the next row starts half a petal round
-      rt = ri - gap;
+      inner = grown(outer, Rk);
+      phase = ph; prevCells = cells;
     }
     return holes;
   };
-  // a marigold bud along direction d from `base`: a calyx cup widening from the stem and, a bridge over it, the
-  // closed petals as a low scalloped dome
-  SJ.marigoldBud = function (base, d, s, rng) {
-    const b = SJ.CUT.bridge, n = perp(d), Lc = 13 * s, wc = 13 * s, cup = [], dome = [];
-    for (let i = 0; i <= 10; i++) { const t = i / 10; cup.push([t * Lc, (wc / 2) * Math.pow(Math.sin((Math.PI / 2) * t), 0.7)]); }
-    for (let i = 10; i >= 1; i--) { const t = i / 10; cup.push([t * Lc, (-wc / 2) * Math.pow(Math.sin((Math.PI / 2) * t), 0.7)]); }
-    const rc = wc * 0.46, x0 = Lc + b + 0.5, ph = rng() * 0.4;
-    for (let i = 0; i <= 24; i++) {
-      const a = -Math.PI / 2 + (Math.PI * i) / 24, rr = rc * (0.92 + 0.14 * Math.abs(Math.sin(3 * (a + Math.PI / 2) + ph)));
-      dome.push([x0 + rr * Math.cos(a) * 1.1, rr * Math.sin(a)]);
-    }
-    const place = (p) => add(base, add(mul(d, p[0]), mul(n, p[1])));
-    return [dedupe(cup.map(place)), dedupe(dome.map(place))];
-  };
-  // a marigold head in profile, along direction d from `base`: a calyx cup and, a bridge over it, a dome wider than
-  // the cup, cut as a band whose outer edge is ruffled into `bumps` frills (split by short bridges into `cells`)
-  // round a smooth inner dome; every piece rests on the flat base a bridge above the cup.
-  // o: { cells (3), bumps (8), ruff (the frills' depth as a share of the radius, 0.18), h (the dome's height / r) }
-  SJ.marigoldSide = function (base, d, r, rng, o = {}) {
-    const b = SJ.CUT.bridge, g = b + 0.6, n = perp(d), holes = [];
-    const fr = (p) => add(base, add(mul(d, p[0]), mul(n, p[1])));
-    const Lc = 0.5 * r, wc = 0.86 * r, x0 = Lc + g, cup = [];
-    for (let i = 0; i <= 10; i++) { const t = i / 10; cup.push([t * Lc, (wc / 2) * Math.pow(Math.sin((Math.PI / 2) * t), 0.7)]); }
-    for (let i = 10; i >= 1; i--) { const t = i / 10; cup.push([t * Lc, (-wc / 2) * Math.pow(Math.sin((Math.PI / 2) * t), 0.7)]); }
-    holes.push(dedupe(cup.map(fr)));
-    const Rw = r, Rh = (o.h ?? 0.9) * r, m = o.bumps ?? 8, Ad = o.ruff ?? 0.18, band = Math.max(7, 0.36 * r), cells = o.cells ?? 3;
-    const ph = (rng() - 0.5) * 0.5;
-    const outer = (phi) => {
-      const s = 1 - Ad * (1 - Math.pow(Math.abs(Math.sin(m * (phi + Math.PI / 2) + ph)), 0.55));
-      return [x0 + Rh * s * Math.cos(phi), Rw * s * Math.sin(phi)];
+  // A marigold leaf, cut as one hole: a midrib and `pairs` pairs of narrow leaflets set opposite along it, each joined
+  // to the midrib by a neck, with tongues of paper between them that stay over 4.5 px wide, and one more leaflet at
+  // the tip; the leaflets shorten toward the tip. o: { at, angle, pairs, leaflet, wid, spread (deg), bend }
+  SJ.gendaLeaf = function (o, rng) {
+    const n = o.pairs ?? 5, lf = o.leaflet ?? 15, wl = o.wid ?? 5.4, th = (o.spread ?? 60) * D, w = 3.4, neck = 2.8;
+    const step = (wl + 4.9) / Math.sin(th), s0 = 5, Lr = s0 + (n - 1) * step + 6, lt = Math.max(10, lf * 0.8);
+    // one leaflet: its edges from where they leave the midrib out to the tip, nearer edge first
+    const finger = (s, sg, ll, a) => {
+      const u = [Math.cos(a), sg * Math.sin(a)], v = [-u[1], u[0]];
+      const hw = (t) => { const q = t / ll; return Math.max((neck / 2) * (1 - q), (wl / 2) * Math.pow(Math.sin(Math.PI * Math.pow(q, 0.8)), 0.8)); };
+      // the far edge flares where it leaves the midrib, so the paper tongue beyond it has no sharp corner there
+      const edge = (e) => {
+        const out = [], fl = (t) => (e === sg ? 0 : 2.2 * Math.max(0, 1 - t / 5) ** 2);
+        let prev = null;
+        for (let i = 0; i <= 36; i++) {
+          const t = (ll * i) / 36, h = hw(t) + fl(t), p = [s + u[0] * t + e * v[0] * h, u[1] * t + e * v[1] * h];
+          if (sg * p[1] >= w / 2) {
+            if (!out.length && prev) out.push(lerp(prev, p, (w / 2 - sg * prev[1]) / (sg * p[1] - sg * prev[1])));
+            if (i % 3 === 0 || i === 36) out.push(p);
+          }
+          prev = p;
+        }
+        return out;
+      };
+      const pe = edge(sg), de = edge(-sg);   // +v leans back toward the leaf's base on the upper side
+      return [...pe, ...de.slice(0, -1).reverse()];
     };
-    const inner = (phi, k) => [x0 + (Rh - band - k) * Math.cos(phi), (Rw - band - k) * Math.sin(phi)];
-    // the bridge between two cells of the band runs out from the middle of the base, toward the dome's edge at phi
-    const side = (phi, sg) => {
-      const e = unit([Math.cos(phi) * Rh, Math.sin(phi) * Rw]), nn = [-e[1] * sg, e[0] * sg];
-      return (p) => (p[0] - x0) * nn[0] + p[1] * nn[1] - b / 2;
+    const side = (sg) => {
+      const pts = [[0, (sg * w) / 2]];
+      for (let k = 0; k < n; k++) {
+        const ll = Math.max(9, lf * (1 - (0.35 * k) / Math.max(1, n - 1))) * (0.95 + rng() * 0.1);
+        pts.push(...finger(s0 + k * step, sg, ll, th * (0.97 + rng() * 0.06)));
+      }
+      pts.push([Lr, (sg * w) / 2]);
+      return pts;
     };
-    const onBase = (p) => p[0] - x0;
-    for (let j = 0; j < cells; j++) {
-      const a0 = -Math.PI / 2 + (Math.PI * j) / cells, a1 = -Math.PI / 2 + (Math.PI * (j + 1)) / cells, P = [];
-      for (let i = 0; i <= 40; i++) P.push(outer(a0 + ((a1 - a0) * i) / 40));
-      for (let i = 40; i >= 0; i--) P.push(inner(a0 + ((a1 - a0) * i) / 40, 0));
-      let C = P;
-      if (j > 0) C = clip(C, side(a0, 1));
-      if (j < cells - 1) C = clip(C, side(a1, -1));
-      C = dedupe(clip(C, onBase));
-      if (sound(C, 30)) holes.push(C.map(fr));
+    const tip = [];
+    for (let i = 1; i < 16; i++) {
+      const t = i / 16, h = Math.max((w / 2) * Math.pow(1 - t, 1.5), (wl / 2) * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.75)), 0.8));
+      tip.push([Lr + lt * t, h]);
     }
-    const core = [];
-    for (let i = 0; i <= 30; i++) core.push(inner(-Math.PI / 2 + (Math.PI * i) / 30, g));
-    const cc = dedupe(clip(core, onBase));
-    if (sound(cc, 30)) holes.push(cc.map(fr));
-    return holes;
-  };
-  // A pinnate leaf, the marigold's: a slit stalk running on as the midrib, and narrow pointed leaflets set
-  // alternately either side of it, a bridge off, one more at the tip. o: { at, angle, stalk, len (the leaflets'
-  // run along the midrib), pairs, leaflet (the first leaflet's length), ratio, spread (deg) }
-  SJ.pinnate = function (o, rng) {
-    const b = SJ.CUT.bridge, d = dirOf(o.angle), N = perp(d), L = o.len, n = (o.pairs ?? 3) * 2, w = SJ.CUT.slit - 0.4;
-    const lf = o.leaflet ?? 18, ratio = o.ratio ?? 0.38, M0 = add(o.at, mul(d, o.stalk)), out = [];
-    let sLast = 0;
-    for (let k = 0; k < n; k++) {
-      const s = L * (0.04 + (0.62 * k) / (n - 1)), sg = k % 2 ? -1 : 1;
-      const ll = lf * (1 - 0.2 * (k / (n - 1))) * (0.95 + rng() * 0.1), dir = rot(d, sg * (o.spread ?? 56) * D);
-      const cells = SJ.leaf({ at: add(add(M0, mul(d, s)), mul(N, sg * (w / 2 + b))), angle: angOf(dir), len: ll, wid: ll * ratio,
-        veins: null, skew: 0.75, round: 0.8, asym: 0.85, bend: sg * 1.5 }, rng);
-      if (!cells.length) return null;
-      out.push(...cells);
-      sLast = s;
-    }
-    out.unshift(SJ.slit([o.at, add(M0, mul(d, sLast + 3))], { w, pointEnd: true, taper: 5 }));
-    const tl = lf * 0.9;
-    const tip = SJ.leaf({ at: add(M0, mul(d, sLast + 3 + b + 1)), angle: o.angle, len: tl, wid: tl * ratio, veins: null, skew: 0.75, round: 0.8 }, rng);
-    if (!tip.length) return null;
-    out.push(...tip);
-    return out;
+    const outline = [...side(1), ...tip, [Lr + lt, 0], ...tip.map(([x, y]) => [x, -y]).reverse(), ...side(-1).reverse()];
+    const d = dirOf(o.angle), N = perp(d), L = Lr + lt, bend = o.bend || 0;
+    const hole = dedupe(outline.map(([x, y]) => add(o.at, add(mul(d, x), mul(N, y + bend * (x / L) ** 2)))));
+    return [hole];
   };
 
+  // Two compact marigold bushes standing on the uncut border, a taller one and a lower one, side by side: each a
+  // dome of pinnate leaves with its heads crowded on and in it at many heights, every head on a short stem that
+  // runs down into the leaves, and the bush's own stems showing at its foot.
   SJ.marigolds = function (G, rng) {
-    const name = 'mg', b = SJ.CUT.bridge;
-    G.forbid = [SJ.FIELD];
-    // three bushes, each a clump of slit stems rising from the uncut border, every stem ending in a head or a bud
+    const name = 'mg', w = SJ.CUT.slit;
+    G.forbid = [SJ.FIELD, { x0: 0, x1: 566, y0: 0, y1: H }];
+    // the bushes: foot, and heads [x, y, r]
     const bushes = [
-      [
-        { pts: [[862, 1866], [864, 1800], [868, 1730], [872, 1672]], head: 38, side: 1, from: 60 },
-        { pts: [[851, 1866], [842, 1812], [822, 1762], [796, 1724]], head: 32, side: -1 },
-        { pts: [[873, 1866], [890, 1810], [918, 1764], [950, 1734]], head: 32, side: 1 },
-        { pts: [[884, 1866], [910, 1840], [944, 1826], [970, 1823]], head: 23, profile: true, side: -1, none: true },
-        { pts: [[840, 1866], [820, 1838], [798, 1818], [780, 1808]], bud: 1.1, none: true },
-      ],
-      [
-        { pts: [[656, 1866], [650, 1812], [636, 1762], [624, 1730]], head: 30, side: -1 },
-        { pts: [[667, 1866], [678, 1828], [694, 1800], [708, 1786]], head: 24, profile: true, side: 1, none: true },
-        { pts: [[645, 1866], [630, 1840], [612, 1826]], bud: 1, none: true },
-      ],
-      [
-        { pts: [[508, 1866], [505, 1836], [496, 1810]], head: 21, profile: true, none: true },
-        { pts: [[519, 1866], [530, 1848], [544, 1836]], bud: 0.9, none: true },
-      ],
+      { foot: [716, 1868], heads: [[724, 1546, 36], [650, 1594, 32], [806, 1590, 33], [602, 1684, 30], [728, 1654, 32], [852, 1682, 30], [676, 1752, 28]] },
+      { foot: [952, 1868], heads: [[962, 1626, 32], [916, 1718, 29], [1004, 1732, 28], [952, 1808, 26], [880, 1812, 24]] },
     ];
-    const stems = [];
-    bushes.forEach((bu, bi) => bu.forEach((st, si) => {
-      const ln = Line(st.pts, 2), what = `marigold ${bi}.${si}`;
-      SJ.putAll(G, [SJ.slit(ln, { w: SJ.CUT.slit })], name, [name], rng) || missed(G, what + ' stem');
-      const d = tangentAt(ln, ln.L), end = pointAt(ln, ln.L);
-      // the open heads face out of the card; the smaller ones are seen from the side, a cup holding a ruffled dome
-      if (st.head && st.profile) SJ.putAll(G, SJ.marigoldSide(add(end, mul(d, b + 1)), d, st.head, rng), name + '-head', [name], rng) || missed(G, what + ' head');
-      else if (st.head) SJ.putAll(G, SJ.marigold(add(end, mul(d, st.head + b + 2)), st.head, rng), name + '-head', [name], rng) || missed(G, what + ' head');
-      else SJ.putAll(G, SJ.marigoldBud(add(end, mul(d, b + 1)), d, st.bud, rng), name + '-bud', [name], rng) || missed(G, what + ' bud');
-      stems.push({ ln, st });
+    // a leaf may come a bridge from the stems, the heads and the other leaves, as a bush's leaves crowd; and it keeps
+    // under the crown, the line the bushes' heads stand on, so that the flowers top the bushes
+    const lines = [], kinLeaf = [name, name + '-head', name + '-leaf'];
+    const crown = (x) => Math.min(1566 + ((x - 724) / 150) ** 2 * 100, 1656 + ((x - 962) / 80) ** 2 * 80);
+    const under = (cells) => cells && cells.every((c) => c.every((p) => p[1] >= crown(p[0])));
+    // the heads first, then the stems, which may come a bridge from their heads
+    bushes.forEach((bu, bi) => bu.heads.forEach(([x, y, r], i) => {
+      const cells = SJ.genda([x, y], r, rng);
+      let ok = false;
+      for (let k = 0; k < 3 && !ok; k++) ok = SJ.putAll(G, cells, name + '-head', [], rng);
+      ok || missed(G, `marigold ${bi}.${i} head`);
     }));
-    // pinnate leaves on short stalks up every stem, alternately either side where they fit (else on the other
-    // side), so the bush is leafy below its flowers as a genda plant is; the side stems take only smaller leaves
-    for (const { ln, st } of stems) {
-      let sg = st.side ?? 1;
-      const scales = st.none ? [0.85, 0.7] : [1, 0.85, 0.7];
-      for (let s = st.from ?? (st.none ? 22 : 28); s < ln.L - 26; s += 30) {
-        const c = pointAt(ln, s), d = tangentAt(ln, s);
+    const stem = (pts, what) => {
+      const ln = Line(pts, 2);
+      if (SJ.putAll(G, [SJ.slit(ln, { w, pointStart: true, taper: 6 })], name, [name, name + '-head'], rng)) { lines.push({ ln }); return true; }
+      return what ? missed(G, what) : false;
+    };
+    bushes.forEach((bu, bi) => {
+      const [fx, fy] = bu.foot;
+      // a short stem under every head, leaning toward the bush's foot
+      bu.heads.forEach(([x, y, r], i) => {
+        const v = unit(add(unit(sub([fx, fy], [x, y])), [0, 1.2])), top = add([x, y], mul(v, r + SJ.CUT.bridge + 2.5)), dx = (rng() - 0.5) * 6;
         let ok = false;
-        for (const side of [sg, -sg]) {
-          const at = add(c, mul(perp(d), side * (SJ.CUT.slit / 2 + b + 1.5)));
-          for (const sc of scales) {
-            for (const t of [0, 12, -12, 24]) {
-              const cells = SJ.pinnate({ at, angle: angOf(rot(d, side * (50 + t) * D)), stalk: 6, len: 58 * sc, pairs: 3, leaflet: 18 * sc, ratio: 0.42, spread: 66 }, rng);
-              if (cells && SJ.putAll(G, cells, name + '-leaf', [name], rng)) { ok = true; break; }
-            }
-            if (ok) break;
-          }
-          if (ok) { sg = -side; break; }
+        for (const L of [32, 24, 16]) if ((ok = stem([top, add(top, mul(v, L * 0.45)), add(add(top, mul(v, L)), [dx, 0])]))) break;
+        ok || missed(G, `marigold ${bi}.${i} stem`);
+      });
+      // the bush's stems at its foot: two or three, fanning up out of the ground, as long as they fit under the heads
+      [[-0.32, 96], [0.06, 120], [0.4, 84]].slice(0, bi ? 2 : 3).forEach(([sl, L0], k) => {
+        const x0 = fx + k * 9 - 9;
+        for (let L = L0; L >= 36; L -= 12) if (stem([[x0, fy], [x0 + sl * L * 0.4, fy - L * 0.5], [x0 + sl * L, fy - L]])) break;
+      });
+    });
+    // leaves: every place along every stem where one fits, tried in a shuffled order so that no stem takes them all;
+    // a leaf leaves its stem a bridge off it, angled toward the stem's head, and is cut as large as it will fit
+    const tries = [];
+    for (const { ln } of lines) for (let s = 8; s < ln.L - 8; s += 7) for (const side of [1, -1]) tries.push([ln, s, side, rng()]);
+    tries.sort((p, q) => p[3] - q[3]);
+    for (const [ln, s, side] of tries) {
+      const c = pointAt(ln, s), d = tangentAt(ln, s), at = add(c, mul(perp(d), side * (w / 2 + SJ.CUT.bridge + 0.6)));
+      let ok = false;
+      for (const [pairs, lf] of [[5, 16], [4, 15], [3, 14]]) {
+        for (const t of [50, 36, 64, 78]) {
+          const cells = SJ.gendaLeaf({ at, angle: angOf(rot(d, side * t * D)), pairs, leaflet: lf, spread: 60, bend: side * 3 }, rng);
+          if (under(cells) && SJ.putAll(G, cells, name + '-leaf', kinLeaf, rng)) { ok = true; break; }
         }
+        if (ok) break;
+      }
+    }
+    // and the bushes' mass: more leaves anywhere inside each bush's dome where they fit, pointing out from the
+    // bush's foot as its leaves do, so the bushes are leafy all through and to the ground
+    const domes = [[712, 1872, 180, 424], [956, 1872, 100, 304]];
+    for (let k = 0; k < 6000; k++) {
+      const [bx, by, rx, ry] = domes[k % 2], u = rng() * Math.PI, q = Math.sqrt(rng());
+      const p = [bx + Math.cos(u) * rx * q, by - Math.sin(u) * ry * q];
+      if (p[1] > 1862 || p[1] < crown(p[0])) continue;
+      const out = angOf(sub(p, [bx, by + 150])) + (rng() - 0.5) * 50;
+      for (const [pairs, lf] of [[5, 16], [4, 15], [3, 13]]) {
+        const cells = SJ.gendaLeaf({ at: p, angle: out, pairs, leaflet: lf, spread: 60, bend: (rng() - 0.5) * 8 }, rng);
+        if (under(cells) && SJ.putAll(G, cells, name + '-leaf', kinLeaf, rng)) break;
       }
     }
     G.forbid = null;
@@ -1239,15 +1234,16 @@
   // ring he is named for; the female has none, and her head and breast are one cell.
   // o: { at, face (+1 right, -1 left), lean (deg, the body tipped toward the face), s, ring, tail }
   SJ.parrot = function (o, rng) {
-    const b = SJ.CUT.bridge, s = o.s || 1, f = o.face || 1, jj = () => (rng() - 0.5) * 1.2;
-    const T = (p) => add(o.at, rot([f * p[0] * s, p[1] * s], f * (o.lean || 0) * D));
+    // drawn at scale s, with its bridges, the eye's channel and the tail's midrib kept at the family's widths
+    const s = o.s || 1, b = SJ.CUT.bridge / s, f = o.face || 1, jj = () => (rng() - 0.5) * 1.2;
+    const Ts = (p) => add(o.at, rot([f * p[0], p[1]], f * (o.lean || 0) * D)), T = (p) => Ts([p[0] * s, p[1] * s]);
     const cells = [];
     // the upper mandible: its underside from the root to the hooked tip, and its culmen back over the top
     const beak = Line([[32.6, -77.4], [36.6, -76.4], [40.2, -73.4], [42.6, -69.6], [44.6, -65.2]], 1).p
       .concat(Line([[44.6, -65.2], [47, -71.2], [46.8, -77.8], [43.4, -83.8], [37.8, -87.4], [32.6, -86.8]], 1).p.slice(1, -1));
     cells.push(beak);
     // the eye, and the channel that holds it, running forward to the bridge behind the beak
-    const E = [15.4, -81.2], re = 3.1, v = [1, 0.03], wc = 5;
+    const E = [15.4, -81.2], re = 3.1, v = [1, 0.03], wc = 5 / s;
     // the body: the back, the vent and the breast; its top is cut off a bridge below the head (the male) or runs
     // on into the head (the female)
     const L1 = [[9, -59], [2.5, -9.6]];          // between the breast and the folded wing
@@ -1276,26 +1272,29 @@
     }
     const m3 = normalTo(L3[0], L3[1], [-4, -50]);
     cells.push(clip(wing, keep(L3[0], m3, b / 2)), clip(wing, keep(L3[0], mul(m3, -1), b / 2)));
-    // the tail, two long feathers either side of a paper midrib
-    cells.push(...SJ.leaf({ at: [-3, -1], angle: 100, len: o.tail || 88, wid: 15, veins: [0, 0], skew: 0.36, round: 0.85, asym: 1, bend: 3 }, rng));
-    return cells.filter((c) => sound(c, 40)).map((c) => { const q = c.map(T); if (c.noNick) q.noNick = true; return q; });
+    // the tail, two long feathers either side of a paper midrib, cut at full size
+    const tail = SJ.leaf({ at: [-3 * s, -1 * s], angle: 100, len: (o.tail || 88) * s, wid: 15 * s, veins: [0, 0], skew: 0.36, round: 0.85, asym: 1, bend: 3 * s }, rng);
+    return cells.filter((c) => sound(c, 40 / (s * s))).map((c) => { const q = c.map(T); if (c.noNick) q.noNick = true; return q; })
+      .concat(tail.filter((c) => sound(c, 40)).map((c) => c.map(Ts)));
   };
 
   SJ.parrots = function (G, rng) {
     const name = 'henna', b = SJ.CUT.bridge, w = SJ.CUT.slit;
     G.forbid = [SJ.FIELD];
-    // the pair first, facing each other on the long shoot: the shoots and their leaves give way to them
+    // the pair first, facing each other on the high shoot: the shoots and their leaves give way to them
     const birds = [
-      { at: [716, 1702], face: 1, lean: 4, s: 1, ring: true, tail: 92, what: 'the male parrot' },
-      { at: [884, 1690], face: -1, lean: 16, s: 0.94, ring: false, tail: 78, what: 'the female parrot' },
+      { at: [724, 1524], face: 1, lean: 4, s: 1.2, ring: true, tail: 92, what: 'the male parrot' },
+      { at: [886, 1518], face: -1, lean: 16, s: 1.13, ring: false, tail: 78, what: 'the female parrot' },
     ];
     for (const bd of birds) SJ.putAll(G, SJ.parrot(bd, rng), 'parrot', [], rng) || missed(G, bd.what);
-    // two shoots of one henna shrub from the ground at the right: the long one rises and arches left under the
-    // pair, the low one runs left under their tails; each ends in a drooping spray of flower buds
+    // three shoots of one henna shrub from the ground at the right: the high one rises and arches left under the
+    // pair, the middle one runs left under their tails, the low one along the ground; each ends in a drooping spray
+    // of flower buds
     const shoots = [
-      Line([[1010, 1868], [1004, 1818], [988, 1766], [960, 1726], [922, 1700], [884, 1690], [842, 1688], [796, 1692], [752, 1698],
-        [716, 1702], [682, 1708], [650, 1720], [626, 1740], [610, 1764]], 2),
-      Line([[994, 1868], [972, 1851], [932, 1838], [884, 1833], [836, 1837], [792, 1847]], 2),
+      Line([[1006, 1868], [1009, 1800], [1007, 1720], [997, 1640], [978, 1582], [948, 1542], [906, 1522], [864, 1516], [822, 1516], [780, 1519],
+        [740, 1523], [704, 1530], [672, 1541], [644, 1558], [620, 1582], [603, 1610], [594, 1638]], 2),
+      Line([[995, 1868], [986, 1812], [962, 1766], [924, 1734], [878, 1716], [830, 1708], [782, 1710], [736, 1720], [698, 1738], [670, 1762]], 2),
+      Line([[984, 1868], [958, 1851], [918, 1837], [870, 1829], [822, 1828], [780, 1833]], 2),
     ];
     // the shoots first, cut in runs wherever they clear the birds (a tail hangs in front of its shoot), then the
     // leaves of both, then the sprays
@@ -1324,7 +1323,7 @@
         return false;
       };
       for (let s = 24; s < br.L - 24; s += 24 + rng() * 6) {
-        const Lf = (k ? 27 : 30) + rng() * 6 - (s > br.L * 0.75 ? 5 : 0);
+        const Lf = (k ? 31 : 34) + rng() * 6 - (s > br.L * 0.75 ? 5 : 0);
         leafAt(s, 1, Lf);
         leafAt(s + 2, -1, Lf * (0.92 + rng() * 0.1));
       }
@@ -1335,22 +1334,29 @@
       // the long shoot's spray droops; the low one, near the ground, turns up off it (10 then 20 degrees) and
       // only its tip droops
       const turn = k ? [10, 20] : [0, 0], sag = k ? [0, 3] : [3, 10];
-      const axis = Line([a0, add(a0, add(mul(rot(td, turn[0] * D), 28), [0, sag[0]])), add(a0, add(mul(rot(td, turn[1] * D), 54), [0, sag[1]]))], 1.5);
-      const spray = [SJ.slit(axis, { w: 3.2, pointEnd: true, taper: 6 })];
-      for (let j = 0; j < 6; j++) {
-        const s = 5 + j * 8.5, sg = j % 2 ? -1 : 1, c = pointAt(axis, s), d = tangentAt(axis, s), dir = rot(d, sg * 64 * D);
-        const p0 = add(c, mul(perp(d), sg * (1.6 + b + 0.8))), p1 = add(p0, mul(dir, 6 + rng() * 3));
-        spray.push(SJ.slit([p0, p1], { w: 2.8 }), SJ.nearCircle(add(p1, mul(dir, b + 3.8)), 3.6 + rng() * 0.6, 7, 0.25, rng));
+      // (drawn again, with fresh buds, if the scissors bring two buds too close)
+      let ok = false;
+      for (let attempt = 0; attempt < 4 && !ok; attempt++) {
+        const axis = Line([a0, add(a0, add(mul(rot(td, turn[0] * D), 28), [0, sag[0]])), add(a0, add(mul(rot(td, turn[1] * D), 54), [0, sag[1]]))], 1.5);
+        const spray = [SJ.slit(axis, { w: 3.2, pointEnd: true, taper: 6 })];
+        for (let j = 0; j < 6; j++) {
+          const s = 5 + j * 8.5, sg = j % 2 ? -1 : 1, c = pointAt(axis, s), d = tangentAt(axis, s), dir = rot(d, sg * 64 * D);
+          const p0 = add(c, mul(perp(d), sg * (1.6 + b + 0.8))), p1 = add(p0, mul(dir, 6 + rng() * 3));
+          spray.push(SJ.slit([p0, p1], { w: 2.8 }), SJ.nearCircle(add(p1, mul(dir, b + 3.8)), 3.6 + rng() * 0.6, 7, 0.25, rng));
+        }
+        spray.push(SJ.nearCircle(add(pointAt(axis, axis.L), mul(tangentAt(axis, axis.L), b + 4.4)), 4, 7, 0.25, rng));
+        ok = SJ.putAll(G, spray, name + '-flowers', [name], rng);
       }
-      spray.push(SJ.nearCircle(add(pointAt(axis, axis.L), mul(tangentAt(axis, axis.L), b + 4.4)), 4, 7, 0.25, rng));
-      SJ.putAll(G, spray, name + '-flowers', [name], rng) || missed(G, `henna flowers ${k}`);
+      ok || missed(G, `henna flowers ${k}`);
     });
     G.forbid = null;
   };
 
   // ------------------------------------------------------------------ sangeet: the full moon over the Yamuna
-  // The moon is the sheet itself, a paper disc held inside a cut ring (both its edges 22-sided near-circles, +-1.5
-  // px) by six bridges; under it the river, rows of slits that break into short dashes where the moonlight lies.
+  // The moon rising over the Yamuna: the moon is the sheet itself, a paper disc held inside a cut ring (both its
+  // edges 22-sided near-circles, +-1.5 px) by six bridges, with its seas cut in its upper left as three linked
+  // irregular maria (the hare of शशांक) and the rest of its face left whole; under it the river, rows of wavy slits
+  // that give way below the moon to a broken column of short straight slits, the path of its light.
   // one cell of a ring between bridges centred on angles t0 and t1 (t1 > t0, less than half a turn apart)
   function arcCell(C, outer, inner, t0, t1, b) {
     const dl = 0.2, span = t1 - t0 + 2 * dl;
@@ -1366,99 +1372,161 @@
   SJ.moon = function (G, rng) {
     const name = 'moon', b = SJ.CUT.bridge;
     G.forbid = [SJ.FIELD];
-    const C = [812, 1640], Ro = 92, Ri = 82;
+    const C = [790, 1560], Ro = 118, Ri = 106;
     const outer = densify(SJ.nearCircle(C, Ro, 22, 1.5, rng), 2), inner = densify(SJ.nearCircle(C, Ri, 22, 1.5, rng), 2);
     const nb = 6, a0 = rng() * TAU, cuts = [];
     for (let k = 0; k < nb; k++) cuts.push(a0 + ((k + (rng() - 0.5) * 0.3) * TAU) / nb);
     const ring = [];
     for (let k = 0; k < nb; k++) ring.push(arcCell(C, outer, inner, cuts[k], k + 1 < nb ? cuts[k + 1] : cuts[0] + TAU, b));
     SJ.putAll(G, ring, name, [], rng) || missed(G, 'the moon');
-    // its seas, cut into the paper face where they lie on the full moon seen from the north, each traced round its
-    // own outline (Imbrium, Procellarum, Serenitatis, Vaporum, Tranquillitatis, Crisium, Fecunditatis, Nectaris,
-    // Nubium, Humorum, and Frigoris a thin band along the top), with a bridge or more of paper between seas that
-    // on the moon run into each other, as a stencil must
+    // its seas, in the upper left of the face as the full moon shows them from the north: a great western mass
+    // (Procellarum running into Imbrium and down into Nubium) and, beside it across a bridge, Serenitatis with
+    // Tranquillitatis, so that the two read as one linked figure, about 30% of the face; their shores are ragged
     const seas = [
-      ['Imbrium', [[-5, -35], [-8.5, -25.5], [-14.5, -16.8], [-25, -16], [-35, -17.7], [-43.2, -24.5], [-44, -35], [-42.3, -45], [-34.5, -51.5], [-25, -55], [-14.5, -53.2], [-8.5, -44.5]]],
-      ['Procellarum', [[-52, -26], [-46, -16], [-43, -2], [-41, 12], [-44, 24], [-52, 30], [-60, 26], [-66, 14], [-69, 0], [-67, -12], [-61, -22]]],
-      ['Serenitatis', [[31, -33], [29.1, -27], [24, -22.6], [17, -21], [10, -22.6], [4.9, -27], [3, -33], [4.9, -39], [10, -43.4], [17, -45], [24, -43.4], [29.1, -39]]],
-      ['Vaporum', [[5, -14], [2.5, -9.7], [-2.5, -9.7], [-5, -14], [-2.5, -18.3], [2.5, -18.3]]],
-      ['Tranquillitatis', [[21, -12], [30, -16], [41, -15], [48, -6], [46, 5], [37, 9], [27, 6], [20, -2]]],
-      ['Crisium', [[67, -22.5], [64, -16], [57.5, -14], [50.5, -17], [49, -20], [51.5, -26], [58, -28], [64.5, -26.5]]],
-      ['Fecunditatis', [[60.8, 23.8], [56.6, 31.5], [50.9, 33.6], [47, 28.9], [47.2, 20.2], [51.4, 12.5], [57.1, 10.4], [61, 15.1]]],
-      ['Nectaris', [[40, 24], [37, 29.2], [31, 29.2], [28, 24], [31, 18.8], [37, 18.8]]],
-      ['Nubium', [[0.8, 30.4], [-2.3, 38.1], [-12.3, 42.9], [-23.2, 41.8], [-28.8, 35.6], [-25.7, 27.9], [-15.7, 23.2], [-4.8, 24.2]]],
-      ['Humorum', [[-35, 42], [-38.5, 48.1], [-45.5, 48.1], [-49, 42], [-45.5, 35.9], [-38.5, 35.9]]],
+      ['Procellarum, Imbrium and Nubium', [[-92, -6], [-88, -26], [-80, -44], [-70, -58], [-56, -66], [-40, -74], [-22, -78], [-6, -74], [2, -62], [-4, -50],
+        [-16, -46], [-26, -38], [-28, -26], [-20, -16], [-10, -10], [-4, 2], [-10, 14], [-24, 22], [-40, 22], [-52, 30], [-62, 40], [-76, 38], [-86, 26], [-92, 10]]],
+      ['Serenitatis and Tranquillitatis', [[12, -66], [28, -72], [44, -66], [54, -52], [52, -38], [60, -26], [58, -10], [46, 2], [30, 4], [16, -4], [10, -18], [8, -34], [8, -52]]],
     ];
-    for (const [sea, pts] of seas) SJ.putAll(G, [loop(pts.map((p) => add(C, p)), 1.5)], name + '-sea', [name + '-sea', name], rng) || missed(G, `moon sea ${sea}`);
-    const frigoris = SJ.slit(Line([[-38, -62], [-26, -66], [-10, -69], [8, -68], [22, -64]].map((p) => add(C, p)), 2), { w: 6, pointStart: true, pointEnd: true, taper: 10 });
-    SJ.putAll(G, [frigoris], name + '-sea', [name + '-sea', name], rng) || missed(G, 'moon sea Frigoris');
-    // the Yamuna: rows of slits, the far ones short, the near ones running left under the kadamb to its roots;
-    // under the moon each row thins to a few short dashes, the path of its light, widening toward the near bank
-    const rows = [[1772, 652, 984], [1800, 600, 1030], [1828, 410, 1030], [1856, 290, 1030]];
+    const rough = (P) => {
+      const n = P.length, f1 = rng() * TAU, f2 = rng() * TAU, out = [];
+      let S = 0;
+      for (let i = 0; i < n; i++) {
+        if (i) S += len(sub(P[i], P[i - 1]));
+        const t = unit(sub(P[(i + 1) % n], P[(i - 1 + n) % n]));
+        out.push(add(P[i], mul([-t[1], t[0]], 2.4 * (0.6 * Math.sin(S / 6 + f1) + 0.4 * Math.sin(S / 2.7 + f2)))));
+      }
+      return out;
+    };
+    for (const [sea, pts] of seas) {
+      const P = rough(loop(pts.map((q) => add(C, q)), 1.5));
+      SJ.putAll(G, [P], name + '-sea', [name + '-sea', name], rng) || missed(G, `moon sea ${sea}`);
+    }
+    // the Yamuna: rows of wavy slits, the far ones short, the near ones running left under the kadamb; under the
+    // moon each row gives way to a few short straight slits, the column of its light, widening toward the near bank
+    const rows = [[1712, 640, 960], [1740, 600, 1000], [1768, 556, 1030], [1796, 470, 1030], [1824, 360, 1030], [1852, 280, 1030]];
     rows.forEach(([y, x0, x1], ri) => {
-      const half = 34 + ri * 14, L0 = C[0] - half, L1 = C[0] + half;
+      const half = 26 + ri * 9, L0 = C[0] - half, L1 = C[0] + half;
       let x = x0 + rng() * 14;
       while (x < x1 - 12) {
         const inPath = x >= L0 && x < L1;
-        let xe = Math.min(x1, x + (inPath ? 6 + rng() * 4 : 30 + rng() * 54));
+        let xe = Math.min(x1, x + (inPath ? 12 + rng() * 10 : 30 + rng() * 54));
+        if (inPath) xe = Math.min(xe, L1);
         if (!inPath && x < L0 && xe > L0 - 6) xe = L0 - 6;
         const amp = inPath ? 0 : 1 + rng() * 0.8, ph = rng() * TAU, yy = y + (rng() - 0.5) * 3;
         if (xe - x >= 6) {
           const pts = [];
           for (let k = 0; k <= 8; k++) { const xx = x + ((xe - x) * k) / 8; pts.push([xx, yy + amp * Math.sin(ph + ((xx - x) / 38) * Math.PI)]); }
-          SJ.put(G, [SJ.slit(pts, { w: 4, pointStart: true, pointEnd: true, taper: inPath ? 2.5 : 9 })], name + '-water', [], rng);
+          SJ.put(G, [SJ.slit(pts, { w: inPath ? 5 : 4, pointStart: true, pointEnd: true, taper: inPath ? 2.5 : 9 })], name + '-water', [], rng);
         }
-        x = xe + (inPath ? 16 + rng() * 8 : 16 + rng() * 20);
+        x = xe + (inPath ? 9 + rng() * 6 : 16 + rng() * 20);
         if (!inPath && x >= L0 && x < L0 + 6) x = L0 + 2 + rng() * 6;
       }
     });
     G.forbid = null;
   };
 
-  // ------------------------------------------------------------------ reception: a row of diyas on the ghat
+  // ------------------------------------------------------------------ reception: diyas on the steps of a ghat
   // A diya in profile: a clay bowl pinched to a spout, cut as one cell, and its flame, a pointed almond outline cut
   // round a paper core and left open at the wick, so the bright core stays part of the sheet (a flame cut as a
-  // hole would read dark).
-  // o: { at (the foot of the bowl), s, face (+1: the spout to the right), lean (deg) }
+  // hole would read dark). The bowl is drawn at scale s (1: about 42 px across); the flame at its own scale fs, so
+  // that its walls stay a cut's width.
+  // o: { at (the foot of the bowl), s, fs, face (+1: the spout to the right), lean (deg) }
   SJ.diya = function (o, rng) {
-    const s = o.s || 1, f = o.face || 1;
-    const T = (p) => add(o.at, rot([f * p[0] * s, p[1] * s], f * (o.lean || 0) * D));
-    const under = Line([[-26, -15.6], [-23, -8], [-14, -2.4], [0, 0], [13, -2.4], [22, -7.6], [28, -12.6], [34, -19]], 1).p;
-    const rim = Line([[34, -19], [25, -16.6], [12, -16], [-2, -15.6], [-16, -16], [-26, -15.6]], 1).p;
+    const s = o.s || 1, fs = o.fs || 0.85, f = o.face || 1;
+    const T = (p) => add(o.at, rot([f * p[0], p[1]], f * (o.lean || 0) * D));
+    const under = Line([[-18.2, -10.9], [-16.1, -5.6], [-9.8, -1.7], [0, 0], [9.1, -1.7], [15.4, -5.3], [19.6, -8.8], [23.8, -13.3]].map((q) => mul(q, s)), 1).p;
+    const rim = Line([[23.8, -13.3], [17.5, -11.6], [8.4, -11.2], [-1.4, -10.9], [-11.2, -11.2], [-18.2, -10.9]].map((q) => mul(q, s)), 1).p;
     const bowl = dedupe(under.concat(rim.slice(1, -1)));
-    // the flame: a pointed almond outline round a rounder paper core, its two walls ending a bridge apart at the wick
-    const W = [33, -25.5], sw = (rng() - 0.5) * 2.4;
+    // the flame: a pointed almond outline round a rounder paper core, its two walls ending a bridge apart at the
+    // wick, which stands a bridge and a little above the spout
+    const W = [23.1 * s, -13.3 * s - 7.5], sw = (rng() - 0.5) * 2.4;
     const outer = Line([[-7, 0], [-9, -8.5], [-7.8, -17.5], [-4.2, -25.5], [sw, -33.5]], 1).p
       .concat(Line([[sw, -33.5], [4.4, -25.5], [8, -17.5], [9.2, -8.5], [7.2, 0]], 1).p.slice(1));
     const inner = Line([[3.2, 0], [5.2, -8.2], [4.2, -16.4], [1.6 + sw * 0.3, -23], [sw * 0.5, -25.4], [-1.4 + sw * 0.3, -23],
       [-4, -16.4], [-5, -8.2], [-3, 0]], 1).p;
-    const cut = dedupe(outer.concat(inner)).map((p) => T(add(p, W)));
+    const cut = dedupe(outer.concat(inner)).map((q) => T(add(mul(q, fs), W)));
     cut.noNick = true;
     return [bowl.map(T), cut];
   };
-  SJ.diyas = function (G, rng) {
-    const name = 'ghat', b = SJ.CUT.bridge, w = SJ.CUT.slit, e = 6.6;
-    G.forbid = [SJ.FIELD];
-    // the ghat: the ledge the lamps stand on and two steps below it, each edge a slit run out to the margin at the
-    // right and turned down at its left end (the corner broken by a bridge); the long edges break where one stone
-    // slab meets the next
-    const Y = [1716, 1762, 1808], X = [588, 544, 500], foot = 1870;
-    Y.forEach((y, i) => {
-      let x = X[i] + e;
-      while (x < 1032) {
-        let xe = Math.min(1032, x + 110 + rng() * 110);
-        if (1032 - xe < 60) xe = 1032;
-        SJ.putAll(G, [SJ.slit([[x, y + (rng() - 0.5) * 0.8], [xe, y + (rng() - 0.5) * 0.8]], { w })], name, [name], rng) || missed(G, `step ${i}`);
-        x = xe + b + 0.5;
+  // A chhatri on the ghat's top landing, seen from the front: the dark of its cusped arch between two paper
+  // pillars (their outer edges cut as slits), the drooping eave (chhajja) above, the dome over that, and the
+  // finial, a stem with the kalash on it. o: { cx, base (y) }
+  SJ.chhatri = function (o, rng) {
+    const cx = o.cx, y0 = o.base, j = () => (rng() - 0.5) * 0.8, hw = 34, spring = y0 - 92, apex = y0 - 124;
+    // the arch: straight jambs, then three cusps a side rising to a pointed crown
+    const arch = [[cx - hw, y0], [cx + hw, y0], [cx + hw, spring]];
+    const lobes = 3;
+    for (const sg of [1, -1]) {
+      const from = sg > 0 ? [cx + hw, spring] : [cx, apex], to = sg > 0 ? [cx, apex] : [cx - hw, spring];
+      for (let k = 0; k < lobes; k++) {
+        const p0 = lerp(from, to, k / lobes), p1 = lerp(from, to, (k + 1) / lobes), m = lerp(p0, p1, 0.5);
+        const d = unit(sub(p1, p0)), n = [d[1], -d[0]];   // outward, away from the opening's middle
+        const bulge = add(m, mul(n, 4.2));
+        for (let i = 1; i <= 8; i++) {
+          const t = i / 8, q = lerp(lerp(p0, bulge, t), lerp(bulge, p1, t), t);
+          arch.push([q[0] + j() * 0.3, q[1] + j() * 0.3]);
+        }
       }
-      const y1 = i + 1 < Y.length ? Y[i + 1] - w / 2 - b - 0.6 : foot;
-      SJ.putAll(G, [SJ.slit([[X[i], y + e], [X[i], y1]], { w })], name, [name], rng) || missed(G, `riser ${i}`);
-    });
-    // a row of five lamps on the ledge, cut one by one from one pattern, so each is a little different
-    for (let i = 0; i < 5; i++) {
-      const x = 626 + i * 88 + (rng() - 0.5) * 4, s = 1.15 * (0.97 + rng() * 0.06), lean = (rng() - 0.5) * 4;
-      SJ.putAll(G, SJ.diya({ at: [x, Y[0] - w / 2 - b - 0.8], s, face: 1, lean }, rng), 'diya', [name], rng) || missed(G, `lamp ${i}`);
     }
+    const opening = dedupe(arch);
+    // the pillars' outer edges
+    const edges = [-1, 1].map((sg) => SJ.slit([[cx + sg * (hw + 16), y0 - 2], [cx + sg * (hw + 16), apex + 6]], { w: 4 }));
+    // the eave, wider at its lip than at the wall, its ends turned down
+    const eT = apex - 20, eB = apex - 14, ew = hw + 30;
+    const eave = dedupe([[cx - ew + 8, eT], [cx + ew - 8, eT], [cx + ew + 2, eB + 4], [cx + ew - 4, eB + 6], [cx - ew + 4, eB + 6], [cx - ew - 2, eB + 4]]
+      .map(([x, y]) => [x + j(), y + j()]));
+    // the dome: a bulb on a short drum, a bridge above the eave
+    const dB = eT - SJ.CUT.bridge - 1.5, dw = hw + 12, dome = [];
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40, a = Math.PI * t, bulb = 1 + 0.12 * Math.sin(Math.PI * Math.min(1, t * 1.6));
+      dome.push([cx - Math.cos(a) * dw * (1 - 0.1 * Math.sin(a) ** 6) * (t < 0.5 ? bulb : 1 + 0.12 * Math.sin(Math.PI * Math.min(1, (1 - t) * 1.6))),
+        dB - Math.sin(a) ** 0.85 * 52 - (Math.abs(t - 0.5) < 0.08 ? 6 * (1 - Math.abs(t - 0.5) / 0.08) : 0)]);
+    }
+    const domeHole = dedupe(dome.map(([x, y]) => [x + j() * 0.5, y + j() * 0.5]));
+    const top = dB - 52 - 6 - SJ.CUT.bridge - 1;
+    const finial = SJ.slit([[cx, top], [cx + j() * 0.3, top - 16]], { w: 3.6, pointEnd: true, taper: 4 });
+    const kalash = SJ.nearCircle([cx, top - 16 - SJ.CUT.bridge - 4.5], 4.5, 8, 0.3, rng);
+    return [opening, ...edges, eave, domeHole, finial, kalash];
+  };
+  SJ.diyas = function (G, rng) {
+    const name = 'ghat', b = SJ.CUT.bridge;
+    G.forbid = [SJ.FIELD];
+    // the ghat: its top landing and three steps going down to the water at the left, each step's face (riser) cut
+    // as a shadow band 16 px deep, broken into stone slabs; the treads between are the lit paper
+    const steps = [[1596, 806], [1672, 736], [1748, 666], [1824, 596]];   // [top of the riser, its left end]
+    steps.forEach(([y, x0], i) => {
+      let x = x0;
+      while (x < 1032) {
+        let xe = Math.min(1032, x + 84 + rng() * 60);
+        if (1032 - xe < 50) xe = 1032;
+        const t = 16 + (rng() - 0.5) * 1.6, sl = [[x, y + (rng() - 0.5)], [xe, y + (rng() - 0.5)], [xe, y + t + (rng() - 0.5)], [x, y + t + (rng() - 0.5)]];
+        SJ.putAll(G, [densify(sl, 6)], name, [name], rng) || missed(G, `step ${i}`);
+        x = xe + b + 0.8;
+      }
+    });
+    // the chhatri on the landing at the right
+    SJ.putAll(G, SJ.chhatri({ cx: 948, base: 1588 }, rng), name + '-chhatri', [name], rng) || missed(G, 'the chhatri');
+    // the lamps, three on the first step and two on the next, cut one by one from one pattern so each is a little
+    // different, standing at the front of their treads
+    const lamps = [[770, 1667], [834, 1667], [898, 1667], [700, 1743], [766, 1743]];
+    lamps.forEach(([x, y], i) => {
+      const s = 0.98 + rng() * 0.06, lean = (rng() - 0.5) * 4;
+      SJ.putAll(G, SJ.diya({ at: [x + (rng() - 0.5) * 3, y], s, fs: 0.82, face: 1, lean }, rng), 'diya', [name], rng) || missed(G, `lamp ${i}`);
+    });
+    // the Yamuna at the ghat's foot, running left under the kadamb
+    const rows = [[1766, 566, 650], [1794, 520, 652], [1822, 430, 584], [1850, 330, 584]];
+    rows.forEach(([y, x0, x1]) => {
+      let x = x0 + rng() * 10;
+      while (x < x1 - 12) {
+        const xe = Math.min(x1, x + 30 + rng() * 44), amp = 1 + rng() * 0.8, ph = rng() * TAU, yy = y + (rng() - 0.5) * 3;
+        if (xe - x >= 14) {
+          const pts = [];
+          for (let k = 0; k <= 8; k++) { const xx = x + ((xe - x) * k) / 8; pts.push([xx, yy + amp * Math.sin(ph + ((xx - x) / 38) * Math.PI)]); }
+          SJ.put(G, [SJ.slit(pts, { w: 4, pointStart: true, pointEnd: true, taper: 9 })], name + '-water', [], rng);
+        }
+        x = xe + 16 + rng() * 20;
+      }
+    });
     G.forbid = null;
   };
 

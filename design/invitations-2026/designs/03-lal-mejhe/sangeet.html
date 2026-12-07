@@ -43,7 +43,7 @@
   // suite: three shankhas laid together on the floor at the foot, under the text, in pale gold, each drawn the way a
   // finger draws it (the outline in one stroke round the body, over the stepped spire and back; the lip; the sutures).
   // The two below lie spire to spire with their canals pointing out; the smaller one rests across them. The prajapati
-  // under the Tagore line carries a small shankha along each forewing.
+  // under the Tagore line carries the paddy loop in each forewing and a pale-gold shankha in each hindwing.
   const P = LM.PAL.sangeet;
   document.getElementById('bg').innerHTML = LM.floor({ ground: P.ground, seed: 23, card: 3, arcs: 0.012,
     keep: [248, 115, 983, 1574], fillet: P.paste });
@@ -57,7 +57,7 @@
   document.getElementById('alpana').innerHTML =
     `<defs>${LM.defs('al', { seed: 23 })}</defs><g filter="url(#al-grit)">${dr.svg({ fill: P.accent })}</g>`;
 
-  // the prajapati: cream wings, a pale-gold shankha along each forewing
+  // the prajapati: cream wings, a paddy loop in each forewing, a pale-gold shankha in each hindwing
   document.querySelector('.tx[data-role="connector"]').innerHTML =
     LM.prajapatiSVG({ fill: 'conch', paste: P.paste, accent: P.accent, prefix: 'pj', seed: 23 });
   window.ready = Promise.resolve();

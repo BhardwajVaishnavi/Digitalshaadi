@@ -11,7 +11,8 @@
  "music": {
   "preset": "pahadi-bansuri",
   "tonic": "Bb",
-  "seed": 139
+  "seed": 139,
+  "bpm": 84
  },
  "style": {
   "transition": "fade",
@@ -24,7 +25,7 @@
   },
   "paper": "#2e2440",
   "gold": "#c2452d",
-  "transition_s": 0.9,
+  "transition_s": 0.893,
   "vignette": 0,
   "grain": 0.02,
   "parallax": 0,
@@ -40,5 +41,5 @@
    "bars": 2
   }
  ],
- "duration": 15.632
+ "duration": 14.429
 }

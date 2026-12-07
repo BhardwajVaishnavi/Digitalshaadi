@@ -150,6 +150,9 @@ the venue and the city on one line.
   wing's tip. Each hindwing has a closed bud.
 - All five butterflies checked at 25%: none reads as a face or a mask. The wedding's paddy loops and the Gaye Holud's
   fish and betel are as they were, except that the fish gains a gill and an eye (C19).
+- *Round 2:* the verifier found that this did not hold on two cards. The Sangeet's gold forewing dabs still read as a
+  pair of eyes, and on the Bou Bhaat C19's eye dab gave the wing fish pupils. Both are fixed in round 2 (V1, V2): the
+  Sangeet's pale-gold shankha is now in each hindwing, and the Bou Bhaat's wing fish have no eye dab.
 
 **C8 (should): marble, not scratches.**
 - The six random-walk hairlines are replaced by three long drifts running one way across the slab (21–34° from level).
@@ -207,6 +210,7 @@ Gaye Holud and #3a1512 on the Bou Bhaat. The wedding, the Mehendi and the Sangee
 - `LM.machh`: the belly loop becomes two short strokes, the pelvic fin and the anal fin. Each lands at the fin's free
   tip and lifts on the belly.
 - `LM.fish` (the wings' fish) gains a gill line and an eye dab, like the floor fish.
+- *Round 2:* the Bou Bhaat now draws its wing fish without the eye dab (V2). The Gaye Holud keeps it.
 
 **C20 (could): `palette.accent2`** is #6e2117 on the wedding, #2a4431 on the Mehendi and #2b3b33 on the Sangeet.
 
@@ -311,3 +315,136 @@ the Bou Bhaat's invitation a third line, taking the card past the twelve lines t
 12. **“Lagna at 8:42 in the evening”** (raised by the culture review under “Considered and not raised”). Bengali
     panjikas often give a lagna as a window that opens at a time. A native reader should check with the family's
     panjika whether 8:42 is a moment or a start. Not verified here.
+
+## Round 2 (7 December 2026, UTC)
+
+Inputs: `S03-verify.md`, round 1: V1 and V2 (shoulds) and V3 (could). The verifier found C7 still open on the Sangeet,
+and C19's eye dab putting a face back into the Bou Bhaat's butterfly.
+
+Outcome:
+- V1 and V2 are fixed, each exactly as the verifier tested it in scratch (`ver/proto2/wings2.html`, cells S5 and B2).
+- V3 asks for no change to the cards. It is added to the art director's list (point 13).
+- Nothing else changed: no text element, size, position, colour, floor, alpana stroke or `design.json` field, and no
+  slate fact or script line.
+- The render ends with 0 problems and 0 warnings, and the contact sheet is current (see Checks).
+
+Files changed:
+- `assets/lalmejhe.js`:
+  - `FILLS.conch` is replaced with the finding's code (V1);
+  - the paddy loop is now one helper, `paddyLoop`, shared by `FILLS.paddy` and `FILLS.conch`. The call and its order
+    are unchanged, so the wedding's butterfly is byte-identical;
+  - the comments over `FILLS`, on `conch` and on `fishPair`.
+- `sangeet.html`: the comments at lines 46 and 60 (V1). No markup changed.
+- `reception.html`: the prajapati call takes `fishOpts: { eye: false }` (V2), and its comment says why. The comment
+  grew by a line, so the call is now line 81.
+- `films/03-lal-mejhe/`: `cards/` and `out/contact.png`, rewritten by `make-film.cjs --contact-only`.
+
+### Fixed
+
+**V1 (should): the Sangeet's butterfly no longer reads as a face.**
+- `FILLS.conch` now draws the wedding's paddy loop in each forewing, in paste.
+- Each hindwing carries the pale-gold shankha (#d9b866) as one dab (`LM.shankhaDab`, 44 px long, R 9). It sits at
+  `G(-2, 0)` along the hindwing's axis (122°), its spire towards the body and its canal drawn out towards the wing's
+  edge.
+- The butterfly still has 11 paths: the body, two antennae and four wings, and on each side the loop and the shankha
+  (before, the shankha and a grain).
+- In the render the gold dabs lie at x 563–586 and 649–672, y 755–792, low in the hindwings. Each has bare floor all
+  round:
+  - 3 px at its body end and along its inner side, and 12–13 px at its outer end, counting the anti-aliased fringe as
+    ink;
+  - by the same measure the Mehendi's bud keeps 2 px and the Biye's grain 5 px. Every hindwing filling in the suite sits
+    towards the wing root, so the verifier's tested placement is kept.
+- At phone size and at 25%:
+  - before, the forewing dabs read as a pair of slanted gold eyes, with the antennae as ears;
+  - now nothing sits level with the head. The forewings read as wings, and the gold reads as two small shells at the
+    foot of the wings, answering the gold title and the three shells at the foot of the card.
+- The forewings now share the Biye's paddy loop, so the Sangeet's own mark is the gold shankha in the hindwings. The two
+  butterflies still differ in their hindwings, their colours and their size (100% against 88%).
+- The comments in `lalmejhe.js` (over `FILLS` and on `conch`) and at `sangeet.html` lines 46 and 60 now say "a
+  pale-gold shankha in each hindwing". The note over `FILLS` adds the rule this round learnt: never a lone dab or solid
+  dot in each forewing level with the head.
+
+**V2 (should): the Bou Bhaat's wing fish no longer have pupils.**
+- `reception.html` line 81: `LM.prajapatiSVG({ fill: 'fishPair', paste: P.paste, prefix: 'pj', seed: 23, scale: 0.88,
+  fishOpts: { eye: false } })`, the verifier's cell B2.
+- The fish keep their gill (C19's head line), and they still swim towards the body, so the two face each other. The
+  bare head between the gill and the mouth reads as the eye, as `LM.fish`'s note says.
+- The butterfly loses only the two eye dabs: 19 paths become 17.
+- At phone size and at 25%:
+  - before, the two solid dots sat over the body's nose like an owl's pupils;
+  - now the forewings read as fish, with the forked tail at each wing tip and the gill by the body.
+- The Gaye Holud keeps its eye dabs, because its fish swim out. Its render is unchanged.
+- The `fishPair` comment in `lalmejhe.js` records why the card passes `eye: false`. The verifier's other option, fish
+  turned to swim out with the dab kept (cell B4), is left to the art director (point 14).
+
+### Recorded, no change to the cards
+
+**V3 (could): P3 on the Mehendi and the Sangeet.** The cards are not changed, as the finding asks, and the exception is
+added to the art director's list (point 13).
+- This round changed 0.28% of the Sangeet's pixels, all inside the butterfly (x 503–733, y 656–792). The Mehendi did not
+  change.
+- The verifier's 6-cluster k-means (`hue.cjs`) now puts the Sangeet's ground at 83.8% (80.7% before). The change comes
+  from the clustering splitting the grainy floor another way, not from the card.
+- The Mehendi's 79.9% stands, since its render is byte-identical.
+
+### Checks
+
+**Renders**
+- `render-design.cjs` with PDFs (03:57–03:58 UTC): 0 problems and 0 warnings on all five cards (`out/check.json`). The
+  measured text zones are unchanged.
+- The wedding's, the Gaye Holud's and the Mehendi's `.full.png` and `.phone.png` are byte-identical to the renders the
+  verifier saw.
+- I ran each card's script in node with the old and the new sources (`cmp.cjs`):
+  - the floor (`#bg`) and the alpana layer are identical on all five cards, so the film's `data-step` strokes are
+    untouched;
+  - the connector differs only on the Sangeet and the Bou Bhaat.
+- Changed pixels:
+  - the Sangeet: 5,807 (0.28%), all in x 503–733 and y 656–792;
+  - the Bou Bhaat: 688 (0.03%), all in x 564–720 and y 783–909.
+
+**What I looked at**
+- `out/sheet.png`, once after the change: the five floors as before, with the two connectors the only change.
+- `bfly-r2.png`:
+  - the two changed butterflies before and after, at 1:1;
+  - all five butterflies (and the two befores) at true phone size;
+  - all five cards (and the two befores) at 25%.
+- `bfly-r2-zoom.png`: the same phone and 25% pixels magnified (phone 2.5×, 25% 4×), before and after, with the Biye
+  beside them for reference. None of the five butterflies reads as a face or a mask.
+- `hind-3x.png`: the Sangeet's hindwings at 3×, beside the Biye's. The gold dabs read as shells (stepped spire, body,
+  canal) and float clear of the outline.
+- The scratch folder is
+  `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/S03/fin2/`. It holds:
+  - the renders and sources from before this round (`before/`, `src-before/`);
+  - the sheets above and `film-frames.png`;
+  - the scripts `cmp.cjs`, `bfly.cjs`, `bfly-zoom.cjs`, `clear.cjs`, `dab-ends.cjs`, `grain-gap.cjs`, `hind.cjs`,
+    `pxdiff.cjs`, `filmchk.cjs` and `filmchk2.cjs`.
+
+**Film**: `make-film.cjs --contact-only` (04:00–04:01 UTC) gives 63.0 s, 21 bars at 84 bpm and khamaj-bansuri, with the
+timeline open 3 / Mehendi 3 / Sangeet 3 / Gaye Holud 3 / Biye 4 / Bou Bhaat 3 / close 2 and `warnings: []`.
+- Text layers per card are unchanged: wedding 11, Mehendi 8, Sangeet 9, Gaye Holud 8, Bou Bhaat 12.
+- The exported connector layers (`cards/sangeet/T2-connector.png`, `cards/reception/T4-connector.png`) carry the new
+  wings, and the frames at 22 s and 51 s show them in place.
+- The contact sheet reads as before:
+  - frame 0 is the wedding poster (the names, the butterfly and the date);
+  - every scene shows its own card;
+  - the transitions are mandala wipes, and there are no particles.
+- `out/stills/` holds frames from an earlier full run (01:30–01:38 UTC, the 73 s cut). `--contact-only` does not rewrite
+  them, so they are stale. I left them for the central full render to replace.
+
+### For the art director (round 2: please confirm or overrule)
+
+7. **“Conch spirals” (C6, C7, V1), updated.**
+   - The slate's craft system, palette notes and Sangeet mood speak of conch spirals.
+   - The floor's shankhas are drawn from the side.
+   - The Sangeet's butterfly now carries a pale-gold shankha dab in each hindwing, with the Biye's paddy loop in its
+     forewings.
+   - Every forewing dab the verifier tried still read as a pair of eyes: in gold or in paste, shorter and further out,
+     or turned round.
+13. **P3 on the Mehendi and the Sangeet (V3).** Please record a slate exception for the bare-floor concept.
+    - By the verifier's 6-cluster k-means their ground is 79.9% and 80.7–83.8%, above P3's 50–77%. The figure moves a
+      few points with the clustering.
+    - The slate's bare floor and P2 (60–85% calm ground on type-led cards) support the exception.
+14. **The Bou Bhaat's wing fish (V2).** They now have no eye dab.
+    - To keep the dab, the tested alternative is to turn the fish to swim out, as on the Gaye Holud (in `fishPair`,
+      `F(4, 0)` and `deg: PJ.fieldFore.deg`: the verifier's cell B4).
+    - The wing fish would then no longer face each other.

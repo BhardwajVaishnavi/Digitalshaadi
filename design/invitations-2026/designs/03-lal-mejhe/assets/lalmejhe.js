@@ -665,14 +665,19 @@
     const G = frame(PJ.fieldHind), [gx, gy] = G(-14, 0);
     LM.grain({ add: (pts, so) => dr.add(T(pts), so), rnd: dr.rnd }, gx, gy, PJ.fieldHind.deg, 28, { fill: o.fill, tag: 'paddy' });
   };
-  // Each forewing's filling lies along the wing's long axis (never one round mark in the middle of each forewing: two
-  // of those over the body read as a pair of eyes).
+  // the paddy loop: a long grain-shaped loop along the forewing's long axis, drawn from the middle of its lower side
+  // round and back onto its own start (the wedding's forewing filling, and the Sangeet's)
+  const paddyLoop = (dr, T, o) => {
+    const F = frame(PJ.fieldFore);
+    dr.add(T(LM.spline([F(0, -12), F(22, -9.5), F(33, -4), F(39, 0), F(33, 4), F(22, 9.5), F(0, 12), F(-22, 9.5), F(-32, 4), F(-37, 0), F(-32, -4), F(-22, -9.5), F(-4, -12.5)], { step: 1.5 })), { job: 'fine', fill: o.fill, tag: 'paddy' });
+  };
+  // Each forewing's filling lies along the wing's long axis. Never one round mark in the middle of each forewing, and
+  // never a lone dab or solid dot in each forewing level with the head (a gold shankha dab, a fish's eye at the end
+  // nearest the body): two of those over the body read as a pair of eyes.
   const FILLS = {
-    // wedding: paddy loops: a long grain-shaped loop in each forewing, drawn from the middle of its lower side round
-    // and back onto its own start; a single paddy grain in each hindwing
+    // wedding: paddy loops: the paddy loop in each forewing; a single paddy grain in each hindwing
     paddy(dr, T, o) {
-      const F = frame(PJ.fieldFore);
-      dr.add(T(LM.spline([F(0, -12), F(22, -9.5), F(33, -4), F(39, 0), F(33, 4), F(22, 9.5), F(0, 12), F(-22, 9.5), F(-32, 4), F(-37, 0), F(-32, -4), F(-22, -9.5), F(-4, -12.5)], { step: 1.5 })), { job: 'fine', fill: o.fill, tag: 'paddy' });
+      paddyLoop(dr, T, o);
       hindGrain(dr, T, o);
     },
     // haldi: a fish in each forewing swimming out (o.fish colour), a betel leaf in each hindwing (o.leaf colour)
@@ -692,18 +697,20 @@
       const [bx, by] = G(-24, 0);
       LM.bud(f, { x: bx, y: by, deg: PJ.fieldHind.deg, stalk: 14, len: 24, wid: 14, fill: o.fill });
     },
-    // sangeet: a shankha in each forewing (o.accent: the slate's pale gold), pressed as one slim dab (LM.shankhaDab)
-    // lying along the wing's long axis, its spire's ledges towards the body and its canal drawn out to the wing's tip;
-    // a grain in each hindwing. (An outlined shankha at this size closes into a gold diamond, and a pair of those
-    // read as eyes at 25%.)
+    // sangeet: the paddy loop in each forewing, in paste, and a pale-gold shankha in each hindwing (o.accent: the
+    // slate's pale gold), pressed as one slim dab (LM.shankhaDab) along the hindwing's axis, its spire towards the
+    // body and its canal drawn out towards the wing's edge. (A gold dab in each forewing, level with the head, read as
+    // a pair of slanted eyes at phone size and at 25%, and so did an outlined shankha there, which closes into a gold
+    // diamond; set low in the hindwings, the gold reads as two shells.)
     conch(dr, T, o) {
-      const F = frame(PJ.fieldFore);
+      const G = frame(PJ.fieldHind);
       const f = { add: (pts, so) => dr.add(T(pts), so), rnd: dr.rnd };
-      const [sx, sy] = F(4, 0);
-      LM.shankhaDab(f, { x: sx, y: sy, len: 72, R: 13, deg: PJ.fieldFore.deg, fill: o.accent || o.fill });
-      hindGrain(dr, T, o);
+      paddyLoop(dr, T, o);
+      const [hx, hy] = G(-2, 0);
+      LM.shankhaDab(f, { x: hx, y: hy, len: 44, R: 9, deg: PJ.fieldHind.deg, fill: o.accent || o.fill });
     },
-    // reception (Bou Bhaat): a fish in each forewing swimming towards the body, so the two face each other: the pair
+    // reception (Bou Bhaat): a fish in each forewing swimming towards the body, so the two face each other: the pair.
+    // The card draws them with fishOpts { eye: false }: an eye dab at each head, by the body, made a pair of pupils.
     fishPair(dr, T, o) {
       const F = frame(PJ.fieldFore);
       const f = { add: (pts, so) => dr.add(T(pts), so), rnd: dr.rnd };

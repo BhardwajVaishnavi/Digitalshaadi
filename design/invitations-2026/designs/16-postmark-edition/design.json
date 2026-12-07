@@ -78,10 +78,8 @@
   "preset": "pahadi-bansuri",
   "tonic": "Bb",
   "seed": 139,
+  "bpm": 84,
   "transition": "fade",
-  "bars": {
-   "wedding": 3
-  },
   "arch": null,
   "particles": {
    "open": "none",

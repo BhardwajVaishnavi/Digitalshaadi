@@ -65,7 +65,7 @@
      "ink": "#3b0e0f",
      "soft": "#8a1418",
      "accent": "#b21f1f",
-     "accent2": "#8a1418"
+     "accent2": "#d9b8b0"
     },
     "textZone": {
      "x": 19,
@@ -88,7 +88,7 @@
      "ink": "#3b1d0b",
      "soft": "#865214",
      "accent": "#b21f1f",
-     "accent2": "#d9921c"
+     "accent2": "#edd7b1"
     },
     "textZone": {
      "x": 19,
@@ -111,7 +111,7 @@
      "ink": "#1f3a22",
      "soft": "#2f6b35",
      "accent": "#b21f1f",
-     "accent2": "#2f6b35"
+     "accent2": "#becfb7"
     },
     "textZone": {
      "x": 19,
@@ -134,7 +134,7 @@
      "ink": "#1f2c55",
      "soft": "#26346b",
      "accent": "#b21f1f",
-     "accent2": "#26346b"
+     "accent2": "#c0c0c5"
     },
     "textZone": {
      "x": 19,
@@ -157,7 +157,7 @@
      "ink": "#4a1028",
      "soft": "#6b1b2e",
      "accent": "#b21f1f",
-     "accent2": "#6b1b2e"
+     "accent2": "#d1b9b6"
     },
     "textZone": {
      "x": 19,

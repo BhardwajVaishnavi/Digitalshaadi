@@ -371,3 +371,111 @@ The departures from the slate's type, updated (the round-1 table otherwise stand
 ### Slate issues
 
 None found. No slate fact looks wrong.
+
+## Art director's rulings (7 December 2026)
+
+There was one ruling, AD1, and it is applied as written. The only source file that changed is
+`designs/16-postmark-edition/design.json`, in its film block. No card, asset, word or setting on either card changed:
+`wedding.html`, `save-the-date.html` and `assets/postmark.js` have the same md5 as in the verified round 2.
+
+### AD1 · both films (`design.json`, film block): applied
+
+- **Before:** `"seed": 139, "transition": "fade", "bars": {"wedding": 3}`, at the preset's own 76 BPM.
+- **After:** `"seed": 139, "bpm": 84, "transition": "fade"`.
+  - `"bpm": 84` went in and `"bars"` came out in the same edit: one line added, three deleted.
+  - Nothing else in the block moved.
+- **The runs.** Both contact sheets were made with the live `films/make-film.cjs` after the edit (03:47–03:48 UTC):
+
+  | Film | Before (76 BPM, `bars` {wedding: 3}) | After (84 BPM, the engine's own bars) | Brief 6.3 | Warnings |
+  |---|---|---|---|---|
+  | Main (open, wedding, close) | 28.263 s: 3, 3, 2 bars of 3.158 s | **28.714 s**: 3, 4, 2 bars of 2.857 s | 20–30 s | none |
+  | Save-the-date cut (open, close) | 15.632 s: 2, 2 bars | **14.429 s**: 2, 2 bars | 10–15 s | none |
+
+  - Both runs print `warnings: []`, and neither log holds any other warning.
+  - The two lengths are the verifier's live-engine predictions in V8, to the millisecond.
+  - `score.py` recomposed the score at 84 BPM, and `film.json` now carries `"bpm": 84` in its music block. The fade is
+    0.893 s (it was 0.900).
+  - Every scene starts on a whole bar: the wedding at bar 3 and the close at bar 7, and the cut's close at bar 2.
+  - The music ends at 25.714 s in the main film and 11.429 s in the cut, then rings out over the 3 s ending.
+  - Nothing in `films-next/` was run, as the ruling says. The staged engine's figures (28.73 s and 14.43 s, no
+    warnings) are the verifier's, from V8, and I did not re-check them.
+- **Every line is on screen long enough to read.** A contact sheet shows one frame a second, so it can miss a line
+  that is up for less than a second. So I replayed the live engine's own timing on the layers make-film exported, at
+  84 BPM and at the old 76 BPM.
+  - The replay uses `textPlan`, the scene bounds from `beats.json` and the fade window, as in
+    `films/_engine/invite.js`. Its scene times match make-film's to the millisecond.
+  - A line's window runs from the end of its reveal to the start of the fade that takes it off, or to the end of the
+    film.
+  - The standard is the research's reading speed, 17 characters a second (`video.md` §3.1 and §3.3).
+
+  | Scene | 76 BPM | 84 BPM |
+  |---|---|---|
+  | Main, open: last line settled; fade starts | 6.39 s; 8.57 s | 5.79 s; 7.68 s |
+  | Main, card scene: the whole card still and complete | 12.66–18.05 s (5.39 s) | 11.45–19.11 s (7.65 s) |
+  | Main, close: names and date in; held to the end | 21.77 s; 6.50 s | 22.55 s; 6.16 s |
+  | Cut: every line settled; the whole card held to the end | 3.75 s; 11.88 s | 3.39 s; 11.04 s |
+
+  - **The tightest line in either film is the open's last, "Sonar Dunes Camp, Jaisalmer"** (27 characters).
+    - Before the fade it is opaque for 2.16 s and settled for 1.89 s. At 76 BPM it had 2.47 s and 2.18 s.
+    - It needs 1.59 s at 17 characters a second, so it reads. It is read by 7.1 s, inside brief 6.3's first 10 s.
+    - It is back on screen at 11.0 s, in the card scene, and holds there for 7.65 s.
+  - Every other line has at least 2.1 s in the open, and at least 6.1 s in the card scene, the close and the cut.
+  - The card scene gains the most. Its four bars hold the complete card still for 7.65 s by this count, against
+    5.39 s at three bars. The engine's own estimate, which assumes the text is in by 1.6 s, is 8.94 s, against the
+    main card's 8 s hold.
+  - No line is on screen for less than its reading time.
+- **Looked at:**
+  - both contact sheets, once each (the main film's 29 frames, the cut's 15);
+  - the main sheet's transition frames beside the 76 BPM sheet's: frames 7–10 and 19–22 now, against 8–11 and 18–21
+    before;
+  - a pixel compare of the first and last frames. Frame 0 of both films, and the main film's last frame, are identical
+    to the 76 BPM runs. The cut's last frame differs only by its grain tile (4 levels at most), because it now falls at
+    14 s, not 15 s.
+- **The main film reads.**
+  - Frame 0 is the poster: the strip with its four pictures, the empty ring, "Rhea & Aman" and "Saturday, 5 February
+    2028".
+  - The groups arrive from 1 s to 6 s, and the card holds from 12 s to 19 s.
+  - It ends held on the labelled strip, the struck cancel, the names and the date (23–28 s).
+  - Nothing is cut off.
+- **The cut reads.**
+  - Frame 0 is the stamp, the names and "Saturday / 5 February 2028".
+  - SAVE THE DATE arrives at 1 s, the cancel's words at 2 s, and the city and "Invitation to follow" at 3 s.
+  - The whole card then holds still to 14 s. Nothing is doubled or cut off.
+- **The live engine's V2 moves with the tempo, and nothing new appears.** V2 is central, and its cause in the engine
+  is unchanged since round 2.
+  - The fade's double-exposed strip is now in the 8 s frame. It was in the 9 s frame.
+  - The rebuilding card is in the 9 s and 10 s frames (it was in 10 s and 11 s). The names are back by 10.9 s (they
+    were back by 12.0 s).
+  - The strip shows bare at 20 s (it was 19 s), and the close re-strikes it by 21–22 s (it was 20–21 s).
+  - It is the same behaviour in the same order, and it goes with the central fix (V2).
+- **The render.** `render-design.cjs` with PDFs ran at 03:47 UTC, after the edit: **0 problems and 0 warnings**.
+  - I looked at `sheet.png` and `sheet-phone.png` once each. Both cards are as verified, at full size and at phone
+    width.
+  - The measured text zones are unchanged: wedding x 5, y 10, w 84, h 75; save-the-date x 5, y 30, w 85, h 54.
+  - So the site blocks' `textZone` settings, {7, 26, 86, 68} and {7, 45, 86, 50}, stand. No site text zone moved.
+- **What it closes.** V8 (should) and V7 (could), from round 2 of `D16-verify.md`.
+  - The film block carries no `bars`, and both films fit the live engine without a warning.
+  - The cut is inside brief 6.3's 10–15 s.
+  - V2 and V3 stay central and unchanged.
+- **Superseded, not edited.** Rounds 1 and 2 above describe the block before this ruling: C10's `bars`, and films of
+  28.263 s and 15.632 s. They stay as the record of those rounds.
+
+### What I ran and looked at
+
+- The `design.json` edit at 03:47 UTC, then `render-design.cjs` with PDFs (03:47:23–03:47:38): 0 problems, 0 warnings.
+- `make-film.cjs --contact-only` (03:47:53–03:48:07): 28.714 s, no warnings.
+- `make-film.cjs --cut save-the-date --contact-only` (03:48:12–03:48:22): 14.429 s, no warnings.
+- Files the runs rewrote: the design's `out/` renders, and the two film folders' `film.json`, `beats.json`,
+  `index.html`, `cards/`, `audio/music.wav` and `out/contact.png`. Of these, git tracks only the two `film.json`
+  files, and their diffs hold only the tempo, the 0.893 s fade, the wedding's 4 bars and the two lengths.
+- Scratch files are in the scratch folder, under `work/D16/ad/`:
+  - copies of `design.json` and of the 76 BPM `film.json`, `beats.json`, layers and contact sheets, taken before the
+    edit;
+  - `textwin.cjs`, the timing replay;
+  - `cmp-transitions.png`, the transition frames side by side.
+
+### Slate issues
+
+None found. No slate fact looks wrong. The slate's D16 film block and SLATE.md's film line name no tempo; no slate entry
+records one, and brief 6.7 gives `pahadi-bansuri` at 76 BPM. So the ruled 84 BPM is recorded only in `design.json` and
+in these notes.

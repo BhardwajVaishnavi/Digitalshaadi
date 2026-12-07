@@ -233,3 +233,188 @@ Everything is in the session scratchpad, under `work/S07/ver/`:
   - `art-grey.png` (the art and the greyscale phone renders);
   - `wed-1x.png` (the wedding panel at 1:1).
 - Logs and the scratch site pack: `render.log`, `film.log`, `pack/`.
+
+## Art director's rulings (7 December 2026)
+
+Verifier of the ruling round (adversarial, independent of the finisher). Inputs: the rulings AD1–AD3 (my round-1
+coulds V1–V3), the finisher's new section in `S07-fixes.md`, and the S07 entry in `slate.json`. File times are UTC. I
+changed nothing in the design or film folders except what the two tools regenerate (`out/`, and the film's `cards/`,
+`beats.json`, `index.html` and `out/contact.png`; the tracked `film.json` came out unchanged). My scripts, crops and logs
+are in `work/S07/adv/` in the scratch folder.
+
+### Verdict: PASS. All three rulings are in and done well, and no must remains.
+
+- **AD1** (the Mehndi's invitation line), **AD2** (પીઠી on the axis) and **AD3** (the five `accent2` tints) are in the
+  source and in the render, exactly as ruled, and nothing else moved.
+- **My own hunt on the two changed cards found nothing**: no must, no should and no new could.
+- **Render** (`render-design.cjs` with PDFs, 03:57:27–03:57:54, after the last source edit at 03:47): 0 problems and
+  0 warnings on all five cards, and no design problems. All 17 PNGs (each card's full, art and phone render, and both
+  sheets) are byte-identical to the finisher's 03:48 render. The five QA text zones are unchanged.
+- **Film** (`make-film.cjs --contact-only`, 04:01:36–04:02:17): 63.0 s, 26 bars at 104 bpm, `"warnings": []`.
+- **The slate.** The S07 entry in `slate.json` hashes the same at 4f4251b, 5e47375, 26e9441 and 571e861 and in the
+  working tree. The S07 section of `SLATE.md` is also the same at 4f4251b, at HEAD and in the working tree. So the art
+  director's latest slate update did not touch S07. None of the three rulings is a slate fact (an English line, an
+  alignment, a website colour), so the cards and the slate still agree on every fact.
+- Only the engine's C11 remains (could, central).
+
+### 1. The rulings, checked
+
+| ID | Card | In the source | In the render, measured | Verdict |
+|---|---|---|---|---|
+| AD1 | Mehndi | In `mehendi.html` the `invite` line (class `tx it`, group 2, top 759 px) reads "Songs and henna for the wedding of": 34 characters, ASCII, with plain spaces. In the live page it is Rasa italic 400 at 40 px, line-height 52 px, lining figures, untracked. | The text range is x 279.0–801.0 (522 px), centred on 540.0. The ink is x 280–803 (524 px; the ruling said about 527) and y 767–801, as before, 76 and 73 px inside the 672 px field. The ink gap to the names is still 64 px, and the block still runs y 555–1230 (head 307, foot 361, 0.850). Against the verified render, only x 280–803, y 767–801 changed. | **In, and done well.** |
+| AD2 | Pithi | In `haldi.html` the title's style is `top:393px; padding-right:14px`. Its class, `lang="gu"`, role `title` and group 1 are unchanged, and its text is still U+0AAA U+0AC0 U+0AA0 U+0AC0, the slate's પીઠી. | The ink moved from x 418–676 to x 411–669 (y 406–518). Its box centre moved from 547.0 to 540.0, the same as "Pithi" beneath it (x 498–582, 540.0). The move is a pure 7 px translation. In a 262 × 116 px box, the new title against its old self 7 px to the right has 28,739 of 30,392 pixels identical. The rest differ by 3 levels at most (anti-aliased edges over the silk's twill), so the shaping is untouched. Against the verified render, only x 411–676, y 406–518 changed. | **In, and done well.** |
+| AD3 | all five (`design.json`) | `site.palette.accent2` is wedding #d9b8b0, haldi #edd7b1, mehendi #becfb7, sangeet #c0c0c5 and reception #d1b9b6. `git diff` shows seven changed lines in all: these five in `design.json` and one in each of the two cards. | I recomputed 0.25 × cloth + 0.75 × silk per channel: all five match exactly, the Mehndi over its own #eef0e2. Against their silk they are 1.21–1.60:1. In a scratch site pack (one design, five scenes) each tint lands on its own scene. `photoZone` is still null, so the website shows none of them yet. | **In, and done well.** |
+
+**AD1, the words.** The card now reads: Mehndi / Songs and henna for the wedding of / Nirali & Maulik / Wednesday,
+27 January 2027 / From 3 in the afternoon / The Desai home / Satellite, Ahmedabad.
+- **It is natural Indian English.** It is one sentence that runs into the names and names the wedding as the occasion.
+  At the bride's home it reads as the families' henna for the wedding, not as the groom's.
+- **No line echoes another.**
+  - "Wedding", "songs" and "afternoon" each appear once.
+  - "Henna" under "Mehndi" glosses the title, as it did before the ruling. It is the slate's own phrase ("an afternoon
+    of songs and henna").
+  - Across the suite, the Pithi's line also ends "the wedding of", and the film shows the two cards back to back (from
+    9.2 s and from 18.5 s). I weighed this and leave it. The two lines open differently, the art director ruled with
+    the Pithi's line in view, and "…the wedding of" is the formula function inserts share. It is not an echo on any
+    card.
+- **The craft holds.**
+  - In a 3× screenshot of the line and the names, the italic is true, the word spaces are even, and the two descending
+    italic f's touch nothing.
+  - On the 390 px phone render the line reads at about 14 px, at 10.5:1.
+  - It is now the second-widest invitation in the suite. In ink: Garba 382 px, Pithi 424, Mehndi 524, and the Sneh
+    Milan's "request the pleasure of your company" 541. It is still narrower than the names (591 px), so the column
+    keeps its shape.
+
+**AD2, by eye.** I looked at a 2× crop of the head (before and after, with and without a guide at x 540) and a 3×
+screenshot. પીઠી now sits square over "Pithi".
+- **The measure.** The ink centroid is 546.4, because the tall ી makes the word right-heavy (the names' centroid is 544
+  and the invitation's 545). The ruling's measure is the ink box, though, and by eye the word is centred.
+- **Why it moved.** Shrikhand's side bearings set these glyphs 7 px right of their advance box. The padding moves that
+  box (text range 404.0–661.9, centred on 533.0), so the ink lands on the axis.
+- **Nothing downstream reads the padded box.**
+  - The film crops the title from its text range (`T0-title.png`, x 343, 380 × 297) and puts it back in the same place.
+  - The QA and the site pack measure text ranges too.
+  - Canva imports by layer separation of the full render, so the title arrives where it is drawn.
+- **The four function titles** now centre at 540.0 (Pithi), 542.5 (Mehndi), 540.5 (Garba) and 541.5 (Sneh Milan). The
+  Mehndi's slanted Shrikhand sits at the ruling's +2.5 limit. That is unchanged, and it reads centred.
+
+**AD3, quiet.** The five tints read as each cloth seen through the panel: dusty rose, pale turmeric, sage, a soft grey
+and dusty mauve.
+- **The Garba's grey.** Through the warm silk, the indigo cancels to a near-neutral grey. It sits close to that card's
+  own glass-grey discs (#cfd3d6), so it is still a colour from the card's art.
+- **The Pithi's #edd7b1.** The finisher's distances are right as CIE76: 6.1 from A4's haldi wash #FCE7BB, where the
+  rejected washed panel #f6e7b8 is 2.8. In CIEDE2000 they are 3.9 and 2.5. The tint fills only the website's photo
+  placeholder, never a card.
+
+### 2. Independent must hunt on the changed cards
+
+- **Facts.** My script compares every `.tx` line of the five cards with `slate.json`.
+  - Every date line, time line, venue and address is verbatim.
+  - Weekdays, recomputed from the ISO dates: Wednesday 27, Friday 29, Saturday 30 and Sunday 31 January, and Monday
+    1 February 2027.
+  - All eight script lines are exact runs, each with the slate's `lang`.
+  - The Mehndi carries no non-ASCII character.
+- **Fonts and shaping.**
+  - In the live page both cards load Shrikhand and Rasa (400, 500, 600 and italic).
+  - Both PDFs embed only Shrikhand and Rasa, and every line extracts as text, પીઠી and the rite line included.
+  - The Pithi's Gujarati is pixel for pixel as verified, apart from the title's move.
+- **Phone.** Nothing is under 40 px (about 14 px on a 390 px phone). On each phone render only the ruled element
+  changed, and both read.
+- **Cut off.** QA reports no clipped line. The ink stays inside x 246–836 on both cards, and inside y 406–1406 on the
+  Pithi and y 555–1230 on the Mehndi.
+- **Text-free art.** All five `.art.png` are pixel-identical to the verified ones, so the website's art is unchanged.
+  I did not re-read them.
+- **AI look and one hand.** Only a line and a 7 px move changed. On the suite sheet the five cards still read as one
+  Gharchola dyed five ways, in one type system.
+- **No must and no should found.**
+
+### 3. Film, brief 6.4 and the site block
+
+- **Contact sheet.** Against the verified sheet, only the ruled elements changed (apart from the jitter below): the
+  Mehndi's line in frames 10–18, and the Pithi's title in frames 19–27.
+  - Frame 0 is the poster.
+  - **The Mehndi.** At 10 s the title and the whole new line are in, and the names are inking in. The card is complete
+    from 11 to 17 s. `T1-invite.png` (x 265, 550 × 68) holds the whole line.
+  - **The Pithi.** The head and the invitation arrive at 19 s. The card is complete from 20 to 26 s, with the title
+    square over "Pithi".
+  - The close holds the names and the date to 62 s. Nothing is doubled or cut.
+  - The only blemish is still C11: the ring on the outgoing names at 18 s and on the "&" at 27 s.
+- **Run to run.** My sheet is not byte-identical to the finisher's 03:51 sheet. Frames 47–54 (the Sneh Milan, which no
+  ruling touched) differ by at most 33 levels, summed over RGB, on text edges.
+  - A second export of the Sneh Milan's layers shows why. The three Rasa SemiBold crops (the subtitle, the names and
+    the date) place their glyphs up to 0.28 px apart from one export to the next. The crop boxes are identical, and
+    the ink totals agree within 0.25%.
+  - It is invisible, and it is not a font race: a synthesised bold would add several per cent of ink.
+  - It is a note for the central film team, in case byte-identical sheets are wanted. There is nothing for S07 to do.
+- **Brief 6.4 on the two changed cards.**
+  - Dates are 44 px Latin; times, venues and addresses are 40 px.
+  - The Pithi's rite line is Gujarati at 44 px, under its 120 px title.
+  - The names are 96 px.
+  - All text is inside x 72–1008 and y 144–1700.
+  - The names and the date are inside y 600–1300. On the Pithi the names are at y 930–993 and the date at 1074–1111;
+    on the Mehndi, 866–929 and 1010–1047.
+  - There are no rules beside the type.
+- **The site block still fits the art.**
+  - On every card the declared zone {19, 15, 62, 66} (x 205–875, y 288–1555 px) holds only silk in the unchanged art,
+    at luminance 0.836–0.860.
+  - Against the zone's lightest and darkest pixels, the site's ink, soft and accent colours clear 4.5:1 on all five
+    cards. The worst is 5.42:1, the Mehndi's soft.
+  - The measured zones are unchanged: wedding 17/14/66/67, Pithi 21/19/59/57, Mehndi 21/25/59/41, Garba 20/21/61/50 and
+    Sneh Milan 21/19/59/57.
+
+### 4. The finisher's record
+
+Every figure in the new section of `S07-fixes.md` matches my own measurements:
+- the before and after boxes and centres;
+- the 64 px gap and the 0.850 head/foot;
+- the pixel-diff boxes and the seven-line diff;
+- the tints and their contrasts;
+- the film's crops and frame times;
+- the unchanged slate.
+
+### Remaining
+
+- **C11 · could, central · film.** The mandala ring opens on the outgoing names for about 0.13 s (18 s and 27 s on this
+  sheet).
+  - **Fix (engine work, not the designer's):** start the ring at r ≥ 120 px, or start it after the outgoing text has
+    left.
+  - Carried from round 1.
+- Nothing remains for the finisher.
+
+### Still open for the art director (carried, unchanged by these rulings)
+
+These are slate departures and decisions, not defects. `S07-fixes.md` describes each one.
+- C1: the 96 px names.
+- C3: the Pithi zari #7d5a12.
+- C7: the Garba's glass grey #cfd3d6.
+- C8: the Mehndi's undyed ties in #dfe6c8.
+- C5: the new ties (the 300% crop is in the finisher's scratch folder).
+- W1: the Pithi's invitation line.
+- W2: "Maulik & Nirali" on the Sneh Milan.
+- C10 with W3: "to celebrate".
+- C9: the parents' break.
+- C2: the film bars.
+- C12: commission મહેંદી and ગરબા.
+- Slate risk 4: the 7:21 pm Hast Melap and the Pithi morning are drafts until the family's panchang confirms them.
+
+### Scratch
+
+Everything is in `work/S07/adv/` in the scratch folder:
+- Scripts:
+  - `diffbox.cjs` (boxes of changed pixels);
+  - `lines.cjs` (each line's ink box and centroid);
+  - `dom.cjs` (text, fonts and code points from the live page);
+  - `facts.cjs` (the cards against `slate.json`);
+  - `zonecheck.cjs` (the site zones against the art);
+  - `cells.cjs` (contact-sheet frames);
+  - `titlecrop.cjs` and `shot3x.cjs` (crops).
+- Crops:
+  - `pithi-title-before-after.png`;
+  - `p-title-3x.png`;
+  - `m-invite-3x.png`;
+  - `phone-pair.png`;
+  - `film-changed.png`.
+- Logs and the scratch site pack: `render.log`, `film.log`, `pack/`.
+- Other folders:
+  - `fin-out/`: the finisher's renders, copied before my run;
+  - `relayer/`: the re-exported Sneh Milan layers.

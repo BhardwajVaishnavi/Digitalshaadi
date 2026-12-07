@@ -1,0 +1,429 @@
+# S02 Kalava Knot: finisher's record
+
+## Round 1 (7 December 2026, UTC)
+
+Inputs: `S02-review-craft.md` (C1-C17) and `S02-review-culture.md` (W1-W5).
+
+Outcome:
+- All five musts (C1-C5) are fixed.
+- The shoulds:
+  - C8-C15, W1 and W2 are fixed.
+  - C6 is fixed except its height target, which is declined (a reef knot cannot be that shallow; see Declined).
+  - C7 is measured and goes to the AD. Its first step (the copper) is done through C3. The five leaves wait for the
+    AD, because the slate says two.
+- The coulds C16, C17, W3 and W5 are applied. W4 is a slate fact, so nothing changes until the AD rules.
+- The renders, the PDFs and the film contact sheet are current (see Checks).
+
+Files changed:
+- In the design folder:
+  - `assets/kalava.js`:
+    - the cord (C1);
+    - the winds and the crossings (C2, C4);
+    - the kalash, the leaves and the doob (C3, W1);
+    - the gathbandhan (C6), the dori bow (C13) and the braid (C14);
+    - `KK.ply` (the Sangeet's single plies, so the whole suite has one cord).
+  - `wedding.html`: C9, C10, C11, C16, C17.
+  - `haldi.html`: C9 and C11, and its script comment (W1).
+  - `mehendi.html`: C9, C11, W3.
+  - `sangeet.html`: C9, C11, W2.
+  - `reception.html`: C8, C9 and C11, and its script comment (C13).
+  - `design.json`:
+    - the concept (W5);
+    - four colours in `palette.others` (C3);
+    - four site `textZone`s (C5, C8, C12);
+    - film `bars` (C15).
+- In the film folder: `films/02-kalava-knot/film.json`, rewritten by `make-film.cjs --contact-only`. The wedding scene
+  goes from 4 bars to 3, and the duration from 66.0 s to 63.0 s.
+
+No slate fact or script line changed. I checked the text in every card's `qa.json` against `slate.json`:
+- Every date line, time line, venue and address is on its card verbatim.
+- So are the five script lines.
+- So are both parents' lines.
+
+The invocation's characters are the slate's: ॥ श्री गणेशाय नमः ॥. Only its spacing changed (C16):
+- The space before the closing ॥ is now U+200A (a hair space).
+- A hair space also follows the opening ॥'s word space.
+- नमः still ends in U+0903, the visarga.
+
+### Fixed
+
+**C1 (must): the cord.** The changes are in `KK.G`, `KK.segments` and `segPieces`.
+1. The silhouette is scalloped:
+   - `bump` goes from 1.6 to 2.4 px, and the side convexity (`KK.G.side`) from 0.45 to 1.1 px;
+   - the cord measures 18.2 px over the swells, on the same 13.5 px body.
+2. Each segment has two flat tones, split along the 38° twist:
+   - the 57% that faces the light (from the top, a little left) is the ply colour;
+   - the 43% turned away is the ply mixed 14% toward #2a0a04;
+   - the second tone is a second path, not a gradient.
+3. Each segment has four or five fibre hairlines along the twist: 0.55 px, 40% opacity, in the edge tone. They
+   replace the two 0.6 px lines.
+4. A slow seeded drift runs along each strand: two summed waves of about 200 px, step ±5% and body ±0.5 px. The
+   slate's ±0.4 px jitter, 38° angle, 1 px dark edge and 3 px gaps all stay (slate risk 1).
+5. Stray fibres lift off both edges: 3.5 per 100 px of cord, 0.5 px wide, 4-9 px long, in the ply colours.
+6. Haldi only (`KK.FN.haldi`):
+   - the contact shadow goes from 18% to 30%;
+   - the saffron segment edge goes from #a35d16 to #8a4a10.
+
+   The saffron ply now holds on the phone render.
+- The Sangeet's single plies (`KK.ply`, the ghungroo string) use the same two-tone segments and hairlines.
+- I checked every knot at 300% and on the phone renders.
+
+**C2 (must): the winds and the gaps.**
+- The `KK.wind` pitch goes from 18 to 16.2 px on the haldi neck, the mehendi binding and both wedding winds. Five
+  turns now span 81 px on the 84 px neck.
+- The half-disc caps are gone:
+  - Each wrap's end is foreshortened to 35% of the cord width.
+  - The segment chain runs on into it, with the grooves set on a half-cylinder, so the thread is seen going round.
+  - The segments darken as they turn away, up to 24% toward #2a0a04 over the last 18 px.
+- A 1 px groove in the edge tone runs between turns: from 0.1 to 0.9 of each wrap, at 70%, with round caps.
+- In `KK.scene`, the slate's 3 px gap stays. It is filled, inside the under-strand's own outline, with:
+  - #2a0a04 at 35% on the ivory and the turmeric;
+  - the existing dark-ground shadow colours at 50% on the olive, teal and bottle green.
+- Where the over-strand is in another layer (the border cord over a wind), its segment outlines are cut out of that
+  fill, so the fill never lies on top of it.
+- I checked at 300%:
+  - the haldi neck (scratch `fin/f-hal-2.png`);
+  - the mehendi binding (`fin/f-meh-2.png`);
+  - both wedding winds (`fin/f-wed-knot.png`).
+
+**C3 (must): the kalash, the leaves and the doob.**
+1. The kalash is copper:
+
+   | Element | Colour |
+   |---|---|
+   | Body | #9a4a26 (3.73:1 on turmeric) |
+   | Shaded zones | #6e3218 |
+   | Turned rings | #c9773f |
+
+   All three are in `palette.others`.
+2. The crescent is gone. The dark tone is now:
+   - a lathe-turned band between two rings on the lower belly;
+   - the zone under the lip.
+
+   The band's edges follow the rings' ellipses, and two thin turned rings sit on the shoulder.
+3. The leaves (`KK.leaf`) are redrawn:
+   - 300 × 62 and 316 × 66 px (about 4.8:1), with drawn-out tips;
+   - 7 pairs of lateral veins in the pale ground tone, and a slightly wavy margin;
+   - the right leaf is turned to show its paler underside, #6f8f4a (also added to `palette.others`).
+
+   They differ in length and droop (+24 and −22), so the pair is not a mirror V. Their stalks cross in the mouth.
+   W1 decides where they stand: in the mouth, with nothing under the cord. That replaces C3's "overlapping each other
+   under the wraps", which assumed the old placement.
+4. Five leaves are not drawn, because the slate says two (see For the AD).
+5. The wind is redrawn as in C2.
+- Crops: `fin/f-hal-1.png` (1:1), `fin/f-hal-2.png` (lip, stalks and wind at 300%), `fin/f-hal-3.png` (bands and a
+  leaf at 200%).
+
+**C4 (must): the reception bow's centre.**
+- The loop's legs leave the knot's wrap at 34° to the level cord, so each crossing cuts one clean gap across the
+  under-strand.
+- In `KK.scene`, a segment with less than 25% of its area showing after masking is now filled in the gap shade
+  instead of its ply.
+  - Dropping it would open a hole to the bare ground inside the 3 px gap: the sticker outline that C2 removes.
+  - Filling it keeps the under-strand's outline, and no coloured sliver survives.
+- Masks and shades now stop at the over-strand's own ends, plus its cap. That removed dark wedges that had run past
+  the short wrap.
+- I checked at 400% and 600% (`fin/f-rec-2.png`, `fin/c-r1x4.png`, `fin/c-r2x4.png`). There are no slivers and no
+  square-chopped pieces.
+
+**C5 (must): the sangeet site block.** `"textZone": {"x": 14, "y": 43, "w": 72, "h": 50}`:
+- y 826-1786;
+- 61 px under the lowest bell (its art ends at y 765).
+
+The zone check finds no art pixel inside it (see Checks).
+
+**C6 (should): the gathbandhan.** Fixed except the height (see Declined).
+- The knot is dressed tight:
+  - each leg pair is pressed side by side;
+  - the bends are closed round each other;
+  - the eye inside the knot is filled with the gap shade.
+- Measured on `wedding.art.png`, the knot body is 74 × 78 px (x 503-576, y 771-848). It was 136 × 76. Its width is
+  inside the asked 70-80 px.
+- The tails:
+  - they run 52 px (rope A, left) and 42 px (rope B, right) past the knot;
+  - their frays are 15 and 11 px.
+- The gaps are filled as in C2.
+- The six crossings keep their sequence, so it is still a reef knot.
+- Clearance: 28 px to Pragya's ink above and at least 43 px to Saurabh's below (it was 28 and 34). The knot now sits
+  in the gap between the names at about half its old width.
+
+**C7 (should, AD ruling): the haldi's colour balance.** The steps that need no ruling are done. Measured on the new
+`haldi.full.png`, by HSV hue over all pixels:
+
+| Measure | Before | Now |
+|---|---|---|
+| Outside 20-60° | 5.3% | 8.46%: 7.35% under 20° (the copper and the red ply), 1.11% at 60-300° |
+| Green (hue 70-170°, saturation 15% or more) | 1.85% | 1.08% |
+
+- The green fell because C3's 5:1 leaves have 58% of the old leaves' area: 300 × 62 and 316 × 66, against 352 × 90
+  and 374 × 96 (1.85% × 0.58 = 1.07%).
+- W1's optional five-leaf fan at these proportions (−150° to −30°, the upright one 220 px) would add about 1.4%. That
+  gives about 2.4-2.5% green and about 10% outside, as the review estimated.
+- The slate's guard (15% outside 20-60°, leaves at 4%) cannot be met on a turmeric ground with either count. The AD
+  should restate it or change the ground (see For the AD).
+
+**C8 (should): the reception's spacing.**
+- The title is Rozha One 120 px, line-height 1.5, at top 143.
+- `.tx` has a 54 px line-height.
+- The other tops:
+
+  | Line | Top |
+  |---|---|
+  | Hosts | 550 |
+  | Invitation | 604 |
+  | Saurabh | 788 |
+  | & Pragya | 942 |
+  | Date | 1194 |
+  | Time | 1248 |
+  | Venue | 1354 |
+  | Address | 1408 |
+
+- Measured ink against the review's targets:
+
+  | Element | Target | Measured |
+  |---|---|---|
+  | Title | about 170 to about 448 | 169-447 |
+  | Hosts | 560-591 | 560-591 |
+  | Invitation | 614-709 | 614-709 |
+  | Saurabh | 809-917 | 809-917 |
+  | & Pragya | 963-1106 | 963-1106 |
+  | Date | 1204-1245 | 1203-1248 (44 px, C11) |
+  | Time | 1258-1298 | 1258-1298 |
+  | Venue | 1364-1404 | 1365-1404 |
+  | Address | 1418-1459 | 1419-1459 |
+  | Bow | from 1537 | from 1537 |
+
+- The gaps:
+
+  | Gap | Size |
+  |---|---|
+  | Title to hosts | 113 px |
+  | Invitation to names | 100 px |
+  | Names to date | 97 px |
+  | Address to bow | 78 px |
+
+- The reph now starts at y 169, 25 px below the y 144 safe line and about 96 px under the cord.
+- There is now one hero: the 140 px names, with the title at 120 px.
+- `"textZone": {"x": 14, "y": 8, "w": 72, "h": 69}`:
+  - y 154-1478;
+  - 59 px above the bow;
+  - no art pixel inside.
+
+**C9 (should): the Latin line pitch.**
+- `.tx{line-height:54px}` (1.35) is set on all five cards.
+- Each group's first `top` stays. Every later line moves up 8 px for each line above it:
+
+  | Card | Time | Venue | Address | Dress or note |
+  |---|---|---|---|---|
+  | Haldi | 677 → 669 | 783 → 767 | 845 → 821 | 951 → 919 |
+  | Mehendi | 1276 → 1268 | 1382 → 1366 | 1444 → 1420 | 1550 → 1518 |
+  | Sangeet | 1034 → 1026 | 1140 → 1124 | 1202 → 1178 | 1308 → 1276 |
+
+  The wedding follows C10 and the reception C8.
+- The box-overlap warnings are accepted after looking at the crops:
+  - date and time, 11 px;
+  - venue and address, 7 px;
+  - hosts and invitation, 7 px.
+
+  They are line boxes. The ink of neighbouring lines stays 9 px or more apart (the closest pairs are the 44 px date
+  over the time).
+
+**C10 (should): the air round the wedding names.**
+- The tops are the review's:
+
+  | Line | Top |
+  |---|---|
+  | Hosts | 340 |
+  | Invitation | 394 |
+  | Parents | 1058 |
+  | Date | 1236 |
+  | Time | 1290 |
+  | Venue | 1396 |
+  | Address | 1450 |
+
+  The names and the knot are unchanged.
+- Measured:
+  - 104 px above Pragya (the invitation ink ends at 499 and Pragya's starts at 603);
+  - 107 px below Saurabh (961, then the parents at 1068);
+  - 92 px between the parents (1153) and the date (1245).
+- The names (603-961) and the date (1245-1290) stay inside y 600-1300.
+
+**C11 (should): the date line.**
+- `[data-role="date"]{font-size:44px}` is set on all five cards, in roman with lining figures.
+- The time, venue and address stay at 40 px.
+- The widest date, "Wednesday, 19 January 2028", inks at x 251-828 (578 px).
+
+**C12 (should): the haldi and mehendi site blocks.**
+- Haldi `{"x": 14, "y": 11, "w": 72, "h": 41}`, which is y 211-998. The leaf and doob tips are now at y 1152 or lower.
+- Mehendi `{"x": 14, "y": 46, "w": 72, "h": 44}`, which is y 883-1728, 93 px under the tassel tips (790).
+- The zone check finds no art pixel inside either zone.
+
+**C13 (should): the reception bow as a dori.** `KK.bow` now ties the two lengths as a lehenga dori:
+- a half bow (a slipped knot) with one loop of about 60 px rising to the right;
+- the two ends hanging on into the latkans: they drop 112 and 72 px below the knot's line, then the latkans add 90
+  and 88 px.
+
+Measured on `reception.art.png`, the tips are at y 1810 and 1768: 225 and 183 px below the knot's line (y 1585). They
+stay 33 px clear of the bottom cord, whose upper edge is at y 1843.
+
+I read "two ends running on about 220 and 180 px into the latkans" as knot to tassel tip. Cord of 220 px before a
+latkan of about 110 px would end near y 1915, past the bottom cord and the trim.
+
+The crossing table:
+- the knot's wrap goes over everything it gathers;
+- the loop goes over the standing part and the end on its own side;
+- the right end goes over the left.
+
+It is still "a bow with two latkans", as the slate words it. Crop: `fin/f-rec-1.png`.
+
+**C14 (should): how the braid hangs.**
+- The three strands are hitched over the top border cord with a lark's head:
+  - the bight lies across the front of the border cord as a shallow smile, sagging 12 px, with its ends turning
+    away over the top;
+  - the legs pass behind it and come out below;
+  - the gaps are filled as in C2.
+- The plait has a slow S-sway of 8 px each way.
+- The tassels are splayed at 115°, 92° and 68°, with unequal lengths (128, 146 and 118 px).
+- Eight strands of each tassel cross into its neighbour (the middle tassel's eight are split four and four).
+- Crops: `fin/f-meh-1.png` (1:1) and `fin/f-meh-3.png` (the hitch at 300%).
+
+**C15 (should): the film's length.**
+- `"bars": {"wedding": 3}` is in design.json's film block.
+- The contact sheet gives 63.0 s: 20 bars at 80 bpm, 3 s a bar, with no warnings.
+
+**C16 (could): the invocation in Canva.** Fixed in the source.
+- Tiro Devanagari Sanskrit carries U+200A in its Latin subset, at 0.0625 em. A width test confirmed it: 62.5 against
+  99.61 for the fallback font.
+- The `margin-right:-.30em` span is gone.
+- The space before the closing ॥ is a hair space, and a hair space follows the opening ॥'s word space. At 300% the
+  two sides balance (`fin/f-wed-inv.png`).
+- No inline margin is left for Canva to drop. नमः keeps U+0903.
+
+**C17 (could): the parents' line break.** The line now reads "son of Smt. Anita" / "& Shri Pramod Srivastava".
+
+**W1 (should): the leaves and the doob in the kalash's mouth.**
+- In `KK.kalashWind`, the stalks start inside the mouth (7 px below the mouth line, within cx ± 14). They are drawn
+  after the vessel, and the lip's front band (`K.lip`) is drawn over them, so they come out of the opening.
+- They are fanned at −37° and −141° (W1 asked for about −40° and −140°), 300 and 316 px long, with the tips falling.
+- The doob stands between them at −95°, 150 px.
+- Nothing goes under the cord, and the five-turn wind is unchanged.
+- The tips sit at y 1152 or lower. "Dress code: yellow" ends at y 970, so it has 182 px of clearance.
+
+**W2 (should): the sangeet's invitation.** "Ladies, come and sing for Pragya". This is the first of the review's two
+wordings.
+
+**W3 (could): "An afternoon of Mehendi for Pragya".**
+
+**W5 (could): the concept.**
+- Both apostrophes are now ’.
+- The type sentence is the review's: "the type is one ink on each card (kumkum brown on the wedding card): Bodoni Moda
+  italic for the people, roman for the facts, Rozha One for the four function titles and Tiro Devanagari Sanskrit for
+  the invocation."
+- The concept's "six crossings" still holds for the redressed knot.
+
+### Declined, or for the AD
+
+**C6's height (36-44 px): declined.**
+- A reef knot dressed flat holds one bight inside the other.
+  - The inner bight's two legs lie side by side: two cord widths.
+  - The outer bight's legs pass outside them, one above and one below: two more cord widths.
+- So the knot is at least four cord widths tall: 4 × 18.2 = 73 px with this cord. It measures 78 px: the 73 px floor,
+  plus the 3 px gaps and the curves of the bends.
+- 36-44 px is two cord widths. That needs either a cord half as thick, which breaks the one-cord signature, or a
+  different knot, which would not be a gathbandhan's reef knot.
+- C6's other asks are met: the width (74 px), the tails, the frays and the filled gaps.
+
+**C7: for the AD.** The measurements are above. The guard is a slate decision.
+
+**W4 (could): one courtyard, two names. No change.** "Sinha Niwas, the aangan" (Haldi) and "Sinha Niwas, the courtyard"
+(Sangeet) are both slate facts. The AD rules.
+
+**C3's and W1's optional five leaves (pancha pallava): not done.** The slate says two mango leaves. If the AD agrees to
+five, the fan is W1's (−150°, −120°, −90°, −60° and −30°, the upright one about 220 px, its tip at y 1070 or lower).
+
+### Checks
+
+**Renders**
+- `render-design.cjs` with PDFs: 0 problems on all five cards (`out/check.json`).
+- The warnings are text-box overlaps only:
+  - date and time, 11 px;
+  - venue and address, 7 px;
+  - hosts and invitation, 7 px, on the wedding and the reception.
+- There are five single-page PDFs, rendered at 03:38-03:39.
+- The zone check counts pixels of `art.png` that differ from the ground by more than 40 RGB inside each site
+  `textZone`. It finds 0 on all five cards:
+
+  | Card | Zone (x / y / w / h, %) |
+  |---|---|
+  | Wedding | 12/46/76/47 (unchanged) |
+  | Haldi | 14/11/72/41 |
+  | Mehendi | 14/46/72/44 |
+  | Sangeet | 14/43/72/50 |
+  | Reception | 14/8/72/69 |
+
+**Measured ink** (each line rendered alone; y rows):
+
+| Card | Title or names | Date | Last line |
+|---|---|---|---|
+| Wedding | Pragya 603-744, Saurabh 853-961 | 1245-1290 | address 1461-1501 |
+| Haldi | हल्दी 275-398 | 624-669 | dress 930-970 |
+| Mehendi | मेहंदी 870-997 | 1223-1268 | dress 1528-1559 |
+| Sangeet | महिला संगीत 474-599 | 981-1026 | note 1286-1327 |
+| Reception | title 169-447, names 809-1106 | 1203-1248 | address 1419-1459 |
+
+**What I looked at**
+- `out/sheet.png` and `out/sheet-phone.png`.
+- The wedding (scratch `fin/`):
+  - `f-wed-knot.png`: the knot and the winds at 300%;
+  - `f-wed-type.png`: the type at 1:1;
+  - `f-wed-inv.png`: the invocation at 300%.
+- The haldi: `f-hal-1.png` to `f-hal-3.png`.
+- The mehendi: `f-meh-1.png` to `f-meh-3.png`.
+- The reception:
+  - `f-rec-1.png`: the bow at 1:1;
+  - `f-rec-2.png`: its centre at 400%;
+  - `f-rec-3.png`: the title at 1:1;
+  - `c-r1x4.png` and `c-r2x4.png`: 600% device-scale renders of the centre.
+- The sangeet: `f-san-1.png`, the invitation and the date.
+- The earlier rounds' crops are `c-*.png`.
+- The scratch folder is `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/S02/fin/`.
+
+**Film**: `make-film.cjs --contact-only` gives 63.0 s, 20 bars at 80 bpm and no warnings.
+- The timeline is open 3, mehendi 3, sangeet 3, haldi 3, wedding 3, reception 3 and close 2 bars.
+- The cards export as layers: wedding 10 text layers, mehendi 7, sangeet 7, haldi 7, reception 9.
+- In `out/contact.png`, every scene's art holds from its first frame. The text builds by group and holds readable.
+  The wedding card scene now runs 36-45 s.
+
+### For the art director (slate points: please confirm or overrule)
+
+1. **The kalash is copper, not brass (C3).** The slate calls it brass #b8913a, with #8a6a2a as its dark tone:
+   - in `concept`, `craft_system`, `art_source` and `cards[1].mood`;
+   - in `palette.notes`: "Brass #b8913a is ghungroo, kalash and latkan metal only".
+
+   The card follows C3's copper. If you keep brass, C3's fallback is #8a6a2a for the body (3.02:1) with #b8913a
+   rings.
+2. **The leaves stand in the mouth (W1).** Please change the slate's "tucked under the cord at the kalash’s rim"
+   (`art_source.notes`), the concept's "tucked under it at the rim" and `cards[1].mood`'s "mango leaves tucked in" to
+   "two mango leaves and a doob sprig standing in the kalash’s mouth".
+3. **Two leaves or five (C3, W1)?** Five (pancha pallava) is how a kalash is usually dressed. It also lifts the green
+   (see 4).
+4. **The haldi hue guard can't be met.** Slate risk (3) and `palette.notes` ask for 15% outside hue 20-60° and leaves at
+   4%. The new render measures 8.46% and 1.08%; with five leaves, about 10% and 2.5%. Please restate the guard at what
+   you approve, or change the ground.
+5. **W4.** Is the Haldi's "the aangan" the same place as the Sangeet's "the courtyard"? If so, which word does the
+   family use?
+6. **The reception title and date.** The slate's concept sets आशीर्वाद / समारोह at 150 px with line-height 1.55, and
+   "the date ending near y 1180". Risk (5) says Rozha One "sets the 150 px function titles". C8 sets the reception
+   title at 120 px / 1.5 (Rozha One is approved from 70 px), and the date ink now ends at 1248, inside y 600-1300.
+   The haldi, mehendi and sangeet titles stay at 150.
+7. **The parents' line.** The slate's concept writes “son of Smt. Anita & / Shri Pramod Srivastava”; the card now
+   breaks before the ampersand (C17). The words are unchanged.
+8. **The craft wording.** `craft_system` describes the old cord: lenses with a 1 px edge and ±0.4 px jitter, a 1.5 px
+   contact shadow at 18%, and 3 px gaps. The cord now also has:
+   - two flat tones;
+   - fibre hairlines and stray fibres;
+   - a slow drift of step and body;
+   - gaps filled with the shade tone instead of bare ground;
+   - a 30% contact shadow on the haldi.
+
+   `palette.notes` names only #3f6b2a for the leaves; the underside #6f8f4a is new.
