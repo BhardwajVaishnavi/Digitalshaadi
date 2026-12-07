@@ -296,6 +296,14 @@
   // (s along the strand, v across it) -> page point
   const mapSV = (st, s, v) => { const p = at(st, s), th = angleAt(st, s); return [p[0] - Math.sin(th) * v, p[1] + Math.cos(th) * v]; };
   KK._mapSV = mapSV;
+  // y of a sampled centre line at x (the line runs monotonically in x)
+  const ySampled = (pts, x) => {
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], b = pts[i + 1];
+      if ((a[0] - x) * (b[0] - x) <= 0 && a[0] !== b[0]) return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]);
+    }
+    return Math.abs(pts[0][0] - x) < Math.abs(pts[pts.length - 1][0] - x) ? pts[0][1] : pts[pts.length - 1][1];
+  };
 
   // One segment between two grooves (38 degrees to the cord, so the twist has one handedness whichever way a
   // path runs): its ends stand `bump` proud where the ply turns under (the crown nearer the forward groove at the
@@ -900,15 +908,22 @@
   KK.gathbandhan = (o = {}) => {
     const y = o.y ?? 800, cx = o.cx ?? 540, fn = o.fn || 'wedding';
     const G = KK.G, R = G.cord, pitch = o.pitch ?? 16.2, Z = 16;
-    const p = 9, q = 30, L = 30, yc = y + p, xl = cx - L, xr = cx + L;
+    // dressed tight: each leg pair lies pressed side by side (2p, a fifth of a pixel over the cord), each bend
+    // closes round the other rope's pair with 1 px to spare (q = p + cord + 1), and the bends' centres stand
+    // 2L = 20 px apart, so the legs change sides steeply between them. A flat reef knot can be no shallower than
+    // four cord widths (each bend holds two cords inside it): 75 x 95 px here.
+    const p = o.p ?? 9.2, q = o.q ?? +(p + G.cord + 1).toFixed(2), L = o.L ?? 10, yc = y + p, xl = cx - L, xr = cx + L;
     const xIn = G.inset, xOut = W - G.inset;
-    const tail = o.tail ?? 64;
+    const edge = q + G.cord / 2;                         // the knot's half width beyond each bend's centre
+    const tailA = o.tailA ?? 52, tailB = o.tailB ?? 42;    // how far each cut end lies past the knot (unequal)
+    const leg = (x0, y0, x1, y1) => P.cubic([x0, y0], [cx, y0], [cx, y1], [x1, y1]);
     // A: from its cut tail to its hidden end behind the left border cord
+    const aEnd = xl - edge - tailA, bEnd = xr + edge + tailB;
     const A = P.join(
-      P.cubic([xl - tail - 16, yc + p + 6], [xl - tail + 8, yc + p + 1], [xl - 20, yc + p], [xl, yc + p]),   // tail, from its cut end
-      P.cubic([xl, yc + p], [cx - 10, yc + p], [cx + 10, yc + q], [xr, yc + q]),                          // bottom leg, inner to outer
+      P.cubic([aEnd, yc + p + 5], [aEnd + 22, yc + p + 1], [xl - 22, yc + p], [xl, yc + p]),               // tail, from its cut end
+      leg(xl, yc + p, xr, yc + q),                                                                          // bottom leg, inner to outer
       P.arc(xr, yc, q, Math.PI / 2, -Math.PI / 2),                                                         // A's bend, on the right
-      P.cubic([xr, yc - q], [cx + 10, yc - q], [cx - 10, yc - p], [xl, yc - p]),                          // top leg, outer to inner
+      leg(xr, yc - q, xl, yc - p),                                                                          // top leg, outer to inner
       P.zRamp(P.line([xl, y], [xIn - 6, y]), (pt) => -Z * smooth((xIn + 40 - pt[0]) / 40)));               // standing part, behind at the border
     // A's first wrap sits clear below the level cord (cord + gap), so the border cord is seen whole over A where
     // A goes behind it, and every over-under keeps its 3 px gap
@@ -918,13 +933,24 @@
     const [l0, l1] = lead.lead, ll = Math.hypot(l1[0] - l0[0], l1[1] - l0[1]);
     const lu = [(l1[0] - l0[0]) / ll, (l1[1] - l0[1]) / ll], bendEnd = [l0[0] + lu[0] * ll * 0.35, l0[1] + lu[1] * ll * 0.35];
     const B = P.join(
-      P.cubic([xr + tail + 16, yc + p + 6], [xr + tail - 8, yc + p + 1], [xr + 20, yc + p], [xr, yc + p]),
-      P.cubic([xr, yc + p], [cx + 10, yc + p], [cx - 10, yc + q], [xl, yc + q]),
+      P.cubic([bEnd, yc + p + 6], [bEnd - 22, yc + p + 1], [xr + 22, yc + p], [xr, yc + p]),
+      leg(xr, yc + p, xl, yc + q),
       P.arc(xl, yc, q, Math.PI / 2, 1.5 * Math.PI),
-      P.cubic([xl, yc - q], [cx - 10, yc - q], [cx + 10, yc - p], [xr, yc - p]),
+      leg(xl, yc - q, xr, yc - p),
       P.line([xr, y], [l0[0] - 16, y]),
       P.cubic([l0[0] - 16, y], [l0[0] - 7, y], [bendEnd[0] - lu[0] * 9, bendEnd[1] - lu[1] * 9], bendEnd),   // lifts onto the border cord
       P.line(bendEnd, l1));
+    // inside the knot, whatever shows between the cords is their shade, never the paper: a fill bounded by the
+    // centre lines of the cords round its outside (so its edge is always under a cord)
+    const F = KK.FN[fn] || KK.FN.wedding;
+    const upper = (x) => Math.min(...[leg(xl, yc - q, xr, yc - p), leg(xr, yc - q, xl, yc - p)].map((pts) => ySampled(pts, x)));
+    const lower = (x) => Math.max(...[leg(xl, yc + p, xr, yc + q), leg(xr, yc + p, xl, yc + q)].map((pts) => ySampled(pts, x)));
+    const ring = [];
+    for (let x = xl; x <= xr + 0.01; x += 1) ring.push([x, upper(x)]);
+    ring.push(...P.arc(xr, yc, q, -Math.PI / 2, Math.PI / 2));
+    for (let x = xr; x >= xl - 0.01; x -= 1) ring.push([x, lower(x)]);
+    ring.push(...P.arc(xl, yc, q, Math.PI / 2, 1.5 * Math.PI));
+    const eye = `<path d="M${ring.map((pt) => `${f2(pt[0])} ${f2(pt[1])}`).join('L')}Z" fill="${F.gap || '#2a0a04'}" fill-opacity="${F.gapOpacity ?? 0.35}"/>`;
     const dx = Math.sqrt(q * q - p * p);
     const cross = [
       { near: [xl - dx, y], over: 'B' }, { near: [xl - dx, y + 2 * p], over: 'B' },
@@ -934,11 +960,11 @@
     // B's z: level (0) until it lifts onto the border cord as its first wrap
     const Bz = B.map((pt) => [pt[0], pt[1], pt[0] > xOut - R - 8 ? Z : pt[2] || 0]);
     return KK.scene({
-      prefix: o.prefix || 'kk', fn, cross,
+      prefix: o.prefix || 'kk', fn, cross, beneath: { knot: eye },
       strands: [
         KK.border(),
-        { id: 'A', layer: 'knot', seed: 17, phase: 1, pts: A, caps: ['cut', 'cut'], ends: [{ at: 'start' }] },
-        { id: 'B', layer: 'knot', seed: 27, phase: 0, pts: Bz, caps: ['cut', 'round'], ends: [{ at: 'start' }] },
+        { id: 'A', layer: 'knot', seed: 17, phase: 1, pts: A, caps: ['cut', 'cut'], ends: [{ at: 'start', fray: { len: 15 } }] },
+        { id: 'B', layer: 'knot', seed: 27, phase: 0, pts: Bz, caps: ['cut', 'round'], ends: [{ at: 'start', fray: { len: 11 } }] },
         ...wl.wraps.map((w, i) => ({ ...w, layer: 'knot', seed: 37 + i, phase: i })),
         ...lead.wraps.map((w, i) => ({ ...w, layer: 'knot', seed: 47 + i, phase: i + 1 })),
       ],

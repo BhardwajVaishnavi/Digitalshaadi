@@ -15,5 +15,16 @@
    "Bismillah, top of the card (Amiri 40 px, ink #ece8e0, centred above the rosette at y 157-227): the card has 'بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ'; Canva has 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ'. It is joined and right to left, but it has plain alef U+0627 for the three alef waslas U+0671, drops the fatha U+064E that the card sets with the dagger alef U+0670 on the lam of ٱللَّٰهِ and on the meem of ٱلرَّحْمَٰنِ, and adds a sukun U+0652 on the ya of ٱلرَّحِيمِ. Retype it as on the card, in Amiri, with the user's approval.",
    "Insha’Allah, first line of the date block (Amiri 40 px roman, ink #ece8e0, centred at y 1184): Canva has a straight apostrophe U+0027 ('Insha'Allah'); retype it with the right single quotation mark U+2019 as on the card, with the user's approval."
   ]
+ },
+ "haldi": {
+  "design_id": "DAHdAzaX7IQ",
+  "edit_url": "https://canva.link/3z14jsuvl7foqyf",
+  "asset_id": "MAHdA9Y7HLw",
+  "folder": "HALDI",
+  "title": "S05 Bidri Inlay · Haldi",
+  "text_ok": true,
+  "notes": "The Manjha. Imported 7 December 2026 from the render of 01:54 (newer than haldi.html); the separation went through after one quota cooldown (a 90 s wait, then the same upload). Every line came through as text with the card's words and the text check passes. Typography is Canva's nearest match: the title comes back as 'Manjha' shown in capitals, in a lighter face than Marcellus with the J sitting on the baseline instead of descending, its caps about a tenth shorter (78 px against 87 px) and more widely spaced at the card's overall width; the italic lines are in a narrower italic than Amiri's; the date keeps its bold; the venue and address share one text box in the venue's style. Line widths match the card within about 6 per cent and positions within 6 px; the brass title and name and the cream lines keep their colours, and the star, frame and vine border are intact. Whether Canva keeps lining figures in '15 December 2027' and '6:30 pm' cannot be judged at thumbnail size: check in Canva. If Canva lacks Marcellus or Amiri, add them to the Brand Kit. The card was not changed.",
+  "replaced": [],
+  "fix_in_canva": []
  }
 }

@@ -222,3 +222,242 @@ No HTML, design.json or credit changes.
   - `cmp-left.png`, `cmp-right.png` and `cmp-top.png` (the sweep);
   - `type-crops.png`, `vine-2x.png`, `art-pair.png`;
   - `film-15-16-17-25.png`.
+
+## Round 2 (run of 6 December 2026; machine clock 7 December, 03:0x–03:1x UTC)
+
+Verifier, adversarial, after the finisher's round 2 (`D18-fixes.md`, "Round 2").
+
+### Verdict
+
+**Does not ship yet: one should (V3).** No must remains.
+
+The round-1 musts are fixed, and fixed right:
+- V1: cow 41's rump, tail loop and hoof, and the star-flowers round them;
+- V2: the leftover foreleg above calf 31;
+- the finisher's own F2–F5.
+
+But the same kind of fault survives in one place that no scan covered, the herd's top contour. The large silver cow at the
+top centre (cow 42) has lost the tip of its tail and its tuft, which went out with a removed neighbour (V3). Two leftover
+flecks of removed leaf (V4, V5) are coulds.
+
+All three are pixel fixes to the one shared asset, `assets/herd-met-65576.webp`, with the tool the finisher already has
+(`patch_r2.py`). No HTML, word, design.json field or credit changes.
+
+Everything else holds:
+- every round-1 review finding still stands fixed, or declined for a sound reason (only the herd asset has changed since
+  my round 1);
+- every fact and all three Devanagari lines match the slate code point for code point;
+- every glyph comes from the web fonts, correctly shaped;
+- the check is clean, both films print no warnings, and design.json is complete.
+
+### What I ran and looked at
+
+- `render-design.cjs` on the whole design, with PDFs: **0 problems**, and the same 6 warnings (overlapping text boxes from
+  Vesper Libre's tall content box; every measured ink gap is 15 px or more). Renders 03:04 UTC, newer than every source
+  (herd asset 02:54, wedding.html 02:08, the rest by 02:06).
+- `make-film.cjs --contact-only`: 25.105 s, `"warnings": []`. With `--cut save-the-date`: 15.632 s, `"warnings": []`.
+  Contact sheets 03:11 UTC.
+- Looked at, once each: `out/sheet.png`, `out/sheet-phone.png`, both `.art.png` side by side, the herd at 1:1 on the card,
+  and both contact sheets.
+- Zoomed crops: every Devanagari line and the date and time lines. Master | asset at 3–8× for V1, V2, the tail and every
+  place the scans flagged.
+- Measured, independently of the designer's and finisher's label maps:
+  - **Partial-leaf scan.** A whole-asset scan against the master through the one levels move (`verify2/scan.py`). It lists
+    every piece of the master's leaf the asset shows only in part, and every place where shown leaf meets hidden leaf. It
+    ran at luminance 75, then at 55 to catch tarnished silver.
+  - **Dropped-part scan.** Every hidden piece of leaf within 3 px of shown leaf (`detached.py`), to catch parts of kept
+    animals dropped whole.
+  - **Cards and data.** Ink rows per card, design.json fields and site contrast, the platform fonts per node (CDP,
+    read-only, in a render slot), and the facts and code points (`verify/cp.cjs`).
+- Git, read-only: the central snapshot `14daa1d` holds the final herd asset (491,358 bytes, identical in size to the
+  working file). It supersedes the intermediate version in `e47dc80` that the finisher's record warns about.
+
+### The round-2 fixes, one by one
+
+| Finding | Status | Checked in the asset and the render |
+|---|---|---|
+| V1 must: cow 41's rump, tail loop, two star-flowers | **fixed, right** | At 3× against the master: the rump ends in its own curve; the tail loop and its descending stroke with the tuft are back; the hoof is whole; all three star-flowers (including the one inside the loop) are whole. No straight edge runs through any leaf. The scan finds no piece of cow 41 or of those star-flowers shown in part, and none of cow 10's silver. |
+| V2 must: the leftover foreleg above calf 31 | **fixed, right** | Nothing stands above the calf. Its collar, legs and tail are untouched. The star-flower at x 2592–2622, y 2482–2511 is whole. It touches cow 23's removed leg in the master (the scan's only partial piece there: 431 px of a 24,050 px piece, the rest of which is cow 23), so keeping it whole inside my box was right. |
+| F2: cow 20's tail tuft | **fixed, right** | The tail runs on to its tuft at 4×. |
+| F3: a star-flower 29 % cut by cow 23's bay | **fixed, right** | Whole. The scan shows it as 361 px of a 725 px piece only because it touches cow 23's silver leg, which stays out. |
+| F4: the light line over calf 13's back | **fixed, right** | No leaf of cow 3 is left above the calf's back. |
+| F5: a petal tip in cow 32's bay | **fixed, right** | Whole. |
+| Round 1 (C1–C9, W1) | **still holds** | Unchanged since my round 1 (02:06–02:08): wedding.html, save-the-date.html, design.json, godhuli.js and the vine strip. The renders measure the same: every ink row is as in round 1's table, and both feet are byte-identical (rows 1400–1919 of the two `.art.png` differ by 0 bytes). C6 and C9 stay declined, for the reasons I accepted in round 1. |
+
+One claim in the finisher's record does not hold:
+
+> No kept animal or star-flower is now cut by a bay, so the concept's "every cow is a painter's, whole" (W1) holds.
+
+It is true of the bays. It is not true of the herd's top contour (V3).
+
+### New findings
+
+#### V3 · should · both cards (shared asset) · cow 42's tail tip and tuft, at the herd's top centre
+
+**Where.**
+- Cow 42 is the large silver cow with the bead collar at the top centre of the herd (`work/D18/cows.json` box x 2093–2425,
+  y 2079–2287, source pixels).
+- In the master its tail rises from the rump to the upper right and ends in a spoon-shaped tuft with a mauve core, at
+  x 2436–2454, y 2084–2099.
+- The asset shows the tail only to x ≈ 2425, y ≈ 2110.
+- The missing tip and tuft are x 2424–2454, y 2084–2111: 218 px of leaf (luminance ≥ 75), 202 of them transparent.
+- On the card: x ≈ 836–853, y ≈ 1508–1524, the same on both cards.
+
+**Problem.**
+- The tail stops in open ground, about 30 source px (about 18 card px) short, without its tuft. Every other tail in the herd
+  ends in its tuft; cow 41's and cow 20's were restored in round 2 for exactly this.
+- The crop did not cut the tuft. It lies wholly inside the crop: its top is at y 2084, five rows below the crop's top line
+  at 2079.
+- The segmentation gave the tuft to a removed cow whose box covers it, and the tuft went out with that cow. That cow is
+  cow 40 (x 2169–2454, y 1886–2116) or cow 5 (x 2433–2720, y 1871–2130).
+- This is V2's fault in reverse, and the same kind as F2.
+- Both reviewers missed it, and so did the finisher's scans, which looked at the bays and the label lines. This cut sits on
+  the top contour.
+
+**Why a should, not a must.**
+- At phone size it is invisible. At 1:1 the stub reads as a short tail with no ruled edge, so a client would not reject the
+  card for it.
+- But it shows a kept animal incomplete. That breaks the slate's craft rule (a cow cut by the crop is removed whole "so no
+  half animal appears") and the gallery text in `design.json` ("every cow is a painter’s, whole").
+- A professional would restore it before release.
+
+**Fix.** The same procedure as V1, in the asset, through `frieze-src-r2.png` and `frieze-debug-r2.npz` with
+`patch_r2.py`'s rules:
+1. Restore the master's tail from x 2420 to the tuft's end at x 2454, y 2084–2112:
+   - the connected piece of leaf at luminance ≥ 75 that contains the shown tail (279 px, box x 2408–2453, y 2084–2125),
+     with its own painted rim (luminance ≥ 45 within 2 px of it);
+   - through the one levels move (R ×1.032 −8, G ×0.968 +8, B ×0.763 +40.5);
+   - with 3 px of the master's own levelled ground round it.
+2. Keep out the gold star-flower just above-left of the tuft (x 2420–2448, y 2060–2088). The crop's top line cuts it, so it
+   was rightly dropped. Fill with ground (ring median plus the matched grain) the few of its pixels that fall inside the new
+   3 px margin (4 in my simulation).
+3. Recompute alpha over the whole crop with the mask's 0.8 px feather, as `patch_r2.py` does, so that the old end at
+   x ≈ 2425 leaves no break or tone step in the stroke.
+4. Check at 300% against the master:
+   - one continuous tail from the rump to the tuft, the tuft whole with its mauve core;
+   - no straight edge and no speck of the star-flower;
+   - the herd's highest point on the card still at about y 1507 (the new mask's top is source y 2081, inside the crop).
+5. Re-encode with the same settings (1840 × 745, WebP quality 90, alphaQuality 100, effort 6), render (0 problems), re-run
+   both contact sheets, and record the fix in `D18-fixes.md`.
+
+My scratch simulation of steps 1–2 (`verify2/simfix.py`, `herd-simfix.png`, `simfix-4x.png`, outside the repository) shows
+the tail running on to its tuft as painted. The small break at the old edge in that copy comes from my crude feather, which
+step 3 avoids.
+
+#### V4 · could · both cards (shared asset) · a fleck of removed cow 7's hoof
+
+**Where.** Source x 1715–1724, y 2129–2136 (37 px at luminance ≥ 55, 24 px at ≥ 75). On the card: x 420–425, y 1534–1539,
+on the herd's top contour, left of centre.
+
+**Problem.**
+- The rest of that silver leg (x 1699–1720, y 2110–2134) is removed, but its hoof tip survives: a pale loop of about
+  2 × 4 card px, 1–2 px left of a kept star-flower's left petal (x ≥ 1725).
+- At 1:1 it is a speck, but it is still a piece of a removed animal.
+- The finisher's cut scan lists the cut edge beside it (x 1691–1718, cow 7), but not the tip that still shows.
+
+**Fix.**
+- Fill with ground (ring median plus the matched grain) the shown pixels of that leg's piece (box x 1699–1724,
+  y 2110–2136) that lie in x 1713–1724, y 2127–2138. Touch nothing else.
+- Keep the star-flower whole, with its own margin.
+- Check at 600%.
+
+#### V5 · could · both cards (shared asset) · the dim rim of a removed star-flower in the right bay
+
+**Where.** Source x 2798–2808, y 2707–2714 (43 px, master luminance 55–75). On the card: x 1055–1061, y 1874–1878.
+
+**Problem.** The rest of the star-flower (box x 2798–2829, y 2706–2723) lies in the transparent bay. The dim left tips of
+its petals remain as a faint gold smudge, 2–3 px right of a kept star-flower (x ≤ 2796). It is barely visible at 1:1.
+
+**Fix.** Fill those 43 px with ground (ring median plus grain), keeping the kept star-flower and its 3 px margin intact.
+
+V4 and V5 take seconds in the same patch as V3: do them there.
+
+### The independent hunt: what passed
+
+**The herd.** Besides V3–V5, the scans flag only what is meant to be there:
+- the V2 and F3 star-flowers touching cow 23's removed leg;
+- the top-left calf's hand-traced cut from the removed cows behind it (craft review, round 1 and F4);
+- the stubs above cow 42's head (x 2118–2127 and 2158–2172, y 2079–2098):
+  - the segmentation gives them to removed cow 2, and they run out through the crop's top line;
+  - the designer's hand-traced line cuts them off;
+  - the craft review looked at this head at 4× and passed it, and nothing above y 2079 could be restored;
+- at luminance 55 only, the edge of the mauve pond band at the foot, below the card's trim (card y 1912 and lower).
+
+Every hidden piece of leaf within 3 px of shown leaf is a whole star-flower, or part of a removed cow, dropped whole as the
+slate allows. At 1:1 the herd reads as the painting: no ruled cut, no orphan part and no seam.
+
+**Facts and script lines** (`verify/cp.cjs`, run again).
+- Every English line is verbatim from the slate, and 23 May 2027 is a Sunday.
+- ॥ श्री गणेशाय नमः ॥, शुभ विवाह and शुभ विवाह की तिथि are identical to `script_lines`, code point by code point:
+  - `lang` is sa, hi and hi;
+  - there are no hidden characters and no tracking.
+
+**Type.**
+- Every glyph comes from the web fonts: Vesper Libre, Vesper Libre Medium (the wedding's शुभ विवाह) and Gilda Display.
+  There is no system fallback and there are no console errors.
+- Shaping, at 1.3–2.2×:
+  - श्री forms its conjunct, and the e-matra sits over ण;
+  - नमः ends in the two-dot visarga, and ॥ comes from the same face;
+  - ि stands before व, त and थ, and ु hangs under श;
+  - की is whole, and the headline bar is unbroken.
+- The smallest type is 40 px (about 14 px on the phone), and every line reads on `sheet-phone.png`.
+- Contrast is 5.62:1 at worst (the gold invocation); "Save the Date" is at 6.44:1.
+
+**The text-free art.**
+- Both `.art.png` are calm, complete pieces.
+- The ground is clean from below the band to y 1490: the brightest pixel is 51.7 luminance, which is grain, and no rule or
+  text residue remains.
+- The herd starts at y 1507.
+
+**The pair.**
+- One ground, one herd and one type system; the save-the-date is the lighter, quicker card.
+- Culturally there is nothing to add: one Ganesh invocation, in the right register, and no deity or figure drawn.
+
+### Film
+
+- **Main film.** 25.105 s: open 5 bars and close 2, with 3 layers, 11 text images, no rest layer and `"warnings": []`.
+  - Frame 0 is the poster: names, date, herd and border.
+  - The invocation and heading arrive at 1 s, the hosts at 2 s, the parents at 3 s, and the details and the rule by 5 s.
+  - The card holds to 15.8 s, then one fade leads into the close, which holds the names and date to the end.
+  - The herd layer is re-cut from the current asset.
+  - No particles; parallax 0, vignette 0, shimmer 0; transition fade.
+- **Save-the-date cut.** 15.632 s, `"warnings": []`.
+  - Frame 0 shows the names and "23 May 2027" over the herd.
+  - The card is complete by 3 s, then holds still.
+- **Central, already reported by the finisher.**
+  - The close drops every line for about a second at 16 s before the names and date return.
+  - The fade scales the incoming frame even when it is the same card.
+- **Brief 6.4 on both cards** (measured ink):
+  - Latin date, time and venue at 40 px or more: 56 / 40 / 40 / 40 px on the wedding; 88 px (Sunday at 44) and 40 px on
+    the save-the-date.
+  - Names at 120 px; the rule is 3 px of flat ink.
+  - All text inside x 135–948, and inside y 189–1354 on the wedding and y 349–1167 on the save-the-date.
+  - Names and date inside y 600–1300: 679–801 and 978–1032 on the wedding; 673–795 and 886–1038 on the save-the-date.
+
+### design.json
+
+- **Site blocks.**
+  - Both cards: lettering serif, emphasis names, align center, backdrop none, and a full palette (ink, soft, accent,
+    accent2).
+  - The site colours are 11.29, 10.94 and 5.62:1 on the ground (6.44:1 for the save-the-date's accent).
+  - The text zones are {7, 8, 86, 64} and {7, 13, 86, 60}. Both sit on clear ground, between the band (to y 87) and the
+    herd (from y 1507).
+- **Film block.** Complete (preset, tonic, seed, order, bars, transition, arch, particles for all four scenes, parallax,
+  vignette, shimmer, grain, paper, gold). It is identical to both engine-written `film.json` files.
+- **Credits.** Both crops are credited with every field, and both asset files are present.
+- The concept's "every cow is a painter’s, whole" becomes true once V3 is fixed; no text change is needed.
+
+### Scratch
+
+`/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/D18/verify2/`:
+- scripts:
+  - `scan.py`, `scanT.py` (the luminance-55 variant), `detached.py`, `boxes.py`, `simfix.py`;
+  - `cmpstack.cjs` (master | asset in source coordinates), `cardcrop.cjs`;
+- evidence:
+  - V1 and V2: `v1v2-3x.png`;
+  - V3 and V4: `spots-6x.png`, `spots-ab-3x.png`, `card-ab.png`, `tail-2x.png`, `tuft-8x.png`,
+    `tuft-master-above-5x.png`;
+  - V5: `spots-cd-5x.png`;
+  - the rest of the sweep and the type: `detached-4x.png`, `simfix-4x.png`, `herd-1x.png`, `type-crops.png`, `art-pair.png`;
+- logs: `render.log`, `film-main.log`, `film-std.log`;
+- results: `scan.json`, `scan-55.json`, `detached.json`.
