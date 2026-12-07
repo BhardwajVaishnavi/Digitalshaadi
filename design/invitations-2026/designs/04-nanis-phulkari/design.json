@@ -2,7 +2,7 @@
  "slug": "nanis-phulkari",
  "title": "Nani’s Phulkari",
  "kind": "suite",
- "concept": "The family’s own nineteenth-century phulkari, photographed, cut to a straight panel and tacked onto plain card stock with a kesri running stitch along its inner edges only. The cloth is two real Punjabi head shawls in the Cleveland Museum of Art (1940.595 and 1925.475, CC0), shown at their own tones with every stain, mend and pieced seam left in: the madder lattice, the ivory bagh diamonds and the one plain diamond left as a nazar break are the embroiderer’s, not ours. Each card tacks a different part of the cloth to a different ground (surmai for the Anand Karaj, khaddar for the Maiyan, deep green for the Mehndi, night for the Jaggo, madder for the Reception), always running off the trim and stitched only where it meets the card, the way a textile is mounted for keeping rather than framed. The only drawn things are the stitch (irregular 9–12 px dashes with a twist line and a shadow, wandering slowly in its inset), one bagh diamond darned in nine 3 px rows at the foot of the wedding card, and the brass gaagar of the Jaggo. The type takes its manner from a gurdwara notice: Alegreya in its true small-caps cut for the names, Alegreya italic and roman at one size for everything else, lining figures, and Tiro Gurmukhi for ੴ and the function names, never tracked. It does not look AI-made because the ornament is a documented textile at native resolution, not an invented one; because the drawn work is measured and sparse (one 3 px thread, one 1 px hairline); and because the cards keep wide plain stock around a compact, ordered text block, with no glow, gradient, gold foil, figures, Khanda pattern or Golden Temple.",
+ "concept": "The family’s own nineteenth-century phulkari, photographed, cut to a straight panel and tacked onto plain card stock with a kesri running stitch along its inner edges only. The cloth is two real Punjabi head shawls in the Cleveland Museum of Art (1940.595 and 1925.475, CC0), shown at their own tones with every stain, mend and pieced seam left in: the madder lattice, the ivory bagh diamonds and the one plain diamond left as a nazar break are the embroiderer’s, not ours. Each card tacks a different part of the cloth to a different ground (surmai for the Anand Karaj, khaddar for the Maiyan, deep green for the Mehndi, night for the Jaggo, madder for the Reception), always running off the trim and stitched only where it meets the card, the way a textile is mounted for keeping rather than framed. The only drawn things are the stitch (irregular 14–22 px stitches of a 4 px thread, each turned and bowed a little, with its twist and its shadow, wandering slowly in its inset), one bagh diamond at the foot of the wedding card, darned in floats that change direction from lozenge to lozenge, and the brass gaagar of the Jaggo, darned in floss in the same hand. The type takes its manner from a gurdwara notice: Alegreya in its true small-caps cut for the names, Alegreya italic and roman at one size for everything else, lining figures, and Tiro Gurmukhi for ੴ and the function names, never tracked. It does not look AI-made because the ornament is a documented textile at native resolution, not an invented one; because the drawn work is measured and sparse (one 4 px thread, and darned floss in the suite’s two drawings); and because the cards keep wide plain stock around a compact, ordered text block, with no glow, gradient, gold foil, figures, Khanda pattern or Golden Temple.",
  "style": "TRADITIONAL",
  "traditions": [
   "SIKH"
@@ -31,6 +31,7 @@
    "#f6ecda"
   ]
  },
+ "print_limit": "The Maiyan, Mehndi and Jaggo cards show their cloth at 1.0×, 0.86× and 1.0× of the museum images, so they are sharp to about 1080 px wide (3.6 in at 300 dpi); the Anand Karaj and Reception bands (0.5× and 0.49×) hold to 2×. For a larger print, recrop those three wider and show them at 0.5–0.72×, then re-check the seam and the nazar break. Carry this into the Canva notes when the cards are imported (review C11).",
  "cards": [
   {
    "function": "WEDDING",
@@ -74,7 +75,7 @@
      "x": 36,
      "y": 40,
      "w": 57,
-     "h": 34
+     "h": 36
     }
    }
   },
@@ -97,7 +98,7 @@
      "x": 10,
      "y": 40,
      "w": 80,
-     "h": 34
+     "h": 36
     }
    }
   },
@@ -120,7 +121,7 @@
      "x": 17,
      "y": 41,
      "w": 76,
-     "h": 33
+     "h": 36
     }
    }
   },
@@ -143,7 +144,7 @@
      "x": 10,
      "y": 18,
      "w": 80,
-     "h": 54
+     "h": 58
     }
    }
   }
@@ -168,7 +169,8 @@
   "shimmer": 0,
   "grain": 0.03,
   "gold": "#e4a03c",
-  "paper": "#29324a"
+  "paper": "#29324a",
+  "bpm": 84
  },
  "credits": [
   {
@@ -198,7 +200,7 @@
    "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
   },
   {
-   "asset": "assets/jaggo-strip.jpg",
+   "asset": "assets/jaggo-strip.png",
    "museum": "Cleveland Museum of Art",
    "id": "1940.595",
    "title": "Head Shawl (\"Phulkari\")",
@@ -207,7 +209,7 @@
    "license_field": "share_license_status",
    "license_value": "CC0",
    "url": "https://clevelandart.org/art/1940.595",
-   "crop": "(392,40)-(512,1905) of the museum image, levels only; shown at 1.0× (Jaggo)",
+   "crop": "(392,24)-(512,1914) of the museum image, levels only, with an alpha mask that follows the shawl’s own hem at both ends (the cloth is not retouched); shown at 1.0× (Jaggo)",
    "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
   },
   {

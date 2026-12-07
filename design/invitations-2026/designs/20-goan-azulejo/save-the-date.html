@@ -16,19 +16,19 @@
   .cobalt{color:var(--cobalt)}
   .name{font-family:'Corinthia',cursive;font-weight:400;font-size:150px;line-height:180px;font-variant-numeric:normal}
   .amp{margin:0 -8px 0 9px}   /* Corinthia: the ink gaps either side of the ampersand are 12 and 29 px; this evens them at 21 */
-  .stack{font-size:56px}   /* the date painted on the 3 x 3 panel: the day and the month across its top and bottom rows in the line ink, italic; the figure alone on the centre tile in cobalt */
+  .stack{font-size:64px}   /* the date painted on the 3 x 3 panel: the day and the month across its top and bottom rows in the line ink, italic; the figure alone on the centre tile in cobalt */
   .stack>span{display:block;width:fit-content;margin-left:auto;margin-right:auto}
-  .d56{font-size:56px;line-height:70px}
+  .d64{font-size:64px;line-height:80px}
   .d200{font-size:200px;line-height:220px}
 </style></head><body>
-<main id="card" data-function="SAVE_THE_DATE">
+<main id="card" data-function="SAVE_THE_DATE" data-date="2028-01-08">
   <svg class="layer" id="wall" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
   <svg class="layer" id="plinth" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
   <svg class="layer" id="tiles" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
 
   <div class="tx it cobalt" data-role="title" data-group="3" data-base="520">Save the date</div>
   <div class="tx name" data-role="names" data-group="3" data-base="684">Leanne <span class="amp">&amp;</span> Craig</div>
-  <div class="tx stack" data-role="date" data-group="4"><span class="d56 it" data-base="952">Saturday</span> <span class="d200 cobalt" data-base="1160">8</span> <span class="d56 it" data-base="1284">January 2028</span></div>
+  <div class="tx stack" data-role="date" data-group="4"><span class="d64 it" data-part="weekday" data-base="952">Saturday</span> <span class="d200 cobalt" data-part="numeral" data-base="1156">8</span> <span class="d64 it" data-part="month" data-base="1280">January 2028</span></div>
   <div class="tx" data-role="venue" data-group="4" data-base="1456">Siolim, Goa</div>
   <div class="tx it" data-role="note" data-group="4" data-base="1508">Invitation to follow</div>
 </main>
@@ -38,10 +38,13 @@ window.ready = (async function () {
   // nameplate's 180 px tiles (x 262-818, y 820-1376) set into the wall with the date painted across it
   document.getElementById('wall').innerHTML = AZ.wall('w-', 163);
   document.getElementById('plinth').innerHTML = AZ.plinth('p-', 163);
+  // no glaze pool may sit behind the date (a light patch behind the figure reads as a glow): the boxes are the ink of
+  // "Saturday", the "8" and "January 2028" with 6 px to spare
+  const dateInk = [[426, 903, 653, 971], [493, 1033, 585, 1163], [356, 1237, 711, 1299]];
   document.getElementById('tiles').innerHTML = `<defs>${AZ.tileDefs('t-', 163)}</defs>` +
     AZ.crossTile('t-', { x: 480, y: 150, seed: 167 }) +
-    AZ.panel('t-', { x: 262, y: 820, cols: 3, rows: 3, seed: 163 });
-  await Promise.all(['400 150px Corinthia', '400 40px "Crimson Pro"', 'italic 400 40px "Crimson Pro"', 'italic 400 56px "Crimson Pro"', '400 200px "Crimson Pro"']
+    AZ.panel('t-', { x: 262, y: 820, cols: 3, rows: 3, seed: 163, clear: dateInk });
+  await Promise.all(['400 150px Corinthia', '400 40px "Crimson Pro"', 'italic 400 40px "Crimson Pro"', 'italic 400 64px "Crimson Pro"', '400 200px "Crimson Pro"']
     .map((fnt) => document.fonts.load(fnt)));
   await document.fonts.ready;
   AZ.setBaselines();
@@ -51,6 +54,8 @@ window.ready = (async function () {
   const date = document.querySelector('.tx[data-role="date"]');
   AZ.stackBaselines(date);
   AZ.groutCut(date, [[446, 450], [630, 634]], []);
+  // the date guard: the day, the figure and the month must agree with #card[data-date] (a mismatch fails the render)
+  AZ.checkDate();
 })();
 </script>
 </body></html>

@@ -6,20 +6,28 @@
  * Everything is seeded (Craft.rng): a card renders identically every time and in every film frame.
  *
  *   NP.FN[fn]        {ground, ink, accent, thread} per function (wedding, haldi, mehendi, sangeet, reception)
- *   NP.PANELS[fn]    {src, x, y, w, h, tack:[edges]}: the slate’s five museum panels, in card px (edges: top, right,
- *                    bottom, left; every on-card edge is tacked, every off-card edge runs off the trim)
- *   NP.LW            the stroke family: thread 3 px, hair 1 px
+ *   NP.PANELS[fn]    {src, x, y, w, h, tack:[edges], ends?, edge?}: the slate’s five museum panels in card px (the
+ *                    Maiyan and Jaggo placements as amended in finisher round 1); edges: top, right, bottom, left;
+ *                    every on-card edge is tacked, every off-card edge runs off the trim
+ *   NP.FLOSS[fn]     the cloth’s luminance under each tacked edge’s stitch, measured offline from the assets
+ *   NP.LW            the stroke family: the tacking thread 4 px (NP.ST.w), the hairline 1 px (its twist lines);
+ *                    the darned floss of the bagh and the gaagar is laid as floats with its own widths
  *   NP.ground(svg, fn)              the card stock in #bg: the function’s ground with a 3% tooth and fibre
- *   NP.panel(div, fn | spec, opts)  a .layer div: the crop at its own tones, a 1 px 20% contact shadow on every on-card
- *                                   edge, the running stitch 10–14 px inside every tacked edge. opts: {seed, thread}
- *   NP.stitchRun(a, b, n, opts)     one run of running stitch (SVG), used by NP.panel; a, b = [x, y]; n = inward normal
+ *   NP.panel(div, fn | spec, opts)  a .layer div: the crop at its own tones; every on-card cut edge wobbles 0–1 px and
+ *                                   carries a turned-hem crest, a fold line 5 px in and a soft contact shadow; the
+ *                                   running stitch 12 px inside every tacked edge. opts: {seed, thread}
+ *   NP.stitchRun(a, b, n, opts)     one run of running stitch (SVG), used by NP.panel; a, b = [x, y]; n = inward normal;
+ *                                   stitches 14–22 px, gaps 8–14 px, a 4 px thread with its twist and shadow (NP.ST)
  *   NP.bagh(cx, cy, {size: 96})     the bagh diamond (SVG string, for an <svg class="layer" id="bagh-diamond">): its
- *                                   filters, path#bagh-ground, then g#bagh-rows holding nine darn rows, each its own
- *                                   <path data-step="1…9"> in stitching order (the film stitches it row by row); the
- *                                   picks are counted on nested diamonds, so it is exactly symmetric
- *   NP.gaagar(cx, base, {h: 220})   the Jaggo gaagar (SVG string): a Punjabi brass gaagar h px tall (foot to rim) with
- *                                   five dough diyas round its mouth, flat almond flames in kesri; base = the y of its
- *                                   foot; film hook: g.diya[data-diya] > path.flame, path.core
+ *                                   filters, path#bagh-ground, then g#bagh-rows holding nine passes of darned floss,
+ *                                   each a <g data-step="1…9"> in stitching order (the film can stitch it pass by
+ *                                   pass); four lozenges, floats 7.5 px on a 10 px pitch in two directions and two
+ *                                   tones; counted, so it is exactly symmetric
+ *   NP.gaagar(cx, base, {h: 220})   the Jaggo gaagar (SVG string): a Punjabi brass gaagar h px tall (foot to rim),
+ *                                   darned in floss as a phulkari motif, with five dough diyas round its mouth (three
+ *                                   in front, two behind), each flame satin floats of kesri round one cream core
+ *                                   float; base = the y of its foot; film hooks: g.gaagar > path.gaagar-body,
+ *                                   g.diya[data-diya] > path.flame, path.core
  *   NP.tooth(id, seed, {k, streak}) the card’s tooth as a <filter> for a drawn shape (used by the bagh and the gaagar)
  *   NP.mix(a, b, t), NP.lum(hex)    colour helpers (mix two hex colours; WCAG relative luminance)
  * No feDisplacementMap anywhere: the stitch is drawn thread by thread, the geometry is crisp with the card’s own grain.
@@ -44,17 +52,39 @@
     sangeet:   { ground: '#1b1e2b', ink: '#efe5d1', accent: '#e4a03c', thread: '#e4a03c' },
     reception: { ground: '#6b1b1a', ink: '#f6ecda', accent: '#e4a03c', thread: '#e4a03c' },
   };
-  // One stroke family for the suite: the 3 px thread (stitch dashes, darn floats, any rule) and the 1 px hairline
-  // (the twist line, the thread’s shadow, the contact shadow).
-  NP.LW = { thread: 3, hair: 1 };
+  // One stroke family for the suite: the 4 px tacking thread (review C2; NP.ST.w takes it from here) and the 1 px
+  // hairline (the thread's twist lines, the hem's fold line). The thread's shadow is the same thread offset, and the
+  // contact shadow is a CSS drop-shadow; the bagh's and the gaagar's floss are floats of their own widths, not lines.
+  NP.LW = { thread: 4, hair: 1 };
 
   // ---------------------------------------------------------------- the panels (slate S04, art_source and craft_system)
   NP.PANELS = {
     wedding:   { src: 'assets/ak-band.jpg',        x: 0,   y: 0,    w: 1080, h: 340,  tack: ['bottom'] },
-    haldi:     { src: 'assets/maiyan-panel.jpg',   x: 0,   y: 320,  w: 336,  h: 800,  tack: ['top', 'right', 'bottom'] },
+    // the Maiyan panel 13 px lower than the slate's y 320 (finisher round 1): at 160 px (review C7) the headline's top
+    // bar sits at y 849–860, and the cloth's madder seam (panel y 516–527) comes down to meet it
+    haldi:     { src: 'assets/maiyan-panel.jpg',   x: 0,   y: 333,  w: 336,  h: 800,  tack: ['top', 'right', 'bottom'] },
     mehendi:   { src: 'assets/mehndi-panel.jpg',   x: 110, y: 0,    w: 860,  h: 516,  tack: ['left', 'right', 'bottom'] },
-    sangeet:   { src: 'assets/jaggo-strip.jpg',    x: 0,   y: 27,   w: 120,  h: 1865, tack: ['top', 'right', 'bottom'] },
-    reception: { src: 'assets/reception-band.jpg', x: 0,   y: 1699, w: 1080, h: 221,  tack: ['top'] },
+    // the Jaggo strip keeps the shawl's own hem at both ends (review C10): its alpha follows the hem, so the stitch
+    // follows the hem's slope (ends: the hem line's y at the strip's left and right edges)
+    sangeet:   { src: 'assets/jaggo-strip.png',    x: 0,   y: 14,   w: 120,  h: 1890, tack: ['top', 'right', 'bottom'],
+                 ends: { top: [24.1, 20.9], bottom: [1899.3, 1898.6] } },
+    // the Reception band's top is a turned hem (review C6): a 2 px crest at 18%, a deeper contact shadow
+    reception: { src: 'assets/reception-band.jpg', x: 0,   y: 1699, w: 1080, h: 221,  tack: ['top'],
+                 edge: { crest: 2, crestA: 0.18, shadow: [0.35, 0.3] } },
+  };
+
+  // The cloth under each tacked edge's stitch (review C2: where the stitch crosses ivory floss, the kesri is mixed 20%
+  // toward madder so it holds): the cloth's relative luminance along the stitch track (12 px inside the edge, a 6 px
+  // window), one hex digit (x 15) every 4 px from 24 px before the edge's start (its first corner, clockwise) to 24 px
+  // after its end. Measured from the assets themselves (a scratch script over NP.PANELS), in the panel's own frame, so
+  // moving a panel does not change it; re-measure if a crop changes. The page cannot read the images' pixels itself:
+  // the cards load from file://, where a canvas over an image is tainted.
+  NP.FLOSS = {
+    wedding: { bottom: '7777777731257888987522588888888731358899874257888888887522689986323578888877763125899975225888888888742247899986312577778888742258999986313688999997423689999973136888888886313689989863137888888874237889998632467777777632367888886412477788777632468888763125885122211222222222222222222' },
+    haldi: { top: '3333333333344445445443344444444443344444444445544445444445543334444444455443344433123344344444444', right: '333333334445444223444443234444444444444444443333444554544322234444444444433234445454455444433444555655544311122333333333333334344444443111222222112221112333233333322333332333434333333322233333344322222222222222222', bottom: '2222222222223223233333333334333333333333333333333333333333333333333332333333332112222332222222222' },
+    mehendi: { left: '6666666667777777777776311112344211114788877777764111467788877777777787642111256776311113567411111257877777777776777776777667641111113788888888', right: '7777777777777752111245677776776311114677777652111135666555555432112467887888887875312357887777777421246787787777777652111124677776421111111111', bottom: '111111111136777777788777777777765211111123554321111146777777776677777667753111111111111112567777777766777777777764211111111112578777788777777777777775211111111113676666778777877887777777741111111111124666777777777777777766666666' },
+    sangeet: { top: '2222222233333333233233333333333333333333333', right: '33333333333343444444333333333333322223334334433333334333344443334444434311111145444344333333333332222223222332222222222333322222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222221111111111111111112355444445556667742222122222222222222222222232222222222356666666667777753333333333333333333333333333333333333333334444444443333444334444444444443344444433443443444444444444444443444444333322222222', bottom: '3333333333333333333333333333333333333333333' },
+    reception: { top: '7777777766665213454211477777777777411122112566677777777621134211367777777777642111111125777777777763112211136777877777752111111477787777777776311111267788777777777664211111147777888778777776311111147777778888877777311111147777777777777777411111136777777778887763111111147777777777777' },
   };
 
   // ---------------------------------------------------------------- helpers
@@ -110,8 +140,11 @@
   // ±3–5° off the track, bowed 0.5–1 px at its middle and pinched to 2.4 px where it enters the cloth; 2–3 short 1 px
   // ply lines cross it (the twist, one handedness for the whole thread); its shadow is the same thread 1.5 px down and
   // right at 40%. At every gap the thread is under the cloth, so nothing is drawn there.
-  //   opts: {rnd, fixA, fixB (ends that are corners: start or end exactly there), thread (colour)}
-  NP.ST = { dash: [14, 22], gap: [8, 14], w: 4, end: 0.6, turn: [3, 5], sag: [0.5, 1], wander: 3, knot: 120,
+  // Where the stitch crosses light floss (the cloth's luminance 0.4 or more under it), its thread is mixed 20% toward
+  // madder so it holds (review C2); over madder and the darker gold floss the kesri is already the lighter thing.
+  //   opts: {rnd, fixA, fixB (ends that are corners: start or end exactly there), thread (colour),
+  //          lumAt (card point -> the cloth's luminance there, 0–1; optional)}
+  NP.ST = { dash: [14, 22], gap: [8, 14], w: NP.LW.thread, end: 0.6, turn: [3, 5], sag: [0.5, 1], wander: 3, knot: 120,
             shadow: [0.9, 1.2, 0.4] };
   // one stitch as a filled outline: a quadratic from A to B bowed by `sag` px, half-width hw at the middle, pinched to
   // hw * end at both holes, with small round tips
@@ -177,7 +210,9 @@
       const ang = Math.atan2(H1[1] - H0[1], H1[0] - H0[0]) + (rnd() < 0.5 ? -1 : 1) * rr(S.turn) * Math.PI / 180;
       const A = [m[0] - Math.cos(ang) * half, m[1] - Math.sin(ang) * half], B = [m[0] + Math.cos(ang) * half, m[1] + Math.sin(ang) * half];
       const sag = (rnd() < 0.5 ? -1 : 1) * rr(S.sag);
-      const tone = mix(col, rnd() < 0.5 ? '#fff6dc' : '#5a2a08', rnd() * 0.05);   // one thread, lit a little differently per stitch
+      const lit = o.lumAt ? o.lumAt(m) : 0, toMadder = 0.2 * Math.max(0, Math.min(1, (lit - 0.33) / 0.07));
+      const base = toMadder > 0 ? mix(col, NP.C.madder, toMadder) : col;
+      const tone = mix(base, rnd() < 0.5 ? '#fff6dc' : '#5a2a08', rnd() * 0.05);   // one thread, lit a little differently per stitch
       const T = threadPath(A, B, sag, S.w / 2, S.end);
       sh += `<path transform="translate(${sdx} ${sdy})" d="${T.d}"/>`;
       th += `<path fill="${tone}" d="${T.d}"/>`;
@@ -222,6 +257,7 @@
     const ext = 24;   // runs that leave the card start or end this far past the trim
     const IN = 12;    // the stitch's inset, and the corner hole where two tacked runs meet
     const ends = p.ends || {};
+    const floss = (typeof which === 'string' && NP.FLOSS[which]) || {};
     const unit = (s, t) => { const l = Math.hypot(t[0] - s[0], t[1] - s[1]); return [(t[0] - s[0]) / l, (t[1] - s[1]) / l]; };
     // the image box, and the cloth's edge lines (the box, except where the shawl's own hem ends it)
     const box = { top: [[x, y], [x + w, y]], right: [[x + w, y], [x + w, y + h]], bottom: [[x + w, y + h], [x, y + h]], left: [[x, y + h], [x, y]] };
@@ -267,7 +303,13 @@
       const u = dir(e), n = nrm(e), t = edge[e][1], me = offLine(e, IN);
       const a = fixA ? meet(e, IN, pv, IN) : [me.p[0] - u[0] * ext, me.p[1] - u[1] * ext];
       const b = fixB ? meet(e, IN, nx, IN) : [t[0] + n[0] * IN + u[0] * ext, t[1] + n[1] * IN + u[1] * ext];
-      runs += NP.stitchRun(a, b, n, { rnd, fixA, fixB, thread });
+      const prof = floss[e], s0 = edge[e][0];
+      const lumAt = prof ? (q) => {
+        const sv = (q[0] - s0[0]) * u[0] + (q[1] - s0[1]) * u[1];
+        const i = Math.max(0, Math.min(prof.length - 1, Math.round((sv + 24) / 4)));
+        return parseInt(prof[i], 16) / 15;
+      } : null;
+      runs += NP.stitchRun(a, b, n, { rnd, fixA, fixB, thread, lumAt });
     }
     const id = 'np-' + (p.id || (typeof which === 'string' ? which : 'panel'));
     const crestSvg = crest.filter((pl) => pl.length > 1).map((pl) => `<polyline points="${pl.map((q) => `${f(q[0])},${f(q[1])}`).join(' ')}"/>`).join('');
@@ -287,103 +329,91 @@
   };
 
   // ---------------------------------------------------------------- the bagh diamond
-  // A solid gold diamond (its own path, #bagh-ground, with the card's tooth in it) and its darn rows laid over it:
-  // nine rows of 3 px floats on a 10 px pitch, each row one <path data-step="1…9"> in stitching order (top to bottom,
-  // the needle running left to right, then right to left, so a row's segments are listed in needle order). The picks
-  // (the 2 px gaps where the needle takes up a thread of the ground) are counted as in a bagh: they fall on nested
-  // diamonds 16 px apart round a centre pick, so the darning draws the same nested diamond as the cloth's own bagh
-  // motifs. Darning is counted on the ground's threads, so the picks sit exactly on the count and the diamond is exactly
-  // symmetric (the hand shows in the tacking stitch, never here). Floats shorter than 6 px are not made (two picks that
-  // close become one). The rows share one filter: the float ends softened (floss is pinched where it enters the
-  // ground), fine fibre streaks along each float and a faint 1 px shadow under it.
-  // Nothing in it repeats finer than 10 px.
-  //   NP.bagh(cx, cy, {size: 96, rows: 9, pitch: 10, ring: 16, seed}) -> SVG string (defs, #bagh-ground, #bagh-rows)
+  // Darned as a bagh is darned (finisher round 1, review C3): the floss covers the ground and the pattern comes from
+  // the direction of the floats. The two diagonals divide the 96 px diamond into four lozenges (AD20: one float
+  // direction per lozenge, so the light changes between them): horizontal floats in #F2C46B in the top and bottom
+  // lozenges, vertical floats in #E6B254 in the left and right ones, each 7.5 px thick on the slate's 10 px pitch, so
+  // only 2.5 px valleys of the solid #E3A73A ground (path#bagh-ground, kept as its own path) show between them, and the
+  // same valley runs along both diagonals where the lozenges meet. A band is many passes of floss laid side by side, so
+  // its ends follow the motif's outline (the diamond's edge, the diagonals) as a bagh's do. Darning is counted, so it is
+  // exactly symmetric (the hand shows in the tacking stitch); flat tones and the card's tooth only, no per-float shadow
+  // or highlight. Nothing in it repeats finer than 10 px. Nine passes in stitching order, each a <g data-step="1…9"> in
+  // g#bagh-rows (the film can stitch it pass by pass): pass m holds the m-th row of the top or bottom lozenge and the
+  // m-th column of the left or right one, so the darning runs from the top and left tips to the bottom and right
+  // tips; pass 5 is the square float at the centre, where the four lozenges meet.
+  //   NP.bagh(cx, cy, {size: 96, pitch: 10, float: 7.5, tones: [h, v], ground, seed}) -> SVG string
   NP.bagh = function (cx, cy, o = {}) {
-    const S = o.size ?? 96, h = S / 2, rows = o.rows ?? 9, pitch = o.pitch ?? 10, ring = o.ring ?? 16;
-    const ground = o.ground ?? NP.C.baghGround, floss = o.floss ?? NP.C.baghFloss;
+    const S = o.size ?? 96, A = S / 2, pitch = o.pitch ?? 10, t = (o.float ?? 7.5) / 2;
+    const valley = pitch - 2 * t, d = (valley / 2) * Math.SQRT2;   // a float ends valley/2 short of a diagonal
+    const ground = o.ground ?? NP.C.baghGround, [toneH, toneV] = o.tones ?? [NP.C.baghFloss, '#e6b254'];
     const seed = o.seed ?? NP.SEED;
-    const pick = 2, margin = 2.5, minFloat = 6;
-    let rowsSvg = '';
-    for (let i = 0; i < rows; i++) {
-      const dy = (i - (rows - 1) / 2) * pitch, yy = cy + dy;
-      const hw = h - Math.abs(dy) - NP.LW.thread / 2 - margin;   // the float's square end stays inside the diamond
-      if (hw <= 2) continue;
-      const x0 = cx - hw, x1 = cx + hw;
-      // picks where the nested diamonds |x| + |dy| = k * ring cross this row
-      let at = [];
-      for (let k = 0; k * ring - Math.abs(dy) <= hw; k++) {
-        const r = k * ring - Math.abs(dy);
-        if (r < 0) continue;
-        if (r === 0) at.push(0); else at.push(-r, r);
+    // one band, its centre line c (> 0) from the centre, in (u along it, v across it); its ends on the outline
+    // |u| + |v| = A or on the diagonal |u| = |v| - d, whichever is nearer
+    const band = (c) => {
+      const e = (v) => Math.min(A - v, v - d), vs = (A + d) / 2, v0 = c - t, v1 = c + t;
+      const at = [v0, ...(vs > v0 && vs < v1 ? [vs] : []), v1];
+      return [...at.map((v) => [e(v), v]), ...at.slice().reverse().map((v) => [-e(v), v])];
+    };
+    const poly = (pts) => 'M' + pts.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L') + ' Z';
+    let passes = '';
+    for (let m = 1; m <= 9; m++) {
+      const kk = m - 5, c = Math.abs(kk) * pitch, sg = Math.sign(kk);
+      let inner;
+      if (kk === 0) {
+        const s = pitch - t - valley;   // the centre float, square, a valley from the four innermost bands
+        inner = `<path class="h" d="${poly([[cx - s, cy - s], [cx + s, cy - s], [cx + s, cy + s], [cx - s, cy + s]])}" fill="${toneH}"/>`;
+      } else {
+        const b = band(c);
+        const hRow = b.map(([u, v]) => [cx + u, cy + sg * v]);   // top lozenge (kk < 0) or bottom (kk > 0)
+        const vCol = b.map(([u, v]) => [cx + sg * v, cy + u]);   // left lozenge (kk < 0) or right (kk > 0)
+        inner = `<path class="h" d="${poly(hRow)}" fill="${toneH}"/><path class="v" d="${poly(vCol)}" fill="${toneV}"/>`;
       }
-      at = at.filter((r) => hw - Math.abs(r) - pick / 2 >= minFloat).sort((p, q) => p - q);
-      // two picks closer than a float become one, at their middle
-      const merged = [];
-      for (const r of at) {
-        const last = merged[merged.length - 1];
-        if (last != null && r - last < minFloat + pick) merged[merged.length - 1] = (last + r) / 2; else merged.push(r);
-      }
-      const cuts = merged.map((r) => cx + r);
-      const segs = [];
-      let s = x0;
-      for (const c of cuts) { segs.push([s, c - pick / 2]); s = c + pick / 2; }
-      segs.push([s, x1]);
-      const ltr = i % 2 === 0;
-      const ordered = ltr ? segs : segs.slice().reverse().map(([p0, p1]) => [p1, p0]);
-      const d = ordered.map(([p0, p1]) => `M${f(p0)} ${f(yy)} H${f(p1)}`).join(' ');
-      rowsSvg += `<path data-step="${i + 1}" d="${d}" fill="none" stroke="${floss}" stroke-width="${NP.LW.thread}" stroke-linecap="butt"/>`;
+      passes += `<g data-step="${m}">${inner}</g>`;
     }
-    return `<defs>
-  ${NP.tooth('bagh-tooth', seed + 21)}
-  <filter id="bagh-floss" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-    <feGaussianBlur in="SourceAlpha" stdDeviation="0.45" result="b"/>
-    <feComponentTransfer in="b" result="body"><feFuncA type="linear" slope="2.6" intercept="-0.75"/></feComponentTransfer>
-    <feOffset in="body" dx="0" dy="1" result="o"/>
-    <feFlood flood-color="#6a3b08" flood-opacity="0.3"/>
-    <feComposite in2="o" operator="in" result="shadow"/>
-    <feFlood flood-color="${floss}"/>
-    <feComposite in2="body" operator="in" result="fl"/>
-    <feTurbulence type="fractalNoise" baseFrequency="0.035 0.95" numOctaves="2" seed="${seed + 23}" result="n"/>
-    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1 0 0 0 0 0.97 0 0 0 0 0.88 0.55 0 0 0 -0.24" result="hi"/>
-    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.55 0 0 0 0 0.33 0 0 0 0 0.05 -0.55 0 0 0 0.3" result="lo"/>
-    <feMerge result="m"><feMergeNode in="fl"/><feMergeNode in="hi"/><feMergeNode in="lo"/></feMerge>
-    <feComposite in="m" in2="body" operator="in" result="floss"/>
-    <feMerge><feMergeNode in="shadow"/><feMergeNode in="floss"/></feMerge>
-  </filter>
-</defs>` +
-      `<path id="bagh-ground" d="M${f(cx)} ${f(cy - h)} L${f(cx + h)} ${f(cy)} L${f(cx)} ${f(cy + h)} L${f(cx - h)} ${f(cy)} Z" fill="${ground}" filter="url(#bagh-tooth)"/>` +
-      `<g id="bagh-rows" filter="url(#bagh-floss)">${rowsSvg}</g>`;
+    return `<defs>${NP.tooth('bagh-tooth', seed + 21)}${NP.tooth('bagh-floss', seed + 23, { streak: 0 })}</defs>` +
+      `<path id="bagh-ground" d="M${f(cx)} ${f(cy - A)} L${f(cx + A)} ${f(cy)} L${f(cx)} ${f(cy + A)} L${f(cx - A)} ${f(cy)} Z" fill="${ground}" filter="url(#bagh-tooth)"/>` +
+      `<g id="bagh-rows" filter="url(#bagh-floss)">${passes}</g>`;
   };
 
   // ---------------------------------------------------------------- the Jaggo gaagar
-  // A Punjabi brass gaagar seen from the front and a little above (a horizontal circle is an ellipse, ry = 0.14 rx):
-  // a low ring foot, a round, squat belly (208 px wide when h is 220), a shoulder, a short neck and a flared, rolled lip
-  // whose top face catches the lamps' light; lathe-turned engraving in the suite's stroke family (a 3 px line with a
-  // 1 px hairline beside it at the shoulder and the lower belly, one hairline round the neck), clipped to the pot; five
-  // dough diyas round the mouth (two behind, two at the sides, one in front), each with a flat almond flame in kesri and
-  // a pale core, the flames leaning a little from the card's rng. Flat colour with the card's tooth inside (NP.tooth,
-  // streak 0: brass has no fibre). No glow, no shading, no highlight.
-  // Film hook: g.gaagar holds path.gaagar-body, the engraving and five g.diya[data-diya="1…5"] (back to front), each
-  // with its path.flame and path.core, so the engine can flicker the flames alone.
-  //   NP.gaagar(cx, base, {h: 220, brass, lit, engrave, dough, oil, flame, core, id, seed}) -> SVG string;
-  //   base = the y of the foot; the flames reach about 1.16 h above it.
+  // Darned in floss as a phulkari motif, in the suite's textile hand (finisher round 1, review C1: the flat drawing read
+  // as a stock pot-with-diyas icon). A Punjabi brass gaagar seen from the front and a little above (a horizontal circle
+  // is an ellipse, ry = 0.14 rx): a ring foot, a round, squat belly (208 px wide when h is 220), a shoulder, a short neck
+  // and a flared, rolled lip. Under the floss, path.gaagar-body is the pot's ground in a darker brass, held 1.2 px inside
+  // the outline, so the float ends make the edge and the valleys between the floats read as the ground between rows of
+  // darning. On it: (1) the belly in horizontal brass floats 6 px thick on a 9 px pitch (counted at the front of the
+  // pot), each row following the belly's own ellipse, broken by picks into floats about 24 px long and offset by half a
+  // float from row to row, clipped to the silhouette; (2) the neck and the foot band in vertical floats, lighter, so the
+  // light changes between them (AD20); (3) the two engraved bands of the brass as rows of counted two-float chevrons in
+  // the engraving colour; (4) the lip in two rows of horizontal floats, under a flat rim. On the rim, five dough diyas
+  // as a Jaggo gaagar carries them: three on its front, two behind them 11 px higher at 0.85×, between and partly
+  // behind the front flames; each diya a small darned saucer (two dough floats round its bowl and its oil), each flame
+  // three or four satin floats of kesri laid from the wick to the tip with one cream core float, leaning a little from
+  // the card's rng. Flat floss tones with the card's tooth inside (NP.tooth, streak 0); no glow, shading or highlight.
+  // Film hook: g.gaagar holds path.gaagar-body, the floss and five g.diya[data-diya="1…5"] (back to front), each with
+  // its path.flame and path.core, so the engine can flicker the flames alone.
+  //   NP.gaagar(cx, base, {h: 220, brass, lit, engrave, under, dough, oil, flame, core, id, seed}) -> SVG string;
+  //   base = the y of the foot at its sides (the foot's front curve dips 5 px below it); the flames reach about
+  //   1.15 h above it.
   NP.gaagar = function (cx, base, o = {}) {
     const H = o.h ?? 220, k = H / 220, T = 0.14;
     const brass = o.brass ?? '#b0843a', lit = o.lit ?? '#d1a352', engrave = o.engrave ?? '#5f3f13';
+    const under = o.under ?? mix(brass, engrave, 0.38);
     const dough = o.dough ?? '#e0c38f', oil = o.oil ?? '#b8955c';
     const flame = o.flame ?? NP.C.kesri, core = o.core ?? '#fbe3a4';
     const id = o.id ?? 'gaagar', rnd = C.rng((o.seed ?? NP.SEED) + 41);
+    const FW = 6, PITCH = 9, PICK = 1.5, FL = 38;   // float width, row pitch, pick, float length (along the row)
     const X = (dx) => f(cx + dx * k), Y = (dy) => f(base - dy * k), P = (dx, dy) => `${X(dx)} ${Y(dy)}`;
     // the left half of the silhouette from the foot to the rim, as [end] and [cmd, ...controls, end] in (dx, dy) with
     // dx the distance from the axis and dy the height above the foot
-    const SIL = [[34, 0], ['L', 30, 8],
-      ['C', 66, 10, 104, 38, 104, 80],      // the lower belly, out to its widest
-      ['C', 104, 122, 78, 148, 54, 156],    // up to the shoulder
-      ['C', 45, 159, 39, 165, 38, 173],     // into the neck
-      ['L', 37, 184],
-      ['C', 38, 194, 48, 201, 60, 204],     // the lip flares
+    const SIL = [[34, 0], ['L', 31, 12],                  // the ring foot
+      ['C', 64, 13, 104, 40, 104, 82],      // the lower belly, out to its widest
+      ['C', 104, 124, 78, 148, 54, 157],    // up to the shoulder
+      ['C', 45, 160, 39, 166, 38, 174],     // into the neck
+      ['L', 37, 186],
+      ['C', 38, 195, 48, 201, 60, 204],     // the lip flares
       ['C', 64, 206, 64, 212, 60, 214]];    // and rolls over
-    const RIM = 214, R = 60;
+    const RIM = 214, R = 60, FOOT = 12, SHOULDER = 157, LIP = 186;
     const ends = SIL.map((s) => s.slice(-2));
     let d = `M${P(-ends[0][0], ends[0][1])}`;
     for (const [c, ...v] of SIL.slice(1)) {
@@ -391,51 +421,151 @@
       d += ` ${c}${pts.join(' ')}`;
     }
     d += ` A${f(R * k)} ${f(R * T * k)} 0 0 1 ${P(R, RIM)}`;   // across the back of the rim
-    for (let i = SIL.length - 1; i >= 1; i--) {                  // and down the right side, each segment reversed
+    for (let i = SIL.length - 1; i >= 1; i--) {                  // down the right side, each segment reversed
       const [c, ...v] = SIL[i], e = ends[i - 1];
       d += c === 'C' ? ` C${P(v[2], v[3])} ${P(v[0], v[1])} ${P(e[0], e[1])}` : ` L${P(e[0], e[1])}`;
     }
-    d += ' Z';
-    // the rim's top face (an elliptic ring) and the dark mouth inside it
-    const ell = (cy, r) => `M${P(-r, cy)} A${f(r * k)} ${f(r * T * k)} 0 1 0 ${P(r, cy)} A${f(r * k)} ${f(r * T * k)} 0 1 0 ${P(-r, cy)} Z`;
-    // engraving: the near half of a horizontal circle at height dy, run past the silhouette and clipped to it
-    const hw = (dy) => {   // the silhouette's half-width at height dy
-      let p0 = ends[0], best = 0, bd = 1e9;
+    d += ` A${f(34 * k)} ${f(34 * T * k)} 0 0 1 ${P(-34, 0)} Z`;   // and round the front of the foot
+    // the silhouette's radius at height dy, from a table of the curve
+    const tab = [];
+    { let p0 = ends[0];
       for (const [c, ...v] of SIL.slice(1)) {
         const p3 = v.slice(-2), [x1, y1, x2, y2] = c === 'C' ? v : [p0[0], p0[1], p3[0], p3[1]];
-        for (let t = 0; t <= 1; t += 0.005) {
-          const u = 1 - t, b = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
-          const x = b[0] * p0[0] + b[1] * x1 + b[2] * x2 + b[3] * p3[0], y = b[0] * p0[1] + b[1] * y1 + b[2] * y2 + b[3] * p3[1];
-          if (Math.abs(y - dy) < bd) { bd = Math.abs(y - dy); best = x; }
+        for (let i = 0; i <= 200; i++) {
+          const t = i / 200, u = 1 - t, b = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+          tab.push([b[0] * p0[1] + b[1] * y1 + b[2] * y2 + b[3] * p3[1], b[0] * p0[0] + b[1] * x1 + b[2] * x2 + b[3] * p3[0]]);
         }
         p0 = p3;
+      } }
+    const rad = (dy) => {
+      for (let i = 1; i < tab.length; i++) {
+        const [y0, x0] = tab[i - 1], [y1, x1] = tab[i];
+        if (dy >= y0 && dy <= y1) return y1 === y0 ? x1 : x0 + (x1 - x0) * (dy - y0) / (y1 - y0);
       }
-      return best;
+      return dy < tab[0][0] ? tab[0][1] : tab[tab.length - 1][1];
     };
-    const arc = (dy) => { const r = hw(dy) + 3; return `<path d="M${P(-r, dy)} A${f(r * k)} ${f(r * T * k)} 0 0 0 ${P(r, dy)}"/>`; };
-    // five dough diyas on a ring of radius 50 on the rim: [angle (90 = nearest), scale], drawn back to front
-    const lamp = (n, dx, dy, s) => {
-      const w = 16.5 * s, hb = 10 * s, fh = 38 * s, fw = 9.6 * s, lean = (rnd() - 0.5) * 4 * s, by = dy + 3 * s;
-      const drop = (h, w2, tip) =>   // an almond flame: a pointed tip, full sides, a round base
-        `M${P(tip, by + h)} C${P(dx + w2 * 0.35 + (tip - dx) * 0.6, by + h * 0.8)} ${P(dx + w2 * 1.02, by + h * 0.52)} ${P(dx + w2, by + h * 0.25)}` +
-        ` C${P(dx + w2 * 0.98, by - w2 * 0.55)} ${P(dx - w2 * 0.98, by - w2 * 0.55)} ${P(dx - w2, by + h * 0.25)}` +
-        ` C${P(dx - w2 * 1.02, by + h * 0.52)} ${P(dx - w2 * 0.35 + (tip - dx) * 0.6, by + h * 0.8)} ${P(tip, by + h)} Z`;
-      const bowl = `M${P(dx - w, dy)} C${P(dx - w * 0.9, dy - hb * 1.05)} ${P(dx + w * 0.9, dy - hb * 1.05)} ${P(dx + w, dy)} Z`;
-      const ry = w * T * 1.3;
-      const top = `M${P(dx - w, dy)} A${f(w * k)} ${f(ry * k)} 0 0 1 ${P(dx + w, dy)} A${f(w * k)} ${f(ry * k)} 0 0 1 ${P(dx - w, dy)} Z`;
-      return `<g class="diya" data-diya="${n}"><path class="flame" d="${drop(fh, fw, dx + lean)}" fill="${flame}"/>` +
-        `<path class="core" d="${drop(fh * 0.52, fw * 0.52, dx + lean * 0.4)}" fill="${core}"/>` +
-        `<path d="${bowl}" fill="${dough}"/><path d="${top}" fill="${oil}"/></g>`;
+    // a point on the pot's surface: angle phi round it (pi/2 = the nearest point), height dy, radius r
+    const S3 = (phi, dy, r) => [r * Math.cos(phi), dy - T * r * Math.sin(phi)];   // (dx, apparent dy)
+    const app = (dy) => dy - T * (rad(dy) + 3);   // the apparent height of a row's front, its arc 3 px outside
+    const solve = (a, lo, hi) => { for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (app(m) < a) lo = m; else hi = m; } return (lo + hi) / 2; };
+    const jit = (c, s) => mix(c, rnd() < 0.5 ? '#f4d79a' : engrave, rnd() * s);
+    // a row of horizontal floats at height dy: elliptic arcs broken by picks; each row's picks a third of a float on
+    // from the row below, so they climb in diagonals as a phulkari's do
+    const row = (dy, shift) => {
+      const r = rad(dy) + 3, L = FL + PICK, dphi = L / r, half = PICK / 2 / r;
+      let s = '';
+      for (let j = -12; j <= 12; j++) {
+        const c0 = Math.PI / 2 + (j + shift) * dphi;   // a pick's centre
+        const a0 = Math.max(0, c0 + half), a1 = Math.min(Math.PI, c0 + dphi - half);
+        if (a1 <= a0 + 1e-3) continue;
+        const [x0, y0] = S3(a0, dy, r), [x1, y1] = S3(a1, dy, r);
+        s += `M${P(x0, y0)} A${f(r * k)} ${f(r * T * k)} 0 0 1 ${P(x1, y1)}`;
+      }
+      return s;
     };
-    const ring = 50, lamps = [[-124, 0.86], [-56, 0.86], [162, 0.94], [18, 0.94], [90, 1]]
-      .map(([deg, s], i) => lamp(i + 1, ring * Math.cos(deg * Math.PI / 180), RIM - ring * T * Math.sin(deg * Math.PI / 180), s)).join('');
+    // a column of vertical floats between heights y0 and y1 at angle phi, its width a share of the angular pitch
+    const column = (phi, w, y0, y1) => {
+      const L = [], Rr = [];
+      for (let i = 0; i <= 8; i++) {
+        const dy = y0 + (y1 - y0) * i / 8, r = rad(dy);
+        const a = Math.max(0, phi - w), b = Math.min(Math.PI, phi + w);
+        L.push(S3(b, dy, r)); Rr.push(S3(a, dy, r));
+      }
+      return 'M' + [...L, ...Rr.reverse()].map(([x, y]) => P(x, y)).join(' L') + ' Z';
+    };
+    const columns = (y0, y1, rRef) => {
+      const dphi = PITCH / rRef, w = dphi * FW / PITCH / 2;
+      let s = '';
+      for (let j = -9; j <= 9; j++) { const phi = Math.PI / 2 + j * dphi; if (phi + w > 0 && phi - w < Math.PI) s += column(phi, w, y0, y1); }
+      return s;
+    };
+    // the belly: rows counted down from the shoulder at a 9 px pitch at the front, two of them each time given to a
+    // band of chevrons (just under the shoulder and on the lower belly, where the brass was engraved)
+    const top = app(SHOULDER) - FW;   // the top row's front, a valley under the neck floats
+    let bellySvg = '', chevSvg = '';
+    for (let j = 0; j <= 15; j++) {
+      const a = top - j * PITCH;
+      if (j === 1 || j === 10) {   // a chevron band in place of rows j and j + 1
+        const dy = solve(a - PITCH / 2, FOOT + 1.1, SHOULDER), r = rad(dy) + 3;
+        const w = 5, hc = 5, step = 15, dphi = step / r;
+        for (let i = -12; i <= 12; i++) {
+          const phi = Math.PI / 2 + (i + 0.5) * dphi;
+          if (phi < 0.3 || phi > Math.PI - 0.3) continue;
+          const pt = (s, n) => { const [x, y] = S3(phi - s / r, dy, r); return P(x, y + n); };
+          chevSvg += `M${pt(-w, hc)} L${pt(0, -hc)} M${pt(0, -hc)} L${pt(w, hc)}`;
+        }
+        j++;
+        continue;
+      }
+      const dy = solve(a, FOOT + 1.1, SHOULDER);
+      bellySvg += `<path d="${row(dy, ((15 - j) % 3) / 3)}" stroke="${jit(brass, 0.05)}"/>`;
+    }
+    // the lip: three rows under the rim, counted down from its front edge
+    let lipSvg = '';
+    const rimFront = RIM - T * R;
+    for (let i = 0; i < 3; i++) {
+      const dy = solve(rimFront - 3.5 - FW / 2 - i * PITCH, LIP - 2, RIM);
+      lipSvg += `<path d="${row(dy, ((2 - i) % 3) / 3 + 1 / 6)}" stroke="${jit(brass, 0.05)}"/>`;
+    }
+    const neckSvg = columns(SHOULDER + 0.5, LIP - 6, 42), footSvg = columns(0.6, FOOT - 0.6, 33);
+    // the region above the foot band's front (the belly passes behind the foot)
+    const above = `M${P(-140, FOOT - 0.3)} L${P(-rad(FOOT) - 2, FOOT - 0.3)} A${f((rad(FOOT) + 2) * k)} ${f((rad(FOOT) + 2) * T * k)} 0 0 0 ${P(rad(FOOT) + 2, FOOT - 0.3)} L${P(140, FOOT - 0.3)} L${P(140, 300)} L${P(-140, 300)} Z`;
+    // the rim's top face, the mouth inside it
+    const ell = (cy, r) => `M${P(-r, cy)} A${f(r * k)} ${f(r * T * k)} 0 1 0 ${P(r, cy)} A${f(r * k)} ${f(r * T * k)} 0 1 0 ${P(-r, cy)} Z`;
+    // a diya: a darned dough saucer seated at (dx, dy) (its rim's centre line), its flame in satin floats from the
+    // wick to the tip with a cream core float
+    const lamp = (n, dx, dy, s, floats) => {
+      const w = 15 * s, ry = w * T * 1.3, db = 9.5 * s, fh = 36 * s, fw = 6 * s, lean = (rnd() - 0.5) * 4 * s;
+      const by = dy + 1.2 * s;   // the wick, at the oil's centre
+      const N = 16, us = Array.from({ length: N + 1 }, (_, i) => -1 + 2 * i / N);
+      const dBowl = (u) => db * Math.pow(Math.max(0, 1 - u * u), 0.75), dRim = (u) => ry * Math.sqrt(Math.max(0, 1 - u * u));
+      const outline = (fn) => us.map((u) => [dx + w * u, dy - fn(u)]);
+      const shape = (a, b) => 'M' + [...outline(a), ...outline(b).reverse()].map(([x, y]) => P(x, y)).join(' L') + ' Z';
+      // the bowl's ground, then two dough floats round its front (the lower one a little darker), a valley between
+      const bowl = shape(dBowl, () => 0);
+      const mid = (u) => (dRim(u) + 0.6 * s + dBowl(u)) / 2, v = 0.5 * s;
+      const f1 = shape((u) => dRim(u) + 0.6 * s, (u) => Math.max(dRim(u) + 0.6 * s, mid(u) - v));
+      const f2 = shape((u) => Math.min(dBowl(u), mid(u) + v), dBowl);
+      const rim = `M${P(dx - w, dy)} A${f(w * k)} ${f(ry * k)} 0 0 1 ${P(dx + w, dy)} A${f(w * k)} ${f(ry * k)} 0 0 1 ${P(dx - w, dy)} Z`;
+      const oilD = `M${P(dx - w * 0.74, dy)} A${f(w * 0.74 * k)} ${f(ry * 0.74 * k)} 0 0 1 ${P(dx + w * 0.74, dy)} A${f(w * 0.74 * k)} ${f(ry * 0.74 * k)} 0 0 1 ${P(dx - w * 0.74, dy)} Z`;
+      // the flame: a half-width profile, round at the wick and pointed at the tip, leaning toward the tip
+      const prof = (u) => Math.pow(u, 0.45) * Math.pow(1 - u, 0.9) / 0.4235;
+      const cl = (u) => dx + lean * u * u;
+      const lens = (a, b, u0, u1, own) => {   // a float over the share a…b of the width, from u0 to u1
+        const L = [], Rr = [];
+        for (let i = 0; i <= 16; i++) {
+          const q = i / 16, u = u0 + (u1 - u0) * q, hw = fw * (own ? prof(q) * own : prof(u)), c = cl(u);
+          L.push([c - hw + 2 * hw * a, by + fh * u]); Rr.push([c - hw + 2 * hw * b, by + fh * u]);
+        }
+        return 'M' + [...L, ...Rr.reverse()].map(([x, y]) => P(x, y)).join(' L') + ' Z';
+      };
+      let fl = '';
+      const g = 0.055;
+      for (let i = 0; i < floats; i++) fl += lens(i / floats + (i ? g : 0), (i + 1) / floats - (i < floats - 1 ? g : 0), 0, 1);
+      const coreD = lens(0, 1, 0.03, 0.55, 0.36);
+      return `<g class="diya" data-diya="${n}">` +
+        `<path class="saucer" d="${bowl}" fill="${mix(dough, engrave, 0.5)}"/>` +
+        `<path d="${f1}" fill="${dough}"/><path d="${f2}" fill="${mix(dough, engrave, 0.2)}"/>` +
+        `<path d="${rim}" fill="${dough}"/><path d="${oilD}" fill="${oil}"/>` +
+        `<path class="flame" d="${fl}" fill="${flame}"/><path class="core" d="${coreD}" fill="${core}"/></g>`;
+    };
+    // on a ring of radius 50 on the rim: two behind at x ±19 (0.85×), three in front at x 0 and ±38
+    const ring = 50, seat = (dx, front) => RIM + (front ? -1 : 1) * T * Math.sqrt(ring * ring - dx * dx);
+    const lamps = lamp(1, -19, seat(-19, false), 0.85, 3) + lamp(2, 19, seat(19, false), 0.85, 3) +
+      lamp(3, -38, seat(-38, true), 0.94, 4) + lamp(4, 38, seat(38, true), 0.94, 4) + lamp(5, 0, seat(0, true), 1, 4);
     return `<defs>${NP.tooth(id + '-tooth', (o.seed ?? NP.SEED) + 31, { streak: 0 })}` +
-      `<clipPath id="${id}-clip"><path d="${d}"/></clipPath></defs>` +
+      `<clipPath id="${id}-clip"><path d="${d}"/></clipPath>` +
+      `<clipPath id="${id}-above"><path d="${above}"/></clipPath>` +
+      `<mask id="${id}-in" maskUnits="userSpaceOnUse" x="0" y="0" width="${NP.W}" height="${NP.H}">` +
+      `<path d="${d}" fill="#fff" stroke="#000" stroke-width="${f(2.4 * k)}"/></mask></defs>` +
       `<g class="gaagar" filter="url(#${id}-tooth)">` +
-      `<path class="gaagar-body" d="${d}" fill="${brass}"/>` +
+      `<path class="gaagar-body" d="${d}" fill="${under}" mask="url(#${id}-in)"/>` +
+      `<g clip-path="url(#${id}-clip)" fill="none" stroke-linecap="butt">` +
+      `<g clip-path="url(#${id}-above)" stroke-width="${f(FW * k)}">${bellySvg}</g>` +
+      `<path d="${chevSvg}" stroke="${engrave}" stroke-width="${f(3.4 * k)}"/>` +
+      `<path d="${neckSvg}" fill="${lit}" stroke="none"/><path d="${footSvg}" fill="${lit}" stroke="none"/>` +
+      `<g stroke-width="${f(FW * k)}">${lipSvg}</g></g>` +
       `<path d="${ell(RIM, R)} ${ell(RIM, 47)}" fill="${lit}" fill-rule="evenodd"/><path d="${ell(RIM, 47)}" fill="${engrave}"/>` +
-      `<g fill="none" stroke="${engrave}" clip-path="url(#${id}-clip)">` +
-      `<g stroke-width="${NP.LW.thread}">${arc(146)}${arc(58)}</g><g stroke-width="${NP.LW.hair}">${arc(139)}${arc(65)}${arc(186)}</g></g>` +
       lamps + `</g>`;
   };
 

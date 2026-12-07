@@ -14,13 +14,18 @@
  * The same on every card (never change per card): SJ.CUT (the cut family), SJ.FIELD (the uncut text field),
  * SJ.grove() (kadamb and creeper: identical holes on all five cards), SJ.SHEET and its laid texture, SJ.SHADOW.
  * Per card: SJ.TONES[fn] (the underlay, its shadow tone and the text ink) and ONE cut object, a function
- * (G, rng) => void that adds holes inside SJ.SLOT through SJ.put(G, holes, motif, kin). The wedding's is
- * SJ.lotusPond; haldi (marigold bushes), mehendi (two small parrots), sangeet (the full moon: a 22-sided
- * near-circle, +-1.5 px) and reception (a row of diyas) are built from the same primitives.
+ * (G, rng) => void that adds holes inside SJ.SLOT through SJ.put(G, holes, motif, kin), or SJ.putAll for a set
+ * of cells that must fit together or not at all. The wedding's is SJ.lotusPond; the haldi's SJ.marigolds (three
+ * marigold bushes), the mehendi's SJ.parrots (two parakeets on a henna sprig), the sangeet's SJ.moon (the full
+ * moon, its paper face held in a cut ring of 22-sided near-circles, +-1.5 px, over the Yamuna) and the
+ * reception's SJ.diyas (five diyas on the top step of a ghat), all cut from the same primitives (the stage 2
+ * section below). An object that cannot fit a piece leaves it out and names it in SJ_CHECK.missed.
  *
  * Primitives (each returns hole polygons, arrays of [x, y]): SJ.leaf, SJ.slit, SJ.sunburst, SJ.flower5,
- * SJ.nearCircle, SJ.teardrop, SJ.pad, SJ.petalFan, and SJ.scissor (the runs every cut goes through). Every random
- * choice comes from Craft.rng(61 + n): the sheet is identical on every render and in every frame of the film.
+ * SJ.nearCircle, SJ.teardrop, SJ.pad, SJ.petalFan, and SJ.scissor (the runs every cut goes through); stage 2
+ * adds SJ.keyhole, SJ.marigold (a head seen from the front), SJ.marigoldSide (a head in profile),
+ * SJ.marigoldBud, SJ.pinnate, SJ.parrot and SJ.diya. Every random choice comes from Craft.rng(61 + n): the sheet
+ * is identical on every render and in every frame of the film.
  */
 (function (global) {
   'use strict';

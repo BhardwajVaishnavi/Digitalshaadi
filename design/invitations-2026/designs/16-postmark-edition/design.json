@@ -2,7 +2,7 @@
  "slug": "postmark-edition",
  "title": "Postmark Edition",
  "kind": "single",
- "concept": "A destination wedding announced as a commemorative stamp issue. The wedding card is a strip of four se-tenant event stamps torn from a sheet (Mehendi, Sangeet, Wedding, Brunch), each a vignette of Jaisalmer in three flat tints of engraving blue inside a vermilion frame, the Wedding stamp cancelled by a postmark whose city and year are live type; under the strip the weekend reads as an itinerary, ranged left. The save-the-date is one large stamp of the same issue on stone paper: the dunes at Sam, line-engraved on a 10 px pitch, cancelled by the same postmark with five wavy killer bars cut off by the torn edge. It draws on cd-a-12 as principles, not pictures: one idea (brief P1), construction logic in the perforation and the engraving (P5), flat-ink economy on stamp paper (P3), the place drawn as public landscape rather than a hotel or a temple (pin-other-functions §11.5) and the save-the-date reduced to names, date, place and “Invitation to follow” (brief §3.1). It does not look AI-made because nothing in it is generic: the holes are a true row on a measured pitch with torn teeth, the engraving is variable-width line work whose tone follows the slope of each dune, the small vignettes are flat tints drawn for this place (a khejri, a bastion under the real moon of 4 February 2028, the camp at sunset, a couched camel), the postmark ink starves from a seeded mask, nothing shines, and nothing imitates a real postal issue (no emblem, no “India”, no face value).",
+ "concept": "A destination wedding announced as a commemorative stamp issue. The wedding card is a strip of four se-tenant event stamps torn from a sheet (Mehendi, Sangeet, Wedding, Brunch), each a vignette of Jaisalmer in three flat tints of engraving blue inside a vermilion frame, the Wedding stamp cancelled by a postmark whose city and year are live type; under the strip the weekend reads as an itinerary, ranged left. The save-the-date is one large stamp of the same issue on stone paper, set on the wedding card's grid: the dunes at Sam, line-engraved on a 10 px pitch, cancelled by the same postmark with five wavy killer bars cut off by the torn edge. It draws on cd-a-12 as principles, not pictures: one idea (brief P1), construction logic in the perforation and the engraving (P5), flat-ink economy on stamp paper (P3), the place drawn as public landscape rather than a hotel or a temple (pin-other-functions §11.5) and the save-the-date reduced to names, date, place and “Invitation to follow” (brief §3.1). It does not look AI-made because nothing in it is generic: the holes are a true row on a measured pitch with torn teeth, the engraving is variable-width line work whose tone follows the slope of each dune, the small vignettes are flat tints drawn for this place (a khejri, Jaisalmer fort's bastions under the real moon of 4 February 2028, the camp at sunset, a couched camel), the postmark ink starves from a seeded mask, nothing shines, and nothing imitates a real postal issue (no emblem, no “India”, no face value).",
  "style": "MINIMAL",
  "traditions": [
   "UNIVERSAL"
@@ -66,9 +66,9 @@
      "accent2": "#c3c5c6"
     },
     "textZone": {
-     "x": 22,
+     "x": 7,
      "y": 45,
-     "w": 70,
+     "w": 86,
      "h": 50
     }
    }
@@ -79,6 +79,9 @@
   "tonic": "Bb",
   "seed": 139,
   "transition": "fade",
+  "bars": {
+   "wedding": 3
+  },
   "arch": null,
   "particles": {
    "open": "none",

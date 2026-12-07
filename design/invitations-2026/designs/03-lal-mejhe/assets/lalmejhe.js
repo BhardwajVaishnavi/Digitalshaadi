@@ -44,7 +44,7 @@
   LM.TYPE = { hero: 130, display: 100, line: 44, detail: 40 };
   // The stroke family: every stroke 9–14 px, a 30 px tapered entry, a pool 1.4x the width, paste at 92%.
   LM.STROKE = { min: 9, max: 14, taper: 30, pool: 1.4, opacity: 0.92,
-    job: { stem: [12, 13.6], stalk: [10, 11.5], grain: [9.2, 10.6], wing: [11, 12.6], fine: [9.2, 10.2] } };
+    job: { stem: [12, 13.6], stalk: [10, 11.5], grain: [9.2, 10.6], dhaan: [10.8, 12.4], wing: [11, 12.6], fine: [9.2, 10.2] } };
   LM.PAL = {
     wedding: { ground: '#8b2a1e', ink: '#f7efe2', paste: '#f7efe2', accent: '#f0cf7a', skirting: '#1d1b19' },
     haldi: { ground: '#d29a38', ink: '#1f3a22', paste: '#f7efe2', accent: '#8b2a1e', leaf: '#3d6b35', skirting: '#1d1b19' },
@@ -173,7 +173,8 @@
     const taperLen = (o.taper ?? S0.taper) * lerp(0.87, 1.13, rnd());
     const poolK = o.pool ?? S0.pool;
     const drift = (o.drift ?? 1.5) * (rnd() * 2 - 1);
-    let P = resample(pts, 1.6);
+    const dab = o.drop || o.profile;
+    let P = resample(pts, dab ? 0.8 : 1.6);   // a dab is short and ends in a round cap: sample it finer
     const n = P.length, S = [0];
     for (let i = 1; i < n; i++) S.push(S[i - 1] + dist(P[i - 1], P[i]));
     const L = S[n - 1];
@@ -198,10 +199,19 @@
     P = P.map((p, i) => { const k = smooth((S[i] - (L - 16)) / 16) * drift; return [p[0] + N0[i][0] * k, p[1] + N0[i][1] * k]; });
     const N = normals(P);
     const taper = Math.min(taperLen, L * (o.taperShare ?? 0.8));
-    const rPool = (poolK * wAt(L, n - 1)) / 2;
+    const rPool = o.R ?? (poolK * wAt(L, n - 1)) / 2;
     const nib = o.nib ?? 0.3;     // the finger lands: the entry starts at 30% of the width, not at a needle point
     let H;
-    if (o.tear) {
+    if (o.drop) {
+      // a dab (a paddy grain, half a leaf): the finger lands lightly on a small nib, swells steadily as it runs and
+      // lifts in a round end of rPool, so the mark is an elongated drop with no stub and no lollipop head
+      const R = rPool, Ls = Math.max(1, L - R), nb = o.nib ?? 0.25, p = o.dropExp ?? 1.4;
+      H = S.map((s) => (s < Ls ? R * (nb + (1 - nb) * (1 - Math.pow(1 - s / Ls, p))) : Math.sqrt(Math.max(0, R * R - (s - Ls) * (s - Ls)))));
+    } else if (o.profile) {
+      // a shaped dab (half a filled leaf): the half-width follows profile(u) x rPool, u running from 0 where the finger
+      // lands to 1 where it lifts; the lift closes in a round end of the width it has there
+      H = S.map((s) => rPool * o.profile(s / L));
+    } else if (o.tear) {
       // a grain: the two sides run straight from the landing point to meet the pool's disc on its tangents
       const R = rPool, st = L - (R * R) / L, ht = R * Math.sqrt(Math.max(0, 1 - (R * R) / (L * L))), h0 = 1.1;
       H = S.map((s) => (s < st ? h0 + (ht - h0) * (s / st) : Math.sqrt(Math.max(0, R * R - (L - s) * (L - s)))));
@@ -219,14 +229,14 @@
         return h;
       });
     }
-    H[n - 1] = Math.max(H[n - 1], rPool);
+    if (!dab) H[n - 1] = Math.max(H[n - 1], rPool);   // a dab's cap closes on its own centre line
     const A = [], B = [];
     for (let i = 0; i < n; i++) {
       // the edge noise fades out over the entry's first 6 px and into the pool
-      const s = S[i], fade = smooth(s / 6) * (1 - smooth((s - (L - rPool - 10)) / 8)) * (o.tear ? 0.4 : 1);
+      const s = S[i], fade = smooth(s / 6) * (1 - smooth((s - (L - rPool - 10)) / 8)) * (o.tear || dab ? 0.4 : 1);
       let ha = Math.max(0.4, H[i] + (eA1(s) + eA2(s)) * fade), hb = Math.max(0.4, H[i] + (eB1(s) + eB2(s)) * fade);
       // outside the entry and the pool the line keeps to the family's 9–14 px, edge wander included
-      if (!o.tear && s > taper && s < L - rPool - 10) {
+      if (!o.tear && !dab && s > taper && s < L - rPool - 10) {
         const tot = ha + hb, k = tot > S0.max ? (tot - S0.max) / 2 : tot < S0.min ? (tot - S0.min) / 2 : 0;
         ha -= k; hb -= k;
       }
@@ -239,7 +249,8 @@
     for (let i = 1; i < n; i++) d += `L${pt(A[i])}`;
     d += `A${f1(rEnd)} ${f1(rEnd)} 0 0 0 ${pt(B[n - 1])}`;
     for (let i = n - 2; i >= 0; i--) d += `L${pt(B[i])}`;
-    d += `A${f1(rBeg)} ${f1(rBeg)} 0 0 0 ${pt(A[0])}Z`;
+    // flatStart: a blunt, square-cut start (a cut stalk) instead of the round landing
+    d += o.flatStart ? `L${pt(A[0])}Z` : `A${f1(rBeg)} ${f1(rBeg)} 0 0 0 ${pt(A[0])}Z`;
     return { d, length: L, w: w0, end: P[n - 1], start: P[0], pool: rPool };
   };
 
@@ -247,21 +258,39 @@
   LM.drawing = function ({ seed = LM.SEED } = {}) {
     const rnd = C.rng(seed);
     const strokes = [];
+    let grp = null, gid = 0;
     const dr = {
       rnd, strokes,
       // add one stroke; returns its info (start, end, pool...). o.fill overrides the paste colour for this stroke.
       add(pts, o = {}) {
         const s = LM.stroke(pts, { ...o, rnd });
-        strokes.push({ ...s, step: o.step ?? strokes.length + 1, fill: o.fill || null, tag: o.tag || null });
+        strokes.push({ ...s, step: o.step ?? strokes.length + 1, fill: o.fill || null, tag: o.tag || null, grp });
         return s;
       },
+      // strokes added inside fn() are one motif drawn in one go (a paddy ear: its stalk and its grains; the butterfly).
+      // They print as full-opacity paths inside one group at the paste's opacity, so where the motif's own strokes
+      // cross (grain starts on the stalk, the wing roots under the body) the paste does not double into a bright
+      // ridge or a ghost; a motif that starts on another (an ear on its stem, a re-dip) still shows its overlap blob.
+      // A motif inside a motif (a leaf in the butterfly's wing) joins the outer group.
+      group(fn) { if (grp != null) return fn(); grp = ++gid; try { return fn(); } finally { grp = null; } },
       // one <path> per stroke, data-step in drawing order; per-path opacity so overlapping paste reads denser
       svg({ fill = LM.PAL.wedding.paste, opacity = LM.STROKE.opacity, from = 0 } = {}) {
-        return strokes.slice(from).map((s) => `<path d="${s.d}" data-step="${s.step}"${s.tag ? ` data-motif="${s.tag}"` : ''} fill="${s.fill || fill}" fill-opacity="${opacity}"/>`).join('');
+        let out = '', open = null;
+        for (const s of strokes.slice(from)) {
+          if (s.grp !== open) {
+            if (open != null) out += '</g>';
+            if (s.grp != null) out += `<g opacity="${opacity}">`;
+            open = s.grp;
+          }
+          out += `<path d="${s.d}" data-step="${s.step}"${s.tag ? ` data-motif="${s.tag}"` : ''} fill="${s.fill || fill}"${s.grp != null ? '' : ` fill-opacity="${opacity}"`}/>`;
+        }
+        if (open != null) out += '</g>';
+        return out;
       },
     };
     return dr;
   };
+  const inGroup = (dr, fn) => (dr.group ? dr.group(fn) : fn());
 
   // The paste's grit and body. Dried rice paste loses a few specks (about 2–3% of the stroke area) and lies a little
   // thicker in some places than others: a slow mottle moves its opacity by about ±4%.
@@ -275,13 +304,20 @@
     `<feComposite in="SourceGraphic" in2="mask" operator="in"/></filter>`;
 
   // ------------------------------------------------------------------ the floor
-  // Flat oxide with 3.5% grain (the film's grain) and faint trowel arcs at 2%; veins for marble only. `mottle` (off by
+  // Flat oxide with 3.5% grain (the film's grain) and faint trowel sweeps; veins for marble only. `mottle` (off by
   // default) would add a slow cloudiness: the slate asks for flat colour, so leave it at 0.
   // The grain is clipped to the floor's own alpha, so the film's layer export carries no stray noise.
-  LM.floor = function ({ ground, seed = LM.SEED, grain = 0.035, arcs = 0.02, mottle = 0, veins = false, vein = '#b8b0a3',
-    skirting = '#1d1b19', fillet = null } = {}) {
-    const rnd = C.rng(seed + 101), G = LM.GRID, top = LM.H - G.skirting;
+  //   card     the card's index (wedding 0, haldi 1, mehendi 2, sangeet 3, reception 4): seeds its own sweeps
+  //   arcs     the sweeps' strength (white over the oxide); set per card so the floor moves by ΔE 1 or less at phone size
+  //   keep     [x0, y0, x1, y1]: the text field. Sweeps and veins fade to nothing over the 60 px outside it, so the type
+  //            and the website's own text sit on plain floor
+  //   border   { fill, h }: the floor's border strip along the wall, h px above the skirting (old Kolkata oxide floors
+  //            are laid with a border of a second oxide where they meet the wall)
+  LM.floor = function ({ ground, seed = LM.SEED, card = 0, grain = 0.035, arcs = 0.012, sweeps = 6, keep = [240, 130, 1000, 1600],
+    mottle = 0, veins = false, vein = '#b8b0a3', skirting = '#1d1b19', fillet = null, border = null } = {}) {
+    const G = LM.GRID, top = LM.H - G.skirting;
     const fil = fillet || '#f7efe2';
+    const [kx0, ky0, kx1, ky1] = keep;
     let s = `<defs><filter id="bg-floor" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">` +
       `<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="${seed}" result="n"/>` +
       `<feColorMatrix in="n" type="matrix" values="3 0 0 0 -1  3 0 0 0 -1  3 0 0 0 -1  0 0 0 0 ${grain}" result="speck"/>` +
@@ -289,34 +325,76 @@
       `<feColorMatrix in="m" type="matrix" values="2.4 0 0 0 -0.7  2.4 0 0 0 -0.7  2.4 0 0 0 -0.7  0 0 0 0 ${mottle}" result="mottle"/>` +
       `<feMerge result="all"><feMergeNode in="SourceGraphic"/><feMergeNode in="mottle"/><feMergeNode in="speck"/></feMerge>` +
       `<feComposite in="all" in2="SourceAlpha" operator="in"/></filter>` +
-      `<filter id="bg-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>` +
-      (veins ? `<filter id="bg-vein" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.7"/></filter>` : '') +
+      `<filter id="bg-sweep" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1"/></filter>` +
+      `<filter id="bg-feather" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="15"/></filter>` +
+      `<clipPath id="bg-floorclip"><rect width="${LM.W}" height="${top}"/></clipPath>` +
+      `<mask id="bg-keep" maskUnits="userSpaceOnUse" x="0" y="0" width="${LM.W}" height="${LM.H}">` +
+      `<rect width="${LM.W}" height="${LM.H}" fill="#fff"/>` +
+      `<rect x="${kx0 - 30}" y="${ky0 - 30}" width="${kx1 - kx0 + 60}" height="${ky1 - ky0 + 60}" fill="#000" filter="url(#bg-feather)"/></mask>` +
+      (veins ? `<filter id="bg-vein" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.6"/></filter>` : '') +
       `</defs>`;
     s += `<g filter="url(#bg-floor)"><rect width="${LM.W}" height="${top}" fill="${ground}"/>` +
+      (border ? `<rect y="${top - border.h}" width="${LM.W}" height="${border.h}" fill="${border.fill}"/>` : '') +
       `<rect y="${top}" width="${LM.W}" height="${G.skirting}" fill="${skirting}"/></g>`;
-    // trowel arcs: the mason polishes the oxide in short overlapping sweeps from where he kneels, so the floor carries
-    // fans of short arcs a shade lighter, felt rather than seen
+    // Trowel sweeps: the mason polishes the oxide with a steel trowel in long, shallow sweeps from where he kneels, so
+    // the floor keeps a few long arcs a shade lighter, each with a crisp leading edge that fades back across the
+    // blade's width. They lie in the bare floor (the drawing's band, the margin, the floor under the text), each card
+    // with its own, and are felt rather than seen.
+    const tr = C.rng(seed + 101 + card);
+    const spots = [
+      () => [lerp(40, 200, tr()), lerp(160, top - 160, tr()), lerp(68, 112, tr())],     // the drawing's band
+      () => [lerp(330, 950, tr()), lerp(ky1 + 60, top - 50, tr()), lerp(-16, 16, tr())],  // the floor under the text
+      () => [lerp(1012, 1066, tr()), lerp(160, top - 160, tr()), lerp(72, 108, tr())],   // the right margin
+    ];
     let a = '';
-    for (let i = 0; i < 7; i++) {
-      const cx = lerp(-60, 1140, rnd()), cy = lerp(80, top - 60, rnd()), r0 = lerp(260, 420, rnd()), a0 = lerp(0, 360, rnd());
-      for (let j = 0; j < 4; j++) {
-        const r = r0 + j * lerp(34, 60, rnd()), st = a0 + lerp(-14, 14, rnd()), span = lerp(16, 30, rnd()), w = lerp(26, 60, rnd());
-        const p = LM.arc(cx, cy, r, st, st + span, 12);
-        a += `<path d="M${p.map((q) => `${f1(q[0])} ${f1(q[1])}`).join('L')}" fill="none" stroke="#ffffff" stroke-width="${f1(w)}" stroke-linecap="round"/>`;
-      }
+    for (let i = 0; i < sweeps; i++) {
+      const [mx, my, tdeg] = spots[i % 3]();
+      const r = lerp(300, 600, tr()), len = lerp(200, 360, tr()), w = lerp(24, 40, tr()), sd = tr() < 0.5 ? 1 : -1;
+      const nrm = rad(tdeg + 90 * sd), cx = mx + Math.cos(nrm) * r, cy = my + Math.sin(nrm) * r;
+      const a0 = (Math.atan2(my - cy, mx - cx) * 180) / Math.PI, half = ((len / r) * 90) / Math.PI;
+      // the leading edge is the outer one; the polish fades back towards the pivot in six steps, and the inner steps
+      // stop short, so each sweep is a long crescent
+      [1, 0.7, 0.48, 0.3, 0.16, 0.07].forEach((op, k) => {
+        const rr = r - (k + 0.5) * (w / 6), sp = half * (1 - 0.08 * k);
+        const p = LM.arc(cx, cy, rr, a0 - sp, a0 + sp, 32);
+        a += `<path d="M${p.map((q) => `${f1(q[0])} ${f1(q[1])}`).join('L')}" fill="none" stroke="#ffffff" stroke-opacity="${op}" stroke-width="${f1(w / 6 + 0.8)}" stroke-linecap="round"/>`;
+      });
     }
-    s += `<g opacity="${arcs}" filter="url(#bg-soft)"><clipPath id="bg-floorclip"><rect width="${LM.W}" height="${top}"/></clipPath><g clip-path="url(#bg-floorclip)">${a}</g></g>`;
+    s += `<g opacity="${arcs}" mask="url(#bg-keep)"><g clip-path="url(#bg-floorclip)"><g filter="url(#bg-sweep)">${a}</g></g></g>`;
     if (veins) {
+      // White marble: two or three long drifts running one way across the slab, each branching once or twice. The width
+      // wanders between 0.6 and 3 px along a drift, the edge is soft, and the drifts fade out before the text field.
+      const vr = C.rng(seed + 211);
+      const noise = (lam, n) => { const v = Array.from({ length: n }, () => vr()); return (s2) => { const x = s2 / lam, i = Math.max(0, Math.min(n - 2, Math.floor(x))), t = smooth(x - i); return lerp(v[i], v[i + 1], t); }; };
+      const ribbon = (pts, wfn, op) => {
+        const N = normals(pts), A = [], B = [];
+        let acc = 0;
+        pts.forEach((p, i) => { if (i) acc += dist(pts[i - 1], p); const h = wfn(acc) / 2; A.push([p[0] + N[i][0] * h, p[1] + N[i][1] * h]); B.push([p[0] - N[i][0] * h, p[1] - N[i][1] * h]); });
+        return `<path d="M${[...A, ...B.reverse()].map((q) => `${f1(q[0])} ${f1(q[1])}`).join('L')}Z" fill="${vein}" fill-opacity="${op}"/>`;
+      };
+      // a drift: from (x, y) heading deg, wandering slowly, len px long
+      const drift = (x, y, deg, len, wander) => {
+        const pts = [[x, y]], turn = noise(260, Math.ceil(len / 260) + 3);
+        let a2 = rad(deg);
+        for (let k = 1; k <= len / 6; k++) { a2 = rad(deg) + (turn(k * 6) - 0.5) * wander; x += Math.cos(a2) * 6; y += Math.sin(a2) * 6; pts.push([x, y]); }
+        return pts;
+      };
       let v = '';
-      for (let i = 0; i < 6; i++) {
-        const x0 = lerp(-100, 1180, rnd()), y0 = lerp(-50, top, rnd()), ang = lerp(-35, 35, rnd()) + (rnd() < 0.5 ? 0 : 180);
-        const pts = [];
-        let x = x0, y = y0, a2 = rad(ang);
-        for (let k = 0; k < 14; k++) { pts.push([x, y]); a2 += (rnd() - 0.5) * 0.7; x += Math.cos(a2) * 70; y += Math.sin(a2) * 70; }
-        const p = LM.spline(pts, { step: 6 });
-        v += `<path d="M${p.map((q) => `${f1(q[0])} ${f1(q[1])}`).join('L')}" fill="none" stroke="${vein}" stroke-width="${f1(lerp(0.8, 2.4, rnd()))}" stroke-opacity="${f1(lerp(0.25, 0.5, rnd()) * 100) / 100}"/>`;
+      const D = [[-40, 330, 27, 1500], [-40, 1180, 24, 1500], [560, -40, 31, 900]];
+      for (const [x0, y0, deg, len] of D) {
+        const pts = drift(x0, y0, deg + lerp(-3, 3, vr()), len, 0.5);
+        const wn = noise(90, Math.ceil(len / 90) + 3), op = f1(lerp(0.14, 0.24, vr()) * 100) / 100;
+        const wAt = (s2) => lerp(0.6, 3, Math.pow(wn(s2), 1.3));
+        v += ribbon(pts, wAt, op);
+        // one or two branches leave at a shallow angle and thin out to nothing
+        const nb = vr() < 0.5 ? 1 : 2;
+        for (let b = 0; b < nb; b++) {
+          const at = lerp(0.2, 0.75, vr()) * len, p = LM.at(pts, at), bl = lerp(160, 360, vr()), w0 = wAt(at);
+          const bp = drift(p.x, p.y, p.deg + (vr() < 0.5 ? -1 : 1) * lerp(14, 30, vr()), bl, 0.6);
+          v += ribbon(bp, (s2) => Math.max(0.3, w0 * (1 - s2 / bl) * 0.9), op);
+        }
       }
-      s += `<g filter="url(#bg-vein)" clip-path="url(#bg-floorclip)">${v}</g>`;
+      s += `<g mask="url(#bg-keep)"><g filter="url(#bg-vein)" clip-path="url(#bg-floorclip)">${v}</g></g>`;
     }
     s += `<rect y="${top - G.fillet}" width="${LM.W}" height="${G.fillet}" fill="${fil}"/>`;
     return s;
@@ -333,25 +411,36 @@
     for (let i = 0; i < n; i++) { a += (rad(bend) * wt[i]) / W; px += Math.cos(a) * ds; py += Math.sin(a) * ds; pts.push([px, py]); }
     return pts;
   };
-  // A grain: one short dab from (x, y) along deg, shaped as a teardrop: the finger lands at the narrow end and lifts at
-  // the round one, so the pool is the grain.
-  LM.grain = (dr, x, y, deg, len = 20, o = {}) =>
-    dr.add(LM.sweep(x, y, deg, len, o.bend || 0, 12), { job: 'grain', tear: true, drift: 0.6, ...o });
-  // A paddy ear (dhaner shish): a stalk from (x, y), heading deg, curving by bend, with teardrop grains on alternate
-  // sides. side = +1/-1 picks which side gets the first grain. ripe (see LM.sweep): the stalk stands and the head
-  // bows (the Gaye Holud's ripe paddy); 0, the default, bends it evenly (the wedding's ears). Returns the centreline.
-  LM.paddyEar = function (dr, { x, y, deg, len = 120, bend = 30, ripe = 0, grains = 6, side = 1, spread = 38, glen = 19, from = 0.3, fill } = {}) {
-    const stalk = LM.sweep(x, y, deg, len, bend, 48, ripe);
-    dr.add(stalk, { job: 'stalk', fill, tag: 'paddy' });
-    const L = LM.length(stalk);
-    for (let i = 0; i < grains; i++) {
-      const t = from + ((0.88 - from) * i) / Math.max(1, grains - 1);
-      const p = LM.at(stalk, L * t), sd = (i % 2 ? -1 : 1) * side;
-      const off = 2.5;   // the grain starts inside the stalk's edge: a small overlap blob, never a tangent
-      const nx = Math.cos(rad(p.deg + 90 * sd)) * off, ny = Math.sin(rad(p.deg + 90 * sd)) * off;
-      LM.grain(dr, p.x + nx, p.y + ny, p.deg + sd * spread, glen * (1 - 0.035 * i), { fill, tag: 'paddy' });
-    }
-    return stalk;
+  // A grain (dhaan): one dab from (x, y) along deg, about three times as long as it is wide. The finger lands lightly
+  // at the stalk, swells as it runs out and closes again just before it lifts, so the grain is a rice grain: a narrow
+  // neck at the stalk, fullest about 60% along, a small round end. No stub, no lollipop head. (The wedding's paddy
+  // grains are 34–38 px by 12–14 px.)
+  LM.RICE = (u) => (u < 0.6 ? 0.16 + 0.84 * Math.sin((Math.PI / 2) * (u / 0.6))
+    : 0.34 + 0.66 * Math.sqrt(Math.max(0, 1 - Math.pow((u - 0.6) / 0.4, 2))));
+  LM.grain = (dr, x, y, deg, len = 36, o = {}) =>
+    dr.add(LM.sweep(x, y, deg, len, o.bend || 0, 14), { job: 'dhaan', profile: LM.RICE, pool: 1.1, drift: 0.4, ...o });
+  // A paddy ear (dhaner shish): a stalk from (x, y), heading deg, curving by bend, with long grains set close on
+  // alternate sides, each leaving the stalk's edge 18–25° off it and pointing on towards the ear's tip. side = +1/-1
+  // picks which side gets the first grain. ripe (see LM.sweep): the stalk stands and the head bows (the Gaye Holud's
+  // ripe paddy); 0, the default, bends it evenly (the wedding's ears). path: a ready centreline for the stalk instead
+  // (the sheaf's stalks, which run straight and close below the tie and fan out above it); base: stroke options for
+  // the stalk (a blunt, square-cut base). The ear is drawn as one group, so its grains never print a bright ridge where
+  // they start on the stalk. Returns the stalk's centreline.
+  LM.paddyEar = function (dr, { x, y, deg, len = 120, bend = 30, ripe = 0, grains = 6, side = 1, spread = 22, glen = 36, from = 0.3,
+    to = 0.86, path = null, base = null, fill } = {}) {
+    return inGroup(dr, () => {
+      const stalk = path || LM.sweep(x, y, deg, len, bend, 48, ripe);
+      const st = dr.add(stalk, { job: 'stalk', fill, tag: 'paddy', pool: 1.1, ...(base || {}) });
+      const L = LM.length(stalk);
+      const off = st.w / 2 - 1.5;   // each grain starts on the stalk's edge, 1.5 px inside it: an overlap, never a tangent
+      for (let i = 0; i < grains; i++) {
+        const t = from + ((to - from) * i) / Math.max(1, grains - 1);
+        const p = LM.at(stalk, L * t), sd = (i % 2 ? -1 : 1) * side;
+        const nx = Math.cos(rad(p.deg + 90 * sd)) * off, ny = Math.sin(rad(p.deg + 90 * sd)) * off;
+        LM.grain(dr, p.x + nx, p.y + ny, p.deg + sd * spread, glen * (1 - 0.03 * i), { fill, tag: 'paddy' });
+      }
+      return stalk;
+    });
   };
   // A creeper curl: from (x, y) heading deg, turning dir (+1 clockwise on screen) through `turn` degrees while the
   // radius closes geometrically from r0 to r1, so it leaves as an open arc and ends in a tight spiral with the pool
@@ -392,53 +481,87 @@
       for (const b of B.filter((q) => q.s >= cuts[i] && q.s < cuts[i + 1])) {
         const p = LM.at(line, b.s), sd = b.side || 1;
         const kind = b.kind || 'ear';
-        const deg = b.deg ?? p.deg + sd * (b.angle ?? (kind === 'ear' ? 140 : kind === 'leaf' ? 42 : 34));
+        const deg = b.deg ?? p.deg + sd * (b.angle ?? (kind === 'ear' ? 140 : kind === 'leaf' ? 44 : kind === 'bud' ? 36 : 34));
         const off = st.w / 2 - 1.5;   // begin just inside the stem's edge: an overlap blob, never a tangent
         const x = p.x + Math.cos(rad(p.deg + 90 * sd)) * off, y = p.y + Math.sin(rad(p.deg + 90 * sd)) * off;
         // an ear rises from the stem and arches over: its bend always turns it down the floor (towards 90 degrees)
         const toDown = ((90 - deg) % 360 + 540) % 360 - 180;
-        if (kind === 'ear') LM.paddyEar(dr, { len: 160, bend: Math.sign(toDown || 1) * (b.droop ?? 62), grains: 7, side: sd, spread: 27, glen: 24, from: 0.24, ...b, x, y, deg, fill });
-        else if (kind === 'leaf') LM.leaf(dr, { side: -sd, ...b, x, y, deg, fill });   // a henna leaf (the Mehendi creeper)
+        if (kind === 'ear') LM.paddyEar(dr, { len: 160, bend: Math.sign(toDown || 1) * (b.droop ?? 62), grains: 7, side: sd, spread: 22, glen: 34, from: 0.26, to: 0.84, ...b, x, y, deg, fill });
+        else if (kind === 'leaf') LM.leaf(dr, { ...b, x, y, deg, fill });      // a filled leaf, its midrib left as floor
+        else if (kind === 'bud') LM.bud(dr, { ...b, x, y, deg, fill });        // a closed bud on a short stalk
         else LM.tendril(dr, { dir: sd, ...b, x, y, deg, fill });
+        // a bindu at the node: one dot on the stem's other side, a finger's width clear of it
+        if (b.bindu) {
+          const bo = st.w / 2 + (b.binduGap ?? 13);
+          LM.bindu(dr, { x: p.x - Math.cos(rad(p.deg + 90 * sd)) * bo + Math.cos(rad(p.deg)) * 4,
+            y: p.y - Math.sin(rad(p.deg + 90 * sd)) * bo + Math.sin(rad(p.deg)) * 4, fill });
+        }
       }
     }
     return line;
   };
-  // A conch (shankha): a long pointed canal and a body that rolls into a spiral, the way alpana draws it. Three
-  // strokes: the upper edge from the canal tip over the shoulder, round the broad end and into the whorl (the pool is
-  // the whorl's eye); the lower edge from the canal tip to where the first turn passes; the lip of the opening inside
-  // the body. size is canal tip to the back of the whorl (the Sangeet floor: 160–280 px; the prajapati's wing: 80 px
-  // with turns 1 and no lip); deg the heading from the whorl to the canal tip; flip mirrors it across its axis.
-  LM.shankha = function (dr, { x, y, size = 224, deg = 0, flip = 1, fill, turns = 1.6, lip = true } = {}) {
-    const s = size / 224, R = 56, cx = -44;
-    const T = (pts) => LM.move(LM.rotate(pts.map(([px, py]) => [px * s, py * s * flip]), deg), x, y);
-    // the whorl: round the back of the body at full radius, then closing in to the eye
-    const spiral = [], tot = 360 * turns, n = Math.round(tot / 4);
-    for (let i = 0; i <= n; i++) {
-      const p = (tot * i) / n, a = rad(-90 - p);
-      const r = p <= 170 ? R : R * Math.pow(0.22, Math.pow((p - 170) / (tot - 170), 0.9));
-      spiral.push([cx + r * Math.cos(a), r * Math.sin(a)]);
-    }
-    // the canal is long and narrow (a conch, not a paisley): tip 124 px from the whorl's centre line at size 224
-    const upper = LM.spline([[124, 0], [86, -19], [36, -45], [-12, -56]], { step: 1.5 });
-    dr.add(T([...upper, ...spiral.slice(2)]), { job: 'fine', fill, tag: 'conch' });
-    dr.add(T(LM.spline([[124, 1.5], [86, 21], [34, 46], [-14, 56], [-36, 56.5]], { step: 1.5 })), { job: 'fine', fill, tag: 'conch' });
-    if (lip) dr.add(T(LM.spline([[98, 5], [58, 18], [16, 28], [-6, 29]], { step: 1.5 })), { job: 'fine', fill, tag: 'conch', taperShare: 0.5 });
+  // A bindu: a single dab where the finger touches the floor and lifts, so it is all pool.
+  LM.bindu = (dr, { x, y, w = 9.4, fill, tag = 'bindu' } = {}) =>
+    dr.add([[x, y], [x - 0.4, y - 0.2], [x - 0.8, y - 0.4]], { w, taper: 0.01, pool: 1.4, drift: 0, fill, tag });
+  // A closed bud (kuri): a short stalk from (x, y) along deg, curving by bend, and the bud on its end as one plump dab
+  // drawn from its pointed tip back to the stalk, where the finger lifts in the bud's round base (about twice as long
+  // as it is wide, so it never reads as a grain). Drawn as one group.
+  LM.bud = function (dr, { x, y, deg = 0, stalk = 30, bend = 0, len = 27, wid = 16.5, fill, tag = 'bud' } = {}) {
+    return inGroup(dr, () => {
+      const st = LM.sweep(x, y, deg, stalk, bend, 12), e = LM.at(st, LM.length(st));
+      dr.add(st, { job: 'fine', taperShare: 0.5, pool: 1.0, fill, tag });
+      const tip = [e.x + Math.cos(rad(e.deg)) * len, e.y + Math.sin(rad(e.deg)) * len];
+      dr.add(LM.sweep(tip[0], tip[1], e.deg + 180, len + 2, 0, 16), { drop: true, R: wid / 2, nib: 0.16, dropExp: 2.1, drift: 0, fill, tag });
+    });
+  };
+  // A conch (shankha), the Bengali shankha seen from its side, lying on the floor: a raised spire of stepped whorls at
+  // the broad end, a full body tapering into a long siphonal canal drawn out to a point, and the outer lip of the
+  // opening as a second curve along one side. Drawn as a finger draws it: (1) the outline in one stroke, landing at the
+  // lower shoulder, out along the front edge to the canal's point, back along the back, over the shoulder, up the
+  // spire's steps, round the apex and down the other side, lifting where it began; (2) the lip, from the shoulder
+  // along the opening until it runs into the front edge near the canal; (3) the sutures across the spire, one at each
+  // step (`sutures`, 0–2). size is apex to canal point (the Sangeet floor: 180–300 px; a wing: 60–70 px, no lip and
+  // one suture); deg the heading from the apex to the point; flip mirrors it across its own axis.
+  LM.SHANKHA = {
+    front: [[-34, 57], [-20, 58.5], [0, 55], [22, 45], [44, 31], [64, 18.5], [82, 11], [100, 6.5], [114, 3.5], [124, 1]],
+    back: [[114, -3.5], [100, -6.5], [82, -10.5], [64, -17], [44, -29], [22, -43], [0, -52.5], [-20, -55.5], [-35, -54]],
+    // the spire: three whorls stepped like a turret, each set in from the one below it by a ledge at its suture, and
+    // the apex
+    spire: [[-40, -50], [-42.5, -43], [-43.5, -36], [-50, -34], [-58, -31], [-60.5, -26.5], [-61.5, -22], [-67, -20.5],
+      [-74, -18], [-75.5, -14.5], [-76.5, -11.5], [-82, -10], [-89, -7.5], [-91.5, -5.5], [-97, -4], [-104, -2], [-112, 0],
+      [-104, 2.2], [-97, 4.4], [-91.5, 6], [-89, 8], [-82, 10.6], [-76.5, 12.2], [-75.5, 15.2], [-74, 19], [-67, 21.5],
+      [-61.5, 23], [-60.5, 27.5], [-58, 32.5], [-50, 35.6], [-43.5, 37.6], [-42.5, 45], [-40, 52], [-36, 55.5]],
+    // the outer lip of the opening, from the shoulder along the front until it runs into the canal
+    lip: [[-26, 43], [0, 41.5], [24, 33.5], [46, 22.5], [62, 16.5]],
+    // the sutures wind round the spire: each runs slantwise from a step on one side to the next step on the other
+    sutures: [[[-43.5, -36], [-50, -12], [-56, 12], [-61, 25]], [[-61.5, -22], [-66, -6], [-71, 7], [-76, 14]]],
+  };
+  LM.shankha = function (dr, { x, y, size = 236, deg = 0, flip = 1, fill, lip = true, sutures = 2, job = 'stalk', tag = 'conch' } = {}) {
+    const s = size / 236, K = LM.SHANKHA;
+    // (x, y) is the middle of the shell, halfway from the apex to the canal's point
+    const T = (pts) => LM.move(LM.rotate(pts.map(([px, py]) => [(px - 6) * s, py * s * flip]), deg), x, y);
+    const S = (pts) => T(LM.spline(pts, { step: 1.2 }));
+    dr.add(S([...K.front, ...K.back, ...K.spire]), { job, fill, tag, taperShare: 0.08 });
+    if (lip) dr.add(S(K.lip), { job: 'fine', fill, tag, taperShare: 0.25 });
+    K.sutures.slice(0, sutures).forEach((q) => dr.add(S(q), { job: 'fine', fill, tag, taperShare: 0.4, pool: 1.15 }));
   };
   // A fish (machh): body outline from the mouth over the back to the tail root and back along the belly, a tail,
-  // and the eye as a single dab. len is nose to tail tip; deg is the heading of the nose. (The small fish of the
-  // prajapati's wings; LM.machh is the floor-scale fish.)
-  LM.fish = function (dr, { x, y, len = 80, deg = 0, flip = 1, fill } = {}) {
+  // the head line (the gill) and the eye as a single dab. len is nose to tail tip; deg is the heading of the nose.
+  // (The small fish of the prajapati's wings; LM.machh is the floor-scale fish.) At wing scale the paste fills the head
+  // between the gill and the mouth; eye: false leaves that space as bare floor, which then reads as the eye.
+  LM.fish = function (dr, { x, y, len = 80, deg = 0, flip = 1, fill, gill = true, eye = true } = {}) {
     const s = len / 80;
     const T = (pts) => LM.move(LM.rotate(pts.map(([px, py]) => [px * s, py * s * flip]), deg), x, y);
-    dr.add(T(LM.spline([[34, 0], [20, -13], [0, -16], [-18, -10], [-28, -2], [-18, 9], [0, 15], [20, 12], [31, 3]], { step: 1.5 })), { job: 'fine', fill, tag: 'fish' });
+    dr.add(T(LM.spline([[36, 0], [25, -14], [6, -18.5], [-12, -14.5], [-23, -7], [-29, -1.5], [-22, 7], [-6, 15], [12, 17], [27, 11.5], [33.5, 4]], { step: 1.5 })), { job: 'fine', fill, tag: 'fish' });
     dr.add(T(LM.spline([[-27, -1], [-38, -12], [-44, -16]])), { job: 'fine', fill, tag: 'fish', taperShare: 0.6 });
     dr.add(T(LM.spline([[-27, 1], [-38, 11], [-44, 15]])), { job: 'fine', fill, tag: 'fish', taperShare: 0.6 });
-    dr.add(T([[22, -3], [21.5, -3.2], [21, -3.4]]), { w: 9.4, taper: 0.01, pool: 1.4, fill, tag: 'fish' });
+    if (gill) dr.add(T(LM.spline([[14, -17.5], [9, -7], [9, 5], [12.5, 16]])), { job: 'fine', fill, tag: 'fish', taperShare: 0.5, pool: 1.1 });
+    if (eye) dr.add(T([[24, -2.5], [23.6, -2.7], [23.2, -2.9]]), { w: 9.2, taper: 0.01, pool: 1.0, drift: 0, fill, tag: 'fish' });
   };
   // A floor-scale fish (the Bou Bhaat's pair, 150–220 px): a fuller rui with a forked fan tail drawn as one loop (so
-  // it never reads as two crossed lines), a fin on the back and one on the belly, the gill and the eye. Six strokes,
-  // in the order a hand draws them: body, tail, back fin, belly fin, gill, eye. len is nose to tail tip.
+  // it never reads as two crossed lines), a fin on the back, the pelvic and anal fins under it, the gill and the eye.
+  // Seven strokes, in the order a hand draws them: body, tail, back fin, pelvic fin, anal fin, gill, eye. len is nose
+  // to tail tip.
   LM.machh = function (dr, { x, y, len = 186, deg = 0, flip = 1, fill } = {}) {
     const s = len / 90;
     const T = (pts) => LM.move(LM.rotate(pts.map(([px, py]) => [px * s, py * s * flip]), deg), x, y);
@@ -446,18 +569,35 @@
     dr.add(S([[44, 1], [33, -10], [16, -16], [-4, -17], [-20, -13], [-32, -5], [-24, 6], [-8, 13], [12, 14], [31, 9], [42, 3]]), { job: 'fine', fill, tag: 'fish' });
     dr.add(S([[-30, -3], [-38, -10], [-48, -18], [-45, -7], [-41, 0], [-45, 7], [-48, 17], [-38, 9], [-31, 3]]), { job: 'fine', fill, tag: 'fish', taperShare: 0.4 });
     dr.add(S([[6, -16], [-2, -24], [-14, -25], [-17, -15]]), { job: 'fine', fill, tag: 'fish', taperShare: 0.5 });
-    dr.add(S([[-6, 13], [-11, 20], [-19, 19], [-20, 11]]), { job: 'fine', fill, tag: 'fish', taperShare: 0.5 });
+    // the pelvic fin and the anal fin: two short strokes, each landing at its fin's free tip and lifting on the belly
+    dr.add(S([[-1, 25], [3, 20.5], [8.5, 15]]), { job: 'fine', fill, tag: 'fish', taperShare: 0.7, pool: 1.15 });
+    dr.add(S([[-27, 16.5], [-23, 12], [-17.5, 9.5]]), { job: 'fine', fill, tag: 'fish', taperShare: 0.7, pool: 1.15 });
     dr.add(S([[20, -11], [15, -4], [15, 3], [19, 9]]), { job: 'fine', fill, tag: 'fish', taperShare: 0.5 });
     dr.add(T([[30, -3.5], [29.6, -3.7], [29.2, -3.9]]), { w: 10, taper: 0.01, pool: 1.4, fill, tag: 'fish' });
   };
-  // A henna leaf (mehendi pata): one loop. The finger lands on the stem, runs out along one edge to the tip, turns and
-  // comes back along the other edge, and lifts where it began, so the pool closes the leaf at its stalk. deg is the
-  // heading from the stalk to the tip; side picks which edge is drawn first.
-  LM.leaf = function (dr, { x, y, deg = 0, len = 66, wid = 32, side = 1, fill, tag = 'leaf' } = {}) {
-    const k = side, w = wid / 2;
-    const pts = [[0, 0], [len * 0.2, -w * 0.86 * k], [len * 0.52, -w * k], [len * 0.84, -w * 0.52 * k], [len, 0],
-      [len * 0.84, w * 0.48 * k], [len * 0.52, w * 0.96 * k], [len * 0.2, w * 0.8 * k], [len * 0.05, w * 0.16 * k]];
-    return dr.add(LM.move(LM.rotate(LM.spline(pts, { step: 1.5 }), deg), x, y), { job: 'fine', fill, tag, taperShare: 0.3 });
+  // A filled leaf (pata), the way alpana draws it: two dabs laid side by side, each drawn from the leaf's tip back to
+  // its base, with a hair of bare floor left between them for the midrib. Each dab's inner edge runs straight along
+  // the midrib and its outer edge carries the leaf's swell: pointed at the tip, fullest a little below the middle,
+  // rounding in to a narrow base where the finger lifts. (x, y) is the base (on the stem); deg the heading from the
+  // base to the tip; len base to tip; wid the full width (22–34 px: each dab is up to 15 px); gap the midrib (about
+  // 3 px, closing to nothing at the tip); bend curves the leaf (degrees, positive clockwise on screen); side picks the
+  // half drawn first. Drawn as one group.
+  LM.LEAF = (u) => (u < 0.58 ? 0.22 + 0.78 * Math.pow(Math.sin((Math.PI / 2) * (u / 0.58)), 1.15)
+    : 0.52 + 0.48 * Math.sqrt(Math.max(0, 1 - Math.pow((u - 0.58) / 0.42, 2))));
+  LM.leaf = function (dr, { x, y, deg = 0, len = 58, wid = 28, gap = 3, bend = 0, side = 1, fill, tag = 'leaf' } = {}) {
+    const R = clamp((wid - gap) / 4, 4.95, 7.7), n = 48;
+    const axis = LM.sweep(0, 0, 0, len, bend, n), N = normals(axis);
+    return inGroup(dr, () => {
+      for (const k of [side, -side]) {
+        const pts = [];
+        for (let i = n; i >= 0; i--) {
+          const u = (n - i) / n;   // 0 at the tip, 1 at the base
+          const o = k * ((gap * smooth(u / 0.45)) / 2 + R * LM.LEAF(u));
+          pts.push([axis[i][0] + N[i][0] * o, axis[i][1] + N[i][1] * o]);
+        }
+        dr.add(LM.move(LM.rotate(pts, deg), x, y), { profile: LM.LEAF, R, drift: 0, fill, tag });
+      }
+    });
   };
   // A betel leaf (paan): heart-shaped outline from the stem notch, then the midrib from the notch to the tip.
   LM.betelLeaf = function (dr, { x, y, len = 70, deg = -90, fill } = {}) {
@@ -491,74 +631,92 @@
     const a = rad(fd.deg), ux = Math.cos(a), uy = Math.sin(a);
     return (u, v = 0) => [fd.c[0] + ux * u - uy * v, fd.c[1] + uy * u + ux * v];
   };
+  // a grain in the hindwing, along its axis: the same dab as the paddy ears' grains, a little shorter
+  const hindGrain = (dr, T, o) => {
+    const G = frame(PJ.fieldHind), [gx, gy] = G(-14, 0);
+    LM.grain({ add: (pts, so) => dr.add(T(pts), so), rnd: dr.rnd }, gx, gy, PJ.fieldHind.deg, 28, { fill: o.fill, tag: 'paddy' });
+  };
+  // Each forewing's filling lies along the wing's long axis (never one round mark in the middle of each forewing: two
+  // of those over the body read as a pair of eyes).
   const FILLS = {
     // wedding: paddy loops: a long grain-shaped loop in each forewing, drawn from the middle of its lower side round
     // and back onto its own start; a single paddy grain in each hindwing
     paddy(dr, T, o) {
-      const F = frame(PJ.fieldFore), G = frame(PJ.fieldHind);
+      const F = frame(PJ.fieldFore);
       dr.add(T(LM.spline([F(0, -12), F(22, -9.5), F(33, -4), F(39, 0), F(33, 4), F(22, 9.5), F(0, 12), F(-22, 9.5), F(-32, 4), F(-37, 0), F(-32, -4), F(-22, -9.5), F(-4, -12.5)], { step: 1.5 })), { job: 'fine', fill: o.fill, tag: 'paddy' });
-      dr.add(T(LM.sweep(...G(-16, 0), PJ.fieldHind.deg, 24, 0, 12)), { job: 'grain', tear: true, w: 10.4, fill: o.fill, tag: 'paddy' });
+      hindGrain(dr, T, o);
     },
     // haldi: a fish in each forewing swimming out (o.fish colour), a betel leaf in each hindwing (o.leaf colour)
     fishBetel(dr, T, o) {
       const F = frame(PJ.fieldFore), G = frame(PJ.fieldHind);
       const f = { add: (pts, so) => dr.add(T(pts), so), rnd: dr.rnd };
-      LM.fish(f, { x: F(4, 0)[0], y: F(4, 0)[1], len: 62, deg: PJ.fieldFore.deg, fill: o.fish || o.fill });
+      LM.fish(f, { x: F(4, 0)[0], y: F(4, 0)[1], len: 62, deg: PJ.fieldFore.deg, fill: o.fish || o.fill, ...(o.fishOpts || {}) });
       LM.betelLeaf(f, { x: G(-17, 0)[0], y: G(-17, 0)[1], len: 40, deg: PJ.fieldHind.deg, fill: o.leaf || o.fill });
     },
-    // mehendi: the creeper's two marks: an open curl centred in each forewing, a henna leaf in each hindwing
+    // mehendi: the creeper's leaf in each forewing, filled, its midrib along the wing's long axis and its tip towards
+    // the wing's tip; a closed bud in each hindwing
     creeper(dr, T, o) {
       const F = frame(PJ.fieldFore), G = frame(PJ.fieldHind);
       const f = { add: (pts, so) => dr.add(T(pts), so), rnd: dr.rnd };
-      LM.tendril(f, { x: F(-6, 20)[0], y: F(-6, 20)[1], deg: PJ.fieldFore.deg, r0: 21, r1: 11, turn: 330, dir: -1, fill: o.fill });
-      LM.leaf(f, { x: G(-19, 0)[0], y: G(-19, 0)[1], deg: PJ.fieldHind.deg, len: 36, wid: 18, fill: o.fill });
+      const [lx, ly] = F(-22, 3);
+      LM.leaf(f, { x: lx, y: ly, deg: PJ.fieldFore.deg - 4, len: 60, wid: 25, bend: -8, fill: o.fill });
+      const [bx, by] = G(-24, 0);
+      LM.bud(f, { x: bx, y: by, deg: PJ.fieldHind.deg, stalk: 14, len: 24, wid: 14, fill: o.fill });
     },
-    // sangeet: a shankha in each forewing, the whorl out and the canal towards the body (o.accent: the slate's pale
-    // gold): the floor's conch drawn small, one turn of whorl and no lip; a grain in each hindwing
+    // sangeet: a shankha in each forewing (o.accent: the slate's pale gold), lying along the wing's long axis with its
+    // spire towards the body and its canal pointing out to the wing's tip; a grain in each hindwing
     conch(dr, T, o) {
-      const F = frame(PJ.fieldFore), G = frame(PJ.fieldHind);
+      const F = frame(PJ.fieldFore);
       const f = { add: (pts, so) => dr.add(T(pts), so), rnd: dr.rnd };
-      LM.shankha(f, { x: F(-2, 0)[0], y: F(-2, 0)[1], size: 80, deg: PJ.fieldFore.deg + 180, turns: 1.0, lip: false, fill: o.accent || o.fill });
-      dr.add(T(LM.sweep(...G(-16, 0), PJ.fieldHind.deg, 24, 0, 12)), { job: 'grain', tear: true, w: 10.4, fill: o.fill, tag: 'paddy' });
+      const [sx, sy] = F(2, 0);
+      LM.shankha(f, { x: sx, y: sy, size: 68, deg: PJ.fieldFore.deg, flip: -1, lip: false, sutures: 0, job: 'fine', fill: o.accent || o.fill });
+      hindGrain(dr, T, o);
     },
     // reception (Bou Bhaat): a fish in each forewing swimming towards the body, so the two face each other: the pair
     fishPair(dr, T, o) {
-      const F = frame(PJ.fieldFore), G = frame(PJ.fieldHind);
+      const F = frame(PJ.fieldFore);
       const f = { add: (pts, so) => dr.add(T(pts), so), rnd: dr.rnd };
-      LM.fish(f, { x: F(-4, 0)[0], y: F(-4, 0)[1], len: 64, deg: PJ.fieldFore.deg + 180, fill: o.fill });
-      dr.add(T(LM.sweep(...G(-16, 0), PJ.fieldHind.deg, 24, 0, 12)), { job: 'grain', tear: true, w: 10.4, fill: o.fill, tag: 'paddy' });
+      LM.fish(f, { x: F(-4, 0)[0], y: F(-4, 0)[1], len: 64, deg: PJ.fieldFore.deg + 180, fill: o.fill, ...(o.fishOpts || {}) });
+      hindGrain(dr, T, o);
     },
   };
+  LM.FILLS = FILLS;
   // Draws into dr in this order: the body (tail to head), the antennae, the forewings, the hindwings (each pair left
-  // then right), then the card's filling, left wing then right.
-  LM.prajapati = function (dr, { cx = 0, cy = 0, fill = 'paddy', paste, ...o } = {}) {
-    const T = (pts) => LM.move(pts, cx, cy);
-    const R = (pts) => LM.move(LM.mirror(pts), cx, cy);
+  // then right), then the card's filling, left wing then right. scale draws it smaller or larger (the centrelines
+  // scale; the strokes keep the family's widths). The whole butterfly is one group: one finger, one paste, so where
+  // the wing roots run under the body nothing shows through.
+  LM.prajapati = function (dr, { cx = 0, cy = 0, fill = 'paddy', paste, scale = 1, ...o } = {}) {
+    const K = (pts) => pts.map(([px, py]) => [px * scale, py * scale]);
+    const T = (pts) => LM.move(K(pts), cx, cy);
+    const R = (pts) => LM.move(K(LM.mirror(pts)), cx, cy);
     const add = (pts, so) => dr.add(pts, { fill: paste, tag: 'prajapati', ...so });
     // each mirrored pair shares one width (widthSeed); its two strokes keep their own taper, pool and lift
     const pair = () => Math.floor(dr.rnd() * 1e6);
-    add(T(LM.spline(PJ.body, { step: 1.5 })), { w: 12.4, taperShare: 0.45, pool: 1.45, drift: 0 });
-    const ant = pair();
-    for (const M of [T, R]) add(M(LM.spline(PJ.antenna, { step: 1.5 })), { job: 'fine', taperShare: 0.4, widthSeed: ant });
-    for (const part of ['fore', 'hind']) {
-      const ws = pair();
-      for (const M of [T, R]) add(M(LM.spline(PJ[part], { step: 1.5 })), { job: 'wing', widthSeed: ws });
-    }
-    const fn = typeof fill === 'function' ? fill : FILLS[fill];
-    if (fn) {
-      const base = pair();
-      for (const M of [T, R]) {
-        let k = 0;
-        const side = { rnd: dr.rnd, add: (pts, so) => dr.add(pts, { widthSeed: base + k++, ...so }) };
-        fn(side, M, { fill: paste, ...o });
+    inGroup(dr, () => {
+      add(T(LM.spline(PJ.body, { step: 1.5 })), { w: 12.4, taperShare: 0.45, pool: 1.45, drift: 0 });
+      const ant = pair();
+      for (const M of [T, R]) add(M(LM.spline(PJ.antenna, { step: 1.5 })), { job: 'fine', taperShare: 0.4, widthSeed: ant });
+      for (const part of ['fore', 'hind']) {
+        const ws = pair();
+        for (const M of [T, R]) add(M(LM.spline(PJ[part], { step: 1.5 })), { job: 'wing', widthSeed: ws });
       }
-    }
+      const fn = typeof fill === 'function' ? fill : FILLS[fill];
+      if (fn) {
+        const base = pair();
+        for (const M of [T, R]) {
+          let k = 0;
+          const side = { rnd: dr.rnd, add: (pts, so) => dr.add(pts, { widthSeed: base + k++, ...so }) };
+          fn(side, M, { fill: paste, ...o });
+        }
+      }
+    });
   };
-  // The butterfly as one inline <svg> 300 x 210 (viewBox centred on the body), for a card's connector line.
-  LM.prajapatiSVG = function ({ fill = 'paddy', paste = '#f7efe2', opacity = LM.STROKE.opacity, seed = LM.SEED, prefix = 'pj', ...o } = {}) {
+  // The butterfly as one inline <svg>, 300 x 210 at scale 1 (viewBox centred on the body), for a card's connector.
+  LM.prajapatiSVG = function ({ fill = 'paddy', paste = '#f7efe2', opacity = LM.STROKE.opacity, seed = LM.SEED, prefix = 'pj', scale = 1, ...o } = {}) {
     const dr = LM.drawing({ seed });
-    LM.prajapati(dr, { fill, paste, ...o });
-    return `<svg width="300" height="210" viewBox="-150 -105 300 210" overflow="visible" style="display:block;margin:0 auto;overflow:visible" aria-hidden="true">` +
+    LM.prajapati(dr, { fill, paste, scale, ...o });
+    const W = f1(300 * scale), H = f1(210 * scale);
+    return `<svg width="${W}" height="${H}" viewBox="${f1(-W / 2)} ${f1(-H / 2)} ${W} ${H}" overflow="visible" style="display:block;margin:0 auto;overflow:visible" aria-hidden="true">` +
       `<defs>${LM.defs(prefix, { seed })}</defs><g filter="url(#${prefix}-grit)">${dr.svg({ fill: paste, opacity })}</g></svg>`;
   };
 

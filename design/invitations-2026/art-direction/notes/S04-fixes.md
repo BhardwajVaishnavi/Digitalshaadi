@@ -1,0 +1,281 @@
+# S04 Nani’s Phulkari: finisher's record
+
+## Round 1 (7 December 2026, UTC)
+
+Inputs: `S04-review-craft.md` (C1-C15) and `S04-review-culture.md` (W1-W3).
+
+Outcome:
+- The must (C1) and every should (C2-C10, W1) are fixed.
+- Of the coulds, C11 (recorded), C12, C14, W2 and W3 are applied.
+- C13 is declined on the culture reviewer's reading and the slate's own words. C15 is a central engine decision.
+- Three parts of findings are declined: C6's optional merlot ground, C11's Canva-notes entry (central work), and C2's
+  madder mix over the gold floss.
+- No slate fact or script line changed. W1 adds one line, built word for word from the slate's `people.bride_parents`.
+- Several fixes change the slate's numbers, as the reviewers asked. They are listed for the art director below.
+- The renders and the contact sheet are current (see Checks).
+
+Files changed:
+- `assets/phulkari.js`: the stitch, the hems, `NP.FLOSS`, the bagh, the gaagar and two panel placements. The
+  header and the stroke-family comment now describe all of these.
+- `assets/phulkari.css`: the 160 and 32 px sizes, the 24 and 112 px gaps and the head's line box. The unused `.np-120`
+  and `.np-air` are removed.
+- `assets/jaggo-strip.png`: new. It replaces `assets/jaggo-strip.jpg`, which is deleted.
+- All five cards.
+- `design.json`: the film's `bpm`, the Jaggo credit, the concept, `print_limit` and the site text zones.
+- `S04-design.md`: the stage-2 P24 line.
+- Through make-film: `films/04-nanis-phulkari/film.json` and `cards/`.
+
+### Fixed
+
+**C1 (must): the gaagar is darned in floss, as a phulkari motif.** `NP.gaagar` is rewritten. `sangeet.html` still
+calls `NP.gaagar(592, 739, {h: 220})`.
+
+- **Belly.** Horizontal brass floats, 6 px thick on a 9 px pitch, counted at the front of the pot. Each row follows the
+  belly's ellipse (a circle seen from slightly above, ry = 0.14 rx) and is clipped to the silhouette. The floats are
+  38 px long, with 1.5 px picks that climb a third of a float from row to row. That is a counted darn, not a brick
+  bond.
+- **Neck and foot band.** Vertical floats in the lit brass, so the light changes between them and the belly (AD20).
+- **Lip and rim.** The lip is three rows of floats round the roll. The rim is a ring of lit floss, and the mouth is in
+  the engrave colour.
+- **Engraved bands.** Both are now rows of counted two-float chevrons in the engrave colour #5f3f13.
+- **Underlay.** `path.gaagar-body` is brass mixed 38% toward the engrave colour, set 1.2 px inside the outline. It
+  shows only in the 3 px valleys, as the ground cloth does between a phulkari's floats.
+- **Lamps.** Five dough diyas stand on a 50 px ring on the rim.
+  - Three are on the front: x 0 at 1×, and x ±38 at 0.94× (`data-diya` 3-5).
+  - Two are behind them at 0.85×, at x ±19 (`data-diya` 1-2). They sit 11 px above the outer front lamps and 13.5 px
+    above the centre one, partly hidden by the front flames.
+  - Each diya is a darned saucer: bowl, two dough floats, rim and oil.
+  - Each flame is four satin floats of kesri (three on the back lamps), laid from the wick to the tip round one cream
+    core float. Each flame leans a little, from the card's rng.
+- **Tones.** Flat floss tones with the card's tooth (`NP.tooth`, streak 0). No glow, gradient or highlight. No mango
+  leaves or coconut, so it still cannot be taken for a kalash (culture review).
+- **Film hooks kept.** `g.gaagar` > `path.gaagar-body`, and `g.diya[data-diya="1…5"]` (back to front) >
+  `path.flame`, `path.core`. The engine reads none of them today; the flicker is a central decision.
+- **Size.** Ink x 488-695, y 488-742 (208 × 255 px), 66 px above the headline's ink.
+- **Checked** at 3× and on the phone render. It reads as stitched floss in the same hand as the cloth beside it, and
+  the lamps read as a stack round the rim, not candles in a row.
+
+**C2 (should): the stitch has a hand and holds on the phone.** `NP.ST` and `NP.stitchRun`:
+
+- Stitches are 14-22 px with gaps of 8-14 px, from Craft.rng. The thread is 4 px (`NP.LW.thread`).
+- Each stitch is a filled thread laid from hole to hole. It is turned ±3-5° off the track, bowed 0.5-1 px, and
+  pinched to 2.4 px where it enters the cloth.
+- The track is 12 px inside the edge. Its inset wanders ±3 px between knots about 120 px apart, and the corner holes
+  stay fixed.
+- Each stitch has two or three 1 px ply lines across it, all with the same twist.
+- The shadow is the same thread offset by (0.9, 1.2) px at 40%.
+- **Madder mix.** Where the stitch crosses ivory floss, its thread is mixed up to 20% toward madder. The mix ramps in
+  as the cloth's luminance goes from 0.33 to 0.40.
+  - The page cannot read the photographs' pixels, because file:// taints a canvas. So the cloth's luminance under every
+    tacked edge's track was measured once from the assets and stored as `NP.FLOSS`, one hex digit every 4 px.
+  - The method is in the comment above it. Re-measure if a crop changes.
+- **Checked.** On every phone render (0.36) the stitch reads as a dotted line of thread. In 300% crops of every tacked
+  edge, the stitches wander off a straight track, their ends are pinched and the gaps are clean.
+
+**C3 (should): the bagh is darned.** `NP.bagh`:
+
+- Floats are 7.5 px thick on the slate's 10 px pitch. Only 2.5 px valleys of the solid #E3A73A ground show between them
+  (`path#bagh-ground`, still its own path).
+- The diamond is four lozenges, split by the diagonals. The top and bottom lozenges have horizontal floats in #F2C46B;
+  the left and right ones have vertical floats in #E6B254. So the light changes between them, and the same valley runs
+  along both diagonals.
+- There are nine passes in stitching order, each a `g[data-step="1…9"]` in `g#bagh-rows`. Each pass holds one row of
+  the top or bottom lozenge (`path.h`) and one column of the left or right one (`path.v`). Pass 5 is the square float at
+  the centre.
+- No per-float shadow or highlight: flat tones and the card's tooth.
+- **Checked.** At 4× it reads as floss, not bars. On the phone the two tones read as a darned diamond, not a plain
+  rhombus.
+
+**C4 (should): the bagh sits under the text.** `NP.bagh(540, 1550)`. The last text ink is at y 1423 and the
+diamond's ink runs y 1503-1596. That leaves 79 px of clear air above it (the review asks 72-80) and 323 px of foot
+margin under it.
+
+**C5 (should), C8 (should) and C12 (could): the Anand Karaj card is on the review's plan.** Line boxes measured in the
+DOM:
+
+| line | review's plan | now |
+|---|---|---|
+| ੴ, 56 px, kesri | 380-467 | 380-467 |
+| hosts, 32 px italic | 483-560 | 483-560 |
+| invitation, 32 px italic | 568-644 | 568-644 |
+| Gurleen Kaur, 96 px | 756-852 | 756-852 (112 px of air above) |
+| and | 852-900 | 852-900 |
+| Harkirat Singh, 96 px | 900-996 | 900-996 |
+| son of …, 32 px italic | 1020-1097 | 1020-1097 (24 px under the groom) |
+| date | 1209-1257 | 1209-1257 (112 px under the parents) |
+| time, venue, address | last ink ≈ 1428 | last ink 1423 |
+
+- **C12.** ੴ's line box starts at y 380. Its ink (y 384-437) has 44 px of clear ground under the band and its shadow,
+  and 51 px under the stitch.
+- **C8.** The hosts, invitation and parents lines are 32 px (`.np-32`). Names to secondary lines is 96:32 = 3:1, and the
+  card has four sizes (96/56/40/32).
+- **C5.** The parents lines sit 24 px under the groom (`.np-g24`), and the date 112 px under them (`.np-g112`).
+- The names and the date are inside the film's y 600-1300.
+
+**C6 (should): the Reception band has a turned hem.**
+- The band's top edge (y 1699) wobbles 0-1 px.
+- It carries a 2 px crest of the cloth's own pixels lightened 18%, and a 1 px fold line 5 px in at 12%.
+- It casts a contact shadow on the card above: a CSS drop-shadow at 35% and 30%, 1 px blur.
+- At 1:1 and on the phone the edge now reads as cloth laid on the card, and the stitch sits on the cloth.
+- The optional merlot ground is declined (below).
+
+**C7 (should): the poster headlines are 160 px.**
+- ਮਾਈਆਂ, ਮਹਿੰਦੀ and ਜਾਗੋ are set at 160 px (4× the 40 px details), line-height 1.5 (`.np-160`). The column still
+  hangs from y 787.
+- Ink widths are 428, 371 and 251 px, and the blocks end at y 1422.
+- **Maiyan.** The larger headline puts its top bar at y 849-860. So the panel moves 13 px down (y 333-1133, was
+  320-1120), and the cloth's madder seam (panel y 516-527) meets the bar again. The date no longer lines up with the
+  lower stitch: the larger headline puts it 54 px lower.
+- **Mehndi.** The cloth ends 290 px above the headline's ink.
+- **Jaggo.** The gaagar ends 66 px above the headline's ink.
+- Gurmukhi shaping is checked at 3×: the bindi on ਆਂ, the sihari and tippi in ਮਹਿੰਦੀ, and the hora on ਜਾਗੋ.
+
+**C9 (should): the film is 63.0 s.**
+- `"bpm": 84` is in the film block. The bars stay 3/3/3/3/4/3/2 (21). A bar is 2.857 s and a transition 0.893 s.
+- make-film gives 63.0 s with no warnings.
+- The tempo still needs clearing with the music team, because the pahadi-bansuri preset is written at 76.
+
+**C10 (should): the Jaggo strip ends in the shawl's own hem.**
+- New asset `assets/jaggo-strip.png`, 120 × 1890 px: crop (392,24)-(512,1914) of the museum image at 1.0×, levels
+  only. Its alpha mask follows the shawl's real hem at both ends; the cloth itself is not retouched.
+- It is placed at y 14-1904. The hem runs from y 24.1 to 20.9 at the top (left to right) and from 1899.3 to 1898.6 at
+  the bottom, so the shawl's finished edge shows 21-24 px from each trim.
+- The stitch follows the hem's slope (`ends` in `NP.PANELS.sangeet`). Those ends keep their own edge, with no wobble,
+  crest or fold.
+- The credit in `design.json` names the png and the new crop. The old jpg is deleted.
+
+**C11 (could): the print limit is recorded.**
+- `design.json` has a new `print_limit`. It says:
+  - the Maiyan, Mehndi and Jaggo cloth is shown at 1.0×, 0.86× and 1.0× of the museum images, so those cards are sharp
+    to about 1080 px wide (3.6 in at 300 dpi);
+  - the two bands hold to 2×;
+  - for a larger print, recrop those three wider and show them at 0.5-0.72×, then re-check the seam and the nazar
+    break;
+  - carry this into the Canva notes at import.
+- The stage-2 P24 line in `S04-design.md` is corrected.
+- The Canva-notes entry itself is declined (below).
+
+**C14 (could): every on-card cut edge has a thickness.** In `NP.panel`:
+- The edge wanders 0-1 px inward, from Craft.rng (the edges' own stream).
+- A 1 px turned-hem crest of the cloth's own pixels, lightened 15%, runs along it.
+- A 1 px fold line lies 5 px inside, at 12%.
+- The cloth casts a soft contact shadow on the card: 25% all round plus 28% offset (1, 1), 1 px blur.
+- The Jaggo's two hem ends get no wobble, crest or fold, because the shawl's own hem is the edge there. The contact
+  shadow follows the hem.
+- Looked at on all five cards at 1:1 and 3×, corners included: it is a shadow, never a glow.
+
+**W1 (should): the Reception names the bride's parents.**
+- Under the bride: "daughter of Sardarni Rajwinder Kaur & / Sardar Jaspal Singh Dhillon" (`data-role="parents"`, group
+  3). This is the slate's `people.bride_parents`, word for word.
+- It is set as the Anand Karaj card's parents line now is: 32 px italic, 24 px under the name. The date follows 112 px
+  under it.
+- So the formal pair share one plan. The Reception's line boxes match the Anand Karaj card's from y 380 to the address,
+  which ends at 1425. That leaves 274 px clear above the band at 1699.
+- The card now has 14 lines, the count the slate accepts on the Anand Karaj card. The "Reception" head is kept.
+- `site.textZone.h` is raised to 58.
+- The reviewer's fix gave the line at 40 px with 96 px above it. This 32 px version follows C8's plan for the formal
+  pair.
+
+**W2 (could): ੴ in kesri.** `np-kesri` is added to the invocation. At card size and at 3× it reads as type, the first
+line, 51 px under the stitch, and not as part of the thread. Kesri on surmai is 5.7:1, flat ink.
+
+**W3 (could): the contact sheet is current.**
+- It was re-made after W1, and again after the last edit: 63 frames, 63.0 s, no warnings.
+- The Reception scene brings the parents line in with the names (group 3 in `cards/reception/layers.json`).
+- Frame 0 is the Anand Karaj poster, with names and date.
+
+### Declined
+
+**C13 (could): the Maiyan's tan lozenge.**
+- The review asks for the crop move only if the culture reviewer agrees. The culture reviewer did not: looking at the
+  five crops whole, they read the lozenge as "a patch of differently coloured darning, not a figure".
+- The slate's art source keeps it by name ("keeping its odd tan lozenge and the madder seam"). A crop that cuts it would
+  undo a slate decision.
+
+**C15 (could): ੴ in the film's frame 0 and held close.**
+- The review files this as a central engine decision. The engine builds the poster and close layers, and
+  `films/_engine` is outside this stage's files.
+- The culture reviewer looked at the contact sheet and found nothing to change: ੴ fades up whole at 1 s and leads the
+  Anand Karaj scene.
+- Left to the engine.
+
+**C6, the optional merlot ground.**
+- The slate gives the Reception ground as #6b1b1a, in its per-function palette.
+- The turned hem and the 35% shadow already separate the cloth from the ground at 1:1 and on the phone.
+- Recorded for the art director, who can move the colour if they want the hue split as well.
+
+**C11, the Canva notes.** Canva is done centrally after this round. The limit is in `design.json` (`print_limit`),
+with the instruction to carry it into the Canva notes at import.
+
+**C2, the madder mix over gold floss.**
+- The review asks to mix the kesri toward madder where the stitch crosses ivory or gold floss.
+- Measured under the tracks, the gold floss is darker than the kesri: relative luminance 0.13-0.27, against the kesri's
+  0.42. So the kesri already holds there by being the lighter thing.
+- Mixing it toward madder (0.14) would cut that contrast.
+- The mix is applied over ivory floss only (luminance from about 0.4).
+
+### For the art director: departures from the slate, each asked for by a review
+
+| what | slate | now | review |
+|---|---|---|---|
+| tacking stitch | dashes 9-12, gaps 7-9, 3 px thread, 10-14 px in | 14-22, 8-14, 4 px, 12 px in ±3; madder mix over ivory floss | C2 |
+| cloth edge | 1 px contact shadow at 20% | 0-1 px wobble, hem crest, fold line, soft shadow at 25-35% | C14, C6 |
+| bagh | nine 3 px #F2C46B rows on a 10 px pitch, each a path | 7.5 px floats on 10 px, two directions and tones; nine passes, each a `g` of two paths | C3 |
+| gaagar | five diyas with flat teardrop flames | darned in floss; flames of satin floats; three lamps in front, two behind | C1 |
+| poster headlines | 120 px | 160 px, line-height 1.5 | C7 |
+| formal secondary lines | 40 px | 32 px | C8 |
+| ੴ | line box from y 356 (16 px under the band), text ink | from y 380, kesri | C12, W2 |
+| air round the names | a name-height (96 px) above and below | 112 px above; parents 24 px under the last name; 112 px before the date | C5, C8 |
+| Maiyan panel | y 320-1120 | y 333-1133 (the seam meets the 160 px headline) | C7 |
+| Jaggo strip | crop (392,40)-(512,1905), y 27-1892 | crop (392,24)-(512,1914) with an alpha hem, y 14-1904 | C10 |
+| Reception | 12 lines | 14 lines (the bride's parents) | W1 |
+| film tempo | the preset's 76 bpm | 84 bpm (63.0 s); clear with the music team | C9 |
+
+The Maiyan's madder thread, in place of the slate's #c98a1f (which vanishes on the gold cloth), was raised at stage 2
+and is unchanged.
+
+For the central film work: the slate's bagh "stitches itself row by row" from nine darn rows kept as separate paths.
+The nine passes are now `g[data-step]` groups, each holding two paths (`path.h`, `path.v`), so animate them per group.
+
+### Checks
+
+- **Render.** `render-design.cjs` with PDFs, after the last edit: 0 problems and 0 warnings on all five cards.
+  - The site text zones contain the measured text. Wedding 12/19/76/59 against a measured 16/18/68/59; the ink starts
+    at y 384, which is 20%.
+  - Reception 10/18/80/58; Maiyan 36/40/57/36; Mehndi 10/40/80/36; Jaggo 17/41/76/36.
+  - The Maiyan, Mehndi, Jaggo and Reception renders are byte-identical to the render before the last (comment-only)
+    edit.
+  - The wedding's differs only inside the band's photograph, mostly by ±1 level (max 6/255); nothing else on the card
+    moved. Three fresh renders of the band (y 0-360) from the current files are byte-identical with each other and
+    with `out/`.
+- **Film.** `make-film.cjs --contact-only` after the last edit: 63.0 s, 21 bars at 84 bpm, warnings `[]`. The contact
+  sheet and all five `layers.json` files are byte-identical to the run after W1, which I looked at.
+- **Looked at, once per round and then zoomed crops:**
+  - the sheet and the phone sheet;
+  - the gaagar at 3× and on the phone;
+  - the bagh at 4×;
+  - the stitch at 300% on every tacked edge and on the phone;
+  - the hems and corners on all five cards;
+  - ੴ under the band;
+  - the Maiyan's seam and headline bar;
+  - the Jaggo strip's ends;
+  - the three headlines' shaping at 3×.
+- **Handbook.**
+  - No AI imagery, glow, sparkle, bevel or plastic gradient.
+  - Craft.rng only. Images only from `assets/`; the new png is a crop of the CC0 museum image.
+  - Every word is live text with a `data-role`, in three families (Alegreya, Alegreya SC, Tiro Gurmukhi).
+  - ੴ alone, with no Gurbani and no Guru.
+
+### Slate observations (no card change)
+
+- The slate calls the Anand Karaj card "thirteen lines", but its own list counts fourteen (also noted by both
+  reviewers). The card follows the list.
+- The departures in the table above need the art director's sign-off. Each is a slate number that the reviews found
+  wrong in the render:
+  - the stitch read as a coupon's dashed line (the slate's own risk 2);
+  - the 3 px bagh floats merged into a plain rhombus;
+  - 120 px headlines are under brief §4.3's 4-6×;
+  - 40 px secondary lines give 2.4:1 against P11's 3:1;
+  - ੴ 16 px under the band pressed against the cloth;
+  - the Jaggo crop stopped 2-8 px inside the hem, 27 px short of each trim;
+  - 21 bars at 76 bpm ran 69.3 s against §6.3's 45-65 s.

@@ -8,8 +8,9 @@
 <style>
   :root { --np-ground: #ebe2cc; --np-ink: #29324a; --np-accent: #c98a1f; }
   /* the column moves right of the gold end panel (x 0–336): centred in x 384–1008. It hangs from y 787, the poster
-     cards’ shared headline line, which puts the headline’s top bar (y 837–845) on the cloth’s madder seam (y 836–847)
-     and the date’s baseline (y 1106) on the lower run of tacking stitch (y 1108): the type steps down from the cloth */
+     cards’ shared headline line; at 160 px (review C7) the headline’s top bar is at y 849–860, and the panel sits 13 px
+     lower than the slate’s (y 333–1133) so the cloth’s madder seam (y 849–860) meets it: the type steps out of the
+     cloth’s seam (the date no longer meets the lower stitch: it is 54 px lower with the larger headline) */
   .np-col { left: 384px; right: 72px; top: 787px; }
 </style></head><body>
 <main id="card" data-function="HALDI">
@@ -18,7 +19,7 @@
   <div class="layer" id="cloth" data-depth="1"></div>
 
   <div class="np-col">
-    <div class="tx np-pa np-120" lang="pa" data-role="title" data-group="1">ਮਾਈਆਂ</div>
+    <div class="tx np-pa np-160" lang="pa" data-role="title" data-group="1">ਮਾਈਆਂ</div>
     <div class="tx np-it np-g16" data-role="invite" data-group="2">Join us for Gurleen’s Maiyan</div>
     <div class="tx np-date np-g32" data-role="date" data-group="4">Thursday, 18 November 2027</div>
     <div class="tx np-g8" data-role="time" data-group="4">At 11 in the morning</div>

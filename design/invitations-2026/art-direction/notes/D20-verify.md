@@ -311,3 +311,188 @@ Complete, as in round 1, and I checked it against the slate again:
 - **Engine.** C14 (the card built three times) and C15 (a 1-bar close for cuts under 80 BPM).
 
 Memory: the session's memory held no notes, and none was used.
+
+## Art director's rulings (7 December 2026)
+
+Verifier, independent of the designer, the reviewers and the finisher. I changed nothing in the design or the film
+folders except the outputs that my render and my two contact-sheet runs rewrite. Crops, measurements and test pages are
+in the scratch folder `work/D20/verify3/` (outside the repository).
+
+### Verdict
+
+**Not yet: one should remains (V3). No must remains.**
+
+All three rulings are in, in the source and in the render. AD2 and AD3 are done well. AD1 is built as ruled, but one
+part does not come out as the ruling meant. The day and the month were to be painted across the grout "as the names are
+on the wedding nameplate", and at the ruled 56 px the joints only graze them. "Saturday" is 2 px wider than the span
+between the two joints, so it reads as boxed into the top-centre tile, with its "S" and its "y" shaved by the grout (V3).
+Setting the day and the month at 64 px fixes it, and I tested that in scratch. It changes the ruled 56 px and the slate's
+ladder, so the art director has to approve it, or keep 56 px and accept the tangent.
+
+### What I ran and looked at
+
+- `render-design.cjs` with PDFs: **0 problems, 0 warnings**, no design problems or warnings.
+- `make-film.cjs --contact-only`: 29.667 s, `warnings: []`.
+- `make-film.cjs --cut save-the-date --contact-only`: 16.333 s, `warnings: []`.
+- I looked once at each of:
+  - `save-the-date.full.png`, `save-the-date.phone.png` and `sheet.png`;
+  - `save-the-date.art.png`, at half size;
+  - both contact sheets.
+- Crops:
+  - the panel's top row at 1:1, and "Saturday" and "January 2028" at 3×;
+  - the panel's top-left corner tile at 3×, and the "8" at 1:1;
+  - the cross and "Save the date" at 1:1, and "Siolim, Goa" and "Invitation to follow" at 1:1;
+  - for comparison, the wedding's names where the joints cut them, at 1:1.
+- Measured:
+  - every line's ink (the full render against the art) and every line's code points;
+  - the date guard, against seven wrong cases;
+  - pixel differences: the wedding against the finisher's pre-ruling render and the round-1 nameplate crop, and the cross
+    tile, the top of the wall and the plinth between the two cards;
+  - the site's layout over the new art (the finisher's simulation, re-run).
+- Scratch tests: the day and the month at 56, 60, 62, 63, 64, 65, 66 and 68 px.
+
+### The rulings, checked
+
+| ID | in the source | in the render | judgement |
+|---|---|---|---|
+| AD1 | `AZ.panel('t-', {x: 262, y: 820, cols: 3, rows: 3, seed: 163, clear: dateInk})`; `AZ.bigTile` is gone; the "8" is `.d200 cobalt` at baseline 1156; the day and the month are `.d56 it` at 952 and 1280; `AZ.groutCut(date, [[446, 450], [630, 634]], [])`; `data-date="2028-01-08"`, `data-part` on the three lines and `AZ.checkDate()` | a 556 px panel (x 262–818, y 820–1376) of nine 180 px tiles with 4 px grout on every edge. The border is the nameplate's and turns its corners on four corner tiles (a rosette on each at 3×). The "8" is alone on the centre tile: ink x 499–579, y 1039–1157, with 31 px of glaze above and below and 49 and 51 px at the sides | **In; one part not done well (V3).** The panel, the module, the corners, the "8", the pools and the guard are right. The joints only graze the day and the month. |
+| AD2 | "Save the date" at baseline 520 (`tx it cobalt`, 40 px); the names at 684; "Siolim, Goa" at 1456; "Invitation to follow" at 1508 | the order is the cross, "Save the date" (ink 493–520), the names (600–744), the panel, "Siolim, Goa" (1429–1462) and "Invitation to follow" (1481–1516) | **Done well.** 80 px from "Save the date" to the names' ink and 76 px from the names to the panel. 80 px from the panel's foot to the "Siolim, Goa" baseline (the wedding has 78 px from the nameplate to its first parents' line). |
+| AD3 | `AZ.crossTile('t-', {x: 480, y: 150, seed: 167})`, the wedding's own call; no blessing line | x 480–600, y 150–270, pixel-identical to the wedding's (maximum difference 0, full and art) | **Done well.** The balance holds (below). |
+
+**AD1, the rest.**
+- **The guard.** I tested it in memory on the real page; no file was changed.
+  - The card passes.
+  - Each of these logs a console error, which `render-card.cjs` reports as a problem: 2028-01-09, 2028-02-30, no
+    `data-date`, "Sunday", "February 2028", "9", and no marked part.
+  - `AZ.weekday` agrees with a calendar on every day of 2026–2030.
+- **The pools (C3 kept).** The glaze in 12 px cells within 12 px of the date's ink is flat: median 242.9, brightest 242.9.
+- **The wedding.** It is untouched. Its full and art renders equal the finisher's pre-ruling renders, and its nameplate
+  equals my round-1 crop (maximum difference 0).
+
+**AD3, the balance.** Top to bottom:
+- the cross tile (150–270);
+- 223 px of wall;
+- "Save the date", the names, the panel and the two lines (to 1516);
+- 184 px of wall, then the laterite (1700).
+
+On the card and on the phone, the cross reads as the house's tile set high on the wall, as on the wedding, and not as a
+caption. The two cards read as one wall: the cross, the top of the wall and the plinth are pixel-identical on both. The
+rulings fix the geometry: the names' ink starts at 600 and the panel at 820. "Save the date" moved up under the cross would
+take the blessing line's place, which this card is not to have. It holds.
+
+### New finding
+
+#### V3 · should · save-the-date · the day and the month graze the joints (the panel's top and bottom rows)
+
+**Problem.** AD1 asks for the day and the month to be painted across the grout "as the names are on the wedding
+nameplate". On the nameplate the joints run through the bodies of the letters: the join of "a" and "n", the "C", and the
+tops of "&" and "C". On the save-the-date they do not.
+- **"Saturday".** At 56 px it is 190 px of ink (x 445–634). That is 2 px wider than the 188 px between the joints' outer
+  edges (x 446–634).
+  - Each joint runs 1 px inside an end. It takes 4 px off the "S" and 4 px off the "y".
+  - It leaves a 1 px sliver of ink on the far side of each joint.
+- **"January 2028".** The ink runs x 384–684, and both joints fall in gaps between letters, touching them on both sides:
+  - the left joint between "a" and "n";
+  - the right joint between "0" and "2".
+
+At 1:1 and on the phone, "Saturday" reads as boxed into the top-centre tile, with its ends kissing two lines. That is a
+tangent, which a professional fixes before release. The finisher saw it and left it to the art director (D20-fixes.md,
+AD1, "For the art director").
+
+**Fix.** Set the day and the month in Crimson Pro italic 400 at **64 px**. I tested it in scratch
+(`work/D20/verify3/std-64c.html`).
+- **In `save-the-date.html`:**
+  - change `.d56{font-size:56px;line-height:70px}` to `.d64{font-size:64px;line-height:80px}`, and the two spans' class
+    from `d56 it` to `d64 it`;
+  - change `.stack{font-size:56px}` to `64px`. It moves nothing (maximum difference 0), and the QA then reports the date's
+    real size;
+  - in the font list, change `'italic 400 56px "Crimson Pro"'` to `'italic 400 64px "Crimson Pro"'`;
+  - keep the baselines (952, 1156 and 1280) and the "8";
+  - widen the pools' clear boxes to the new ink:
+    `const dateInk = [[426, 903, 653, 971], [493, 1033, 585, 1163], [356, 1237, 711, 1299]];`. Without this, a pool
+    shows beside the "J" (243.8 against the field's 242.9).
+- **Measured on the test page:**
+  - "Saturday": ink x 432–647, y 909–965. The joints run 14 px inside each end, through the "S" and the "y".
+  - "January 2028": ink x 362–705, y 1243–1293. The joints run through the "n" and the "0", and the line keeps 59 and
+    72 px of glaze to the side rules.
+  - The day has 48 px of glaze above it and 39 px below; the month has 51 px above and 42 px below.
+  - The date's ink stays inside y 600–1300 (to 1293). The glaze round the lettering is flat (242.9). The art, the site
+    zone and the cut are otherwise unchanged.
+  - 62 and 63 px also work. At 60 px the right joint still sits on the tip of the "y". At 65 px and above, the month's left
+    joint comes back onto the edge of the "n".
+- **The decision.** This departs from the ruled 56 px and from the slate's ladder, which becomes 200 / 150 / 64 / 40 (the
+  wedding's date stays 56 px). So it needs the art director's OK.
+  - If the art director keeps 56 px, the card is otherwise ready.
+  - In that case, cut the clause ", the joints running through the day and the month" from the concept in `design.json`.
+    At 56 px it overstates.
+- **Then** re-render, look at the panel at 1:1 and on the phone, re-run the cut, and record the ladder as a slate issue.
+
+### Independent hunt on the save-the-date: nothing else
+
+- **Facts.** The five text elements equal the slate, character for character: "Save the date", "Leanne & Craig",
+  "Saturday" / "8" / "January 2028", "Siolim, Goa" and "Invitation to follow".
+  - Every character is ASCII; `script_lines` is empty and the page is `lang="en"`.
+  - 8 January 2028 is a Saturday, and the guard now checks it on every render.
+- **Type.**
+  - Both families loaded on every line.
+  - The figures are lining.
+  - Nothing is tracked, and there are no small caps.
+  - The smallest line is 40 px (about 14 px on the phone).
+  - Contrast is 6.2–12.0:1.
+- **Nothing is cut off** other than V3's grazed ends.
+- **No AI tells.** At 1:1 and 3× there is no glow, gloss or melted ornament.
+  - The corners turn on their rosettes.
+  - The split flowers close across the joints.
+  - The "8" sits clear of every joint.
+- **Text-free art.** It is complete and calm: the wall, the cross tile, the empty panel and the plinth.
+- **One hand.** The card shares the wedding's tiles, border, cross, wall, plinth and type.
+
+### Brief 6.4: sizes and safe areas
+
+- **Sizes.** Names 150 px (Corinthia, over the 110 px script floor); the "8" 200 px; the day and the month 56 px; "Save
+  the date", "Siolim, Goa" and "Invitation to follow" 40 px.
+- **Safe area.** Every line's ink lies inside x 209–860 and y 493–1516.
+- **The names and date band.** The names' ink is at y 600–744 and the date's at 914–1292, both inside y 600–1300.
+- **Rules.** The panel's inner rule is 3 px and its filete 8 px.
+
+### The films
+
+- **Cut (16.333 s).**
+  - Frame 0 holds the cross tile, the names and the whole panel with "Saturday", "8" and "January 2028".
+  - "Save the date" arrives at 1 s, "Siolim, Goa" at 2 s and "Invitation to follow" at 3 s, and the end is held.
+  - The cross and the panel never move, and nothing is doubled or cut off.
+- **Main (29.667 s).** It is unchanged, because the wedding card is unchanged.
+  - Frame 0 holds the cross, the names and the date, and the lines arrive in group order.
+  - The close holds the names and the date.
+
+### design.json
+
+- **The save-the-date's `textZone`** is {22.5, 28.5, 55, 60}, which is x 243–837 and y 547–1699.
+  - I re-ran the finisher's simulation of the site's `names` layout on my render, with both samples. I checked the
+    simulation against `src/lib/templates/layouts/artwork.tsx`: the same `z()` sizes, space-between groups, divider and
+    hashtag.
+  - Every line clears the paint:
+    - CHRISTIAN sample: the top group at y 554–752; the names on the panel's field at y 903–1190 (x 394–705); the details
+      at y 1382–1689.
+    - Landing sample: the top group at 549–752, the names at 931–1216 and the details at 1428–1695.
+  - The tightest gaps are 6 px: the divider under the panel and the hashtag over the plinth. The bottom group has only the
+    324 px between the panel and the plinth. Neither sample carries a map link.
+- **The concept.** Its save-the-date sentence matches the card, except the clause named in V3.
+- Nothing else in `design.json` changed.
+
+### Open, not blocking (coulds)
+
+- **Slate (the art director's).** The finisher's list stands. These parts still describe the old card:
+  - the concept's last sentence (one 480 px tile, SemiBold, the names before "Save the date");
+  - `fonts.notes` ("Saturday" and "January 2028" in SemiBold at 56 px);
+  - `cards[1].mood` ("One tile, one date");
+  - `palette.notes` ("the save-the-date tile's glaze").
+
+  If V3's fix is taken, the ladder in `fonts.notes` becomes 200 / 150 / 64 / 40.
+- **Import.**
+  - C8-import: run `npm run render:sample -- goan-azulejo` with the CHRISTIAN sample.
+  - C13: run `canva-textcheck.cjs` on the grout-cut names, and now on the grout-cut date.
+  - Confirm that Crimson Pro is in Canva's font menu.
+- **Engine.** C14 and C15, as before.
+
+Memory: none was available or used.

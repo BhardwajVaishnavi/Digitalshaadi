@@ -112,3 +112,83 @@ The last source edit was at 01:33. The final render with PDFs (`out/`) and the f
   Every word keeps the slate's order, so the reader still gets "Sea Breeze Court, the terrace, Marine Drive, Mumbai",
   but no single line holds the whole venue field. If the site or Canva matches venues by field, the slate could carry
   "Sea Breeze Court" as the venue and "The terrace, Marine Drive, Mumbai" as the address.
+
+## Art director's rulings (7 December 2026)
+
+One ruling, AD1 (must). It follows the art director's slate change at 02:07 UTC (commit 26e9441): both events'
+`time_line` in `slate.json` is now "From 8 in the evening", and `SLATE.md` and `notes/slate-changes.md` say the same.
+It is applied as written, and nothing else on the cards changed.
+
+Files changed: `sangeet.html` and `reception.html`, one line each. `design.json`, `assets/marine.js`,
+`assets/marine.css` and the other three cards are untouched. The edits were made at 02:08:15–16. The render with PDFs
+(02:08:35–02:09:23) and the film contact sheet (02:10:34–02:11:30) both ran after them. Scratch scripts, crops and the
+previous renders (`before/`) are in
+`/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/S10/ad/`.
+
+### The ruling
+
+| ID | Severity | Card | Outcome | Before → after |
+|---|---|---|---|---|
+| AD1 | must | Sangeet, Reception | **Applied as written** | `data-role="time"`: "From 8 at night" → "From 8 in the evening". This is the slate's text code point for code point: 21 characters, plain ASCII with ordinary spaces. The element and its style are unchanged: class `tx` (Jost 400, 40 px, ink, lining figures, untracked), group 4, top 1043 px on the Sangeet (baseline 1084) and 1151 px on the Reception (baseline 1192). |
+
+The ruling calls the new line five characters longer. It is six (15 → 21), and nothing depends on that.
+
+### Evidence (measured on the new renders, and looked at)
+
+- **The line.** On both cards its box is now 371 px wide, x 355–726 (it was 257 px, x 412–669). Its height and y
+  are unchanged (Sangeet 1041–1099, Reception 1149–1207). Contrast is 11.67:1 on the Sangeet (unchanged) and 10.93:1
+  on the Reception (was 10.96:1).
+- **The column.**
+  - Sangeet details, in px wide: date 445, time 371, venue 342, address 354, dress 453. Before, the 257 px time line
+    was a notch under the date. Now the block narrows evenly from the date through the time to the venue.
+  - Reception: date 470, time 371, venue 562, address 414, hashtag 325. The time line now steps between the date and
+    the tracked venue instead of dropping to a notch.
+  - The plate, the invitation and the names (582–770 px) still set the column. The new line sits well inside x
+    72–1008.
+- **The rhythm.** No line moved: 54 px from the date to the time and 84 px from the time to the venue, as before. The
+  Sangeet keeps eight lines and the Reception ten.
+- **Nothing else changed.** A pixel diff against the previous renders shows the change on each card is a 366 × 42 px
+  strip (x 357–722; Sangeet y 1052–1093, Reception y 1160–1201). On the phone renders only the same line changed.
+  Both `.art.png` files are byte-identical, so the website's text-free art is unchanged. The Wedding, Haldi and
+  Mehendi re-rendered to files of identical size.
+- **Looked at.** Both whole cards and both phone renders (`ad/cards.png`, `ad/phones.png`). Then 1:1 before/after
+  crops of the date, time and venue block (`ad/crops1.png`), and the new line at 2× and at phone ×3 (`ad/crops2.png`).
+  It is one calm line in the same weight under the Medium date, clear of the tracked venue capitals. It reads easily
+  at phone size, and the 8 is a lining figure.
+- **Site text zones.** The render measures the Sangeet at {20, 24, 61, 47} and the Reception at {12, 24, 75, 52},
+  the same as before: the widest lines set the zones, and the art inside them is unchanged. The site blocks in
+  `design.json` stay as they are, the Reception's `textZone` {12, 24, 76, 52} included.
+- **Text and words.** `pdftotext` lists "From 8 in the evening" in both new PDFs. The read-only `words.cjs` check
+  finds every date, time and address on the five cards verbatim from the slate, both new time lines included. The
+  Haldi and Mehendi venues keep C5's two-line split.
+
+### Checks
+
+- **Render** (`tools/render-design.cjs`, all five cards with PDFs, 02:08:35–02:09:23): 0 problems and 0 warnings on
+  every card.
+- **Film** (`films/make-film.cjs --contact-only`, 02:10:34–02:11:30): 64.538 s, 20 bars, 78 bpm, `warnings: []`, and
+  nothing on stderr.
+  - The exported layers (`films/10-marine-drive-deco/cards/sangeet/` and `cards/reception/`, `layers.json`) carry
+    the new line. The text counts went from 126 to 132 characters (Sangeet) and from 174 to 180 (Reception). Both
+    holds stay at 6 s, so the scenes keep their windows: Sangeet 27.7–36.9 s, Reception 46.2–55.4 s.
+  - Frame 0 is the rose poster with "Zenobia & Neil" and "Saturday, 12 February 2028". Zoomed, the 32 s and 50 s
+    frames show "From 8 in the evening" as one whole line under the date, neither doubled nor cut off.
+  - The half-word "Sa" at 28 s is the engine's title wipe (V1, central), unchanged.
+
+### For the art director (no change made)
+
+- **The Sangeet's echo is back.** W3 changed the Sangeet invitation from "A night of music and dance for" to "An
+  evening of music and dance for" so that it would stop echoing the time line "From 8 at night". With the time line
+  now "From 8 in the evening", the card says "evening" twice, three lines apart: "An evening of music and dance for"
+  over the names, and "From 8 in the evening" under the date.
+  - The ruling allows no other change, and the echo breaks no fact, script line or brief rule, so the invitation
+    line is unchanged.
+  - If the echo should go, the smallest fix is to restore the designer's first line, "A night of music and dance
+    for": 30 characters, shorter than today's 33, Jost Light 40 at top 709. It now echoes nothing on the card.
+  - The Reception has no echo.
+- **Still open from V3**, untouched by this ruling:
+  - The slate's concept still quotes the wedding invitation as "…at the wedding of"; the card says "…at the marriage
+    of" (C12).
+  - The Haldi and Mehendi `venue` fields still print over two lines (C5).
+- `S10-design.md` (§6.2 "The four cards" and §6.3 "Words") still quotes "From 8 at night" as the slate's line at the
+  time of the plan. It is left as the record of the plan, and this section supersedes it.

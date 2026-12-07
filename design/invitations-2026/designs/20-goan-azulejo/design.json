@@ -2,7 +2,7 @@
  "slug": "goan-azulejo",
  "title": "Goan Azulejo",
  "kind": "single",
- "concept": "A Goan house carries its name on a hand-painted azulejo nameplate set into a lime-washed wall; this card is that wall. A small tile painted with a plain Latin cross sits at the top, with “With the blessings of the Lord” under it; the couple’s names are painted in cobalt across a 4 × 2 nameplate of 180 px tiles with 4 px grout, the joints running through the letters as they run through a painted house name; the Nuptial Mass and the reception are written on the lime wash below, and a course of red laterite with lime-mortar joints is the wall’s foot. The save-the-date is the same wall with one large tile carrying the date. The references are used as principles: the azulejo’s own grammar (a module, grout on every edge, a border that repeats exactly and turns its corners on separately drawn corner tiles, painting in a cobalt wash under a darker brush line), the materials of a Bardez house (lime wash, laterite, tin glaze), white with one accent as a Christian card wants it, and Catholic wording (“request the honour of your presence at the Nuptial Mass”). It does not read as AI-made because every part is constructed: one tile module, one border unit drawn once and set in rotation, one brush (a line that swells from 3 to 6 px with a blob where it lands), flat washes, glaze pools of 2%, one crackled tile, and live type in two families, with no glow, gloss, shine or wallpaper repeat.",
+ "concept": "A Goan house carries its name on a hand-painted azulejo nameplate set into a lime-washed wall; this card is that wall. A small tile painted with a plain Latin cross sits at the top, with “With the blessings of the Lord” under it; the couple’s names are painted in cobalt across a 4 × 2 nameplate of 180 px tiles with 4 px grout, the joints running through the letters as they run through a painted house name; the Nuptial Mass and the reception are written on the lime wash below, and a course of red laterite with lime-mortar joints is the wall’s foot. The save-the-date is the same wall under the same cross tile, with the date painted across a 3 × 3 panel of the same tiles, the joints running through the day and the month. The references are used as principles: the azulejo’s own grammar (a module, grout on every edge, a border that repeats exactly and turns its corners on separately drawn corner tiles, painting in a cobalt wash under a darker brush line), the materials of a Bardez house (lime wash, laterite, tin glaze), white with one accent as a Christian card wants it, and Catholic wording (“request the honour of your presence at the Nuptial Mass”). It does not read as AI-made because every part is constructed: one tile module, one border unit drawn once and set in rotation, one brush (a line that swells from 3 to 6 px with a blob where it lands), flat washes, glaze pools of 2%, one crackled tile, and live type in two families, with no glow, gloss, shine or wallpaper repeat.",
  "style": "MINIMAL",
  "traditions": [
   "CHRISTIAN"
@@ -63,10 +63,10 @@
      "accent2": "#d5d1c8"
     },
     "textZone": {
-     "x": 18,
-     "y": 30.6,
-     "w": 64,
-     "h": 56
+     "x": 22.5,
+     "y": 28.5,
+     "w": 55,
+     "h": 60
     }
    }
   }

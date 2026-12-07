@@ -345,3 +345,190 @@ open:
   plain Latin cross", "never a 3D cross") are what V1 enforces, so this is not a slate change.
 
 Memory: none was available or used.
+
+## Art director's rulings (7 December 2026)
+
+All three rulings are applied, and only the save-the-date changes. Two baselines are 4 px off the figures given, inside
+the rulings' "about": the "8" and "January 2028" (reasons under AD1). D20 had no "data-date guard" for the ruling to
+keep, so I added one (under AD1). The wedding card is unchanged: its render is pixel-identical to the one before the
+rulings.
+
+Files changed:
+- `designs/20-goan-azulejo/save-the-date.html`: the cross tile, the 3 × 3 panel, the date's three lines, the order and
+  the baselines, `data-date` and the guard;
+- `designs/20-goan-azulejo/assets/azulejo.js`: `AZ.panel` takes `clear` (no glaze pool behind lettering), `AZ.bigTile`
+  is removed, `AZ.weekday` and `AZ.checkDate` are added, and the header lists them;
+- `designs/20-goan-azulejo/design.json`: the save-the-date's site `textZone` and the concept's sentence on the
+  save-the-date.
+
+The outputs that `render-design.cjs` and the two contact-sheet runs write were regenerated.
+
+No slate fact or script line changed. The save-the-date's seven lines are word for word as before: "Save the date",
+"Leanne & Craig", "Saturday", "8", "January 2028", "Siolim, Goa" and "Invitation to follow". 8 January 2028 is a
+Saturday, and the guard now checks that on every render.
+
+The final render (`render-design.cjs`, with PDFs) has **0 problems and 0 warnings**.
+
+### AD1 · must · save-the-date · the date on a 3 × 3 panel: applied
+- **Before.** `AZ.bigTile` drew one 480 px tile (x 300–780, y 820–1300) with a 50 px painted band. The day, the "8" and
+  the month sat in its one field, at baselines 957, 1116 and 1191.
+- **After: the panel.** The call is `AZ.panel('t-', {x: 262, y: 820, cols: 3, rows: 3, seed: 163, clear: dateInk})`: the
+  verifier's call, plus the `clear` boxes described below. It is 556 × 556 px (x 262–818, y 820–1376): nine of the
+  wall's 180 px tiles, with 4 px grout on every edge.
+  - The border is the nameplate's, drawn by the same function: the same unit, the four corner tiles drawn separately in
+    rotation, and the pale flowers on the joints. So it turns its corners on its corner tiles, as the nameplate's does.
+  - The faces are at x 266–446, 450–630 and 634–814, and at y 824–1004, 1008–1188 and 1192–1372. The field inside
+    the inner rules is x 303–777, y 861–1335.
+- **The "8".** It is Crimson Pro 400 at 200 px in cobalt #2051a3, alone on the centre tile, at **baseline 1156** (the
+  ruling says about 1160).
+  - At 1160 its ink sat 4 px low on the tile: 35 px of glaze above it and 26 px below.
+  - At 1156 it has 31 px above and 30 px below (ink y 1039–1157), and 49 and 50 px to either side (ink x 499–579 on the
+    face x 450–630). No joint touches it.
+- **"Saturday".** Crimson Pro italic 400 at 56 px, at **baseline 952** as ruled. Its ink is x 445–634, y 914–964.
+- **"January 2028".** The same style, at **baseline 1280** (the ruling says about 1284).
+  - At 1284 the month sat 4 px lower in its row than the day sits in its own. It had 59 px of glaze above its ink and
+    38 px below; the day has 53 and 39.
+  - At 1280 it has 55 and 42 px (ink y 1247–1292), so the two lines sit alike in the top and bottom rows.
+- **Across the grout.** `AZ.groutCut(date, [[446, 450], [630, 634]], [])` cuts the date at the panel's two vertical
+  joints. It is the same function that cuts the names at the nameplate's joints. No horizontal joint (y 1004–1008 and
+  1188–1192) crosses the date, so the horizontal list is empty.
+  - In "January 2028" (ink x 384–684) the left joint cuts through the first "a". The right joint falls between "20" and
+    "28", and clips the left edge of the second "2".
+  - "Saturday" is 190 px of ink, 10 px wider than a tile face, so the joints run along its two ends. Each takes 4 px off
+    the end: off the left of the "S" and off the tip of the "y". Each leaves a faint 1 px sliver beyond the joint (1 × 3
+    and 1 × 6 px), which is how paint carried over a tile's edge looks.
+- **For the art director (kept as ruled).** At 56 px the day's ink (190 px) is almost exactly the span from joint to
+  joint (188 px). So the joints graze the day's ends; they do not cross it as they cross the names on the nameplate.
+  - At 100% and on the phone, it reads as the day set on the top-centre tile, touching the joints. It is not an error,
+    but it is a near-tangent.
+  - Moving the word sideways only moves the graze to one end, and it takes the stack off its axis. Tracking a lower-case
+    italic would be worse.
+  - If the joints should cross the day clearly, the day could be set at 64 px (about 217 px of ink, each joint about
+    14 px into the word). That breaks the 56 px pair with the month and the slate's ladder (200 / 150 / 56 / 40), so I
+    did not do it.
+- **The glaze pools (C3 kept).** The panel's tiles draw their pools from the same generator as the nameplate's. In the
+  first build, pools landed behind the "8" and next to "Saturday": the glow that C3 removed.
+  - `face()` now takes `clear` boxes: the date's ink plus 6 px. It leaves out any pool whose blurred edge (its ellipse
+    plus 16 px) would reach a box.
+  - Every pool is still drawn from the generator, so every later draw stays where it was. The nameplate passes no boxes,
+    and the wedding render is pixel-identical (max difference 0).
+  - On the final art, the brightest 12 px cell within 10 px of the date's ink has a luminance of 243.3, against the
+    field's median of 242.9. The brightest pool (245.5) is in the bottom-left tile, about 55 px left of the "J".
+- **`AZ.bigTile` removed.** No card uses it now. Round 1's `pools` and `poolClip` options on `face()` were used only by
+  `bigTile`, and went with it.
+- **The data-date guard (new).** D20 had none: the collection's only guard is D19's `Leaf.checkDate`, and nothing in
+  `tools/` reads `data-date`. So that the guard the ruling names exists and works:
+  - the save-the-date's `#card` carries `data-date="2028-01-08"`, and its three date lines carry `data-part` (weekday,
+    numeral, month);
+  - `AZ.checkDate()` is D19's guard in this design's terms. It works out the weekday arithmetically, with no Date
+    object. It logs a console error, which the renderer reports as a problem, in three cases: the day, the figure or
+    "Month Year" disagrees with `data-date`; the date cannot exist; or no line is marked.
+  - I tested it in a scratch page. The card passes, and 2028-01-09, "Sunday", "February 2028" and 2028-02-30 each fail.
+  - The wedding card has no guard: adding one would change a card the rulings leave alone.
+- **The site's text zone, found again.** The old save-the-date zone {18, 30.6, 64, 56} was found against the single
+  tile (y 820–1300) and a bare top. I ran round 1's simulation again: the site's `names` layout over
+  `save-the-date.art.png`, with the CHRISTIAN couple and the landing page's `SAVE_THE_DATE_SAMPLE`. The painted objects
+  are now the cross tile (to y 270), the panel (y 820–1376, glazed field x 303–777, y 861–1335) and the plinth (from
+  y 1700).
+  - The result is **{"x": 22.5, "y": 28.5, "w": 55, "h": 60}**.
+  - CHRISTIAN sample: the top group (invocation, hosts, invite line) is at y 554–752, 68 px above the panel. The names
+    are on the panel's field (y 903–1190, x 394–705), 42 px under its top rule and 91 and 72 px inside its side rules.
+    The details are at y 1382–1688, 6 px under the panel and 12 px above the plinth.
+  - Landing sample: the top group is at 549–752, the names at 931–1216, and the details at 1428–1694, 6 px above the
+    plinth.
+  - The worst clearance on both samples is 6 px, as in round 1. The zone is set by the bottom group, which has to fit
+    in the 324 px between the panel and the plinth.
+  - The site's colours still pass over the new paint. The ink #1b2d5a is 11.64:1 on the lime, 12.04 on the glaze and
+    8.78 on the grout; the soft #2051a3 is 6.60, 6.83 and 4.98.
+  - The rest of the site block is unchanged. The render's measured text zone moved from {18, 28, 63, 49} to
+    {18, 23, 63, 58}.
+- **Brief 6.4.** The names' ink (y 600–744) and the date's (y 914–1292) are inside y 600–1300. All the text is inside
+  x 209–860, y 493–1516.
+- **The cut's frame 0** holds the cross tile, the names and the whole date on the panel (see Render and films).
+
+### AD2 · must · save-the-date · "Save the date" first, two lines under the panel: applied
+- **"Save the date"**: baseline 780 → **520**, above the names, in its present style (Crimson Pro italic 400, 40 px,
+  cobalt #2051a3). Its ink is y 493–520.
+- **The names** stay at baseline 684 (ink y 600–744).
+- **"Siolim, Goa"**: baseline 1378 → **1456**. **"Invitation to follow"**: 1430 → **1508**.
+- **Against the wedding card's rhythm.** I measured the wedding's spacing and kept the ruled baselines; every gap that
+  has a match on the wedding is within 10 px of it:
+  - "Save the date" at 520 sits where the wedding's last request line sits (520). It has 80 px of wall down to the
+    names' ink; the wedding has 70 px from its request line to the nameplate.
+  - From the names' ink to the panel there are 76 px, close to the 80 px above the names.
+  - From the panel's foot (1376) to the "Siolim, Goa" baseline there are 80 px. The wedding has 78 px from the
+    nameplate's foot (962) to its first parents' line (1040).
+  - The two lines keep the card's 52 px pitch.
+
+### AD3 · must · save-the-date · the cross tile: applied
+- **Added** `AZ.crossTile('t-', {x: 480, y: 150, seed: 167})`, the wedding's call with the same arguments, first in the
+  same tiles layer. It is the same 120 px tile, centred (x 480–600, y 150–270). On the two art renders that square is
+  pixel-identical to the wedding's (max difference 0).
+- **No blessing line** under it. The culture review's "the save-the-date carries no invocation" still holds: the cross
+  is a mark, not a line.
+- **Balance**, judged on the whole card and on the phone render. Top to bottom:
+  - the cross (y 150–270);
+  - 223 px of wall;
+  - "Save the date" (493–520), the names (600–744) and the panel (820–1376);
+  - "Siolim, Goa" and "Invitation to follow" (1429–1516);
+  - 184 px of wall, then the laterite (1700).
+
+  The wall above the text is about 40 px taller than the wall below it. I kept it so:
+  - it keeps the cross a separate mark, as on the wedding;
+  - "Save the date" closer under the cross would read as its caption, in the blessing line's place, which this card is
+    not to have;
+  - AD1 and AD2 fix the names and the panel.
+
+  On the phone render the card reads cross, heading, names, date and foot, with no crowding and no empty half.
+
+### design.json
+- The save-the-date's site `textZone`: {18, 30.6, 64, 56} → {22.5, 28.5, 55, 60} (see AD1).
+- The concept's sentence "The save-the-date is the same wall with one large tile carrying the date" now reads "The
+  save-the-date is the same wall under the same cross tile, with the date painted across a 3 × 3 panel of the same
+  tiles, the joints running through the day and the month."
+
+### Render and films
+- **Render.** `render-design.cjs` with PDFs: 0 problems, 0 warnings, and no design problems.
+  - The wedding's full and art renders are pixel-identical to those before the rulings.
+  - On the save-the-date, the plinth (y 1700–1920) and the wall above the cross (y 0–140) are unchanged.
+- **Cut.** `make-film.cjs --cut save-the-date --contact-only`: 16.333 s, `warnings: []`.
+  - Frame 0 holds the cross tile, "Leanne & Craig" and the panel with "Saturday", "8" and "January 2028".
+  - "Save the date" arrives at 1 s, "Siolim, Goa" at 2 s and "Invitation to follow" at 3 s.
+  - Nothing is doubled or cut off, and the cross and the panel never move.
+- **Main film.** `make-film.cjs --contact-only`: 29.667 s, `warnings: []`. It is unchanged, because the wedding card is
+  unchanged. Frame 0 holds the cross, the names and the date.
+
+### Looked at in this round
+- The whole save-the-date and its phone render, once in each round.
+- Crops:
+  - the panel at 100%, with a 236–248 luminance stretch of its glaze;
+  - the date's three lines on their tiles;
+  - the top: the cross and "Save the date";
+  - the ends of "Saturday" and "January 2028" at the joints, at 500%.
+- Both contact sheets, once each.
+- Measured: every line's ink, the wedding's pixel difference (0), the cross tile against the wedding's (0),
+  `check.json`, and the guard against four wrong dates.
+- Found and fixed on the way: the pools behind the date, and the "8" and the month sitting 4 px low.
+- Kept: the joints grazing the ends of "Saturday" (see AD1).
+
+### Slate issues (text kept as the slate gives it)
+- The slate's concept (first sentence), craft system and save-the-date event note already describe the rulings: the
+  3 × 3 panel, the cross tile and "Save the date" first. These parts of the slate still describe the old card:
+  - the concept's last sentence: the names before "Save the date", "one 480 px tile (y 820–1300)" and "Crimson Pro
+    SemiBold";
+  - `fonts.notes`: "Saturday" and "January 2028" "in SemiBold at 56 px". Since round 1's C1 they are italic 400, and
+    the "8" is cobalt 400;
+  - `cards[1].mood`: "One tile, one date". The card is now nine tiles under the cross tile;
+  - `palette.notes`: "the save-the-date tile's glaze" is now the panel's glaze.
+- PRODUCTION.md (line 54) lists the save-the-date as "the names, 'Save the date', …". The card now follows AD2, brief
+  §3.1 and the slate's event note.
+- The ruling's "data-date guard" did not exist in D20; it is now added (see AD1).
+- A correction to the carried list: the save-the-date's names measure **652 px** of ink (x 209–860, y 600–744), as the
+  slate says. The "about 637 px" carried from the designer's handover is the layout box (638 px), so that item can go.
+- Still carried from round 1:
+  - the wedding's date is 56 px at baseline 1196 (the slate says 40 px "by y 1160");
+  - the nameplate's names are 140 px (the slate says 150);
+  - the request line is 37 characters;
+  - the save-the-date "ground" #f4f3ee equals the tile glaze.
+
+Memory: none was used.

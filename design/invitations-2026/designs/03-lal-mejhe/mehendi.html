@@ -17,7 +17,8 @@
   .it{font-style:italic}
   .hero{font-size:130px;line-height:1;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1;color:var(--accent)}
   .name{font-size:100px;line-height:1;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1}
-  .date{font-size:44px;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1}
+  /* the date in the details' own 9 pt cut, a size up, so it leads its group */
+  .date{font-size:44px}
   [data-role="date"],[data-role="time"]{font-variant-numeric:lining-nums}
   [data-role="connector"]{height:210px}
 </style></head><body>
@@ -25,59 +26,57 @@
   <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
   <svg class="layer" id="alpana" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
 
-  <div class="tx hero" data-role="title" data-group="3" style="top:272px">Mehendi</div>
-  <div class="tx" data-role="connector" data-group="3" style="top:470px"></div>
-  <div class="tx name" data-role="bride" data-group="3" style="top:760px">Srijita</div>
-  <div class="tx date" data-role="date" data-group="4" style="top:950px">Wednesday, 10 February 2027</div>
-  <div class="tx" data-role="time" data-group="4" style="top:1010px">From 4 in the afternoon</div>
-  <div class="tx" data-role="venue" data-group="4" style="top:1088px">Basu Bari</div>
-  <div class="tx" data-role="address" data-group="4" style="top:1136px">Ballygunge Place, Kolkata</div>
-  <div class="tx it" data-role="note" data-group="4" style="top:1236px">Henna for the bride and her friends</div>
+  <div class="tx hero" data-role="title" data-group="3" style="top:382px">Mehendi</div>
+  <div class="tx" data-role="connector" data-group="3" style="top:580px"></div>
+  <div class="tx name" data-role="bride" data-group="3" style="top:870px">Srijita</div>
+  <div class="tx date" data-role="date" data-group="4" style="top:1060px">Wednesday, 10 February 2027</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1120px">From 4 in the afternoon</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1198px">Basu Bari</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1246px">Ballygunge Place, Kolkata</div>
+  <div class="tx it" data-role="note" data-group="4" style="top:1346px">Henna for the bride and her friends</div>
 </main>
 <script>
 (function () {
   // A relaxed afternoon: a green-oxide floor and one creeper, drawn slowly and wide. It comes in over the skirting at
-  // the bottom-left corner, sends a short runner along the floor, and climbs the left side in lazy bends, with pairs
-  // of henna leaves and open curls, to a last curl near the top. The prajapati under the headline carries curls.
+  // the bottom-left corner, sends a short runner along the floor, and climbs the left side in lazy bends past the
+  // headline, in alpana's leaf grammar: filled leaves with the midrib left as floor, set alternately and growing
+  // smaller towards the new growth at the top, a bindu at each leaf's node, three closed buds, and tendrils that close
+  // into tight spirals. The text block sits lower than on the Gaye Holud, so the creeper climbs past the headline.
   const P = LM.PAL.mehendi;
-  document.getElementById('bg').innerHTML = LM.floor({ ground: P.ground, seed: 23, fillet: P.paste, arcs: 0.014 });
+  document.getElementById('bg').innerHTML = LM.floor({ ground: P.ground, seed: 23, card: 2, arcs: 0.012,
+    keep: [324, 115, 918, 1613], fillet: P.paste });
 
   const dr = LM.drawing({ seed: 23 });
-  // leaves grow smaller towards the top (the new growth); pairs, single leaves and open curls at uneven intervals
-  const leaf = (y, side, len) => ({ y, kind: 'leaf', side, len, wid: Math.round(len * 0.48) });
-  const pair = (y, len) => [leaf(y, 1, len), leaf(y + 6, -1, len)];
+  const leaf = (y, side, len) => ({ y, kind: 'leaf', side, len, wid: Math.round(14 + len * 0.29), bend: -side * 8, bindu: true });
+  const bud = (y, side) => ({ y, kind: 'bud', side, angle: 54, stalk: 34, bend: -side * 34 });
+  const curl = (y, side, r0) => ({ y, kind: 'curl', side, r0, r1: 11, turn: 560 });
+  const top = [234, 236];
   LM.vine(dr, {
     enter: true,
-    points: [[-40, 1812], [30, 1792], [100, 1748], [150, 1672], [170, 1580], [150, 1470], [100, 1380], [70, 1280],
-      [78, 1170], [120, 1070], [170, 975], [186, 870], [160, 750], [108, 650], [78, 550], [90, 450], [130, 360],
-      [176, 292], [206, 236]],
+    points: [[-40, 1812], [30, 1792], [104, 1746], [162, 1672], [190, 1580], [174, 1470], [126, 1380], [98, 1280],
+      [106, 1170], [148, 1070], [198, 975], [214, 870], [188, 750], [136, 650], [106, 550], [118, 450], [158, 360],
+      [204, 292], top],
     breaks: [440, 900, 1340],
     branches: [
-      ...pair(1655, 74),
-      { y: 1505, kind: 'curl', side: -1, r0: 50, r1: 14, turn: 380 },
-      leaf(1350, 1, 70),
-      ...pair(1185, 68),
-      { y: 1040, kind: 'curl', side: 1, r0: 40, r1: 13, turn: 330 },
-      leaf(905, -1, 64),
-      ...pair(765, 62),
-      { y: 612, kind: 'curl', side: -1, r0: 44, r1: 13, turn: 360 },
-      leaf(470, 1, 58),
-      ...pair(372, 54),
+      leaf(1650, 1, 70), leaf(1560, -1, 66), curl(1480, 1, 40), leaf(1400, -1, 64), bud(1312, 1),
+      leaf(1230, -1, 60), leaf(1140, 1, 58), curl(1050, -1, 36), leaf(965, 1, 56), leaf(880, -1, 52),
+      bud(790, 1), leaf(705, -1, 50), leaf(620, 1, 48), curl(540, -1, 32), leaf(455, 1, 44), bud(385, -1),
+      leaf(325, 1, 40),
     ],
   });
-  // the last curl at the top, where the finger lifts off the climb
-  LM.tendril(dr, { x: 204, y: 240, deg: -62, r0: 54, r1: 13, turn: 420, dir: 1 });
-  // the runner along the floor, leaving the stem by the corner, with one pair of leaves and a curl at its end
+  // the last curl at the top, where the finger lifts off the climb: a tight spiral
+  LM.tendril(dr, { x: top[0] - 2, y: top[1] + 4, deg: -62, r0: 40, r1: 11, turn: 560, dir: 1 });
+  // the runner along the floor, leaving the stem by the corner, with two leaves and a tight curl at its end
   LM.vine(dr, {
     points: [[52, 1782], [150, 1770], [250, 1764], [340, 1748], [404, 1720]],
-    branches: pair(0, 60).map((b, i) => ({ ...b, y: undefined, s: 170 + i * 6 })),
+    branches: [{ ...leaf(0, -1, 54), y: undefined, s: 140 }, { ...leaf(0, 1, 44), y: undefined, s: 250 }],
   });
-  LM.tendril(dr, { x: 404, y: 1720, deg: -28, r0: 44, r1: 12, turn: 380, dir: -1 });
+  LM.tendril(dr, { x: 404, y: 1720, deg: -28, r0: 36, r1: 11, turn: 540, dir: -1 });
 
   document.getElementById('alpana').innerHTML =
     `<defs>${LM.defs('al', { seed: 23 })}</defs><g filter="url(#al-grit)">${dr.svg({ fill: P.paste })}</g>`;
 
-  // the prajapati under the headline: creeper curls in its wings
+  // the prajapati under the headline: the creeper's leaf along each forewing, a bud in each hindwing
   document.querySelector('.tx[data-role="connector"]').innerHTML =
     LM.prajapatiSVG({ fill: 'creeper', paste: P.paste, prefix: 'pj', seed: 23 });
   window.ready = Promise.resolve();

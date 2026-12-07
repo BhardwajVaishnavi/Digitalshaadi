@@ -443,9 +443,10 @@
   };
 
   // ---------------------------------------------------------------- stage-2 pieces (flat, two tones, no highlight)
-  // A ghungroo hung from its eye at (x, y): a small ring on the crown of a 26 px brass dome, a darker crescent
-  // along the dome's lower edge and the 1 px slit straight across it below the middle. It tilts a few degrees on
-  // its eye. eye: false leaves the ring off (the bell is threaded on a ply and its ring is drawn round that).
+  // A ghungroo hung from its eye at (x, y): a small ring on the crown of a brass dome (`d` px across, 26 unless
+  // given), a darker crescent along the dome's lower edge and the slit (`slit` px, 1 unless given) straight across
+  // it below the middle. It tilts a few degrees on its eye. eye: false leaves the ring off (the bell is threaded
+  // on a ply and its ring is drawn round that).
   KK.ghungroo = (x, y, o = {}) => {
     const c = KK.C, r = (o.d ?? 26) / 2, rnd = C.rng(o.seed ?? 3), tilt = o.tilt ?? (rnd() - 0.5) * 8, cy = 3.2 + r;
     const sy = cy + r * 0.3, sx = r * 0.6;

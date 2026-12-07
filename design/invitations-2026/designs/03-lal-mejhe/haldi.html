@@ -17,7 +17,8 @@
   .it{font-style:italic}
   .galada{font-family:'Galada',cursive;font-size:130px;line-height:1.6;font-variation-settings:normal;color:var(--accent)}
   .name{font-size:100px;line-height:1;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1}
-  .date{font-size:44px;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1}
+  /* the date in the details' own 9 pt cut, a size up, so it leads its group */
+  .date{font-size:44px}
   [data-role="date"],[data-role="time"]{font-variant-numeric:lining-nums}
   [data-role="connector"]{height:210px;color:var(--ink)}
 </style></head><body>
@@ -36,27 +37,37 @@
 </main>
 <script>
 (function () {
-  // The wedding morning: a fresh yellow-oxide floor and paddy flicked on quickly in rice paste, no stem: a handful laid
-  // in from the top edge and a tied sheaf rising from the corner by the skirting. The prajapati under the headline
-  // carries the tattwa: a red-oxide fish in each forewing and a betel leaf in each hindwing.
+  // The wedding morning: a fresh yellow-oxide floor laid, as old Kolkata floors are, with a border of red oxide along
+  // the wall and a betel-green skirting under it; paddy flicked on quickly in rice paste, no stem: a handful laid in
+  // from the left edge and a tied sheaf standing on the red border. The prajapati under the headline carries the
+  // tattwa: a red-oxide fish in each forewing and a betel leaf in each hindwing.
   const P = LM.PAL.haldi;
-  document.getElementById('bg').innerHTML = LM.floor({ ground: P.ground, seed: 23, fillet: P.paste });
+  document.getElementById('bg').innerHTML = LM.floor({ ground: P.ground, seed: 23, card: 1, arcs: 0.012,
+    keep: [270, 115, 961, 1344], border: { fill: P.accent, h: 120 }, skirting: P.ink, fillet: P.paste });
 
   const dr = LM.drawing({ seed: 23 });
-  // ripe ears: the stalk stands and the head bows over (ripe 1.6); eight grains packed on the last half of the stalk
-  const ear = (o) => LM.paddyEar(dr, { ripe: 1.6, grains: 8, spread: 27, glen: 26, from: 0.48, ...o });
+  // ripe ears: the stalk stands and the head bows over (ripe 1.6); the grains packed on the upper half of the stalk
+  const ear = (o) => LM.paddyEar(dr, { ripe: 1.6, grains: 8, spread: 22, glen: 34, from: 0.46, to: 0.9, ...o });
   // the handful laid in from the left edge: three stalks fanning from beyond the edge, heads bowing down the floor
   ear({ x: -40, y: 210, deg: -22, len: 300, bend: 84, side: 1 });
   ear({ x: -40, y: 210, deg: 0, len: 284, bend: 72, side: -1 });
   ear({ x: -40, y: 210, deg: 22, len: 270, bend: 60, side: 1 });
-  // the sheaf by the skirting: seven stalks crossing at the tie and fanning out, the heads bowing outwards
-  const T = [172, 1742];
-  const sheaf = [[-130, 282, -112], [-115, 352, -92], [-101, 412, -74], [-89, 444, 64], [-77, 414, 80], [-64, 362, 98], [-50, 300, 116]];
+  // the sheaf: seven stalks gathered by the tie into a bundle about 40 px wide, splaying a little below it and fanning
+  // out above it with their heads bowing outwards. The stalks are cut square on one line 36 px below the tie, standing
+  // on the red border. The sheaf clears the card's edge by 40 px; only the handful meets the edge.
+  const T = [206, 1704], yB = T[1] + 36;
+  const sheaf = [[-122, 278, -100], [-110, 344, -84], [-99, 404, -66], [-89, 440, 56], [-79, 404, 70], [-68, 346, 86], [-57, 284, 102]];
   sheaf.forEach(([deg, len, bend], i) => {
-    const a = (deg * Math.PI) / 180, back = 46;
-    ear({ x: T[0] - Math.cos(a) * back, y: T[1] - Math.sin(a) * back, deg, len, bend, side: i % 2 ? -1 : 1 });
+    const base = [T[0] + (i - 3) * 8, yB], tie = [T[0] + (i - 3) * 4.6, T[1]];
+    const up = LM.sweep(tie[0], tie[1], deg, len, bend, 60, 1.6);
+    ear({ path: [...LM.spline([base, tie], { step: 2 }).slice(0, -1), ...up], side: i % 2 ? -1 : 1,
+      base: { flatStart: true, taper: 0.01, nib: 1 } });
   });
-  dr.add(LM.spline([[124, 1758], [172, 1744], [224, 1724]]), { job: 'stalk', tag: 'paddy' });
+  // the tie: a red thread wound twice round the bundle, no wider than the bundle, with no knot and no pooled ends
+  for (const dy of [-7, 7]) {
+    dr.add(LM.spline([[T[0] - 16, T[1] + dy - 1], [T[0], T[1] + dy + 2.5], [T[0] + 16, T[1] + dy - 1]]),
+      { job: 'fine', taper: 6, nib: 0.6, pool: 0.85, drift: 0, fill: P.accent, tag: 'paddy' });
+  }
 
   document.getElementById('alpana').innerHTML =
     `<defs>${LM.defs('al', { seed: 23 })}</defs><g filter="url(#al-grit)">${dr.svg({ fill: P.paste })}</g>`;

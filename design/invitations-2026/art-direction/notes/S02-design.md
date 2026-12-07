@@ -510,3 +510,266 @@ the latkan cap. Every knot is checked at 300% before it is placed.
 ### Film
 The order stays mehendi, sangeet, haldi, wedding, reception. Every knot lives on `#knot` (depth 1) with the
 border on `#frame`, the ground on `#bg`; nothing floats. No particles, parallax 0, vignette 0, shimmer 0.
+
+## 6. Stage 2: build and look rounds
+
+### Where the build departed from the plan
+- **`KK.scene`** takes `under` (printed art below the cord, no shadow), `beneath` (under the cord, inside its
+  shadow and grain) and `extras` (on top, inside the shadow), not `over` as section 5 says. It also takes a new
+  cap, `'split'`: the outline runs on and the lens chain stops at its last whole segment, where a cord opens
+  into its plies. The wedding's output is byte for byte what stage 1 shipped (md5 of frame + knot checked
+  against the stage-1 file); no wedding fault was found, so its look is unchanged.
+- **New pieces.** `KK.ply` is one ply on its own: the cord's lens at half size (11 × 5.5 px, one every 9 px),
+  slanted "/" against the cord's "\", with an uneven kink. `KK.whip` is three turns of red thread binding a
+  cord end.
+- **Haldi.** The kalash was redrawn (336 × 433):
+  - a turned foot ring, 160 px wide;
+  - the lip widened to ±112, so it shows past both leaves;
+  - two pairs of incised turned rings, on the shoulder (−262, −253) and the lower belly (−122, −113), bowing
+    down at the front like the lip line;
+  - the dark lower curve now stops at the foot's joint.
+
+  The leaves are steeper (−69° and −112°) so they hide less of the lip. The doob is fuller (stem 2.5 px,
+  blades 2.7–2.8 px wide). The base moved from 1750 to 1756.
+- **Mehendi.** The plait has 22 crossings a strand (112 → 530), not 18. The tassels have 62 strands, at
+  118–146 px. Each tassel head is whipped in red.
+- **Sangeet.** The slate says the ghungroo are "strung on the saffron ply", so the cord is now opened over
+  x 325–755:
+  - the red ply runs on level, keeping its kink;
+  - the saffron ply carries the five bells through their rings and sags 46 px;
+  - the kink the red ply keeps is the length the saffron ply gives to the sag.
+
+  This replaces the saffron loops of the plan. The bells are 38 px, not 26 (see the slate notes), 58 px
+  apart, with a straight slit: round 1's curved slit read as a smile. The cord now runs under the title
+  (y 673), not over it (y 470).
+
+### Rounds
+1. **Round 1: first build of the four cards; 0 problems, 0 warnings.**
+   - Haldi: the brass reads khaki on turmeric (1.76:1), the leaves hide the lip, the foot is a tab and the
+     doob is a weed.
+   - Mehendi: the braid is right at 200% but short, with thin tassels and about 370 px of empty paper below
+     the text.
+   - Sangeet: a thin level cord at 470 with 26 px bells. It reads as a header band with about 400 px of dead
+     paper above, the bells read as studs, and the curved slit reads as a mouth.
+   - Reception: reads well at 200% (bow, band, loops, latkans). It is the fullest card.
+2. **Round 2: kalash rebuilt, braid lengthened and whipped, mehendi text down 129 px, sangeet plies (first
+   version); 0/0.**
+   - The kalash now reads as turned brass.
+   - The whippings make the tassels look tied rather than cut.
+   - The plies looked like flat ribbons with a too-regular sine kink.
+   - The sangeet band above the cord was still dead, and the bells were 8 px beads at phone width.
+3. **Round 3: plies redrawn as half-size lens chains with an uneven kink (sines of 35.8 and 61.3 px); 0/0.**
+   - The sangeet title moved above the cord (title 440, cord 673, bells 38 px, opening ±215, sag 46).
+   - The plies read as twisted strands at 300%, and the bells read as bells at 390 px.
+   - All four Devanagari titles were checked at 1:1 (हल्दी's half ल, मेहंदी's anusvara, महिला संगीत,
+     आशीर्वाद's reph, समारोह): the shaping is right.
+   - Haldi hue: 5.38% of pixels outside 20–60°, leaves 1.91%.
+4. **Final: one haldi refinement, then the full suite render; 0 problems, 0 warnings on all five cards.**
+   - The haldi's left leaf is now 374 px (it was 386) and the kalash base is at 1756, so the leaf tip clears
+     "Dress code: yellow" by 79 px (it was 62).
+   - Haldi hue: 5.32% outside 20–60°, leaves 1.85%.
+   - The film contact sheet was re-run: no warnings.
+
+Crossing tables, read back from `KK._log`:
+- haldi: 2 (k5 over both ends);
+- mehendi: 34 (border over p0, p1 and p2; p1 over p0 ×8, p2 over p1 ×7, p0 over p2 ×7; each binding wrap over
+  each strand);
+- sangeet: 5 (the winds);
+- reception: 19 (band over A, B and both tails, and twice over each loop; loopL over A and tailL; loopR over
+  B and tailL; loopL over loopR; tailR over tailL; 5 at the winds).
+
+### Final positions (line-box top; ink in px)
+
+| card | title | invite / hosts | date | time | venue / address | last line | device |
+|---|---|---|---|---|---|---|---|
+| haldi | 231 (275–400) | 465 | 615 | 677 | 783 / 845 | dress 951 (ink ends 1007.5) | kalash base 1756, lip 1323–1343, leaf tips ≈ 1086 and 1096 |
+| mehendi | 830 (871–999) | 1064 | 1214 (1228.5–1270.5) | 1276 | 1382 / 1444 | dress 1550 (ends 1596.5) | braid 64–530, binding 542–587, tassel tips ≈ 760–798 |
+| sangeet | 440 (475–601) | 822 (836.5) | 972 | 1034 | 1140 / 1202 | note 1308 (ends 1364.5) | cord 673, opened x 325–755, bells to 766 |
+| reception | 112 (150–281, 385–505) | 577; 639 (2 lines, to 757.5) | 1170 (1184.5–1226.5) | 1232 | 1338 / 1400 | address ends 1456.5 | names 817 / 971 (ink 838–1136); bow at 1585, latkans end ≈ 1810 |
+
+Every date is inside y 600–1300. Nothing comes closer than 120 px to a side edge.
+
+### Film contact sheet
+`films/02-kalava-knot/out/contact.png`: 66 frames over mehendi, sangeet, haldi, wedding and reception, with
+no warnings.
+- Frame 0 is the wedding poster with the names, the knot and the date.
+- Every function scene opens on its art alone (border and device), then the text arrives by data-group:
+  title, then invitation or hosts, then names, then details.
+- Nothing is cut or doubled, and the Devanagari arrives whole.
+- The close holds the wedding poster.
+
+## 7. Stage 2 self-review (haldi, mehendi, sangeet, reception, and the suite)
+
+### A1–A25
+- **A1 one-hue ramp: pass.** Each card is a flat ground, one flat ink, the two cord plies and (haldi) two
+  brass tones and leaf green. There are no mid-tone ramps.
+- **A2 light paper cannot have: pass.** There is no glow, vignette or sparkle. The only shading is the cord's
+  contact shadow (18% on turmeric, 32% on the dark grounds).
+- **A3 gradient metal: pass.** The brass is #b8913a and #8a6a2a, flat, with no highlight. The kalash's rings
+  are 1.5 px dark lines; the bells' slit is 1.3 px.
+- **A4 known AI palettes: pass, with a measured note on the haldi.** The turmeric card is not a one-hue wash:
+  - the red of the border cord, the brown type and the leaf green break it;
+  - 5.32% of its pixels lie outside hue 20–60° (red 2.28%, leaves 1.85%, brown type and edges 1.19%), short
+    of the slate's numeric 15% (see the slate notes).
+
+  Henna olive, teal and bottle green are none of the generated maroon-and-gold sets.
+- **A5 near-repeats: pass.**
+  - Every strand, tassel, leaf and bell has its own seed. The leaves are never mirrored (seeds 23 and 19,
+    unequal lengths and leans).
+  - The tassels are 118, 128 and 146 px; the latkans 90 and 84.
+  - The five bells share one drawing but each takes its own tilt and its own place on the curve.
+  - The plait's fixed pitch is the plait's own construction.
+- **A6 broken geometry: pass.** Every crossing comes from a table and keeps its 3 px gap (counts above).
+  - The plait is the real three-strand sequence: the outer strand over the middle, from each side in turn.
+  - The bow is the wedding's reef knot with both ends slipped.
+  - The kalash wind is five "\" wraps of the wedding's handedness, with its ends out from under the last.
+- **A7 mush at zoom: pass.** These were checked at 200–300%:
+  - the kalash lip and rings, the leaf veins and the doob;
+  - the braid crossings, binding and whippings;
+  - the ply chains, rings and bells;
+  - the latkan caps and tassels.
+- **A8 inconsistent hand: pass.** There is one cord. The plies are its own lens at half size. Every fibre,
+  tassel and fray is 0.8 px, and every brass is the same two tones.
+- **A9 structural nonsense: pass.** Every length is wound on the border cord or the kalash's neck.
+  - The braid comes out from under the top border cord.
+  - The bells hang from rings threaded on the saffron ply.
+  - The latkans cap the bow's tails, and the whippings bind the tassel heads.
+  - The saffron ply's sag is paid for by the red ply's kink.
+- **A10 motif soup: pass.** Each card has one device; the haldi's kalash, two leaves and doob are the
+  slate's.
+- **A11 figures: pass.** None. The bells' slit is straight, so no bell reads as a face (fixed in round 2).
+- **A12 mash-up: pass.** All of these belong to one Hindi-belt wedding week:
+  - the haldi's kalash with mango leaves and doob;
+  - the mehendi's choti with phundne;
+  - the sangeet's ghungroo, with the dholak named in its note;
+  - the reception's dori with latkans.
+- **A13 Western stand-ins: pass, with care.** The reception's bow is the gathbandhan's reef knot with both
+  ends slipped, on the kalava, ending in brass latkans: a dori tie, not a gift-ribbon bow.
+- **A14 pseudo-text: pass.** There are no letter-like marks in the art.
+- **A15 background blank: pass.** Every device is drawn and specific to its function.
+- **A16 wrong facts: pass.** Tuesday 18, Wednesday 19, Thursday 20 and Saturday 22 January 2028 (21 January
+  2028 is a Friday). The copy is the slate's.
+- **A17 boilerplate: pass.** None, and no exclamation marks.
+- **A18 template furniture: pass.** No frames beyond the cord, and no badges or banners.
+- **A19 type effects: pass.** None.
+- **A20 type sprawl: pass.** Two families on each function card (Rozha One, Bodoni Moda) and two sizes
+  (150 and 40), plus 140 for the reception's names.
+- **A21 upscale artefacts: pass.** Everything is SVG.
+- **A22 material: pass.** One cotton paper (seeds 22–25), and grain on the cord only.
+- **A23 flatlay: pass.** None.
+- **A24 one image, many functions: pass.** Each function has its own ground, ink and device, and its own
+  place on the card. Nothing is the wedding's art recoloured.
+- **A25 film tells: pass.** Fade only; the art arrives first, then the text by group. No particles, and
+  parallax 0. No warnings.
+
+### P1–P25
+- **P1 one idea: yes.** The same cord ties each function's knot.
+- **P2 empty paper: yes.** Ground share: haldi 87.5%, mehendi 92.3%, sangeet 91.5%, reception 89.2%. Text
+  zones: haldi 56 × 44%, mehendi 59 × 44%, sangeet 72 × 52%, reception 64 × 74%.
+- **P3 flat-ink economy: yes.** The cord is 2.2–2.5% red and 2.0–2.6% saffron on every card. The haldi adds
+  brass and leaf, the sangeet and reception a little brass.
+- **P4 honest grounds: yes.** The slate's grounds and inks: 7.65, 7.72, 8.81 and 9.63:1.
+- **P5 construction logic: yes.** The x 120–960 column and the 62/106 px pitch hold throughout; the devices
+  sit on the axis; each knot is built from its crossing table.
+- **P6 one hand: yes.** The same cord, edge, fibre, shadow, paper and two-tone brass.
+- **P7 deliberate imperfection: yes.** Every irregularity is seeded:
+  - kalash wraps 61–65 and ends 71 and 73;
+  - plait strands 81, 85 and 89, binding 97–99, tassels 141, 147 and 153, whippings 161–163;
+  - sangeet cord 91 and 92, plies 5 and 6, bells 101–105;
+  - bow 17, 27, 57, 63, 67, 71 and 77, latkans 151 and 157.
+- **P8 a named tradition: yes.** Kalava; kalash sthapana with mango leaves and doob; the choti with phundne;
+  ghungroo; the dori with latkans.
+- **P9 museum art: not applicable.**
+- **P10 restrained metal: yes.** Brass appears only on the kalash, the ghungroo and the latkan caps. On
+  turmeric it is 1.76:1, so the dark tone draws the kalash's edges: the lower curve, rings, lip line and
+  mouth.
+- **P11 hierarchy: yes.** 150 / 40 (3.75:1); the reception is 150 / 140 / 40.
+- **P12 typographic detail: yes.** Lining figures in the dates and times; curly apostrophes (Pragya’s,
+  family’s); the slate's middle dots.
+- **P13 the date as one unit: yes.**
+- **P14 scripts (must): yes.** Rozha One 150, lang hi, line-height 1.55, no tracking. The shaping was checked
+  at 1:1.
+- **P15 bilingual balance: yes.** The Devanagari title leads each function card; the Latin follows in one
+  ink.
+- **P16 air round the hero: yes.**
+  - Sangeet: 64 px from the title to the cord, and 70 px from the bells to the invitation.
+  - Mehendi: about 73 px from the tassels to the title.
+  - Haldi: 79 px from the dress line to the leaf.
+  - Reception: the names keep their 80 px.
+- **P17 cultural precision (must): yes.**
+  - Smt./Shri throughout.
+  - The reception is in the groom's parents' voice.
+  - The haldi has the kalash and doob.
+  - The Mahila Sangeet is named in full, with the dholak in its note.
+- **P18 specificity: yes.** Sinha Niwas, its aangan and courtyard; Patliputra Colony; Boring Road.
+- **P19 practical completeness: yes.** Each card has the weekday and date, the time, the venue and city, and a
+  dress code or note.
+- **P20 suite logic: yes.** See below.
+- **P21 phone legibility (must): yes.** Nothing is under 40 px, and contrast is at least 7.65:1. The phone
+  renders read; the bells were enlarged for this.
+- **P22 text-free art: yes.** `#frame` and `#knot` carry no text, and the film separates them cleanly.
+- **P23 Canva-safe: yes.** Every word is live text with a data-role and a data-group.
+- **P24 print-ready: yes.** All the art is SVG, with no foil.
+- **P25 first and last frame: yes.** The film opens and closes on the wedding poster.
+
+### The suite as a whole
+- **One hand.** One cord (the same 16.7 px lens chain, edge, fibres and shadow) runs 64 px inside every trim
+  and is never broken. One cotton paper. One Bodoni ladder and one Devanagari display face. One two-tone
+  brass. Even the plies are the cord's own lens at half size.
+- **Rhythm.** The device moves through the card, so no two cards share a layout:
+  - mehendi: hanging from the top edge;
+  - sangeet: under the title, in the upper third;
+  - wedding: between the names, at the middle;
+  - haldi: standing at the foot;
+  - reception: tied low.
+
+  The grounds step through turmeric, olive, teal, ivory and bottle green, light and dark in turn.
+- **Mood.**
+  - Haldi: homely and morning; a brass kalash, green leaves, warm brown type.
+  - Mehendi: playful and long; a paranda-like braid with red-whipped tassels.
+  - Sangeet: rhythmic and quiet; five bells in a row under the title, on a deep teal night.
+  - Reception: formal; the groom's family's voice, a dori bow with brass latkans.
+- **Nothing repeated as a template.** The three level-cord cards tie three different things at three heights:
+  the bells at 673, the reef knot at 800 and the bow at 1585. The other two cards have no level cord.
+
+### Notes on the slate (stage 2)
+- **Haldi hue rule.** 15% outside hue 20–60° and leaves at least 4% cannot be met with the slate's own
+  drawing:
+  - the turmeric ground #f2c24f alone is 87.5% of the card;
+  - saffron (35°) and brass (41°) fall inside the band;
+  - two natural-size leaves are 1.85%.
+
+  Measured: 5.32% (leaves 1.85%). The intent, no generated one-hue wash, is met by the red border cord, the
+  brown type and the green leaves.
+- **Reception.** "The most white space" and "the date ending near y 1180" do not fit the slate's own lines:
+  the two-line title at line-height 1.55, the hosts, a two-line invitation and two-line names. It is the
+  fullest card (ground 89.2%, against 91.5–92.3% for mehendi and sangeet). Its date ink ends at 1226.5, inside
+  600–1300. The hosts line (35 characters) and the first invitation line (36) are kept verbatim.
+- **Ghungroo size.** The bells are 38 px, not 26. At 26 px they were 9 px beads at phone width. 38 px is still
+  smaller than a real ghungroo against a kalava's thickness. "Strung on the saffron ply" is drawn literally:
+  the cord is opened into its plies.
+
+## 8. Handover (stage 2 done)
+- **Files.**
+  - `haldi.html`, `mehendi.html`, `sangeet.html` and `reception.html`, each on the shared `assets/kalava.js`.
+  - `design.json`: five cards, each with file, function, headline and a site block (serif, event emphasis,
+    centred, no backdrop; palette contrasts at least 4.8:1). The film block is complete; the order is
+    mehendi, sangeet, haldi, wedding, reception.
+  - `wedding.html` is unchanged.
+- **Builders.** Each takes `{prefix, fn, cx}` and returns `{frame, knot}`:
+  - `KK.kalashWind({base})`;
+  - `KK.braid({steps, spacing, tails})`;
+  - `KK.bells({y, open, sag, gap, d})`;
+  - `KK.bow({y, loops, tails})`.
+
+  The pieces are `KK.kalash`, `KK.leaf`, `KK.doob`, `KK.ghungroo`, `KK.latkan`, `KK.whip`, `KK.ply` and
+  `KK.tassel`. Read any knot's crossings back from `KK._log` after the call. Never mirror a knot; change its
+  seeds.
+- **Moving a device.** Change the one number in the card's script (haldi `base`, sangeet `y`, reception `y`;
+  the braid's length is `steps`), then move the text by the same step.
+- **Still open.**
+  - The haldi's brass is low-contrast on turmeric (the slate's colours); it relies on its dark tone.
+  - The tassel strands are smooth curves; a few crossing or curled strands would loosen them.
+  - The bells differ only in tilt and place.
+  - At 300% the last saffron lens at each end of the opened plies lies over the red ply's start: plausible
+    (the last half-twist), and invisible at 1:1.

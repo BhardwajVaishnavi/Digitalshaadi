@@ -524,7 +524,10 @@ seed 37), the community’s order.
   lone “and”); the phone renders and greyscale read.
 - P22 text-free art: yes. Each `art.png` is a calm card with its cloth (and the gaagar), the text area clear.
 - P23 Canva-safe: yes. Every word live text with a data-role; two families; tracking .08em at most.
-- P24 print-ready: yes. Stitch and gaagar in SVG; the crops native at the PDF’s 2×; no foil.
+- P24 print-ready: yes, with a limit (corrected in finisher round 1, review C11: this line said the crops were native
+  at the PDF’s 2×, which holds only for the Reception band at 0.49×). Stitch and gaagar in SVG; no foil. The Maiyan,
+  Mehndi and Jaggo crops are shown at 1.0×, 0.86× and 1.0× of the museum images, so those three cards are sharp to
+  about 1080 px wide (3.6 in at 300 dpi); the limit is recorded in design.json (`print_limit`).
 - P25 first and last frame: yes (contact sheet). The music’s cadence not heard at this stage.
 
 ## 12. The suite as a whole

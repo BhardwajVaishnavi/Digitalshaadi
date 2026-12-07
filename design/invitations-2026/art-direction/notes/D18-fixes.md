@@ -108,7 +108,10 @@ Brief 6.4 still holds on both cards:
 
 ### C3 · should · save-the-date · "Save the Date" too faint: fixed
 
-- The ochre is now #cfa871, at 6.44:1 on #1f2a44 (6.85:1 on the grain's dark), up from 4.57:1.
+- The ochre is now #cfa871. Measured on the render's grain round the line:
+  - 6.44:1 on the median ground, up from 4.57:1;
+  - 6.02:1 against the lightest 1% of the grain, up from 4.27:1;
+  - 5.76:1 against the single lightest grain pixel, up from 4.09:1.
 - The line is now 44 px (class `.s44`, the size of "Sunday"), with its baseline kept: ink 488–520, 254 px wide.
 - The save-the-date keeps the slate's four sizes: 120 / 88 / 44 / 40.
 - The colour was changed in every place it is set:
@@ -190,8 +193,8 @@ Brief 6.4 still holds on both cards:
 - It is 19 px rather than the reviewer's 14 because C2's sizes moved the time block's ink bottom from 1131 to 1137.
 - The gap is now 62 px (3.2% of the card's height, inside brief §4.3's 3–8%), against 21 px inside the date and time
   block and 15 px inside a block.
-- The air from the rule to the herd's highest head is 152 px (the reviewer's floor is 150), and 165–230 px to the rest
-  of its top edge.
+- The air from the rule to the herd's highest head is 152 px (the reviewer's floor is 150), and about 160–225 px to the
+  rest of its top edge (1515–1580).
 
 ### C9 · could · both cards · the stepped flanks: declined (no cleaner window exists)
 
@@ -202,13 +205,13 @@ the herd's rows (2079–2826, the rosette row excluded):
 
 | Window | Left side crosses | Right side crosses |
 |---|---|---|
-| 900–2740 | (master: five cow-sized pieces at x 900) | 10, 23 and kept cow 35 |
+| 880–2720 and 900–2740 | outside the segmentation (master: five cow-sized pieces at x 880, six at x 900) | 10, 23 and kept cow 35 (6 too at 2720) |
 | 920–2760 to 960–2800 | 8, 16, 19, 33, 36 | 10, 23, kept 35 (6 too at 940 and above) |
 | 980–2820 | 8, 15, 16, 19, 33, 36 | 9, 10, 23, 32, kept 35 |
 | 1000–2840 (now) | 8, 15, 33, 36 | 9, 10, 23, 32 |
 | 1020–2860 to 1040–2880 | 8, 15, kept 24, 33, 36 | 9, 10, 23, 32 (26 too at 2880) |
 | 1060–2900 | 8, 15, kept 24 | 9, 10, 26, 32 |
-| 1080–2920 to 1120–2960 | 8, 15, kept 24 and 30 | 9, 10, 26, 32 (master: five pieces at x 2940 and 2960) |
+| 1080–2920 to 1120–2960 | 8, 15, kept 24 and 30 | 9, 10, 26, 32 at 2920; beyond, outside the segmentation (master: seven pieces at x 2940, five at x 2960) |
 
 - No window has both sides between cows, and none has one clean side either.
 - The windows that free one flank cut kept cows on the other:
@@ -217,8 +220,8 @@ the herd's rows (2079–2826, the rosette row excluded):
   So each gains one bay for one or two new ones.
 - The reviewer's two clean windows came from the cows' boxes in `cows.json`. The designer segmented only x 900–2940,
   so boxes that end at x 902 (cows 16, 19, 33 and 36) or x 2937 (6, 9, 10, 26 and 32) are clipped there.
-- Read on the master, the columns at x 880, 900, 2940 and 2960 each cross four to six cow-sized pieces of leaf (1,680
-  to 27,212 px) through the herd rows. So those cows run on past the window edges.
+- Read on the master, the columns at x 880, 900, 2940 and 2960 each cross five to seven pieces of leaf of 1,680 to
+  27,212 px (star-flowers are a few hundred) through the herd rows. So those cows run on past the window edges.
 - The current window stays, as the slate gives it (x 1000–2840).
 - The top-left calf stays, as the craft review advises.
 
@@ -268,8 +271,8 @@ the herd's rows (2079–2826, the rosette row excluded):
     - The wedding time lines and invocation 44 → 40 px (C2).
     - "Save the Date" 40 → 44 px (C3).
     - So the wedding's ladder is 120 / 88 / 56 / 40; the save-the-date's stays the slate's 120 / 88 / 44 / 40.
-  - **Godhuli ochre.** It is #b58a55 → #cfa871 (C3). The slate's 4.57:1 sat on the 4.5:1 line (4.39:1 against the
-    grain).
+  - **Godhuli ochre.** It is #b58a55 → #cfa871 (C3). The slate's 4.57:1 sat on the 4.5:1 line (4.27:1 against the
+    lightest 1% of the grain).
   - **Vine border.** It starts below the upper gold rule (source y 285) instead of showing the band between both rules
     (C7).
   - **Film block.** It gains `order: []` and `bars` (C4; see there for brief 6.3).

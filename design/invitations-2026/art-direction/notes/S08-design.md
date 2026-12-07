@@ -329,7 +329,7 @@ every small line and both Devanagari lines, `wedding.art.png`, a greyscale copy,
 
 # Stage 2: the haldi, mehendi, sangeet and reception cards
 
-Designer, stage 2 of 2. 7 December 2026. Built on the stage-1 system without changing it: the same sheet, laid
+Designer, stage 2 of 2. 7 December 2026. Built on the stage-1 system without changing its look (one real fault fixed, §8): the same sheet, laid
 texture, grove (`SJ.grove()`, pixel-identical), cut family, field, slot, shadow, three families and the 140 / 96 /
 44 / 40 ladder. Each function card changes only its underlay and ink (`SJ.TONES[fn]`), its one cut object in the
 slot, its text and its `data-group`s.
@@ -431,3 +431,294 @@ one is the moon, so no two cards share an object, and the only repeated vocabula
 water of the Yamuna (the wedding's pond, the sangeet's river). Film groups as above; the film block keeps the
 community's order (mehendi on Wednesday, haldi and sangeet on Thursday, the wedding on Friday, the reception on
 Saturday), particles none everywhere.
+
+## 7. Look rounds (stage 2)
+
+Every render round ran `render-design.cjs` on all five cards (full, art, phone, `check.json`) and looked at
+`out/sheet.png`, `out/sheet-phone.png` and crops at 1:1 and 2:1. Between renders each object was drawn alone with its
+hole outlines and `SJ_CHECK.missed` (scratch `debug.cjs`), because a piece an object cannot fit is left out without a
+render problem. After every change to `sanjhi.js` the wedding's full, art and phone renders stayed byte-identical to
+stage 1.
+
+1. **Round 1 (the four objects drawn alone).** The marigold heads (rings of petal cells split by radial bridges) read
+   as cart wheels; the mehendi's low spray of henna buds was missing; at phone size the sangeet's bare moon ring read as
+   a letter O; the reception's lamps, one on each step, and the short slab joints read as a brick wall. The reception
+   became one row of five lamps on the top step, with slabs of 110–220 px.
+2. **Round 2 (drawn alone).** The validator found two self-crossings: a scissor nick could cross its own outline next
+   to a short edge (fixed in the shared nick pass, `crossesOwn`), and a diya flame (redrawn as an almond ring cut, open
+   at the wick). The petal bands were too tight (the gap is now bridge + 0.6 px); the first seas went into the moon's
+   face and one was moved off the ring. The low henna spray was bent harder, which still did not fit; its miss went
+   unseen until round 4.
+3. **Round 3 (full render and both sheets).** The heads now read as targets (a ring, a dot, spokes); the seas read as
+   random spots; the text block sat high, with less air above the title than under the last line.
+4. **Round 4.** The heads redrawn as staggered rows of petal cells round a lobed centre (`SJ.marigold`); the seas
+   traced from the real maria, eleven of them; every line of the four function cards moved down 40 px; the missing
+   spray found in `debug.cjs` and fixed with a gentle upward turn (10°, then 20°).
+5. **Round 5.** One head on each bush turned to profile (`SJ.marigoldSide`: a cupped calyx, three ruffled band cells
+   and a core); lettering crops of the four titles at 2:1 and of प्रीतिभोज at 4:1, every small line at 1:1.
+6. **Round 6.** Leaves on every marigold stem, every 30 px on alternating sides (a leaf that will not fit tries smaller
+   sizes and other angles); the final render with PDFs: 0 problems, 0 warnings; the declared site text zone (x 205–875,
+   y 134–1344) holds no cut pixel on any of the five `art.png` files; the film contact sheet (§9). After this
+   round only the script's header comment and the film treatment changed, and a last render reproduced all fifteen
+   PNGs byte for byte (0 problems, 0 warnings).
+
+Final numbers (`SJ_CHECK`): haldi 544 holes, mehendi 464, sangeet 436, reception 404; on all four the smallest bridge
+4.23 px, the smallest margin 44.36 px, no island, no self-crossing; the closest cut to any text line 79.2 px (sangeet)
+to 87.7 px (reception). `missed` lists only the grove's 18 kadamb pieces that never fit, the same on all five cards.
+
+## 8. Changes from the plan
+
+- **The type grid sits 40 px lower** than in §6 (title baseline 394, not 352; names 753; date 858; details from 918),
+  because the planned block sat high. The same baselines on all four function cards.
+- **Haldi.** The heads are not notched rosettes. The two large bushes carry front heads (`SJ.marigold`: a lobed centre
+  and one or two staggered rows of petal cells; three on the tall bush, one on the other), and each of the three bushes
+  has one head in profile (`SJ.marigoldSide`) and one bud. The pinnate leaves grow on every stem every 30 px,
+  alternating sides.
+- **Mehendi.** The parrots are about 180 px from crown to tail tip, not about 120: at 120 the beak, the eye keyhole
+  and the male's ring did not read on the phone. The henna shrub has two shoots, the long one arching left under the
+  pair and a low one under their tails, each ending in a drooping spray of buds.
+- **Sangeet.** The moon is larger (rings of 92 and 82 px, held by six bridges), and its paper face carries the seas
+  where they lie on the full moon seen from India, north up: Imbrium, Procellarum, Serenitatis, Vaporum,
+  Tranquillitatis, Crisium, Fecunditatis, Nectaris, Nubium and Humorum as holes, Frigoris as a tapering slit. Without
+  them the ring read as a letter O.
+- **Reception.** The plain ledge became a ghat: three steps of stone slabs, each edge a slit that breaks where one slab
+  meets the next, the risers turned down at the left. The five lamps stand on the top step at an 88 px pitch (±2 px,
+  size ±3%, lean ±2°). Each flame is an almond-shaped ring cut open at the wick, so its paper core stays joined to the
+  sheet; the planned outline slit crossed itself.
+- **The shared script.** One real fault fixed in the shared nick pass (a nick could cross its own outline); the
+  wedding's renders are byte-identical to stage 1. Everything else for stage 2 is new code in the stage 2 section of
+  `sanjhi.js`, and the header comment now lists it.
+
+## 9. Film contact sheet (stage 2)
+
+`node films/make-film.cjs designs/08-sanjhi-cutwork --contact-only` on the real folder, now that all five cards
+exist. 66 s at 80 bpm, 21 bars: the open on the wedding poster 0–9 s, mehendi 9–18, haldi 18–27, sangeet 27–36,
+wedding 36–48, reception 48–57, the close 57–66. Each card exports three art layers (underlay and shadow at depth 0,
+the sheet at depth 1) and its text lines (wedding 12, mehendi 9, haldi 9, sangeet 8, reception 9).
+
+- Frame 0 is the wedding's whole sheet with "Vrinda with Keshav" and the date.
+- Each function scene opens on its art alone, then inks in group 1 (the Devanagari title and its Latin name), 2 (the
+  invitation line), 3 (the names) and 4 (the date and details). The close holds the names and the date.
+- The sheet layer's darkest channel inside the text field is 219 on all five cards (paper and laid lines only), so no
+  text is baked into the art.
+- Frames at 0, 13, 21, 31, 52 and 62 s, viewed at 2:1: no doubled or cut-off line, and the sheet and underlay are in
+  register.
+- make-film gave no warnings.
+
+The raking light on `#shadow` stays engine work, committed in `design.json` and built centrally. `film.treatment` now
+describes the five-scene film.
+
+## 10. Self-review against brief §2: the four function cards and the suite
+
+Looked at:
+
+- the full renders and `sheet.png` at 100%, and `sheet-phone.png`;
+- 1:1 and 2:1 crops of each object;
+- the four titles at 2:1 (प्रीतिभोज at 4:1) and every small line at 1:1;
+- the four `art.png` files and a greyscale sheet of all five cards;
+- the film contact sheet, with 2:1 crops of six frames.
+
+### A1–A25 (any yes is a must-fix): no item fails
+
+- **A1** Pass. At full size each card is:
+  - the sheet, 91.9–92.6% of pixels;
+  - its underlay through the cuts: haldi 4.0%, mehendi 5.0% (with the title), sangeet 6.2% and reception 6.1% (both
+    with all their text);
+  - the ink: haldi 1.4%, mehendi 1.1%;
+  - edges and shadow, 1.7–2.0%.
+
+  The 64×64 k-means keeps a flat paper field on every card (63–69%, plus a second paper cluster at 7.7–9.4%). The other
+  clusters are lace averaged by the downsample, not a painted ramp: the sangeet's run from paper toward indigo, but
+  three-quarters of its pixels sit in the flat field.
+- **A2** Pass. No glow, bokeh or vignette. The moon is a paper face in a cut ring and the flames are paper, not lights;
+  the only shading is the 1.5 px cast shadow.
+- **A3** Pass. No metal.
+- **A4** Pass, with a note. The turmeric underlay #e0a526 is near #EEA623 of the AI haldi wash, but it covers 4.0% of
+  the card and only through the cuts; the ground is the neutral sheet. No pure white or black (the darkest tone, the
+  sangeet's shadow #0d111d, is drawn at 22%).
+- **A5** Pass. No repeated unit. Every head, leaf, feather and lamp is cut on its own by the seeded scissors. The two
+  parrots differ on purpose: the male sits upright with the ring; the female is smaller, leans, has no ring and has a
+  shorter tail. The five lamps are one pattern cut five times by hand. Nothing is mirrored.
+- **A6** Pass. No island on any card, smallest bridge 4.23 px, no self-crossing or overlap. The moon's face is held
+  by six bridges, each parrot's eye is a keyhole joined to the sheet, and each flame's core is joined at the wick.
+- **A7** Pass. At 2:1 the petal cells, feathers, seas and slab joints are crisp vector, with even bridges.
+- **A8** Pass. One bridge (5 px), one slit (4 px) and one run length (8–14 px) on all five cards.
+- **A9** Pass, with the stage-1 note.
+  - The marigold heads end slit stems that rise from the ground at the margin, and the leaves hang on stalks.
+  - The parrots perch on the long henna shoot, which rises from the ground.
+  - The lamps stand on the top step, and the moon is above its river.
+  - The bel runs unrooted down the margin on every card, as noted at stage 1.
+- **A10** Pass. Three motif types per card: the kadamb, the bel and the card's object:
+  - haldi: marigold bushes;
+  - mehendi: the henna shrub with its parrots, one vignette, as the wedding's pond counts its lotus, buds and pads as
+    one;
+  - sangeet: the moon over the river;
+  - reception: lamps on a ghat.
+
+  Of the listed set, only lamps (reception). The kadamb crown leads and the object answers it; nothing is cut inside
+  the text field.
+- **A11** Pass. No figure, face, hand or deity (no Krishna, Radha or gopis); no cow; the parrots are birds.
+- **A12** Pass. One tradition throughout: marigolds for the haldi, a henna shrub with rose-ringed parakeets, the
+  moon over the Yamuna at Vrindavan, and lamps on a ghat. The reception is in Delhi, but the lamps and the grove stay
+  the Braj families' own.
+- **A13** Pass.
+- **A14** Pass. The seas and slab joints are traced shapes, nothing letter-like; all Devanagari is live text.
+- **A15** Pass. No arch, no frame.
+- **A16** Pass. Weekdays computed: Wednesday 21, Thursday 22, Friday 23 and Saturday 24 April 2027. Every date is
+  spelled out; no "onwards".
+- **A17** Pass. The invitation lines are written for these cards ("Turmeric and blessings for", "An afternoon of henna
+  and songs for", "Music and dance to celebrate", "The Bansal family invite you to bless"). No listed phrase, no
+  exclamation mark.
+- **A18** Pass.
+- **A19** Pass. Flat live type; the shadow belongs to the sheet.
+- **A20** Pass. Three families and four sizes on every card (140, 96, 44, 40); no script face.
+- **A21** Pass. All vector.
+- **A22** Pass. The same two papers and grains as the wedding.
+- **A23** Pass.
+- **A24** Pass. Each function changes its underlay colour, its one cut object and its words; the grove stays the same
+  on purpose.
+- **A25** Pass on the contact sheet:
+  - the sheet is still vector, so nothing boils;
+  - parallax 0.2, with the raking light as its cause;
+  - one transition (fade);
+  - whole lines by group, Devanagari never letter by letter;
+  - no petals, and a held last frame.
+
+### P1–P25 (any no is a should-fix; must items marked)
+
+- **P1** Yes. Each function card is the same cut sheet over its own colour; its Devanagari title leads the text and its
+  object answers the kadamb.
+- **P2** Yes. Measured text zones are 61–64% W × 47–53% H (floor 55×45, or 50×30 for event-led cards). The declared
+  site zone (62×63%) holds no cut, and uncut paper is about 92%.
+- **P3** Partly, not changed (as at stage 1). The ground (about 92%) is above the 50–77% band, because the lace is cut
+  thin.
+  - Haldi and mehendi have four colours: sheet, underlay, ink and shadow tone.
+  - Sangeet and reception have three, because their ink is the underlay colour.
+  - The haldi's turmeric is the one hot accent (4.0%, one job: the cuts). The mehendi's henna does two jobs, the cuts
+    and the title, as sindoor does on the wedding.
+- **P4** Yes. The sheet is #f3f1ea; the darks are tinted (#3a1d0a, #2c3317, #1f2a44, #4a2340).
+- **P5** Yes. The grove's asymmetry is the same on every card, and each object sits in the same slot. The lamp row is
+  deliberately even, with a hand's ±2 px; the ghat runs out to the margin at the right. Nothing is cropped by the
+  trim.
+- **P6** Yes. `SJ.CUT` on every card; the objects are cut at the grove's level of detail.
+- **P7** Yes. Seeded runs and nicks, identical on every render (the last render matched the one before it byte for
+  byte).
+- **P8** Yes. Sanjhi to its rule: every cut bridged and the sheet provably one piece. The moon's face, the eyes and the
+  flames are held to the sheet, not floating.
+- **P9** Not applicable: no museum art.
+- **P10** Not applicable: no metal.
+- **P11** Yes. Four sizes; hero (the Devanagari title, 140) to body (40) is 3.5:1.
+  - Caslon Display sets the names, date and Latin name.
+  - Tiro, roman and italic, sets the text.
+  - Rozha One sets the Devanagari.
+  - Only the mehendi puts colour on its title.
+- **P12** Yes. Lining figures in the dates (Caslon) and times (Tiro `lnum`); Caslon's own ampersand; real capitals,
+  tracked, for the Latin names (not faux small caps). No ranges, quotes or apostrophes on these cards.
+- **P13** Yes. "Thursday, 22 April 2027" in one face, and the same form on every card.
+- **P14 (must)** Yes. Each title has `lang="hi"`, no tracking and line-height 1.55. Shaping checked at 2:1–4:1:
+  - हल्दी: ल्द joined, ी;
+  - मेहंदी: े on म, the anusvara on ह, ी;
+  - संगीत संध्या: both anusvaras, half ध joined to य, ा;
+  - प्रीतिभोज: the r-phala on प, ी, ि before त, ो on भ.
+- **P15** Yes. The Devanagari title is the hero, in a face drawn for it (Rozha One 140); the Latin name under it is
+  its caption.
+- **P16** Yes, at the limit.
+  - About one name-height of air: cap height about 72 px, with 76 px above and 71 px below.
+  - Text lies inside x 217–863, y 254–1188, at least 217 px from any edge.
+  - The lace runs to the 44 px margin, as on the wedding.
+- **P17 (must)** Yes.
+  - The invocation appears once in the suite, on the wedding card (the slate gives it to the wedding only).
+  - Each function card carries the slate's name for its function: Haldi, Mehendi, Sangeet Sandhya, Pritibhoj.
+  - No honorifics on the function cards.
+  - On the reception, the hosts (the Bansal family) list their own son first.
+- **P18** Yes. Sanjhi; the kadamb; marigolds, henna, the moon over the Yamuna and lamps on a ghat; each venue and city
+  named.
+- **P19** Partly. Complete:
+  - the date with its weekday;
+  - the slate's times ("At 10:30 in the morning" for the haldi rite, "From" for the parties);
+  - venue and city;
+  - the dress codes the slate gives (haldi "Wear yellow", sangeet "Dress code: Indo-western");
+  - at most 10 lines a card, and long places split venue over address.
+
+  Two invitation lines run over about 34 characters: the mehendi's (35) and the reception's (37, 662 px, inside the
+  680 px measure). Both are kept on one line at 40 px, because shorter wording ("The Bansals invite…") loses the formal
+  register.
+- **P20** Yes.
+  - One grid for the four function cards, with the same baselines down to the date.
+  - One type system, date line, cut hand and grove across all five.
+  - Each function changes its colour and its object, and every card works alone.
+- **P21 (must)** Yes. The smallest line is 40 px. Ink against the sheet:
+  - haldi 13.66:1;
+  - mehendi 11.66:1, with its henna title 5.15:1 at 140 px;
+  - sangeet 12.62:1;
+  - reception 11.57:1.
+
+  Every line reads on `sheet-phone.png`, and the greyscale sheet reads too: the haldi's art turns pale in grey, its
+  text does not.
+- **P22** Yes. Each `art.png` is the whole grove and the card's object, with the field clear: no cut pixel in the
+  declared zone.
+- **P23** Yes. Every word is live `.tx` with a `data-role`; three families. The only tracking is 0.14em, on the Latin
+  names; no faint small line.
+- **P24** Yes. The sheet is vector; PDFs rendered for all five cards.
+- **P25** Yes. Frame 0 is the wedding poster with names and date. One transition type; the film ends on a held frame of
+  names and date. Every motion has a cause (the light on the sheet, the lines inking in). The music's cadence is made
+  centrally.
+
+### The suite as a whole
+
+- **One hand.** All five cards are one sheet cut by one pair of scissors.
+  - Shared: the bridge, slit, run and nick; the grove, pixel for pixel; the field, slot, margin and shadow.
+  - The validator proves each sheet one piece.
+  - The new objects are cut at the grove's scale (a petal cell or leaflet about the size of a kadamb leaf's cell), so
+    no card looks pasted in.
+- **Rhythm.** In the family's order the colours swing between light and dark:
+  - henna green, mid;
+  - turmeric, the lightest;
+  - night indigo, the darkest;
+  - sindoor, the wedding's red;
+  - aubergine, deep and quiet.
+
+  The four function cards share every baseline down to the date. In the film, the title, names and date stay in place
+  while the colour and object change. The wedding breaks the grid on purpose, with its invocation, parents and larger
+  names.
+- **Each function's mood.**
+  - Haldi, sunny and quick: the brightest underlay, marigold bushes in flower, "Wear yellow".
+  - Mehendi, an afternoon garden: henna green, two parakeets on a flowering henna shrub, the title in henna.
+  - Sangeet, night and music: indigo, the full moon over the Yamuna, its path broken on the water.
+  - Reception, the evening welcome: aubergine, five lamps lit on the steps of a ghat.
+- **Nothing template-like.** No frame, arch, icon row or stock motif. The only shared art is the grove, which is the
+  suite's idea. Every object is drawn for its function: marigold heads from the front and the side, the male
+  parakeet's ring, the moon's real seas, the slab joints of a ghat.
+- **Weak points, left for a finisher.**
+  - At sheet scale the haldi bushes are lighter than the kadamb, and a front head can still read as a ring of cells.
+  - On the shorter cards (most on the sangeet), empty paper about 400–500 px deep lies between the last line and the
+    object.
+  - The parrots are larger than the slate's "small".
+  - The ghat's steps can read as shelves, and its lamps are evenly spaced.
+  - The seas are a stylisation.
+
+## 11. Handover (stage 2)
+
+- **Files.**
+  - `haldi.html`, `mehendi.html`, `sangeet.html`, `reception.html`: each follows the wedding's pattern (`#underlay`,
+    `#shadow`, `#sheet`, the `.tx` lines, then `SJ.render({ fn, object })`).
+  - The stage 2 section of `assets/sanjhi.js`: the objects `SJ.marigolds`, `SJ.parrots`, `SJ.moon` and `SJ.diyas`,
+    built from `SJ.putAll`, `SJ.keyhole`, `SJ.marigold`, `SJ.marigoldSide`, `SJ.marigoldBud`, `SJ.pinnate`,
+    `SJ.parrot` and `SJ.diya`.
+  - `design.json`: five cards with their site blocks; the film order mehendi, haldi, sangeet, wedding, reception; the
+    five-scene treatment.
+- **Grid of the function cards.**
+  - Tops: title 245 (baseline 394), Latin name 441, invitation 558, names 672 (baseline 753), date 815.
+  - Details from 880, 56 px apart, with 16 px more before the place.
+  - The optional line 76 px below the place.
+- **Checks.**
+  - After a render, confirm on every card that `SJ_CHECK.missed` lists only the grove's 18 kadamb misses. A piece an
+    object cannot fit is dropped without a render problem; that is how the mehendi's spray went missing in rounds 2–3.
+  - Each object draws from one seeded stream after the grove, so changing one piece re-cuts every piece after it on
+    that card.
+- **Reported to the slate.**
+  - The reception reads "Keshav & Vrinda" (brief §3.0: the hosting family's own child first).
+  - The haldi time breaks over two lines, the middle dot dropped at the break.
+  - The sangeet prints the venue and city on one line; Mathura–Vrindavan Marg is left to the WhatsApp message.
+  - Mehendi has no dress code in the slate, so the hashtag fills its optional line.
+- **Film.** The contact sheet is made on the real folder. The full render, the music and the raking light are central.

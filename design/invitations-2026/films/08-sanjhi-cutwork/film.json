@@ -38,13 +38,33 @@
   },
   {
    "scene": "card",
+   "card": "mehendi",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "haldi",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "sangeet",
+   "bars": 3
+  },
+  {
+   "scene": "card",
    "card": "wedding",
    "bars": 4
+  },
+  {
+   "scene": "card",
+   "card": "reception",
+   "bars": 3
   },
   {
    "scene": "close",
    "bars": 2
   }
  ],
- "duration": 30.0
+ "duration": 66.0
 }

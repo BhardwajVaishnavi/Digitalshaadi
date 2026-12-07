@@ -1,0 +1,182 @@
+# S09 Kinkhab Swatchbook: verification
+
+Verifier (adversarial, independent of the designer, the two reviewers and the finisher), 7 December 2026 (file times UTC).
+I changed nothing in the design or film folders except the renders that the two tools regenerate. Scratch scripts, crops
+and measurements are in `work/S09/ver/` in the scratch folder (`words.cjs`, `crops.cjs`, `corners.cjs`, `ink.cjs`,
+`specks.cjs`, `mont.cjs` and the crops they wrote).
+
+## Verdict: PASS. It ships.
+
+- **No must remains.** Nothing looks generated or clip-art: the five cloths are real museum photographs, shown below
+  native size with levels only, and everything drawn is paper logic. Every fact and weekday is the slate's. All eight
+  Devanagari lines are the slate's, code point for code point, set in Eczar with no fallback. Nothing is cut off, every
+  line reads at phone size, every `.art.png` is a complete, calm page, and the five cards read as one hand.
+- **The must (C1) and every should (C2–C6) are fixed and right**, in the source and in the render.
+- **Coulds:** C7, C8 and C9 are fixed and verified. C10 is declined, and the reason holds.
+- **Render:** `render-design.cjs` with PDFs finished at 02:18:29, after the last source edit (02:04:44). It reports
+  0 problems. The only warnings are the four box-only title overlaps. The ink does not touch: there are 30 px or more of
+  clear board between each title and the line under it.
+- **Film:** `make-film.cjs --contact-only` finished at 02:23:50. It gives 63.0 s and 21 bars, with `warnings: []` and no
+  warning lines in the log.
+- **What remains is three coulds** (section 4), and none of them blocks shipping:
+  - V1, for the design: a side effect of the C6 tape change on the wedding, with an exact fix;
+  - V2, for the art director: the slate's S09 text no longer describes the build in five places;
+  - V3, for the Canva importer: carry the C10 note into `canva.json` at import.
+
+## 1. The findings, checked one by one
+
+| ID | Sev. | Finisher | In the source | In the render | Verdict |
+|---|---|---|---|---|---|
+| C1 | must | fixed | `KS.PINK.corner: 0.5`. In `KS.pinked`, the valley next to each corner (`i === 0 \|\| i === n - 1`) is cut at half depth. The rng draws in the same order. | All 20 corners at 5× (`corners-full.png`). The ten bottom corners are clean teeth with no whisker or sliver. The ten top corners are under their tapes on all five cards, with no cloth showing at a corner. | **Right.** The rejected alternative (dropping the corner tips) would have bevelled each corner. |
+| C2 | should | fixed (14 px option) | `KS.swatch` draws the mount and its shadow outside the `rotate` group. The tapes are anchored on the cloth's turned corners. `KS.FN.sangeet.tape = {dx: [34, 43], dy: [17, 9]}`. | 1.4× crop: the mount lies square to the board and only the cloth turns (1.1°). Both tapes hold the cloth and end on the ivory mount, so neither runs onto the charcoal. The ivory margin round the cloth runs unevenly, as hand-tipped cloth does. | **Right.** It reads as cloth tipped onto a card, not a taped print. The finisher's reading of the slate is the natural one: "tipped onto a mount, and the mount onto the board". |
+| C3 | should | fixed | The notes' baselines are 1403 / 1403 / 1419 / 1472. | Note ink: haldi y 1379–1413, mehendi 1379–1406, sangeet 1395–1420, reception 1448–1475. Each sits 23 px under its place line, and nothing on a function card falls below y 1475. | **Right.** The dress codes now sit with the details that a guest acts on, and the wedding's family line stays the suite's one sign-off. |
+| C4 | should | fixed | `parents` `data-base` is 1132. | Ink: names 991–1072, parents 1108–1184, rule 1235–1238, date 1254–1297. That leaves 36 px under the names and 51 px to the rule. | **Right.** "son of" now reads as the groom's line, and the rule heads the details. |
+| C5 | should | fixed | Wedding hosts are `class="tx"` (roman). The parents are `<i>son of</i><br>Smt. Archana &amp; Shri Devendra Tripathi`. "The Tripathi family" on the reception is roman. | 1:1: people's names are in roman and connectives in italic, on every card. Both families are on one line each, and the italic Et-ampersand is gone. | **Right.** The words are the slate's. Only the line break moved, and the 37-character line fits (516 px). |
+| C6 | should | fixed | `.tx.deva.d34` is 34 px. The invocation's baseline is 178. `KS.FN.wedding.tape = {dy: 18}`. | Invocation ink y 145–179, shaped correctly at 2× and on the phone (श्री, नमः with two-dot U+0903, ॥). The air down to the tapes is about 35 px. | **Right**, with one small side effect (V1, a could). 34 px is inside brief §4.3 (28–36 px for a one-line invocation). The departure from the slate's 44 px is recorded for the art director. |
+| C7 | could | fixed | `assets/brocade-cma-108090.jpg` is 1200 px, crop (885,176)–(2325,1616). The credit's `use` line is updated. | I rebuilt the crop from the museum master. The levels MAE is 4.2/255 (JPEG-level) and the mean hue shift is −0.1°. It shows at 0.417×, inside the slate's 0.38–0.44× range. On the master, the top edge (y 176) is under the frayed fringe. Every edge is cloth. | **Right.** |
+| C8 | could | fixed | `.amp` margins: −.03em on the 104 px names, −.02em on the 80 px names. | Ink gaps either side of the &: wedding 26 / 28 px, haldi 21 / 20, reception 22 / 22. | Right. |
+| C9 | could | fixed | `accent2` is set from the five boards (#d1ccc5, #cdceb4, #d9c4bf, #3a393a, #ddd4ca). | Each is about 1.2–1.3:1 against its own board, as quiet as the pilot's. | Right. |
+| C10 | could | **declined** (handed to the Canva import) | — | — | **The decline holds.** There is no `canva.json` yet, and the import is made centrally. `tools/CANVA.md` (lines 47–60) keeps `fix_in_canva` for misread characters, and puts spacing differences in the card's `notes`. The finisher's note for the importer gives both margins (`.vis` −0.18em, `.amp`). |
+
+The culture review raised no findings. I checked its claims independently (section 2), and they hold.
+
+## 2. Independent must hunt
+
+- **Facts and weekdays.** I compared every rendered line (QA text) with `slate.json` (`ver/words.cjs`).
+  - All five date lines, time lines, venues and addresses are present verbatim, including U+00B7 and the U+2019 in
+    "daughter’s".
+  - The names, both parents' lines (Smt./Shri, one system) and #IshitaWedsUtkarsh are the slate's.
+  - Recomputed weekdays: Thursday 9, Friday 10, Saturday 11, Sunday 12, Monday 13 December 2027. All are before
+    Kharmas (16 December 2027).
+  - The PDFs carry the same words as live text (`pdftotext`), including the Devanagari.
+- **Non-Latin lines, code point by code point.** The rendered DOM text equals each `script_lines` entry exactly, and the
+  only non-ASCII code points in the card bodies are U+00B7, U+2019 and the Devanagari block (no NBSP, ZWJ or ZWNJ).
+  - ॥ श्री गणेशाय नमः ॥: 0965 0020 0936 094D 0930 0940 0020 0917 0923 0947 0936 093E 092F 0020 0928 092E 0903 0020 0965
+  - शुभ विवाह (9 code points); दर्शनाभिलाषी (12); समस्त राय परिवार (16); हल्दी 0939 0932 094D 0926 0940; मेहंदी
+    092E 0947 0939 0902 0926 0940; संगीत संध्या (12); स्वागत समारोह (13).
+  - `lang` is `sa` on the invocation and `hi` on the other seven. Every line is untracked, at line-height 1.55.
+- **Font fallback.** The five PDFs embed only Eczar (the variable font, as Type 3) and EB Garamond Regular and Italic.
+  The QA reports `fontLoaded: true` on every line.
+- **Shaping.** At 1:1–2×, all of these are correct, with no dotted circle and no broken conjunct: श्री, गणेशाय, नमः,
+  शुभ, विवाह, दर्शनाभिलाषी (reph), समस्त (स्त), राय, परिवार, हल्दी (ल्द), मेहंदी (े, ं), संगीत संध्या (ध्य), स्वागत (स्व)
+  and समारोह (रो).
+- **Phone legibility.** I looked at the 390 px renders at 1:1 and at 3×.
+  - The smallest lines are EB Garamond 34 px (about 12.3 px on the phone): the hosts, the invitations, "son of", the
+    parents, "Wear yellow", the hashtag and the dress code. Each reads at 10.5:1 or better in the QA.
+  - The invocation at 34 px reads, and its visarga is two dots.
+  - The details (date, time, place) are 44 px, at 10.5–13.1:1.
+  - The headlines are 4.9–6.9:1 (large text).
+  - Figures are lining in Eczar and EB Garamond.
+- **Museum art used faithfully (P9, must).** I rebuilt each asset from its museum master with the stated crop and levels
+  (`ver/crops.cjs`):
+
+  | Swatch | Levels MAE (/255) | Mean hue shift | Shown at |
+  |---|---|---|---|
+  | wedding | 4.5 | 1.1° | 0.442× |
+  | haldi | 4.2 | −0.1° | 0.417× |
+  | mehendi | 4.7 | 0.4° | 0.417× |
+  | sangeet | 4.3 | 1.6° | 0.429× |
+  | reception | 5.1 | 0.4° | 0.429× |
+
+  So each asset is the stated crop with levels only (no recolouring), and none is upscaled. Each is stored at twice
+  its display size. All five crops lie inside the cloth, and none shows a backdrop, label or fringe. The credits match
+  `catalog.json` field for field, in the museums' own wording, and no card calls a cloth Banarasi.
+- **Culture.**
+  - The Ganesh invocation appears once, first, on the wedding card. Its left placement is the slate's grid, as passed by
+    the slate-level and culture reviews.
+  - The family line दर्शनाभिलाषी / समस्त राय परिवार belongs to the hosting family.
+  - The reception lists its own son first ("Utkarsh & Ishita"), as brief §3.0 "Whose card" requires.
+  - The functions use "at" for ceremonies and "From" for parties.
+  - There is no deity, figure or animal in any cloth.
+  - Hashtag: 18 characters, CamelCase, never in a script.
+- **Cut off, art, one hand.**
+  - The QA reports `clipped: false` on every line.
+  - All text ink lies inside x 143–932, y 145–1697.
+  - Each `.art.png` is the board with its tipped swatch and a clear page below: calm and complete.
+  - One axis (x 144), one swatch module, one label order, one rule and one type ladder (104 / 80 / 44 / 34) run across
+    five cloths and five boards.
+- **AI look.** A1–A25 pass on my own pass. No glow, gradient or one-hue ramp. The board grain is felt, not seen. The
+  boards render within 3 levels of the slate's grounds.
+
+## 3. Film, brief 6.4 sizes and safe areas, design.json
+
+- **Contact sheet** (`films/09-kinkhab-swatchbook/out/contact.png`, 63 frames):
+  - The timeline is open 3 bars, mehendi 3, sangeet 3, haldi 3, wedding 4, reception 3, close 2. That is the slate's
+    order and the family's dates.
+  - Frame 0 is the wedding poster: the swatch, the names and the date.
+  - The invocation is in by 1 s and the venue by 4 s.
+  - Each page changes by a 0.89 s fade (one transition type), and the cloth never moves.
+  - The Devanagari headlines arrive by the engine's line wipe, not letter by letter.
+  - The close holds the names and the date to 63 s.
+  - The film reads throughout, with nothing cut off outside the cross-fades.
+- **§6.4 sizes**, from the film's own text layers (`ver/ink.cjs`, ink extents):
+
+  | Card | Date | Time / place | Names | Rule | All text ink | Names / date inside y 600–1300 |
+  |---|---|---|---|---|---|---|
+  | wedding | Eczar 44 | EB Garamond 44 | 104 | 3 px | x 143–932, y 145–1697 | 991–1072 / 1254–1297 |
+  | haldi | 44 | 44 | 80 (hero: title 104) | 3 px | x 144–801, y 785–1413 | 1040–1103 / 1187–1230 |
+  | mehendi | 44 | 44 | 80 (hero: title 104) | 3 px | x 144–749, y 785–1406 | 1040–1103 / 1187–1230 |
+  | sangeet | 44 | 44 | 80 (hero: title 104) | 3 px | x 144–754, y 802–1420 | 1056–1119 / 1203–1246 |
+  | reception | 44 | 44 | 80 (hero: title 104) | 3 px | x 143–767, y 790–1475 | 1117–1180 / 1256–1299 |
+
+  - Every line is inside x 72–1008 and y 144–1700. The wedding's invocation (145) and family line (1697), and the
+    reception's date (1299), are tight but inside.
+  - The function cards' 80 px names follow the house reading of the 96–160 px rule (hero names only), as in the S01,
+    S05, S07 and S10 verifications.
+- **design.json.**
+  - All five cards have `site` blocks: lettering `serif`, emphasis `names` on the wedding and `event` on the functions,
+    align `left`, backdrop `none`.
+  - The site's ink, soft and accent are 5.3–13.4:1 against their boards (soft 5.9–7.4:1).
+  - The textZones are `{13, 36, 80, 53}` on the wedding (clear of the swatch, which ends at y 688, and above its family
+    line) and `{13, 41, 80, 48}` on the functions. Both are above the importer's floors.
+  - The film block is the slate's, field for field: yaman-sitar in E, seed 79, fade, particles `none` on all seven
+    scenes, the slate's order, parallax 0, vignette 0, shimmer 0, grain 0.02.
+  - There are five credits with museum, id, title, licence field and value, and URL.
+  - S09 has no `engine_work`, so no hook layers are needed.
+
+## 4. What remains
+
+**V1 · could · wedding (both tapes) and sangeet (left tape) · the tape edges near their inner ends**
+
+- **Problem.**
+  - With C6's `dy: 18`, the 4° tapes sit lower at their inner ends than the cloth's top edge.
+  - The tips of three or four teeth show above each wedding tape's top edge, about 1.5 px on the left and up to 3.8 px
+    on the right. They read as detached crimson specks: about x 188 / 203, y 218 on the left tape, and x 551–579,
+    y 223–224 on the right (8× crop `tape-edges.png`; components of 2–9 px in `specks.cjs`).
+  - The sangeet's left tape (`dy` 17) leaves one faint 1 px tip at about x 219, y 146.
+  - They are invisible at phone and film size, and are tiny specks at 1:1 in the Canva and print master.
+- **Fix.**
+  - In `assets/swatchbook.js`, set `KS.FN.wedding.tape = { dy: 12 }`. That is a 6 px lip, still under the other
+    cards' 9 px. The tape edges then cover the teeth by about 2 px at their inner ends.
+  - Set `KS.FN.sangeet.tape.dy` to `[15, 9]`. The left tape stays about 2.9 px inside the mount's top.
+  - Re-render. At 8×, check that no tooth tip shows above either wedding tape, and that the cloth corners stay covered.
+  - Confirm that the invocation keeps about 29 px of air above the left tape. The invocation stays at ink y 145–179.
+
+**V2 · could · art director (`slate.json` and `SLATE.md` §S09) · the slate's text against the build**
+
+- **Problem.** The slate text no longer describes the build in five places. None of them is a defect in the design: the
+  finisher listed items 1–4 for the art director in `S09-fixes.md` ("For the art director"), the culture review raised
+  item 5, and I find each one sound.
+  1. The invocation is at 34 px. The slate says 44 px (y 150–200); brief §4.3 says 28–36 px.
+  2. The haldi crop is (885,176)–(2325,1616), shown at 0.417×. The slate's own crop, (770,176)–(2370,1776), gave
+     0.375×, outside its own 0.38–0.44× rule.
+  3. The catalogue voice is 34 px, with the time and place at 44 px. The slate's ladder is 104 / 80 / 44 / 40, but at
+     40 px the reception's date would pass y 1300.
+  4. On the sangeet, the mount lies square to the board and only the cloth turns (1.1°).
+  5. The reception reads "Utkarsh & Ishita". That follows brief §3.0 "Whose card", and the culture review endorsed it.
+     The slate's concept says "Ishita & Utkarsh at 80 px" for every function card.
+- **Fix.** No change to the design. The art director confirms the five points, or overrules any of them, and brings the
+  S09 entry in `slate.json` and `SLATE.md` up to date: the invocation at 34 px; the ladder 104 / 80 / 44 / 34; the
+  haldi crop and its scale; "the mount square to the board, the cloth turned on it"; and "(Utkarsh & Ishita on the
+  Tripathi family's reception)" after the function cards' names.
+
+**V3 · could · Canva importer (`designs/09-kinkhab-swatchbook/canva.json`, written at import) · wedding invocation and
+all five names lines**
+
+- **Problem.** The C10 hand-off, for when the import is made. Two pieces of spacing are CSS, so Canva's re-set text will
+  lose them:
+  - the `.vis` span's −0.18em right margin (−6 px at 34 px), which closes the hole between नमः and the closing ॥;
+  - the `.amp` margins on the names: about 3 px at 104 px and 1.6 px at 80 px.
+- **Fix.** At import, record both in each affected card's canva.json `notes`, as `tools/CANVA.md` asks for spacing
+  differences. Keep `fix_in_canva` for misread characters only, and check there that the visarga in नमः comes through as
+  U+0903, not as a colon. Correct the two gaps in the Canva design only with the user's approval.

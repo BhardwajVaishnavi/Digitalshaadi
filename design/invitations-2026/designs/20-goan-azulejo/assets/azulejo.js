@@ -6,14 +6,16 @@
  *   AZ.wall(p, seed)                 the lime-wash wall (layer content; ids prefixed with p)
  *   AZ.plinth(p, seed)               the plaster coping and the laterite course, y 1700-1920
  *   AZ.tileDefs(p, seed)             filters for a tile layer: glaze pools, cobalt wash, brush line, grout tooth
- *   AZ.panel(p, {x, y, cols, rows, seed, crackle:[col,row]})   a tile panel with its painted border; crackle names
- *                                    the one tile whose glaze is crazed (AZ.crackle, over its whole face)
+ *   AZ.panel(p, {x, y, cols, rows, seed, crackle:[col,row], clear:[[x0,y0,x1,y1]]})   a tile panel with its painted
+ *                                    border (the wedding's 4 x 2 nameplate, the save-the-date's 3 x 3 date panel);
+ *                                    crackle names the one tile whose glaze is crazed (AZ.crackle, over its whole face);
+ *                                    clear lists the lettering's boxes (card px) that no glaze pool may reach
  *   AZ.crossTile(p, {x, y, seed})    one small tile with a plain Latin cross painted in the nameplate's two washes (no line)
- *   AZ.bigTile(p, {x, y, seed, band, filete})   one large tile whose painted frame turns its four corners, its band
- *                                    drawn `band` times the nameplate's (default 1.35) for the larger tile
  *   AZ.setBaselines(root)            places every .tx[data-base] so its first baseline sits at data-base px
  *   AZ.stackBaselines(el)            sets each block child's baseline at its own data-base (one element, mixed sizes)
  *   AZ.groutCut(el, xs, ys)          masks a live-text element so the grout joints (absolute px) cut through it
+ *   AZ.checkDate()                   the date guard: checks the parts marked data-part (weekday, numeral, month) against
+ *                                    #card[data-date="YYYY-MM-DD"] and logs a console error (a render problem) on a mismatch
  *
  * The tile module is a 180 px glazed face and 4 px of grout (pitch 184); every panel has grout on every edge.
  * The border, from a tile's outer edge inwards: an 8 px cobalt filete, 4 px of glaze, a 22 px vine band (centre
@@ -260,21 +262,27 @@
     return out;
   }
 
-  // Glaze: the face, two pools of thicker glaze (about 2% lighter), and the roll-off at the edge. A tile that
-  // carries lettering passes its own pools ({cx, cy, rx, ry, rot} in card px) and a clip, so no pool sits behind a word.
-  function face(p, x, y, S, clip, rnd, { pools: own = null, poolClip = null } = {}) {
+  // Glaze: the face, two pools of thicker glaze (about 2% lighter), and the roll-off at the edge. A panel that
+  // carries lettering passes `clear` boxes ([x0, y0, x1, y1] in card px, the lettering's ink): a pool whose blurred
+  // edge would reach into one is left out, so no pool sits behind a word (a light patch behind type reads as a glow).
+  // The pool is still drawn from the generator either way, so everything seeded after it stays where it was.
+  const POOL_REACH = 16;                               // how far past its ellipse a pool's blur (sd 11) still shows
+  const poolHits = (cx, cy, rx, ry, rot, boxes) => {
+    const t = (rot * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t);
+    const hx = Math.hypot(rx * c, ry * s) + POOL_REACH, hy = Math.hypot(rx * s, ry * c) + POOL_REACH;
+    return boxes.some(([x0, y0, x1, y1]) => cx + hx > x0 && cx - hx < x1 && cy + hy > y0 && cy - hy < y1);
+  };
+  function face(p, x, y, S, clip, rnd, { clear = null } = {}) {
     let pools = '';
-    if (own) {
-      pools = own.map((q) => `<ellipse cx="${f(q.cx)}" cy="${f(q.cy)}" rx="${f(q.rx)}" ry="${f(q.ry)}" transform="rotate(${f(q.rot)} ${f(q.cx)} ${f(q.cy)})"/>`).join('');
-    } else {
-      const n = S > 300 ? 3 : 2;
-      for (let i = 0; i < n; i++) {
-        const cx = x + S * (0.2 + rnd() * 0.6), cy = y + S * (0.2 + rnd() * 0.6);
-        pools += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(S * (0.16 + rnd() * 0.14))}" ry="${f(S * (0.1 + rnd() * 0.1))}" transform="rotate(${f(rnd() * 180)} ${f(cx)} ${f(cy)})"/>`;
-      }
+    const n = S > 300 ? 3 : 2;
+    for (let i = 0; i < n; i++) {
+      const cx = x + S * (0.2 + rnd() * 0.6), cy = y + S * (0.2 + rnd() * 0.6);
+      const rx = S * (0.16 + rnd() * 0.14), ry = S * (0.1 + rnd() * 0.1), rot = rnd() * 180;
+      if (clear && poolHits(cx, cy, rx, ry, rot, clear)) continue;
+      pools += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx)}" ry="${f(ry)}" transform="rotate(${f(rot)} ${f(cx)} ${f(cy)})"/>`;
     }
     return `<rect x="${x}" y="${y}" width="${S}" height="${S}" rx="1.6" fill="${AZ.P.glaze}"/>` +
-      `<g clip-path="url(#${poolClip || clip})"><g fill="#ffffff" opacity="0.2" filter="url(#${p}pool)">${pools}</g></g>` +
+      `<g clip-path="url(#${clip})"><g fill="#ffffff" opacity="0.2" filter="url(#${p}pool)">${pools}</g></g>` +
       `<rect x="${x + 0.75}" y="${y + 0.75}" width="${S - 1.5}" height="${S - 1.5}" rx="1.2" fill="none" stroke="${AZ.P.edge}" stroke-width="1.5" opacity="0.75"/>`;
   }
 
@@ -362,14 +370,14 @@
   };
 
   // ------------------------------------------------------------------ panels
-  AZ.panel = (p, { x, y, cols, rows, seed, crackle }) => {
+  AZ.panel = (p, { x, y, cols, rows, seed, crackle, clear = null }) => {
     const S = AZ.T, G = AZ.G, PI = AZ.PITCH, rnd = C.rng(seed);
     const w = cols * PI + G, h = rows * PI + G;
     let defs = '', faces = '', paint = '', crack = '';
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const fx = x + G + c * PI, fy = y + G + r * PI, clip = `${p}f${r}-${c}`;
       defs += `<clipPath id="${clip}"><rect x="${fx}" y="${fy}" width="${S}" height="${S}" rx="1.6"/></clipPath>`;
-      faces += face(p, fx, fy, S, clip, rnd);
+      faces += face(p, fx, fy, S, clip, rnd, { clear });
       const top = r === 0, bot = r === rows - 1, left = c === 0, right = c === cols - 1;
       let kind = null, rot = 0;
       if (top && left) { kind = 'corner'; rot = 0; } else if (top && right) { kind = 'corner'; rot = 90; }
@@ -418,36 +426,6 @@
       `</g></g>`;
   };
 
-  // One large tile (a 472 px face in 4 px of grout) whose painted frame turns all four corners within the tile. A larger
-  // tile carries a larger border: the nameplate's band drawn `band` times as large (the brush only by its square root,
-  // so the hand stays close to the nameplate's) inside a `filete` px filete; each side then runs rosette - flower -
-  // (bud) - flower - rosette, the nameplate's alternation of cobalt and pale flowers. With band 1.35 and the slate's
-  // 56/200 px date the band is 50 px and the field keeps about 35 px of glaze beside "January 2028". The glaze pools lie
-  // in the field's top-left corner and along its lower edge, where glaze gathers, never behind the date. No crackle by
-  // default (the pair's one crazed tile is on the wedding's nameplate).
-  AZ.bigTile = (p, { x, y, seed, size = 480, band = 1.35, filete = 12, crackle = null }) => {
-    const rnd = C.rng(seed), G = AZ.G, S = size - 2 * G, fx = x + G, fy = y + G, clip = `${p}big`, fclip = `${p}bigfield`, B = AZ.B;
-    const k = band, Sk = S / k, lw = 1 / Math.sqrt(k);
-    const nodes = [{ u: B.yc, kind: 'corner' }, { u: 90, kind: 'flower' }, { u: Sk / 2, kind: 'bud' }, { u: Sk - 90, kind: 'flower' }, { u: Sk - B.yc, kind: 'corner' }];
-    let cobalt = '', pale = '', line = '';
-    for (let s = 0; s < 4; s++) {
-      const o = arm(nodes, rnd, false, { rosetteAtStart: true, lw });
-      const tr = `rotate(${s * 90} ${S / 2} ${S / 2}) scale(${k})`;
-      cobalt += `<g transform="${tr}">${o.cobalt}</g>`; pale += `<g transform="${tr}">${o.pale}</g>`; line += `<g transform="${tr}">${o.line}</g>`;
-    }
-    const r0 = B.rule0 * k, r1 = B.rule1 * k;
-    const fil = `<path fill-rule="evenodd" d="M-3 -3 H${S + 3} V${S + 3} H-3 Z M${filete} ${filete} V${S - filete} H${S - filete} V${filete} Z"/>`;
-    const rule = `<path fill-rule="evenodd" d="M${f(r0)} ${f(r0)} H${f(S - r0)} V${f(S - r0)} H${f(r0)} Z M${f(r1)} ${f(r1)} V${f(S - r1)} H${f(S - r1)} V${f(r1)} Z"/>`;
-    const paint = { cobalt: fil + cobalt, pale, line, rule };
-    const pools = [[0.135, 0.15, 0.08, 0.032, -24], [0.53, 0.875, 0.3, 0.019, 1.5]]
-      .map(([u, v, rx, ry, rot]) => ({ cx: fx + S * u, cy: fy + S * v, rx: S * rx, ry: S * ry, rot }));
-    const crack = crackle ? `<g clip-path="url(#${clip})">${AZ.crackle(fx, fy, S, C.rng(seed + 31), crackle)}</g>` : '';
-    return `<defs><clipPath id="${clip}"><rect x="${fx}" y="${fy}" width="${S}" height="${S}" rx="2"/></clipPath>` +
-      `<clipPath id="${fclip}"><rect x="${f(fx + r1)}" y="${f(fy + r1)}" width="${f(S - 2 * r1)}" height="${f(S - 2 * r1)}"/></clipPath></defs>` +
-      `<rect x="${x}" y="${y}" width="${size}" height="${size}" fill="${AZ.P.grout}" filter="url(#${p}gtooth)"/>` +
-      face(p, fx, fy, S, clip, rnd, { pools, poolClip: fclip }) + place(p, paint, fx, fy, S, 0, clip, rnd) + crack;
-  };
-
   // ------------------------------------------------------------------ text helpers
   // Every .tx with data-base gets its top set so that its first line's baseline falls at data-base (px on the card).
   AZ.setBaselines = (root = document) => {
@@ -489,6 +467,36 @@
     el.style.webkitMaskComposite = grads.map(() => 'source-in').join(', ');
     el.style.maskComposite = grads.map(() => 'intersect').join(', ');
     el.style.webkitMaskRepeat = 'no-repeat'; el.style.maskRepeat = 'no-repeat';
+  };
+
+  // ------------------------------------------------------------------ the date guard
+  // The save-the-date paints its date in three parts, each its own line on the panel. AZ.checkDate reads
+  // #card[data-date="YYYY-MM-DD"] and checks every part marked data-part ("weekday", "numeral", "month": the month and
+  // the year) against it; the weekday is computed arithmetically (Sakamoto's method, no Date object, so the card stays
+  // deterministic). A mismatch is logged as a console error, which the renderer reports as a problem.
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  AZ.weekday = (y, m, d) => {   // 0 = Sunday
+    const t = [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4], yy = m < 3 ? y - 1 : y;
+    return (yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) + t[m - 1] + d) % 7;
+  };
+  AZ.checkDate = () => {
+    const card = document.getElementById('card');
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((card && card.dataset.date) || '');
+    if (!m) { console.error('AZ: #card needs data-date="YYYY-MM-DD"'); return false; }
+    const y = +m[1], mo = +m[2], d = +m[3];
+    const dim = [31, (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1];
+    if (!dim || d < 1 || d > dim) { console.error(`AZ: ${m[0]} is not a date`); return false; }
+    const want = { weekday: DAYS[AZ.weekday(y, mo, d)], numeral: String(d), month: `${MONTHS[mo - 1]} ${y}` };
+    const parts = card.querySelectorAll('[data-part]');
+    if (!parts.length) { console.error('AZ: no date part is marked data-part'); return false; }
+    let ok = true;
+    for (const e of parts) {
+      const part = e.dataset.part, got = e.textContent.replace(/\s+/g, ' ').trim();
+      if (!(part in want)) { ok = false; console.error(`AZ: unknown date part "${part}"`); continue; }
+      if (got !== want[part]) { ok = false; console.error(`AZ: the ${part} reads "${got}" but ${m[0]} needs "${want[part]}"`); }
+    }
+    return ok;
   };
 
   g.AZ = AZ;

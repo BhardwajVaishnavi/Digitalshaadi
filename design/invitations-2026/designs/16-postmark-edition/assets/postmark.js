@@ -123,17 +123,6 @@
   const T = { p: PE.col.stampPaper, t25: PE.col.blue25, t55: PE.col.blue55, t100: PE.col.blue };
   const path = (d, fill) => `<path d="${d}" fill="${fill}"/>`;
   const poly = (pts) => 'M' + pts.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L') + ' Z';
-  // a foliage pad: the union of the tops of a few ellipses over one flat underside (a browse line)
-  const pad = (bumps, base) => {
-    const x0 = Math.min(...bumps.map((b) => b[0] - b[2])), x1 = Math.max(...bumps.map((b) => b[0] + b[2]));
-    const top = [];
-    for (let x = x0; x <= x1 + 0.001; x += 0.5) {
-      let y = base;
-      for (const [bx, by, rx, ry] of bumps) { const u = (x - bx) / rx; if (Math.abs(u) < 1) y = Math.min(y, by - ry * Math.sqrt(1 - u * u)); }
-      top.push([x, Math.min(y, base)]);
-    }
-    return poly([...top, [x1, base], [x0, base]]);
-  };
   // a limb: a ribbon along a quadratic curve, tapering from w0 to w1
   const limb = (a, c, b, w0, w1) => {
     const L = [], R = [], n = 16;
@@ -149,109 +138,149 @@
   };
   PE.vignette = {};
 
-  // Mehendi, Thursday afternoon: a khejri on the crest of a dune. A short, thick trunk leaning a little west, four limbs,
-  // and a crown in flat pads with the level underside that browsing camels and goats leave on every khejri in the Thar;
-  // its shadow falls east (right).
+  // a tuft of foliage: a rounded crown notched along its top, and an underside that hangs in a fringe of drooping
+  // twig ends (rounded points 7-9 px apart, each 4-11 px long), smoothed as quadratic curves through the midpoints so no
+  // point or notch is finer than 4 px
+  const tuft = (cx, cy, rx, ry, rnd) => {
+    const v = [];
+    // the top, from the right round to the left, a notch every second vertex
+    const nt = Math.max(6, 2 * Math.round((Math.PI * (rx + ry)) / 2 / 12));
+    for (let i = 0; i <= nt; i++) {
+      const a = -(i / nt) * Math.PI, k = i % 2 ? 0.8 + 0.07 * rnd() : 1 + 0.06 * rnd();
+      v.push([cx + rx * Math.cos(a) * k, cy + ry * Math.sin(a) * k]);
+    }
+    // the underside, from the left back to the right: drooping ends with notches between them
+    const m = Math.max(3, Math.round((2 * rx) / 8.5));
+    for (let i = 0; i < m; i++) {
+      const u0 = -1 + (2 * (i + 0.5)) / m, xm = cx + rx * 0.92 * u0, yb = cy + ry * 0.45 * Math.sqrt(1 - u0 * u0 * 0.8);
+      v.push([xm - (rx / m) * 0.5, yb]);
+      v.push([xm + (rnd() - 0.5) * 2, yb + 4 + 5 * rnd() + 2 * (1 - Math.abs(u0))]);
+    }
+    const n = v.length, mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    const m0 = mid(v[n - 1], v[0]);
+    let d = `M${f(m0[0])} ${f(m0[1])}`;
+    for (let i = 0; i < n; i++) { const mm = mid(v[i], v[(i + 1) % n]); d += ` Q${f(v[i][0])} ${f(v[i][1])} ${f(mm[0])} ${f(mm[1])}`; }
+    return d + ' Z';
+  };
+  const knob = (cx, cy, rx, ry) => `M${f(cx + rx)} ${f(cy)} A${rx} ${ry} 0 1 0 ${f(cx - rx)} ${f(cy)} A${rx} ${ry} 0 1 0 ${f(cx + rx)} ${f(cy)} Z`;
+
+  // Mehendi, Thursday afternoon: a lopped khejri on the crest of a dune, as the Thar's khejris stand after years of
+  // lopping for fodder: a thick knotted trunk leaning a little west on a flared foot, three short limbs cut back to
+  // knuckles, and from them an open, rounded crown of drooping tufts (seven lobes, notched all round, no browse line),
+  // the back lobes in the middle tint. Its shadow falls east (right).
   PE.vignette.mehendi = () => {
+    const rnd = C.rng(PE.SEED + 11);
     let s = '';
     s += path('M0 190 C 28 181 62 173 94 172 C 122 171 146 176 164 181 V228 H0 Z', T.t25);
     s += path('M0 209 C 38 201 90 199 126 204 C 142 206 154 208 164 211 V228 H0 Z', T.t55);
-    s += path('M87 173.4 C 104 172.2 126 172.8 146 175.2 C 128 178.4 104 178.6 87 177.2 Z', T.t55);
-    const tree = ['M69 175.6 C 73.5 173 75.8 168 75.8 162 C 75.8 156 74 150.5 73.6 145 C 73.3 141.5 73.8 138.5 75 135.5 ' +
-      'L 87 135.5 C 86.6 140 86.3 145 86.7 150.5 C 87.1 157 87.6 163 87.7 167.5 C 87.9 171 89.2 173.8 92 175.6 Z'];
-    tree.push(limb([76.5, 142], [64, 126], [46, 105], 10, 5));
-    tree.push(limb([80.5, 138], [80, 120], [78, 97], 8.5, 4.5));
-    tree.push(limb([85.5, 142], [98, 127], [117, 106], 9, 4.5));
-    tree.push(pad([[60, 80, 13, 9], [77, 72, 16, 12], [96, 75, 14, 10], [111, 81, 10, 7]], 96));
-    tree.push(pad([[24, 96, 10, 7], [39, 90, 14, 10], [55, 94, 11, 8]], 101));
-    tree.push(pad([[104, 94, 10, 7], [120, 88, 13, 9.5], [137, 94, 11, 7.5]], 100));
-    tree.push(pad([[34, 104.5, 9, 6], [51, 100.5, 13, 8.5], [72, 98, 15, 10], [94, 100, 14, 9], [115, 104, 11, 7]], 111));
+    s += path('M92 173.2 C 108 172.3 128 172.9 148 175.4 C 130 178.6 108 178.8 92 177.4 Z', T.t55);
+    // the back of the crown
+    s += path(tuft(50, 70, 20, 15, rnd) + ' ' + tuft(100, 54, 22, 15, rnd), T.t55);
+    const tree = [];
+    // the trunk: flared foot, a knot at mid height, leaning west
+    tree.push('M63 177.5 C 67.5 175.5 70 171 70 165.5 C 70 160.5 66 157.5 66 153 C 66 149 68 146 68 142 ' +
+      'C 68 139.5 67.6 137.5 67 135.5 L 86.5 134 C 86.8 138 87.6 142 88.6 146 C 90.2 149.4 91.2 152.6 90.2 156.4 ' +
+      'C 89.2 160.4 89.6 166 91.6 170 C 93.2 173.2 95.8 175.6 99.5 177.5 Z');
+    // three limbs lopped back to knuckles, and the new shoots rising from them into the crown
+    tree.push(limb([71, 140], [62, 128], [55, 118], 12, 10), knob(53, 115, 7.5, 6.5));
+    tree.push(limb([77.5, 138], [78.6, 124], [79, 112], 11, 9), knob(79, 109, 7, 6));
+    tree.push(limb([83.5, 139], [93, 128], [101, 118], 11, 9), knob(102.5, 115.5, 7, 6));
+    tree.push(limb([51, 110], [46, 102], [41, 94], 5, 4), limb([80, 104], [79, 96], [78, 86], 5, 4), limb([105, 111], [110, 104], [114, 96], 5, 4));
+    // the front of the crown
+    tree.push(tuft(42, 94, 16, 13, rnd), tuft(66, 70, 22, 17, rnd), tuft(84, 46, 18, 13, rnd), tuft(102, 78, 21, 16, rnd),
+      tuft(117, 101, 15, 12, rnd));
     s += tree.map((d) => path(d, T.t100)).join('');
     return s;
   };
 
-  // Sangeet, Friday night: one of Jaisalmer fort's round bastions, close, under the moon of 4 February 2028, a waxing
-  // gibbous about 63 % lit with the lit limb on the right (toward the set sun, below the horizon). The moon stands to
-  // the left, so the drum is lit on its left and dark on its right; the curtain wall runs off behind it in half-shade.
-  // The drum reads as round
-  // from its batter, the parapet's arc seen from below and merlons that narrow as they turn away.
+  // Sangeet, Friday night: Jaisalmer fort as it is known from below, three battered round bastions standing out from
+  // the curtain wall along the crest of Trikuta hill (the near one 82 px across at its foot, the far one 40 px and
+  // lower), each crowned with kangura merlons taller than wide, under the moon of 4 February 2028, a waxing gibbous about 63 % lit with the lit limb on
+  // the right (toward the set sun, below the horizon). The moon stands to the left, so the bastions and the hill's
+  // faces are lit on their left; the hill is one dark mass rising from bottom right to top left.
   PE.vignette.sangeet = () => {
     const w = PE.VW, h = PE.VH;
-    let s = path(`M0 0 H${w} V${h} H0 Z`, T.t100);
-    const mx = 40, my = 46, mr = 16, k = 0.63, mb = mr * (2 * k - 1);
+    let s = path(`M0 0 H${w} V${h} H0 Z`, T.t55);
+    const mx = 40, my = 42, mr = 16, k = 0.63, mb = mr * (2 * k - 1);
     s += path(`M${mx} ${my - mr} A${mr} ${mr} 0 0 1 ${mx} ${my + mr} A${f(mb)} ${mr} 0 0 1 ${mx} ${my - mr} Z`, T.p);
-    const merlonsFlat = (x0, x1, y, mh, mw, gap) => {
-      let d = '';
-      for (let xx = x0; xx + mw <= x1 + 0.01; xx += mw + gap)
-        d += `M${f(xx)} ${f(y)} V${f(y - mh + 2)} Q${f(xx)} ${f(y - mh)} ${f(xx + mw / 2)} ${f(y - mh)} Q${f(xx + mw)} ${f(y - mh)} ${f(xx + mw)} ${f(y - mh + 2)} V${f(y)} Z `;
-      return d;
+    // a merlon: a post with a round head, taller than wide
+    const merlon = (x, y0, mw, mh) => `M${f(x - mw / 2)} ${f(y0)} V${f(y0 - mh + mw / 2)} A${f(mw / 2)} ${f(mw / 2)} 0 0 1 ${f(x + mw / 2)} ${f(y0 - mh + mw / 2)} V${f(y0)} Z `;
+    const bastion = ({ cx, base, top, wb, wt, sag, mw, mh, n }) => {
+      const hb = wb / 2, ht = wt / 2, split = -0.25;
+      const arc = (y0, hw, u0 = -1, u1 = 1) => {
+        const pts = [];
+        for (let i = 0; i <= 24; i++) { const u = u0 + ((u1 - u0) * i) / 24; pts.push([cx + u * hw, y0 + sag * (1 - Math.sqrt(Math.max(0, 1 - u * u)))]); }
+        return pts;
+      };
+      let out = path(poly([...arc(top, ht), [cx + hb, base], [cx - hb, base]]), T.t100);
+      out += path(poly([...arc(top, ht, -1, split), [cx + split * hb, base], [cx - hb, base]]), T.t25);
+      // the shadow under the parapet's lip, across the lit part
+      out += path(poly([...arc(top + 3, ht, -1, split), ...arc(top + 7, ht, -1, split).reverse()]), T.t55);
+      // merlons round the front half, narrowing as they turn away; none narrower than 4 px
+      let lit = '', dark = '';
+      for (let i = 0; i < n; i++) {
+        const th = (-0.82 + (1.64 * i) / (n - 1)) * (Math.PI / 2), c = Math.cos(th), u = Math.sin(th);
+        const pw = mw * c;
+        if (pw < 4) continue;
+        const d = merlon(cx + ht * u, top + sag * (1 - c) + 0.6, pw, mh);
+        if (u < split) lit += d; else dark += d;
+      }
+      return out + path(lit, T.t25) + path(dark, T.t100);
     };
-    // the curtain wall behind, in half-shade, running off both ways; its merlons reach the drum's parapet, so the dark
-    // side of the drum is set against the wall and never against the night sky
-    s += path(`M0 124 H${w} V206 H0 Z ` + merlonsFlat(-3, w + 6, 124, 6, 6, 5), T.t55);
-    // the drum
-    const cx = 104, bw = 76, top = 110, base = 204, hw = bw / 2, bat = 7, sag = 5, ph = 8, pr = 3;
-    const arc = (y0, ext, u0 = -1, u1 = 1) => {
-      const pts = [];
-      for (let i = 0; i <= 24; i++) { const u = u0 + ((u1 - u0) * i) / 24; pts.push([cx + u * (hw + ext), y0 + sag * (1 - Math.sqrt(Math.max(0, 1 - u * u)))]); }
-      return pts;
-    };
-    const split = 0.28;                                                 // the terminator, right of centre
-    s += path(poly([...arc(top + ph, 0), [cx + hw + bat, base], [cx - hw - bat, base]]), T.t100);
-    s += path(poly([...arc(top + ph, 0, -1, split), [cx + split * (hw + bat), base], [cx - hw - bat, base]]), T.t25);
-    // the parapet: a lit band on corbels, and merlons round the front half of the drum
-    let par = poly([...arc(top, pr), ...arc(top + ph, pr).reverse()]);
-    const n = 7;
-    for (let i = 0; i < n; i++) {
-      const th = (-0.86 + (1.72 * i) / (n - 1)) * (Math.PI / 2), c = Math.cos(th);
-      const xm = cx + (hw + pr) * Math.sin(th), mw = Math.max(3, 9 * c), y0 = top + sag * (1 - c) + 0.6;
-      par += ` M${f(xm - mw / 2)} ${f(y0)} V${f(y0 - 5)} Q${f(xm - mw / 2)} ${f(y0 - 9)} ${f(xm)} ${f(y0 - 9.5)} Q${f(xm + mw / 2)} ${f(y0 - 9)} ${f(xm + mw / 2)} ${f(y0 - 5)} V${f(y0)} Z`;
-    }
-    s += path(par, T.t25);
-    // the shadow of the parapet's overhang on the drum
-    s += path(poly([...arc(top + ph, pr - 1, -1, split), ...arc(top + ph + 4, 0, -1, split).reverse()]), T.t55);
-    // the rock it stands on: a broken edge, a few faces catching the moon on the left
-    s += path(`M0 201 L 14 198 L 26 201 L 40 199 L 58 203 L 72 201 L 90 205 L 108 203 L 124 206 L 140 202 L 152 203 L ${w} 200 V${h} H0 Z`, T.t100);
-    s += path('M0 207 L 12 203 L 24 206 L 16 213 L 0 216 Z M30 205 L 44 202 L 54 206 L 46 211 L 34 212 Z M8 222 L 22 218 L 30 221 L 20 226 Z', T.t55);
+    // the curtain wall along the crest, stepping down to the right with the hill, its merlons against the sky
+    const wallTop = (x) => 122 + 0.2 * x;
+    let wd = `M0 ${f(wallTop(0))} L${w} ${f(wallTop(w))} V190 H0 Z `;
+    for (let x = 3; x <= w; x += 9) wd += merlon(x, wallTop(x) + 0.4, 5, 8);
+    s += path(wd, T.t100);
+    // the bastions, far to near, each standing out from the wall and rising above it
+    s += bastion({ cx: 154, base: 188, top: 140, wb: 40, wt: 31, sag: 3, mw: 5, mh: 8, n: 5 });
+    s += bastion({ cx: 118, base: 180, top: 122, wb: 56, wt: 44, sag: 4, mw: 6, mh: 9, n: 7 });
+    s += bastion({ cx: 60, base: 172, top: 102, wb: 82, wt: 64, sag: 5, mw: 7, mh: 11, n: 9 });
+    // Trikuta hill: one mass rising from bottom right to top left; the planes of its west flank catch the moon
+    s += path('M0 150 L 22 152 L 58 155 L 92 160 L 116 166 L 138 172 L 152 176 L 164 179 V228 H0 Z', T.t100);
+    s += path('M0 153 L 18 154 L 30 160 L 10 196 L 0 203 Z M24 178 L 40 164 L 47 167 L 26 214 L 15 222 Z', T.t55);
     return s;
   };
 
-  // Wedding, Saturday at sunset: Sam's dunes and the camp. A flat 25 % sky (the postmark's words sit on it), a low paper
-  // sun half behind the far dune, the near dune against the light and four tents catching the last of it.
+  // Wedding, Saturday at sunset: Sam's dunes and the camp. The sky is the stamp's paper with the sun low on the western
+  // horizon, half behind the far dunes; the far dunes in the light tint rise to card y 207-221 and carry the postmark's
+  // words; the near dune comes up from card y 334, its sunlit back in the middle tint and its face in the dark, and
+  // three camp tents (ridge tents, 26 px tall) stand on its back catching the last of the light.
   PE.vignette.wedding = () => {
     const w = PE.VW, h = PE.VH;
-    let s = path(`M0 0 H${w} V${h} H0 Z`, T.t25);
-    s += `<circle cx="140" cy="196" r="13" fill="${T.p}"/>`;
-    s += path(`M0 193 C 22 189 44 188 66 191 C 92 195 112 197 128 196 C 140 195 152 193 ${w} 192 V${h} H0 Z`, T.t55);
-    const nearD = `M0 209 C 16 205 32 202 48 202 C 70 202 92 207 116 213 C 134 217 150 219 ${w} 220 V${h} H0 Z`;
-    s += path(nearD, T.t100);
-    // the near crest, sampled from the same curve, to stand the tents on it
-    const crest = (x) => {   // cubic segments of nearD, solved for y at x by bisection
-      const segs = [[[0, 209], [16, 205], [32, 202], [48, 202]], [[48, 202], [70, 202], [92, 207], [116, 213]], [[116, 213], [134, 217], [150, 219], [w, 220]]];
-      for (const [p0, p1, p2, p3] of segs) {
-        if (x < p0[0] || x > p3[0]) continue;
-        let lo = 0, hi = 1;
-        const bx = (t) => (1 - t) ** 3 * p0[0] + 3 * (1 - t) ** 2 * t * p1[0] + 3 * (1 - t) * t * t * p2[0] + t ** 3 * p3[0];
-        for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (bx(m) < x) lo = m; else hi = m; }
-        const t = (lo + hi) / 2;
-        return (1 - t) ** 3 * p0[1] + 3 * (1 - t) ** 2 * t * p1[1] + 3 * (1 - t) * t * t * p2[1] + t ** 3 * p3[1];
+    let s = '';
+    s += `<circle cx="36" cy="64" r="13" fill="${T.t55}"/>`;
+    s += path('M0 76 C 14 74 26 71 38 68 C 50 65 60 63 68 62 C 72 61.6 75 62 78 63.6 C 86 68 95 70.5 106 70.6 ' +
+      `C 122 70.6 138 66.6 150 64.6 C 156 63.8 160 64 ${w} 64.6 V${h} H0 Z`, T.t25);
+    // the near dune: its back runs up from the left to a sharp brink; its face falls away right
+    const back = [[0, 203], [30, 199], [60, 195], [86, 191.5], [100, 189.6], [108, 189]];
+    s += path(`M0 203 C 30 199 64 194 90 191 C 98 190 104 189.4 108 189 C 118 194 132 200.4 146 204.6 C 154 206.6 160 207.4 ${w} 208 V${h} H0 Z`, T.t55);
+    s += path(`M108 189 C 118 194 132 200.4 146 204.6 C 154 206.6 160 207.4 ${w} 208 V${h} H100.5 C 103 218 106 202 108 189 Z`, T.t100);
+    const backY = (x) => {               // the back's skyline at x (piecewise linear through `back`)
+      for (let i = 0; i < back.length - 1; i++) {
+        const [x0, y0] = back[i], [x1, y1] = back[i + 1];
+        if (x <= x1) return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
       }
-      return 220;
+      return back[back.length - 1][1];
     };
-    const tent = (x0) => {                       // a ridge tent seen end-on: canvas front, the side in shade, the door
-      const tw = 16, th = 12, depth = 5, base = Math.max(crest(x0), crest(x0 + tw + depth)) + 1.4;
-      const front = poly([[x0, base], [x0 + tw / 2, base - th], [x0 + tw, base]]);
-      const side = poly([[x0 + tw, base], [x0 + tw / 2, base - th], [x0 + tw / 2 + depth, base - th + 1.2], [x0 + tw + depth, base - 0.4]]);
-      const door = poly([[x0 + tw / 2 - 2.6, base], [x0 + tw / 2, base - 7.5], [x0 + tw / 2 + 2.6, base]]);
-      return path(side, T.t55) + path(front, T.p) + path(door, T.t100);
+    // a ridge tent seen end-on: its canvas front lit, the sides sagging a little between the pole and the pegs, the
+    // long side in shade, the door's flaps tied back
+    const tent = (x0) => {
+      const tw = 26, th = 26, dp = 5, base = Math.max(backY(x0), backY(x0 + tw + dp)) + 1.6, ax = x0 + tw / 2, ay = base - th;
+      const front = `M${f(x0)} ${f(base)} Q${f(x0 + tw * 0.3)} ${f(base - th * 0.42)} ${f(ax)} ${f(ay)} ` +
+        `Q${f(x0 + tw * 0.7)} ${f(base - th * 0.42)} ${f(x0 + tw)} ${f(base)} Z`;
+      const side = poly([[x0 + tw, base], [ax, ay], [ax + dp, ay + 1.2], [x0 + tw + dp, base - 0.4]]);
+      const door = poly([[ax - 5, base], [ax, base - 14], [ax + 5, base]]);
+      return path(side, T.t100) + path(front, T.p) + path(door, T.t100);
     };
-    for (const x0 of [8, 32, 56, 80]) s += tent(x0);
+    for (const x0 of [6, 39, 71]) s += tent(x0);
     return s;
   };
 
-  // Brunch, Sunday morning: a dromedary couched on the sand, facing left, its folded saddle-cloth over the hump. The
-  // forelegs fold under with the knee pad forward, the hind leg folds with the hock behind, the neck rises from a low
-  // base in front of the hump, and the head is held level.
+  // Brunch, Sunday morning: a dromedary couched on the sand, facing left, saddled. The forelegs fold under with the
+  // knee pad forward, the hind leg folds with the hock behind, the neck rises from a low base in front of the hump, and
+  // the head is held level. On the hump a wooden saddle frame, its seat with a short front and rear pommel, over a
+  // square cloth that hangs on the flank, ending in a border band and a row of tassels.
   PE.vignette.brunch = () => {
     let s = '';
     s += path('M0 160 C 36 152 84 150 120 156 C 140 159 154 160 164 158 V228 H0 Z', T.t25);
@@ -265,13 +294,18 @@
       'C 158 193 159 198 156 201 C 155 202 153 202 151 202 Z ' +
       'M149 157 C 156 161 159 170 158.5 184 L 155.5 184 C 155.5 172 153.5 165 147.5 160 Z';
     s += path(camel, T.t100);
-    // the saddle-cloth thrown over the hump: it follows the hump 1.5 px proud of its line, hangs square on the flank,
-    // and ends in a border band and a row of tassels
-    s += path('M77 147 C 80 140 86 131 95 126 C 101 122.8 111 122.8 117 126 C 125 130.5 131 139 134.5 147.5 L 135 181 L 77 181 Z', T.t55);
-    s += path('M77 174 H135 V180 H77 Z M80.5 147 C 83 141 88 133.5 96 129 C 101.5 126.2 110.5 126.2 116 129 C 123 133 128 140.5 131 147 L 131 150 C 127.5 143 122.5 136.5 115.5 132.5 C 110.5 129.8 101.5 129.8 96.5 132.5 C 89.5 136.5 84.5 143 80.5 150 Z', T.t25);
+    // the cloth, square, hanging from under the seat down the flank, a little wider at its foot, with its border band
+    // and tassels
+    s += path('M86 123 L 128 123 L 131 176 L 83 176 Z', T.t55);
+    s += path('M83.4 169 L 130.6 169 L 131 176 L 83 176 Z', T.t25);
     let tassels = '';
-    for (let x = 79; x <= 133; x += 6.75) tassels += `M${f(x - 1.7)} 180 L ${f(x)} 186.5 L ${f(x + 1.7)} 180 Z `;
+    for (let x = 86.5; x <= 128; x += 6.9) tassels += `M${f(x - 2)} 176 L ${f(x)} 183 L ${f(x + 2)} 176 Z `;
     s += path(tassels, T.t25);
+    // the wooden frame: a padded seat sagging a little between a front pommel leaning forward and a rear one leaning
+    // back, 4 px uprights with round heads
+    s += path('M81 116.5 C 96 120.5 116 120.5 133 116.5 L 133 123 C 116 127 96 127 81 123 Z ' +
+      'M83.6 118 L 87.6 118 L 85.6 104.5 L 81.6 104.5 Z M126.6 118 L 130.6 118 L 133 106.5 L 129 106.5 Z ' +
+      knob(83.6, 103.5, 3.6, 3.6) + ' ' + knob(131, 105.5, 3.6, 3.6), T.t25);
     return s;
   };
 
@@ -280,13 +314,15 @@
   // anything finer to grey or shimmer). The sun is low on the left (west), so every dune is lit on its left:
   //   - the sky: machine-ruled lines, 3 px on a 14-16 px pitch, in the upper third only (the lower sky is paper), cut
   //     square on the sun's disc;
-  //   - each dune a body with a drawn brink running down from its summit. Right of the brink, the slip face is in shade:
-  //     straight diagonals at 45 deg on a 10 px pitch, clipped to the face so that every line starts on the brink,
-  //     swelling from 3 px under the summit to 6 px at the foot of the face. Left of it, the lit windward side carries
-  //     contour lines that wrap the body: each is a blend of the skyline and a level line at the dune's foot, so they
-  //     bunch toward the flank and open over the crown;
-  //   - the near slope, sunlit, where the cancel lands: two form lines under its skyline that fade out into the light,
-  //     and short, staggered ripple marks (15-40 px), never long rows, so nothing reads as water.
+  //   - on the horizon a long low ridge with one sharp dune in it; then two dune bodies, each a long rounded back to
+  //     the west that turns over at a sharp brink, the brink curving down toward the viewer in a slow S. Right of the
+  //     brink the slip face is in shade: straight diagonals at 45 deg on a 10 px pitch, clipped to the face so that
+  //     every line starts on the brink, swelling from 3 px under the summit to 6 px toward the foot. Left of it, the
+  //     lit back carries lines that wrap the body along the brink's curve, bunched toward it (where the body turns from
+  //     the sun) and opening and straightening into the light, the outer ones lifting out early;
+  //   - the near slope, sunlit, rising to the right, where the cancel lands: short staggered ripple marks (15-40 px,
+  //     each a low crest), spaced and lengthened toward the viewer and thinning toward the light, never long rows, so
+  //     nothing reads as water.
   // `clear` boxes (picture coordinates) take no ink, for the cancel's words and bars; a ripple mark that would touch one
   // is left out whole rather than cut. Returns { svg }, drawn in picture coordinates (translate the group to the
   // picture's top left and fill it with the ink), plus the geometry. Laid out on 456 x 565 and scaled to w x h.
@@ -340,29 +376,36 @@
     const clip = (name, d) => { defs += `<clipPath id="${id}-${name}"><path d="${d}"/></clipPath>`; return `clip-path="url(#${id}-${name})"`; };
     const along = (fn, x0, x1, step = 2) => { const a = []; for (let x = x0; x < x1; x += step) a.push([x, fn(x)]); a.push([x1, fn(x1)]); return a; };
 
-    // ---- the dunes, far to near. wind: the lit skyline up to the summit; lee: the shaded skyline down from it;
-    // brink: the crest line from the summit down the body; foot: the level the contour lines flatten toward
-    const D = (layer, wind, lee, brink, foot, contours) => {
-      const W = S(wind), Lz = S(lee), B = S(brink);
-      return { layer, W, Lz, B, wind: mono(W), lee: mono(Lz), brink: B, foot: foot * ky, contours, top: B[0] };
+    // ---- the dunes, far to near. wind: the lit skyline (x rising) up to the summit; lee: the shaded skyline down from
+    // it, steep (the slip face stands at the angle of repose, the windward side is long and low); brink: the crest
+    // from the summit down toward the viewer, a slow S (y rising); mer: how far left of the brink each of the lit
+    // side's lines runs; closed: a far dune's face ends at its own foot instead of running down behind nearer ground
+    const D = (layer, q) => {
+      const W = S(q.wind), Lz = S(q.lee), B = q.soft ? [W[W.length - 1], [W[W.length - 1][0], W[W.length - 1][1] + 1]] : S(q.brink);
+      const bx = mono(B.map(([x, y]) => [y, x]));
+      return { layer, W, Lz, B, bx, wind: mono(W), lee: mono(Lz), top: B[0], bEnd: B[B.length - 1], foot: q.foot * ky,
+        mer: (q.mer || []).map((v) => v * kx), closed: !!q.closed, soft: !!q.soft, enter: !!q.enter, lw: q.lw || 3 };
     };
     const dunes = [
-      // the far range on the horizon: low dunes with small faces
-      D(0, [[-30, 241], [20, 236], [52, 226], [76, 217]], [[76, 217], [92, 227], [110, 236], [140, 242]],
-        [[76, 217], [83, 229], [90, 244]], 246, [0.45]),
-      D(0, [[90, 244], [150, 237], [205, 225], [248, 209]], [[248, 209], [266, 221], [288, 234], [318, 243]],
-        [[248, 209], [257, 224], [266, 246]], 248, [0.3, 0.62]),
-      D(0, [[296, 245], [344, 237], [382, 226], [406, 219]], [[406, 219], [424, 229], [446, 238], [490, 245]],
-        [[406, 219], [413, 232], [420, 248]], 249, [0.45]),
-      // a second dune behind the main one, on the right
-      D(1, [[236, 304], [292, 284], [346, 262], [386, 245]], [[386, 245], [410, 255], [438, 271], [490, 297]],
-        [[386, 245], [393, 266], [401, 290], [409, 318]], 318, [0.2, 0.42, 0.66]),
-      // the main dune
-      D(2, [[-30, 334], [36, 321], [92, 302], [140, 278], [178, 255]], [[178, 255], [206, 267], [244, 291], [286, 322], [334, 350], [390, 368]],
-        [[178, 255], [185, 281], [193, 309], [201, 338], [208, 372]], 376, [0.12, 0.26, 0.41, 0.57, 0.74]),
+      // the far range on the horizon: a long low ridge with one sharp dune in it (a small face closed at its foot) and
+      // soft humps either side
+      D(0, { soft: true, foot: 233, wind: [[-30, 229], [10, 227], [40, 225]], lee: [[40, 225], [80, 229], [118, 232]] }),
+      D(0, { closed: true, foot: 233, wind: [[118, 232], [160, 226], [200, 217], [232, 210], [250, 207], [258, 206]],
+        lee: [[258, 206], [262, 210], [268, 217], [274, 224], [280, 229], [290, 232], [304, 233]], brink: [[258, 206], [257, 214], [258, 223], [261, 232]] }),
+      D(0, { soft: true, foot: 234, wind: [[304, 233], [340, 229], [372, 224], [394, 222]], lee: [[394, 222], [430, 225], [490, 231]] }),
+      // the second dune, on the right: a rounded back to the west, its face running out of the picture
+      D(1, { enter: true, foot: 338, wind: [[200, 318], [240, 302], [284, 284], [326, 268], [364, 255], [390, 248], [404, 246]],
+        lee: [[404, 246], [411, 251], [421, 261], [433, 274], [446, 289], [462, 304], [490, 320]],
+        brink: [[404, 246], [403, 262], [400, 278], [395, 294], [388, 310], [379, 326], [369, 342]],
+        mer: [14, 31, 52, 78, 110, 150, 196] }),
+      // the main dune, on the left: the long back rounds over into a sharp brink that curves down toward the viewer
+      D(2, { foot: 380, wind: [[-30, 350], [20, 322], [70, 297], [110, 279], [140, 267], [160, 262]],
+        lee: [[160, 262], [168, 268], [180, 280], [196, 298], [214, 318], [236, 338], [262, 354], [300, 368]],
+        brink: [[160, 262], [159, 281], [155, 301], [148, 321], [139, 341], [128, 361], [115, 382]],
+        mer: [14, 31, 52, 78, 110, 150, 196] }),
     ];
-    // the near slope, rising to the right toward a brink beyond the picture
-    const nearPts = S([[-30, 386], [70, 379], [170, 369], [270, 358], [370, 345], [490, 326]]);
+    // the near slope, rising to the right toward a brink beyond the picture: the ground the cancel lands on
+    const nearPts = S([[-30, 400], [40, 394], [110, 385], [180, 374], [250, 361], [320, 347], [390, 332], [490, 312]]);
     const near = mono(nearPts);
     const layerTop = (k) => (x) => {
       let y = BOT;
@@ -376,7 +419,7 @@
     // ---- the sky: ruled lines in the upper third, cut square on the sun's disc
     const skyEnd = h / 3;
     let rules = '';
-    for (let y = 6 * ky, i = 0; y <= skyEnd; i++) {
+    for (let y = 6 * ky; y <= skyEnd;) {
       rules += `M${L0} ${f(y - 1.5)} H${R0} V${f(y + 1.5)} H${L0} Z `;
       y += 14 + 2 * clamp01(y / skyEnd);
     }
@@ -384,74 +427,86 @@
     defs += `<clipPath id="${id}-sky"><path clip-rule="evenodd" d="M${L0} -20 H${R0} V${f(skyEnd + 4)} H${L0} Z ${sunD}"/></clipPath>`;
     svg += `<path clip-path="url(#${id}-sky)" d="${rules}"/>`;
 
-    // ---- each dune: wrapping contours on the lit side, clipped hatching on the face, then its skyline and brink
+    // ---- each dune: the lit side's lines, the face's hatching, then its skyline and brink
     const LW = { line: 3, brink: 3.5 };
     dunes.forEach((d, n) => {
       const vis = clip(`v${n}`, visD(d.layer));
-      const sx0 = d.W[0][0], sx1 = d.Lz[d.Lz.length - 1][0], top = d.top, bEnd = d.B[d.B.length - 1];
-      const bx = mono(d.B.map(([x, y]) => [y, x]));      // the brink as x(y)
-      // the lit side: left of the brink, under the windward skyline
-      const litPoly = [...along(d.wind, sx0, top[0]), ...d.B.slice(1), [bEnd[0], BOT], [sx0, BOT]];
-      const facePoly = [[top[0], top[1]], ...along(d.lee, top[0], sx1).slice(1), [sx1, BOT], [bEnd[0], BOT], ...d.B.slice(1).reverse()];
+      const sx0 = d.W[0][0], sx1 = d.Lz[d.Lz.length - 1][0], top = d.top, bEnd = d.bEnd;
+      const brink = []; for (let y = top[1]; y < bEnd[1]; y += 2) brink.push([d.bx(y), y]); brink.push([bEnd[0], bEnd[1]]);
+      const base = d.closed ? bEnd[1] : BOT;
+      const litPoly = [...along(d.wind, sx0, top[0]), ...brink.slice(1), [bEnd[0], base], [sx0, base]];
+      const facePoly = d.closed
+        ? [...along(d.lee, top[0], sx1), ...brink.slice(1).reverse()]
+        : [...along(d.lee, top[0], sx1), [sx1, BOT], [bEnd[0], BOT], ...brink.slice(1).reverse()];
+      // the lit side: lines that follow the brink round the body, bunched toward it where the body turns from the sun,
+      // opening and straightening into the light; each enters under the skyline and runs down behind the nearer ground,
+      // the outer ones lifting out early
       let lit = '';
-      d.contours.forEach((t, i) => {
-        const pts = [];
-        for (let x = sx0; x <= top[0] + 30; x += 2) {
-          const y = d.wind(Math.min(x, top[0])) + t * (d.foot - d.wind(Math.min(x, top[0])));
-          // swell a little toward the brink, where the body turns from the light
-          const near = clamp01(1 - (bx(y) - x) / 60);
-          pts.push({ x, y, w: LW.line + 0.9 * near });
+      const K = d.mer.length;
+      d.mer.forEach((dk, k) => {
+        const u = K > 1 ? k / (K - 1) : 0;
+        const off = dk + (rnd() - 0.5) * 3, bend = 1 - 0.6 * u;
+        const maxLen = u > 0.6 ? 50 + 70 * rnd() : 1e9;
+        const chord = (y) => top[0] + ((bEnd[0] - top[0]) * (y - top[1])) / (bEnd[1] - top[1]);
+        const pts = []; let len = 0, prev = null;
+        for (let y = top[1]; y <= BOT && len < maxLen; y += 2) {
+          const x = chord(y) - off + (d.bx(y) - chord(y)) * bend;
+          if (!prev && y < d.wind(x) + 3) continue;
+          if (prev) len += Math.hypot(x - prev[0], y - prev[1]);
+          prev = [x, y];
+          pts.push({ x, y, w: LW.line + 0.4 * (1 - u) * (1 - u) });
         }
-        lit += rib(pts, { tapA: sx0 > -10 ? 16 : 0 });
+        lit += rib(pts, { tapA: 12, tapB: maxLen < 1e9 ? 30 : 0 });
       });
-      // the face: "/" diagonals at 45 deg, 10 px apart, each swelling with its depth below the summit
-      const depth = (y) => clamp01((y - top[1]) / Math.max(30, d.foot - top[1]));
+      // the face: "/" diagonals at 45 deg, 10 px apart, each starting on the brink and swelling toward the foot
+      const depth = (y) => clamp01((y - top[1]) / Math.max(24, 0.75 * (d.foot - top[1])));
       let face = '';
       const c = Math.SQRT1_2;
       const fx0 = Math.min(...facePoly.map((p) => p[0])), fx1 = Math.max(...facePoly.map((p) => p[0]));
-      const fy0 = top[1], fy1 = Math.min(BOT, d.foot + 40);
+      const fy0 = top[1], fy1 = Math.min(BOT, Math.max(...facePoly.map((p) => p[1])) + 4);
       for (let s = fx0 + fy0 - 4; s <= fx1 + fy1 + 10; s += 10 * Math.SQRT2) {   // lines x + y = s
         const pts = [];
-        for (let y = fy1; y >= fy0 - 2; y -= 2 * c) pts.push({ x: s - y, y, w: 3 + 3 * depth(y) });
+        for (let y = fy1; y >= fy0 - 2; y -= 2 * c) pts.push({ x: s - y, y, w: (d.closed ? 3 : 3 + 3 * depth(y)) });
         face += rib(pts);
       }
-      svg += `<g ${vis}><g ${clip(`l${n}`, polyD(litPoly))}><path d="${lit}"/></g><g ${clip(`f${n}`, polyD(facePoly))}><path d="${face}"/></g>`;
-      // skyline: the lit side tapers in from the left (unless the picture cuts it), the lee side runs on behind
+      svg += `<g ${vis}>`;
+      if (lit) svg += `<g ${clip(`l${n}`, polyD(litPoly))}><path d="${lit}"/></g>`;
+      if (!d.soft) svg += `<g ${clip(`f${n}`, polyD(facePoly))}><path d="${face}"/></g>`;
+      // skyline: a standalone body's lit side tapers in from the left; the far range runs on as one line
       const skyW = along(d.wind, sx0, top[0]).map(([x, y]) => ({ x, y, w: LW.line }));
       const skyL = along(d.lee, top[0], sx1).map(([x, y]) => ({ x, y, w: LW.line }));
-      const brinkPts = []; for (let y = top[1]; y <= bEnd[1]; y += 2) brinkPts.push({ x: bx(y), y, w: LW.brink });
-      svg += `<path d="${rib(skyW, { tapA: sx0 > -10 ? 18 : 0 })}${rib(skyL)}${rib(brinkPts, { tapB: 26 })}"/></g>`;
+      const brinkPts = brink.map(([x, y]) => ({ x, y, w: d.closed ? LW.line : LW.brink }));
+      svg += `<path d="${rib(skyW, { tapA: d.enter ? 18 : 0 })}${rib(skyL)}${d.soft ? '' : rib(brinkPts, { tapB: d.closed ? 8 : 26 })}"/></g>`;
     });
 
-    // ---- the near slope: its skyline, two form lines fading out into the light, and the ripple marks
+    // ---- the near slope: its skyline and the ripple marks
     let nearInk = '';
     nearInk += rib(along(near, L0, R0).map(([x, y]) => ({ x, y, w: LW.line })));
-    [[10, 250], [21, 170]].forEach(([dy, xEnd]) => {
-      const pts = along((x) => near(x) + dy * ky + 0.012 * x, L0, xEnd * kx).map(([x, y]) => ({ x, y, w: LW.line }));
-      nearInk += rib(pts, { tapB: 60 });
-    });
-    // ripples: staggered rows following the slope, marks 15-40 px with 14-36 px gaps, sparser toward the light (right)
+    // ripples: staggered rows that follow the slope, spaced and lengthened toward the viewer (15-40 px marks), each a
+    // low crest; fewer toward the sunlit right, where the cancel lands
     let ripples = '';
-    for (let row = 0, dy = 34 * ky; ; row++, dy += (13 + 3 * rnd()) * ky) {
-      let x = L0 + (row % 2 ? 18 : 0) + rnd() * 20;
+    for (let row = 0, dy = 14 * ky; ; row++) {
+      const persp = clamp01((dy - 14 * ky) / (180 * ky));
+      let x = L0 + (row % 2 ? 16 + 10 * persp : 0) + rnd() * 16;
       let any = false;
       while (x < R0) {
-        const len = 15 + rnd() * 25, gap = 14 + rnd() * 22;
+        const len = 15 + 10 * persp + rnd() * (13 + 2 * persp), gap = 14 + 10 * persp + rnd() * 16;
         const y0 = near(x) + dy, y1 = near(x + len) + dy;
         if (y0 < BOT - 4) any = true;
-        const light = clamp01((x - 120 * kx) / (320 * kx));            // fewer marks toward the sunlit right
-        const keep = rnd() > 0.15 + 0.5 * light;
-        if (keep && y0 < h - 4 && y1 < h - 4 && !touchesClear(x, Math.min(y0, y1) - 3, x + len, Math.max(y0, y1) + 3, 8)) {
-          const sag = 2 + rnd() * 1.6, pts = [];
+        const light = clamp01((x - 140 * kx) / (300 * kx));
+        const keep = rnd() > 0.12 + 0.45 * light;
+        if (keep && y0 < h - 4 && y1 < h - 4 && !touchesClear(x, Math.min(y0, y1) - 4, x + len, Math.max(y0, y1) + 3, 8)) {
+          const lift = 1.4 + rnd() * 1.0, pts = [];
           for (let t = 0; t <= 1.0001; t += 0.125) {
             const xx = x + t * len;
-            pts.push({ x: xx, y: near(xx) + dy - sag * 4 * t * (1 - t), w: LW.line });
+            pts.push({ x: xx, y: near(xx) + dy - lift * 4 * t * (1 - t), w: LW.line });
           }
           ripples += rib(pts, { tapA: 6, tapB: 6 });
         }
         x += len + gap;
       }
       if (!any) break;
+      dy += (11 + 8 * persp + rnd() * 3) * ky;
     }
     svg += `<path d="${nearInk}${ripples}"/>`;
 

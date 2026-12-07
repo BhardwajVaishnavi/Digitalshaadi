@@ -5,20 +5,20 @@
 <script src="../../studio/lib/craft.js"></script>
 <script src="assets/postmark.js"></script>
 <style>
-  :root{ --ground:#2e2440; --ink:#f3ebdd; --blue:#23395b; --cancel:#463c55; }
+  /* the cancel's words are struck in the ring's own ink: violet-black #3b2f4a at 85 % */
+  :root{ --ground:#2e2440; --ink:#f3ebdd; --blue:#23395b; --cancel:rgba(59,47,74,.85); }
   html,body{margin:0;width:1080px;height:1920px;background:var(--ground)}
   #card{position:relative;width:1080px;height:1920px;overflow:hidden}
   .layer{position:absolute;inset:0}
   .tx{position:absolute;left:80px;white-space:nowrap;color:var(--ink);
       font-family:'Outfit',sans-serif;font-weight:400;font-size:40px;line-height:1.2;
       font-kerning:normal;font-variant-ligatures:common-ligatures}
-  .semi{font-weight:600}
   .light{font-weight:300}
   .gl{font-family:'Gloock',serif;font-weight:400}
   .title{font-size:60px}
   .names{font-size:120px;line-height:1}
-  .label{width:234px;text-align:center;color:var(--blue);font-weight:600}
-  .cancel{width:260px;text-align:center;color:var(--cancel);font-weight:600;line-height:1}
+  .label{width:234px;text-align:center;color:var(--blue);font-weight:600;font-size:34px}
+  .cancel{width:260px;text-align:center;color:var(--cancel);font-weight:600;font-size:36px;line-height:1}
   .bars{width:240px;height:53px;line-height:0}
   .bars svg{display:block}
   [data-role="date"],[data-role="time"],[data-role="day"],.cancel{font-variant-numeric:lining-nums}
@@ -28,26 +28,26 @@
   <svg class="layer" id="stamps" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
   <svg class="layer" id="postmark" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
 
-  <div class="tx cancel" data-role="note" data-group="3" style="left:527px;top:233px">JAISALMER</div>
-  <div class="tx cancel" data-role="note" data-group="3" style="left:527px;top:282px">2028</div>
-  <div class="tx label" data-role="note" data-group="3" style="left:72px;top:382px">Mehendi</div>
-  <div class="tx label" data-role="note" data-group="3" style="left:306px;top:382px">Sangeet</div>
-  <div class="tx label" data-role="note" data-group="3" style="left:540px;top:382px">Wedding</div>
-  <div class="tx label" data-role="note" data-group="3" style="left:774px;top:382px">Brunch</div>
+  <div class="tx cancel" data-role="note" data-group="3" style="left:527px;top:229px">JAISALMER</div>
+  <div class="tx cancel" data-role="note" data-group="3" style="left:527px;top:273px">2028</div>
+  <div class="tx label" data-role="note" data-group="3" style="left:72px;top:386px">Mehendi</div>
+  <div class="tx label" data-role="note" data-group="3" style="left:306px;top:386px">Sangeet</div>
+  <div class="tx label" data-role="note" data-group="3" style="left:540px;top:386px">Wedding</div>
+  <div class="tx label" data-role="note" data-group="3" style="left:774px;top:386px">Brunch</div>
 
-  <div class="tx semi" data-role="day" data-group="1" style="top:494px">Thursday 3 to Sunday 6 February 2028</div>
-  <div class="tx bars" data-role="divider" data-group="1" style="top:558px"></div>
-  <div class="tx gl title" data-role="title" data-group="1" style="top:617px">The Wedding Weekend</div>
-  <div class="tx" data-role="hosts" data-group="2" style="top:732px">Mrs. Shalini &amp; Mr. Rajiv Sachdev</div>
-  <div class="tx light" data-role="hosts" data-group="2" style="top:780px">and</div>
-  <div class="tx" data-role="hosts" data-group="2" style="top:828px">Mrs. Poonam &amp; Mr. Deepak Grover</div>
-  <div class="tx light" data-role="invite" data-group="2" style="top:876px">request the honour of your presence</div>
-  <div class="tx light" data-role="invite" data-group="2" style="top:924px">at the wedding of their children</div>
-  <div class="tx gl names" data-role="names" data-group="3" style="top:1054px">Rhea &amp; Aman</div>
-  <div class="tx gl" data-role="date" data-group="4" style="top:1247px">Saturday, 5 February 2028</div>
-  <div class="tx" data-role="time" data-group="4" style="top:1311px">Pheras at sunset, 6:30 pm</div>
-  <div class="tx" data-role="time" data-group="4" style="top:1359px">Dinner under the stars</div>
-  <div class="tx" data-role="venue" data-group="4" style="top:1423px">Sonar Dunes Camp, Jaisalmer</div>
+  <div class="tx" data-role="day" data-group="1" style="top:492px">Thursday 3 to Sunday 6 February 2028</div>
+  <div class="tx bars" data-role="divider" data-group="1" style="top:556px"></div>
+  <div class="tx gl title" data-role="title" data-group="1" style="top:615px">The Wedding Weekend</div>
+  <div class="tx" data-role="hosts" data-group="2" style="top:705px">Mrs. Shalini &amp; Mr. Rajiv Sachdev</div>
+  <div class="tx gl" data-role="hosts" data-group="2" style="top:753px">and</div>
+  <div class="tx" data-role="hosts" data-group="2" style="top:801px">Mrs. Poonam &amp; Mr. Deepak Grover</div>
+  <div class="tx light" data-role="invite" data-group="2" style="top:869px">request the honour of your presence</div>
+  <div class="tx light" data-role="invite" data-group="2" style="top:917px">at the wedding of their children</div>
+  <div class="tx gl names" data-role="names" data-group="3" style="top:1042px">Rhea &amp; Aman</div>
+  <div class="tx gl title" data-role="date" data-group="4" style="top:1226px">Saturday, 5 February 2028</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1420px">Pheras at sunset, 6:30 pm</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1468px">Dinner under the stars</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1532px">Sonar Dunes Camp, Jaisalmer</div>
 </main>
 <script>
 (function () {
@@ -75,8 +75,10 @@
     `<g filter="url(#st-bgrain)">${blue}</g>` +
     `<g filter="url(#st-rgrain)">${C.misregister(red, 0.8, -0.6)}</g>`;
 
-  // the cancel: centred on the Wedding stamp's width (JAISALMER is 214 px of its 220 px paper), high on the stamp
-  document.getElementById('postmark').innerHTML = PE.postmark({ cx: 657, cy: 253, id: 'pm', clip: perf.d });
+  // the cancel: centred on the Wedding stamp's width, JAISALMER on the ring's centre line (193 px inside the inner
+  // ring's 248), high on the stamp: the die's 272 px outer ring reaches the strip's top edge and stops 10 px above the
+  // label; its inner ring crosses the hole columns at an angle
+  document.getElementById('postmark').innerHTML = PE.postmark({ cx: 657, cy: 247, id: 'pm', clip: perf.d });
 
   // the divider: five killer bars, 240 px, waves in step
   const bars = PE.killerBars({ x: 0, y: 26.5, len: 240 });

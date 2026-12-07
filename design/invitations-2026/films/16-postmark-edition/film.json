@@ -36,12 +36,12 @@
   {
    "scene": "card",
    "card": "wedding",
-   "bars": 4
+   "bars": 3
   },
   {
    "scene": "close",
    "bars": 2
   }
  ],
- "duration": 31.421
+ "duration": 28.263
 }

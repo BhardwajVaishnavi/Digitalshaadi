@@ -1,7 +1,9 @@
 /* Nani’s Phulkari (S04): the suite’s type system and page frame. Every card links it after its Google Fonts link:
  *   Alegreya (400, 500, italic 400), Alegreya SC (400, 500), Tiro Gurmukhi (400): two families, display=block.
- * One ladder of four sizes: 120 (Gurmukhi headline) / 96 (names, or a Latin headline) / 56 (ੴ) / 40 (everything else).
- * Latin lh 1.2, names lh 1.0, Gurmukhi lh 1.55 and never tracked. Lining figures everywhere.
+ * One ladder: 160 (the poster cards' Gurmukhi headline) / 96 (names) / 56 (ੴ, the Reception's head) / 40 (the date,
+ * time, place and notes) / 32 (the formal pair's secondary lines: hosts, invitation, parents); four sizes at most on a
+ * card. Latin lh 1.2, names lh 1.0, Gurmukhi lh 1.55 (the 160 px headline 1.5) and never tracked. Lining figures
+ * everywhere. Finisher round 1: 160 and 32 are reviews C7 and C8 (the slate gave 120 and 40), for the art director.
  * A card sets its colours with --np-ground, --np-ink, --np-accent (from NP.FN in assets/phulkari.js) and places its
  * column with .np-col (left, right, top); lines follow in normal flow, spaced with the gap classes below. */
 :root { --np-ground: #29324a; --np-ink: #f3ead7; --np-accent: #e4a03c; }
@@ -28,15 +30,24 @@ html, body { margin: 0; width: 1080px; height: 1920px; background: var(--np-grou
 .np-hero { font-family: 'Alegreya SC', serif; font-weight: 500; font-size: 96px; line-height: 1; letter-spacing: .01em; }
 .np-pa   { font-family: 'Tiro Gurmukhi', serif; font-weight: 400; line-height: 1.55; letter-spacing: 0; }
 .np-56   { font-size: 56px; }
-.np-120  { font-size: 120px; }
+/* the poster cards' headline at 4× the 40 px details (review C7; brief §4.3 asks 4–6× for a function title) */
+.np-160  { font-size: 160px; line-height: 1.5; }
+/* the formal pair's secondary lines (hosts, invitation, parents) in Alegreya italic at 32 px: names 96:32 = 3:1
+   (review C8; P11 asks 3:1 to 9:1, P21's floor is 30) */
+.np-32   { font-size: 32px; }
 /* stage 2: the Reception’s head, “Reception” as a small display word in kesri at the ladder’s 56 (where the Anand
-   Karaj card has ੴ at 56): Alegreya SC 500, tracked .08em; the left padding balances the tracking after the last letter */
-.np-head  { font-family: 'Alegreya SC', serif; font-weight: 500; font-size: 56px; line-height: 1.2; letter-spacing: .08em;
+   Karaj card has ੴ at 56): Alegreya SC 500, tracked .08em; the left padding balances the tracking after the last letter.
+   Its line box matches ੴ’s (56 × 1.55), so the formal pair share one plan from the head down (finisher round 1) */
+.np-head  { font-family: 'Alegreya SC', serif; font-weight: 500; font-size: 56px; line-height: 1.55; letter-spacing: .08em;
             padding-left: .08em; }
 .np-kesri { color: var(--np-accent); }
 
-/* vertical rhythm: 8 px between groups, 16 after the invocation or headline, 32 before the facts, 96 round the hero */
-.np-g8  { margin-top: 8px; }
-.np-g16 { margin-top: 16px; }
-.np-g32 { margin-top: 32px; }
-.np-air { margin-top: 96px; }
+/* vertical rhythm: 8 px between lines of a group, 16 after the invocation or headline, 32 before the facts on the
+   poster cards; on the formal pair 112 px of air above the names and before the date, and the parents 24 px under the
+   last name, so they belong to it (reviews C5, C8: the 112 is the 96 px name-height plus the 16 px the smaller
+   secondary lines free) */
+.np-g8   { margin-top: 8px; }
+.np-g16  { margin-top: 16px; }
+.np-g24  { margin-top: 24px; }
+.np-g32  { margin-top: 32px; }
+.np-g112 { margin-top: 112px; }

@@ -47,9 +47,14 @@ Done:
     anywhere in that band.
 - Gains: the opening strike 0.2 and the final strike 0.18, for the temple bell and the chime alike.
 - The drums' heads that ring at one pitch moved from fixed pitches to the raga's Sa or Pa nearest them: the dholak's
-  treble head (420 Hz), the daf's dum and tek (68 and 330 Hz) and the mridangam's thom (95 Hz). The tabla's dayan
-  and the mridangam's right head were already on Sa. A membrane's inharmonic overtones, gone within 20–120 ms, are
-  its colour and stay (open question 1).
+  treble head (420 Hz), the daf's dum and tek (68 and 330 Hz) and the mridangam's thom (95 Hz). The open strokes of
+  the tabla's dayan and the mridangam's right head were already on Sa. A membrane's inharmonic overtones, gone within
+  20–120 ms, are its colour and stay (open question 1).
+- *Corrected in round 2.* This round did not tune every drum, as the bullet above once claimed. The tabla's bayan and
+  the dholak's bass head still glided to fixed pitches (about 121, 136 and 148 Hz; 122 and 144 Hz), outside the raga
+  in most keys, and the closed strokes sat sharp of Sa: 1.02 × Sa on the tabla (34 cents), 1.01 × Sa on the
+  mridangam (17 cents). The bayan's 121 Hz was the strongest partial of the main film's final sam. Round 2 (R1)
+  tunes all of them.
 - The final strike moved from Pa to Sa. On Pa, the bell's hum and prime ring far longer than a string, so they were
   the strongest peaks of the last 3 s and buried the final Sa (F5's complaint about the end). On Sa, the final Sa is
   the strongest peak of the last 3 s on all ten presets.
@@ -414,8 +419,11 @@ judged: the bed's opening, ring-out, decay and length, and the daf bed's stops, 
 ### Open questions for the art director
 
 1. "Every bell or struck instrument": the partial rule is applied to the bells, the manjira, the chime and the
-   ghungroo, which ring for seconds. The drum heads are tuned to Sa or Pa, but their inharmonic overtones (gone in
-   20–120 ms) are left as their colour. String harmonics are harmonics. Is that the scope you meant?
+   ghungroo, which ring for seconds. *Corrected in round 2:* in this round the bayan, the dholak's bass head and the
+   closed strokes were not tuned (S1 above); since round 2 every drum head's pitch is the raga's Sa or Pa, and the
+   sweep checks it. The drums' inharmonic overtones are left as their colour when they die within 120 ms; one still
+   ringing after that must be in the raga or sit 24 dB under the prime (round 2, R2). String harmonics are harmonics.
+   Is that the scope you meant, and do you accept the 120 ms rule?
 2. The temple bell answers the final sam on Sa an octave below (it opened on Pa), so the final Sa leads the last
    3 s. Confirm the change.
 3. bilawal-chimes has no percussion, so its four unmarked cuts land on the music alone. Should it get a soft fill (a
@@ -425,6 +433,7 @@ judged: the bed's opening, ring-out, decay and length, and the daf bed's stops, 
    is welcome.
 5. The mridangam's thom ignores velocity: every thom is the same loudness. This predates this round, and I left it.
 6. The opening is guarded twice, in score.py (7.5 dB on the score) and in render.cjs (6.5 dB after the limiter).
-   Keep both, or keep only the render's?
+   Keep both, or keep only the render's? *Round 2:* the arrangement now opens at least 7.5 dB under on its own (R3),
+   so score.py's guard does nothing on the sweep's films; it stays as a safety.
 7. kafi's manjira has a 2.09 partial at komal Ga −24 cents. That is inside the ±30 cents counted as in the raga, but close
-   to the edge. Tighten the tolerance?
+   to the edge. Tighten the tolerance? *Round 2:* tightened to 20 cents for the bells (R5).
