@@ -83,13 +83,22 @@ Malayalam, Telugu and Gujarati are not read: see "Limits").
 - **Quranic spelling in Arabic.** The Bismillah set in Amiri with its Quranic marks (بِسْمِ ٱللَّٰهِ
   ٱلرَّحْمَٰنِ ٱلرَّحِيمِ) comes back joined and right to left but respelt in the common print form: plain alef
   U+0627 for each alef wasla U+0671, no fatha before the dagger alef, and a sukun added on the ya of
-  ٱلرَّحِيمِ (S05, identical in four imports). Retrying does not help: record it under `fix_in_canva`.
+  ٱلرَّحِيمِ (S05, the same in five imports; one stored the shadda before the fatha, which is canonically
+  the same text). Retrying does not help: record it under `fix_in_canva`.
   Urdu in Noto Nastaliq comes through with its code points, though a single zer (kasra U+0650) can be
-  dropped (S05's رسمِ حنا).
+  dropped (S05's رسمِ حنا). Right code points can still be drawn wrong: Canva's face showed the S05 Nikah
+  headline دعوتِ نکاح (52 px) as ‘دعوت ن اح’, the keheh missing and the joining broken, on the green patina
+  card's first import and on a retry of the black card, though the black card's first import drew it whole.
+  Look at every Urdu line on the thumbnail, and record a broken one under `fix_in_canva` (set it in Noto
+  Nastaliq Urdu).
 - **Curly apostrophes.** A right single quotation mark U+2019 (Insha’Allah, ladies’) can come back as a
   straight U+0027, on some cards and not others (S05). The text check reports the line; record the
   character under `fix_in_canva`. A retry can fix it but has also misread other lines (a name lost a
   letter), so keep the first import unless a retry is right in every line.
+- **Names can lose a letter.** The S05 host's name Mujtaba (Amiri italic 34 px) came back as ‘Mujaba’ on
+  two retries of the black Nikah and on the first import of the green patina Nikah, so it is not only a
+  retry's fault. The text check reports the line; read every name letter by letter and record a misread
+  one under `fix_in_canva`.
 - **Small capitals read as digits.** In a small-caps cut the capital-height I and L can be read as the
   digit 1: the S04 wedding's label Milni (Alegreya SC 400, 40 px, tracked .06em) came back as ‘M11N1’,
   while Anand Karaj on the same line and the 96 px names in the same family came through. The text check
