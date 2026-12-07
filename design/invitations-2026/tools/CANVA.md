@@ -107,8 +107,9 @@ Malayalam, Telugu and Gujarati are not read: see "Limits").
   500, 34 px) came back on both sides as ‘II’ (two U+0049), with the Devanagari between them right, its
   visarga included; on the D18 wedding (Vesper Libre 40 px) as ‘||’ (two U+007C), and there the visarga of
   नमः came back as a colon too (7 December 2026). The same marks came through as U+0965 in Tiro Devanagari
-  Hindi at 34 px (S01), in Tiro Devanagari Marathi at 44 px (D13) and in Anek Devanagari at 44 px (the end
-  of Kabir's line on the D17 wedding), so it depends on the face. The text
+  Hindi at 34 px (S01), in Tiro Devanagari Marathi at 44 px (D13), in Anek Devanagari at 44 px (the end
+  of Kabir's line on the D17 wedding) and in Tiro Devanagari Sanskrit at 40 px (the S08 wedding's
+  invocation, its visarga U+0903 included), so it depends on the face. The text
   check reports the line; record it under `fix_in_canva` rather than retry, and read every ॥ code point by
   code point.
 - **Dropped lines.** A separation can drop a line it read correctly before (the S01 wedding's parents

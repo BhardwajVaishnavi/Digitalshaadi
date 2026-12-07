@@ -1,0 +1,13 @@
+{
+  "wedding": {
+    "design_id": "DAHdE_aDVmA",
+    "edit_url": "https://canva.link/2611tpnkpv30cir",
+    "asset_id": "MAHdEud47Pg",
+    "folder": "WEDDING",
+    "title": "S08 Sanjhi Cutwork · Wedding",
+    "text_ok": true,
+    "notes": "The wedding. Imported 7 December 2026 at 19:52 UTC from the upload of 18:58 (render of 05:31, re-rendered identical at 18:51); the separation went through on the first call of the window and completed at the first poll. Every line came through as text with the card's words, and the text check passes. The Devanagari lines match the card code point for code point: the invocation ॥ श्री गणेशाय नमः ॥ (Tiro Devanagari Sanskrit 40 px) keeps both double dandas as U+0965 and the visarga as U+0903, and the title शुभ विवाह (Rozha One 96 px) is exact; the time line keeps its middle dot (U+00B7); every name is spelt as on the card. On the card the invocation's नमः span carries margin-right -0.27em to close the gap before the closing ॥; Canva holds the line as plain text without it, though at thumbnail size the line is within about 1 per cent of the card's width: check that gap in Canva. Text boxes: the hosts' line and the two invitation lines come back as one three-line box; the two parents' lines as one box; Vrinda, with and Keshav as three boxes in the card's order; the date, the time and the venue as one box each. Typography is Canva's nearest match: the italic lines are in a slightly lighter italic than Tiro Devanagari Sanskrit's, the hosts' line about 6 per cent narrower and the others within about 2 per cent of the card's widths; the names are in a lighter display serif than Libre Caslon Display, 4 to 5 per cent narrower; the date, time and venue are in a roman 5 to 7 per cent wider than the card's; the title is within 2 per cent of the card's width in a heavy Devanagari display close to Rozha One. The red invocation and title and the brown lines keep their colours. Every line sits within about 6 px of the card's position (the hosts', invitation and parents' lines up to 6 px higher, most lines' centres about 6 px to the left), while the art is exactly in place. The sanjhi sheet is intact: the tree with its bridged leaves, dashed trunk and three rosettes, the lotus, its bud, three pads and the water dashes, and the vine with its bridged stem, leaves, star flower and curls, with no smudge, filled hole or lost bridge where the text was lifted. Whether Canva keeps lining figures in '23 April 2027', '9 pm' and '4:30 am' cannot be judged at thumbnail size: check in Canva. If Canva lacks Libre Caslon Display, Tiro Devanagari Sanskrit or Rozha One, add them to the Brand Kit. The card was not changed.",
+    "replaced": [],
+    "fix_in_canva": []
+  }
+}
