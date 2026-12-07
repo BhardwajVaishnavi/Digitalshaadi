@@ -344,3 +344,141 @@ Nothing: no must, no should, no could.
   - The ink reveal on the title and the names in every scene (brief 6.5, rule 7) is a central matter.
   - The film block pins the scenes at 3 / 3 / 3 / 2 bars for the live engine. When `films-next` goes live, revisit
     the split as the finisher's round-2 note describes.
+
+## Art director's rulings (7 December 2026)
+
+I checked the finisher's AD1 independently. I rendered the cards and the film contact sheet again myself, and hunted
+for musts on the changed card with fresh eyes. I changed nothing in the design folder or the film folder: my runs
+rewrote their outputs byte for byte, apart from the PDFs' timestamps.
+
+Scratch: `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/D12/adver/`.
+- Scripts: `facts.cjs`, `ink.cjs`, `diff.cjs`, `crops.cjs`, `contact-diff.cjs`.
+- Views: `look-date.png`, `look-card.png`, `look-contact-dates.png`.
+- Outputs: the logs, `facts.json` and `sitepack/`.
+- The state before my runs: `before-out/` and `before-film/`.
+
+### Verdict
+
+**Ships. AD1 is in the source, the render, the proof, the film and the notes, and it is done well. No must, should
+or could remains.**
+
+### What I ran and looked at
+
+- `render-design.cjs designs/12-kasavu-and-cross` (with PDFs): **0 problems, 0 warnings**.
+  - Every PNG, both QA files and `check.json` are byte-identical to the finisher's AD1 render.
+  - The PDFs differ only in their CreationDate and ModDate (8 bytes).
+- The live `films/make-film.cjs … --contact-only`:
+  - open 3, engagement 3, wedding 3, close 2 at 84 bpm: 11 bars, 34.43 s;
+  - `"warnings": []`, and nothing on stderr;
+  - every film file came out byte-identical to the finisher's, and `music.wav` is unchanged.
+- `make-site-pack.cjs` for D12 alone, into scratch, then `npm run templates:import -- <pack> --dry-run`: **1 added,
+  0 skipped with errors, 0 imported with warnings**.
+- Looked at:
+  - `engagement.full.png` in full, `engagement.phone.png`, and `sheet.png` (the pair);
+  - the date line before and after at 3×, the phone date at 4×, and the date block at 1:1;
+  - the title and the names at 1×, and the emblem at 3×;
+  - the contact sheet in full, and the date line of frames 9–17 of the old and new sheets at 5×.
+- Measured in code:
+  - every line against `slate.json`, and the code points;
+  - the computed style and the platform fonts (CDP) of every text node;
+  - the date line's glyph boxes and ink centre;
+  - pixel diffs against the pre-ruling renders and contact sheet;
+  - the 6.4 boxes from the QA, and the art's text area.
+
+### AD1, checked
+
+| check | result |
+|---|---|
+| source | `engagement.html` differs from the pre-ruling copy, and from snapshot c02b172, in one line: the date element's text, "Saturday, 11 September 2027" → "Saturday, 18 September 2027". Its class, `data-role` date, `data-group` 4 and `top:1192px` are unchanged. `wedding.html`, `kasavu.js` and `design.json` are untouched. |
+| fact | Python's datetime gives 2027-09-18 as a Saturday. The line equals `slate.json` `events[engagement].date_line` character for character (`iso` 2027-09-18), and it is ASCII only. SLATE.md's events table and craft text read the same, and `slate.json` holds no "11 September". |
+| figures | The computed style is `font-variant-numeric: lining-nums`, and CDP draws all 27 glyphs in Forum, with no fallback. Glyph ink: the 1 and the 8 run y 1205–1229 and the figures of 2027 1205–1229/1230, against the capital S at 1203–1229 and the lowercase from 1213; the 7 does not descend. So the figures are lining, at the same height as the wedding date's (1258–1282, against its S at 1256–1282). |
+| centring | Ink x 315–764, centre **540.0**; the text box also centres on 540.0. The film's text image (`T6-date.png`, 482 × 74 at x 299) centres on 540.0 too. All inside 540 ± 2.5. |
+| nothing else | Pixel diff of `engagement.full.png` against the pre-ruling render: 6,003 px, all inside x 315–765, y 1203–1238, the date's own ink. The phone render changes only inside x 111–278, y 432–449, and `engagement.art.png` not at all. The QA changes only in the date's text, x 317 → 314, w 445 → 452 and contrastWorst 10.38 → 10.36. `check.json` is identical. |
+| proof | The text layer of `engagement.pdf` reads "Saturday, 18 September 2027". |
+| notes | `D12-design.md`'s A16 line now names 18 September 2027 and records the ruling. No other line in it states the Manasammatham's date. `D12-fixes.md` records AD1. The two review notes and this file's rounds 1 and 2 are as written: their last changes are at 00:46, 00:52 and 01:52, and since snapshot c02b172 the notes have only been added to. |
+
+The finisher's figures all match mine: ink 315–764, 6,003 px, `T6-date.png` 475 → 482 px, and the date in frames
+11–16 (fading in 17).
+
+The ruling's reasons hold where they can be checked:
+- 19 and 26 September and 3 and 10 October 2027 are Sundays: four banns Sundays before Saturday 16 October.
+- The date comes after the Ettu Nombu (1–8 September).
+- 12 September 2027 is a Sunday. Most calendars put Thiruvonam on it ([Prokerala](https://www.prokerala.com/festivals/onam.html),
+  [Calendarific](https://www.calendarific.com/holiday/india/thiruvonam),
+  [Office Holidays](https://www.officeholidays.com/holidays/india/kerala/thiruvonam)); one site gives 13 September.
+  Either way 18 September is clear of the Onam days. The research calendar puts Kanni 1, the month after Chingam, on
+  17 or 18 September 2027.
+- The research calendar has no Christian avoid window between Lent and Advent 2027.
+
+### Independent hunt for musts on the changed card: none found
+
+- **Facts.** All 10 lines of the engagement card, and all 13 of the wedding card, equal lines built in code from the
+  slate's `people`, `events`, `script_lines` and the concept's wording.
+- **Malayalam.**
+  - മനസ്സമ്മതം is 0D2E 0D28 0D38 0D4D 0D38 0D2E 0D4D 0D2E 0D24 0D02 in the slate and in the DOM, and it is NFC.
+  - Noto Serif Malayalam Medium sets it as 6 glyphs. At 1× സ്സ stacks, മ്മ is the ligature and ം sits on the line.
+  - It has `lang="ml"` and no tracking.
+- **Fonts.** Every text node is drawn only in its own web font (Cormorant Upright SemiBold, Forum, Noto Serif Malayalam
+  Medium). Nothing falls back to a system font.
+- **Phone.** The new date reads at phone width (checked at 4×). The card's smallest line is 40 px, and its body
+  contrast is 10.36:1 or better.
+- **Cut off.** The QA clips nothing. The film's date image keeps 16 px of clear margin at each side, 22 px above and
+  16 px below.
+- **Text-free art.** `engagement.art.png` is pixel-identical to the verified one. Between y 270 and 1650 it is plain
+  paper (no pixel darker than luminance 215 of 255), so the site's text area is clear.
+- **One hand.** Side by side with the wedding card, it keeps the same emblem, blessing, type system, divider and
+  kasavu. Both dates are Forum at 40 px with lining figures, so nothing marks the line as changed.
+- **AI look.** Nothing new: the line is set exactly like its neighbours.
+
+### Film (brief 6.3–6.5)
+
+- **Contact sheet, read in full.**
+  - Frame 0 is the wedding poster with the names and 16 October 2027, and the open is complete in frames 5–7.
+  - The engagement is complete in frames 11–16 with "Saturday, 18 September 2027", and fades in frame 17.
+  - The wedding is complete in frames 20–25, and the close holds the names and 16 October to the end.
+  - Nothing is doubled or cut off.
+- **Against the pre-ruling contact sheet.** Only frames 11–17 differ, each only inside the date line's box (card
+  x 300–779, y 1185–1249). At 5×, frames 11–16 read "18" where the old sheet read "11", and frame 17 fades the new date.
+  So the new date appears wherever the old one did, and nothing else changed.
+- **Film files.**
+  - Of the pre-ruling export, only the engagement's `T6-date.png` and `layers.json` changed, and `layers.json` reads
+    "Saturday, 18 September 2027".
+  - No file in `films/12-kasavu-and-cross/` holds "11 September". Git tracks only `film.json` there, which carries no
+    date; `cards/` and `out/` are ignored.
+  - No rendered film, frame folder, `films/_test` copy or `films-next` copy of D12 exists, by name or by content. I ran
+    nothing in `films-next/`.
+- **Film block.** Unchanged: particles `none` on all four scenes, vignette 0, parallax 0, shimmer 0, fade, bpm 84 and
+  bars 3 / 3 / 3. make-film printed no warnings.
+
+### 6.4 sizes, safe areas and the site block
+
+- **Engagement.**
+  - Date, time and venue: Forum 40 px. Names: 96 px, in Cormorant Upright, which is not a script face. Title: 120 px.
+  - The divider is 3 px, and there is no foil.
+  - All text lies inside x 212–868 and y 286–1442.
+  - The names (y 936–1053) and the date (y 1196–1240) lie inside y 600–1300.
+- **Wedding.** Byte-identical renders: all text lies inside x 177–903 and y 286–1417, the names at 779–924 and the date
+  at 1249–1293.
+- **Site block.** Unchanged, and still right for the art.
+  - The measured zone did not move (`check.json` identical: engagement {18, 13, 65, 64}).
+  - The `textZone` override {12, 15, 76, 61} (x 130–950, y 288–1459) holds the new date line (x 314–766,
+    y 1196–1240), and in the art it is plain paper.
+  - The pack carries only the text-free art and a manifest with no card text, so the website shows no date of its own.
+
+### Remaining
+
+Nothing: no must, no should, no could.
+
+### For other roles
+
+- **Art director:**
+  - AD1 closes the note on the 11 September sample date (the culture review, and verify rounds 1 and 2).
+  - The slate's risks 2, 7 and 8 stand.
+  - `slate-changes.md` (R2-1) and `slate-review-culture-part1.md` still quote 11 September, as history. Nothing in
+    the live slate does.
+- **Canva importer:**
+  - Import the engagement card from the current render, which carries 18 September. No Canva copy of D12 exists yet:
+    there is no `canva.json`.
+  - The font check from round 2 stands: confirm Forum, Cormorant Upright and Noto Serif Malayalam in the font menu, or
+    upload their OFL files.
+- **Engine owner:** unchanged from round 2.

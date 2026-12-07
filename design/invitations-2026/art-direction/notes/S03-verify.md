@@ -431,3 +431,174 @@ Sangeet's is the barest (a night floor and three gold shells), and it is whole.
   - `motifs.png`: the drawn motifs at 1:1;
   - `art-strip.png` and `contact-2000.png`.
 - Scripts: `bfly.cjs`, `rcp.cjs`, `scp.cjs`, `bn.cjs`, `motifs.cjs` and `conn.cjs`, plus the round-1 scripts in `ver/`.
+
+## Art director's rulings (7 December 2026)
+
+Verifier of the ruling round: adversarial, independent of the finisher. File times are UTC. I edited nothing in the
+design or film folders. `render-design.cjs` and `make-film.cjs` rewrote only their own outputs: `out/`, and the film's
+git-ignored `cards/` and `out/contact.png` (its `film.json`, `beats.json` and `index.html` came out byte-identical). I
+ran nothing in `films-next/`. My scripts, logs and crops are in
+`/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/S03/adv/`.
+
+**Read:**
+- PRODUCTION.md and STUDIO.md, the S03 entry in `slate.json` and its section in `SLATE.md`, and brief §6.4.
+- The ruling (AD1, on C15) and the finisher's section for it in `S03-fixes.md`.
+- The change, as `git diff 84f628a 7a3d90a`. 84f628a holds the cards I passed in round 2; 7a3d90a is the snapshot that
+  took this round in (04:37).
+  - In the design folder the diff is one line of `wedding.html`.
+  - Since 84f628a, `slate.json` and `SLATE.md` are unchanged. In `studio/`, `tools/`, `films/_engine/`, `films/_music/`
+    and the film scripts, only `tools/CANVA.md` (documentation) changed.
+  - In 84f628a itself, the only change to the S03 entry is the concept's quote, which moved its ampersand:
+    “son of Smt. Sharmila & / Sri Tapas Ghosh” became “son of Smt. Sharmila / & Sri Tapas Ghosh”.
+
+**Ran:**
+- `render-design.cjs` with PDFs at 04:33–04:34: 0 problems, 0 warnings, exit 0.
+  - Every PNG and `check.json` are byte-identical to the finisher's render of this round: the render is deterministic.
+  - Against round 2 (`ver2/prev/`), the Gaye Holud, the Mehendi, the Sangeet and the Bou Bhaat (`full`, `art`,
+    `phone`), `check.json` and `wedding.art.png` are byte-identical.
+  - `wedding.full.png` differs in 11,925 px, all inside x 415–822, y 1121–1207: the parents' two lines.
+    `wedding.phone.png` differs in 3,697 px, in the same lines. `wedding.qa.json` changes only the parents' text and
+    box (x 415 → 433, w 407 → 371).
+- The live `films/make-film.cjs --contact-only` at 04:37–04:38:
+  - 63.0 s, 21 bars at 84 bpm, khamaj-bansuri;
+  - timeline open 3 / Mehendi 3 / Sangeet 3 / Gaye Holud 3 / Biye 4 / Bou Bhaat 3 / close 2;
+  - `warnings: []`;
+  - the contact sheet and every layer are byte-identical to the finisher's run.
+- My checks:
+  - a DOM probe of the wedding (`probe.cjs`) and the slate check (`textcheck.cjs`);
+  - the ink per line, full minus art (`ink.cjs`), and the changed pixels (`pxdiff.cjs`);
+  - the contact frames against round 2 (`cells.cjs`) and the film's layers against the card (`filmlayer.cjs`);
+  - the site block (`site.cjs`).
+
+**Looked at** (each once):
+- the wedding card, and its phone render beside its `.art.png`;
+- the block from Anirban to the venue at 1:1, now and before;
+- the parents' lines at 2×, now and before, the ampersand and the end of the first line at 4×, and the phone render's
+  block at 3×;
+- the Bengali lines;
+- the contact sheet, and the parents' band at 4× in the frames at 3, 5, 8, 36, 37 and 45 s.
+
+### Verdict: ships
+
+AD1 is in exactly as ruled, and done well. No must and no should remains.
+
+The one item left, VA1 (a could), is about the ruling's own check: S03's text axis is x 618, not x 540. Both lines
+centre on 618, as every line on the card does. Moving them to 540 would break the ruling's "change nothing else".
+
+### AD1: in, and done well
+
+**The source.** Line 37 of `wedding.html` reads `son of Smt. Sharmila<br>&amp; Sri Tapas Ghosh`, the ruling's text.
+- These are unchanged: the element, its class (`tx it`), role (`parents`), group 3, `top:1112px`, size (40 px) and
+  style (Fraunces italic, opsz 9). Nothing else in the design changed.
+- The words are the slate's. Joined, the two lines are "son of " and the slate's `groom_parents`. Written with " / " for
+  the break, they equal the concept's quote. `textcheck.cjs` reports 0 problems on the card.
+- The ampersand is U+0026 followed by a plain space. Neither line has a trailing space.
+
+**Centring and the column** (line boxes from the probe; ink is full minus art):
+
+| Line | Box x | Box centre | Ink x | Ink centre |
+|---|---|---|---|---|
+| son of Smt. Sharmila | 432.7–803.3 (370.6 px) | 617.99 | 433–801 (369 px) | 617.0 |
+| & Sri Tapas Ghosh | 455.2–780.8 (325.5 px) | 618.00 | 455–778 (324 px) | 616.5 |
+
+- Both lines centre on x 618: within 0.01 px by box and 1.5 px by ink. Every line on the card does the same: all twelve
+  boxes centre on 617.99–618.00, and the ink on 616.5–619.5.
+- The text column is x 228–1008 (`.tx{left:156px;right:0}`; `S03-design.md` §1.1). Both lines are inside it, with at
+  least 205 px to spare on each side.
+- Measured from x 540, the ruling's number, both lines sit 78 px to the right by box (76.5–77 by ink), like every line
+  on the card. See VA1.
+
+**The line count.** Still two.
+- The element spans y 1112–1208 (two 48 px lines), and the ink runs y 1121–1157 and 1167–1207.
+- The card keeps its twelve lines.
+- The clear gaps are unchanged: 32 px under Anirban, 9 px between the lines and 41 px above the date.
+- The date, time and venue did not move a pixel.
+
+**Done well.**
+- The block now narrows under the name: Anirban is 380 px of ink, then 369, then 324. Before, the first line
+  (“…Sharmila &”, 408 px) was wider than the name above it.
+- Neither line ends on a conjunction. Each line holds one parent, and the ampersand opens the second, as on a pressed
+  card. No line on the five cards ends on “&”.
+- The ampersand is Fraunces' italic one, the same glyph as in the hosts' line.
+- On the phone the two lines read as one centred block under Anirban. The QA gives 7.39:1, and 6.98:1 at the worst
+  pixel, with the font loaded and nothing clipped.
+- The PDF's text layer reads “son of Smt. Sharmila” over “& Sri Tapas Ghosh”.
+
+### Independent hunt on the wedding: no must, no should
+
+Only the wedding changed, and only in the parents' band. The other four cards are byte-identical to round 2, so my
+round-2 hunt stands for them.
+- **AI look:** none. `wedding.art.png` is byte-identical to round 2: a calm, whole floor with its line and paddy, bare
+  where the text goes.
+- **Facts and code points:** every line is the slate's. The invocation (ওঁ প্রজাপতয়ে নমঃ) and the Galada title
+  (শুভ বিবাহ) match `script_lines` code point for code point, with `lang="bn"`. 12 February 2027 is a Friday.
+- **Shaping and fonts:** all four faces loaded (Fraunces roman and italic, Tiro Bangla, Galada), with no fallback.
+  Magnified: ওঁ with its chandrabindu, প্র with its ra-phala, য়ে with its nukta, the visarga in নমঃ, and শুভ বিবাহ in
+  Galada.
+- **Small text:** the smallest is 40 px Latin (about 14.4 px on the phone) and 44 px Bengali. All of it reads on the
+  phone render.
+- **Cut-offs:** none. All text ink lies inside x 301–935, y 156–1397.
+- **One hand:** one line changed, in the card's own type.
+
+### Film
+
+- **The layers.** Against round 2, only `cards/wedding/T7-parents.png` and `cards/wedding/layers.json` changed.
+  - The layer is 438 × 165 px. Its ink sits at x 34–402, y 44–130, with 34–44 px clear on every side.
+  - On the card it lands on the card's own ink, x 433–801, y 1121–1207.
+  - `layers.json` has the new text and box (x 399, w 439, centre 618.5).
+  - Composited, the film's layers match the card render within one level per channel on the lines of Anirban, the
+    parents and the date.
+- **The frames.** Against the round-2 contact sheet, 16 of the 63 frames changed, each only in the parents' band: 3–8 s
+  (the open) and 36–45 s (the Biye). Frame 0 and the close are unchanged.
+  - From 3 to 7 s and from 37 to 45 s the line reads “son of Smt. Sharmila / & Sri Tapas Ghosh” under Anirban, whole and
+    centred, with nothing doubled or cut. The frames between them that I did not enlarge match the enlarged ones in
+    the changed band (1,465–1,479 px against round 2) and in its brightness.
+  - At 36 s it is fading in.
+  - At 8 s the rosette wipe to the Mehendi is passing over it, and only its right end still shows.
+- `make-film` printed no warnings. The Biye still holds 8 s for its 214 characters: the break moves no character.
+
+### Brief 6.4 and design.json
+
+- **Sizes:** unchanged. The parents and the other details are 40 px. The date and the Bengali invocation are 44 px, the
+  names 120 px and the Galada title 100 px.
+- **Safe areas:** all text ink lies inside x 301–935, y 156–1397 (6.4 asks for x 72–1008, y 144–1700). The names and
+  the date lie inside y 600–1300: Srijita 622–736, Anirban 998–1088 and the date 1249–1292.
+- **design.json:** unchanged, and its site block still fits the art.
+  - The wedding's `textZone` {x 27, y 9.5, w 68, h 68} (x 292–1026, y 182–1488) holds no drawing pixel, and the new
+    lines sit inside it.
+  - Against the art inside the zone, at its lightest 0.5%: ink and accent #f7efe2 6.98:1, soft #f0cf7a 5.28:1.
+  - The film block is unchanged.
+
+### Remaining findings
+
+| ID | Sev. | Card | Where | Problem | Fix |
+|---|---|---|---|---|---|
+| VA1 | could | Biye (wedding) | AD1's centring check | The ruling asks for both lines to centre on x 540 ± 2.5 px. S03 centres all its text on x 618, the middle of the bare floor right of the alpana (`.tx{left:156px;right:0}`, `S03-design.md` §1.1). Both lines centre on 618 (box 617.99 and 618.00, ink 617.0 and 616.5), as every line on the card does. Centring them on 540 would mean changing the element's `left` and `right`, which the ruling keeps, and would set them 78 px left of every other line. | Read AD1's check as x 618 ± 2.5 px, which passes. No change to the card. |
+
+### Notes (not findings)
+
+- AD1 closes C15 and point 9 of the finisher's list. `slate.json` and `SLATE.md` no longer quote the old break. It
+  survives only as history, in the reviews, `S03-fixes.md` and this file.
+- These are still open for a ruling from that list. Shipping does not wait on any of them.
+  - Point 1: the wedding's 120 px names and 264 × 185 px butterfly, against the slate's 130 px and 300 × 210.
+  - Point 3: the date in the 9 pt cut.
+  - Points 4, 5 and 7: the slate's trowel arcs at 2%, black skirting band and conch spirals.
+  - Point 10, the tempo, is for the music team.
+- `layers.json` gives the bride, connector, groom and parents layers widths 1 px wider than their PNGs (the parents:
+  439 against 438). That is the exporter's rounding, the same in round 2, and harmless.
+- `films/03-lal-mejhe/out/stills/` still holds the frames of the 01:30 full run (see round 2).
+
+### Evidence (scratch, `adv/`)
+
+- Logs: `render.log` and `film.log`. `prev/` and `prevfilm/` hold the finisher's renders and film outputs, kept before
+  my runs.
+- Data: `probe-wedding.json` (each line's box, font and code points).
+- Images:
+  - `block-1to1.png`: Anirban to the venue, now and before;
+  - `zoom.png`: the two lines, the ampersand, the end of the first line and the phone block;
+  - `phone-art.png`, `bn.png` and `contact-1440.png`;
+  - `film-cells.png`: the parents' band in six frames.
+- Scripts: `probe.cjs`, `textcheck.cjs`, `ink.cjs`, `pxdiff.cjs`, `crops.cjs`, `bn.cjs`, `phoneart.cjs`, `cells.cjs`,
+  `filmlayer.cjs` and `site.cjs`.
+- Round-2 references: `ver2/prev/` (the renders I passed) and `ad/before/` (the finisher's copies from before the
+  ruling, with the wedding's film layers and contact sheet).
