@@ -10,12 +10,13 @@
   #card{position:relative;width:1080px;height:1920px;overflow:hidden}
   .layer{position:absolute;inset:0}
   .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--ink);
-      font-family:'Bodoni Moda',serif;font-weight:400;font-size:40px;line-height:62px;
+      font-family:'Bodoni Moda',serif;font-weight:400;font-size:40px;line-height:54px;
       font-optical-sizing:none;font-kerning:normal;font-variant-ligatures:common-ligatures}
   .it{font-style:italic}
   .name{font-size:140px;line-height:154px}
   .title{font-family:'Rozha One',serif;font-size:150px;line-height:1.55}
   [data-role="date"],[data-role="time"]{font-variant-numeric:lining-nums}
+  [data-role="date"]{font-size:44px}
 </style></head><body>
 <main id="card" data-function="HALDI">
   <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
@@ -25,14 +26,15 @@
   <div class="tx title" lang="hi" data-role="title" data-group="1" style="top:231px">हल्दी</div>
   <div class="tx it" data-role="invite" data-group="2" style="top:465px">Join us for Pragya’s Haldi</div>
   <div class="tx" data-role="date" data-group="4" style="top:615px">Thursday, 20 January 2028</div>
-  <div class="tx" data-role="time" data-group="4" style="top:677px">At 10:30 am · Brunch to follow</div>
-  <div class="tx" data-role="venue" data-group="4" style="top:783px">Sinha Niwas, the aangan</div>
-  <div class="tx" data-role="address" data-group="4" style="top:845px">Patliputra Colony, Patna, Bihar</div>
-  <div class="tx" data-role="dress" data-group="4" style="top:951px">Dress code: yellow</div>
+  <div class="tx" data-role="time" data-group="4" style="top:669px">At 10:30 am · Brunch to follow</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:767px">Sinha Niwas, the aangan</div>
+  <div class="tx" data-role="address" data-group="4" style="top:821px">Patliputra Colony, Patna, Bihar</div>
+  <div class="tx" data-role="dress" data-group="4" style="top:919px">Dress code: yellow</div>
 </main>
 <script>
 (function () {
-  // Turmeric cotton: the border cord, and the cord wound five times round the kalash, leaves tucked under it.
+  // Turmeric cotton: the border cord, and the cord wound five times round the copper kalash, two mango leaves and a
+  // doob sprig standing in its mouth.
   const F = KK.FN.haldi;
   document.getElementById('bg').innerHTML = KK.paper(F.ground, 22);
   const S = KK.kalashWind({ base: 1756, cx: 540, fn: 'haldi', prefix: 'h' });

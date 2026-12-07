@@ -50,7 +50,9 @@
     minBridge: 4,    // the validator's floor for every bridge (5 px drawn, less the hand's wobble)
   };
   SJ.FIELD = { x0: 160, x1: 920, y0: 112, y1: 1380 };     // the uncut text field: no cut inside it
-  SJ.SLOT = { x0: 560, x1: 1036, y0: 1540, y1: 1876 };    // the card's own cut object (the grove keeps out)
+  // the card's own cut object: the grove keeps out of this on every card; the function cards' objects fill it, and the
+  // wedding's pond, under its longer text, keeps to its lower part (y 1440 down)
+  SJ.SLOT = { x0: 560, x1: 1036, y0: 1360, y1: 1876 };
   SJ.BANK = { x0: 250, x1: 560, y0: 1750, y1: 1876 };     // free paper under the canopy an object may also use
   SJ.SHADOW = { dx: 1.5, dy: 1.5, blur: 1, opacity: 0.22 };
   SJ.SHEET = '#f3f1ea';
@@ -312,7 +314,7 @@
     const b = SJ.CUT.bridge;
     const n = o.rays ?? Math.max(10, Math.min(16, Math.round(r * 0.55))), s = Math.sin(Math.PI / n);
     const q = (0.9 * (2 * r * s - b)) / (2 + 2 * s);   // the widest round end that keeps a bridge between rays
-    const core = Math.min(o.core ?? r * 0.42, 0.95 * r - 2.6 * q - b - 1);   // leave every ray at least 1.6 q long
+    const core = Math.min(o.core ?? r * 0.46, 0.95 * r - 2.6 * q - b - 1);   // leave every ray at least 1.6 q long
     const holes = [SJ.nearCircle(c, core, Math.max(12, Math.min(22, Math.round(core * 1.6))), 0.9, rng)];
     const rIn = core + b + 1;
     if (0.95 * r - q - rIn < 1.4 * q) throw new Error(`sanjhi: a flower head of r ${r} is too small for its rays`);
@@ -324,12 +326,14 @@
     return holes;
   };
 
-  // A small five-petal flower: a dot of an eye and five teardrop petals (r 20-23 keeps every bridge at 5 px).
+  // A small five-petal flower: a dot of an eye and five teardrop petals (r 20-26 keeps every bridge at 5 px);
+  // o.aspect sets a petal's length over its width (2: a slender petal that reads as a petal, not a dot, at phone size).
   SJ.flower5 = function (c, r, rng, o = {}) {
     const b = SJ.CUT.bridge, eye = o.eye ?? 2.6, n = o.petals || 5;
-    const holes = [SJ.nearCircle(c, eye, 7, 0.3, rng)];
+    const holes = [SJ.nearCircle(c, eye, Math.max(7, Math.round(eye * 2.6)), 0.3, rng)];
     const rIn = eye + b + 0.6, s = Math.sin(Math.PI / n);
-    const q = Math.min((0.9 * (2 * r * s - b)) / (2 + 2 * s), (0.95 * r - rIn) / 2.4);   // bridged, and long enough to be a petal
+    let q = Math.min((0.9 * (2 * r * s - b)) / (2 + 2 * s), (0.95 * r - rIn) / 2.4);   // bridged, and long enough to be a petal
+    if (o.aspect) q = Math.min(q, (0.975 * r - rIn) / (2 * o.aspect));
     const a0 = (o.turn ?? rng() * 72) * D;
     for (let k = 0; k < n; k++) {
       const a = a0 + (k * TAU) / n + (rng() - 0.5) * 0.06, rr = r * (0.95 + rng() * 0.05), u = [Math.cos(a), Math.sin(a)];
@@ -482,69 +486,72 @@
     return true;
   };
 
-  // ------------------------------------------------------------------ bands (trunk and branches)
-  // A tapered band cut along a centre line: lanes side by side, split by bridges, each lane broken by cross
-  // bridges every 36-84 px, staggered from lane to lane so it reads as bark. w(s) is the width at arc length s.
-  function bandStrip(ln, w, sa, sb, k, n, pointEnd) {
-    const b = SJ.CUT.bridge, Lp = [], Rp = [], steps = Math.max(2, Math.ceil((sb - sa) / 2.5));
-    let lw = 0;
-    for (let i = 0; i <= steps; i++) {
-      const s = sa + ((sb - sa) * i) / steps, c = pointAt(ln, s), N = perp(tangentAt(ln, s));
-      const ww = w(s);
-      lw = (ww - (n - 1) * b) / n;
-      if (lw < 2.5) return null;
-      const e0 = -ww / 2 + k * (lw + b), e1 = e0 + lw;
-      Lp.push(add(c, mul(N, e1))); Rp.push(add(c, mul(N, e0)));
-    }
-    const poly = Lp;
-    if (pointEnd) poly.push(add(pointAt(ln, sb), mul(tangentAt(ln, sb), lw * 1.6)));
-    return poly.concat(Rp.reverse());
-  }
-  function band(ln, w, rng, o) {
-    const bark = SJ.CUT.bark, s0 = o.from || 0, s1 = o.to ?? ln.L;
-    const lanesFor = o.lanes || ((x) => (x >= 34 ? 3 : x >= 17 ? 2 : 1));
-    const regions = [];
-    let a = s0, n = lanesFor(w(s0));
-    for (let s = s0 + 1; s <= s1; s += 1) { const m = lanesFor(w(s)); if (m !== n) { regions.push([a, s, n]); a = s; n = m; } }
-    regions.push([a, s1, n]);
-    const strips = [];
-    regions.forEach(([ra, rz, nl], ri) => {
-      const first = ri === 0, last = ri === regions.length - 1;
-      for (let k = 0; k < nl; k++) {
-        let s = ra + (first ? 0 : bark / 2);
-        const end = rz - (last ? 0 : bark / 2);
-        let seg = (o.seg[0] + rng() * (o.seg[1] - o.seg[0])) * (k % 2 ? 0.55 : 1);
-        while (s < end - 8) {
-          let z = Math.min(end, s + seg);
-          if (end - z < 20) z = end;
-          const poly = bandStrip(ln, w, s, z, k, nl, last && z >= end - 0.01 && o.point);
-          if (poly) strips.push({ poly, s, z, lane: k });
-          s = z + bark;
-          seg = o.seg[0] + rng() * (o.seg[1] - o.seg[0]);
-        }
+  // ------------------------------------------------------------------ the grove (identical on every card)
+  // The kadamb (Neolamarckia cadamba) of the Yamuna banks, standing in the bottom-left corner as the tree grows: a
+  // straight trunk, limbs held out nearly level in three tiers, large broad ovate leaves in opposite pairs (each cut
+  // as its two halves either side of a midrib) and round flower heads, golf balls, at the limbs' tips. Its bark is
+  // short lens-shaped fissures staggered from lane to lane, so no cross bridge runs through a limb (long lanes with
+  // level ties read as bamboo). Every coordinate is placed by hand.
+
+  // Bark fissures in `n` lanes along a limb, from arc length sa to sb: each fissure o.len px long (10-25 on the
+  // trunk), pointed at both ends, and no fissure ends level with one in the lane beside it.
+  function bark(G, name, ln, w, sa, sb, n, rng, o = {}) {
+    const b = SJ.CUT.bridge, gap = SJ.CUT.bark, R = o.len || [10, 25], kin = [name, ...(o.kin || [])];
+    const lw = (t) => (w(t) - (n - 1) * b) / n;
+    const fissure = (k, s0, s1) => {
+      if (s1 - s0 < 7) return;
+      const pts = [], steps = Math.max(3, Math.ceil((s1 - s0) / 2));
+      for (let i = 0; i <= steps; i++) {
+        const t = s0 + ((s1 - s0) * i) / steps, c = pointAt(ln, t), N = perp(tangentAt(ln, t));
+        pts.push(add(c, mul(N, -w(t) / 2 + k * (lw(t) + b) + lw(t) / 2)));
       }
-    });
-    return strips;
+      const tp = Math.min(o.taper ?? 5, (s1 - s0) / 3);
+      const hole = SJ.slit(Line(pts, 1.5), { w: lw(s0), endW: lw(s1), pointStart: true, pointEnd: true, taper: tp });
+      const cut = SJ.scissor(hole, rng);
+      if (SJ.fits(G, [cut], kin)) G.add(cut, name); else G.dropped = (G.dropped || 0) + 1;
+    };
+    let prev = [];
+    for (let k = 0; k < n; k++) {
+      const mine = [];
+      let s = sa + rng() * 3;
+      if (k % 2) {   // every other lane opens with a short fissure, so its bridges fall between the next lane's
+        const z0 = s + 0.45 * (R[0] + R[1]) * (0.8 + rng() * 0.4) - R[0];
+        if (z0 - s >= 7) { fissure(k, s, z0); mine.push(z0 + gap / 2); s = z0 + gap; }
+      }
+      while (s < sb - R[0] * 0.6) {
+        let z = Math.min(sb, s + R[0] + rng() * (R[1] - R[0]));
+        if (sb - z < R[0] * 0.7) z = sb - rng() * 3;
+        for (const e of prev) if (z < sb - 4 && Math.abs(e - gap / 2 - z) < 7) z = Math.min(sb, e - gap / 2 + 8 + rng() * 3);
+        fissure(k, s, z);
+        mine.push(z + gap / 2);
+        s = z + gap;
+      }
+      prev = mine;
+    }
   }
-  // a branch: its band, started where it clears the band it grows from (by at least a gap)
-  function branch(G, name, pts, wt, rng, o = {}) {
+  // a limb: a centre line through hand-placed points, its widths ([arc length, px]; -1 = the tip) and its bark, in
+  // as many lanes as each stretch holds (o.lanes: [[from, to, lanes], ...]); a limb that grows from another (o.parent)
+  // starts where its end is a gap clear of the parent's outline
+  function limb(G, name, pts, wt, rng, o = {}) {
     const ln = Line(pts, 2), w = (s) => piece(s, wt.map(([t, v]) => [t < 0 ? ln.L : t, v]));
     let from = 0;
-    if (o.parent) {
-      for (; from < 90; from += 2) {
-        const test = band(ln, w, Craft.rng(1), { from, to: Math.min(ln.L, from + 24), seg: [400, 400] }).map((x) => x.poly);
-        if (test.length && SJ.fits(G, test, [o.parent])) {
-          const near = test.reduce((m, p) => Math.min(m, G.nearest(p, 12).d), Infinity);
-          if (near >= SJ.CUT.gap - 1) break;
-        }
+    const P = o.parent;
+    if (P) {
+      const off = (p) => {
+        let best = Infinity, bs = 0;
+        for (let i = 0; i < P.ln.p.length; i++) { const d = len(sub(p, P.ln.p[i])); if (d < best) { best = d; bs = P.ln.S[i]; } }
+        return best - P.w(bs) / 2;
+      };
+      for (; from < ln.L / 2; from += 1) {
+        const c = pointAt(ln, from), N = perp(tangentAt(ln, from)), h = w(from) / 2;
+        if (Math.min(off(c), off(add(c, mul(N, h))), off(add(c, mul(N, -h)))) >= SJ.CUT.gap) break;
       }
     }
-    const strips = band(ln, w, rng, { from, seg: o.seg || [36, 84], point: o.point !== false });
-    for (const st of strips) {
-      const cut = SJ.scissor(st.poly, rng);
-      if (SJ.fits(G, [cut], [name, o.parent].filter(Boolean))) G.add(cut, name);
-      else G.dropped = (G.dropped || 0) + 1;
-    }
+    const lanes = o.lanes || [[0, -1, w(0) >= 18 ? 2 : 1]];
+    lanes.forEach(([a, z, n], i) => {
+      const sa = Math.max(from, a + (i ? SJ.CUT.bark / 2 : 0)), sb = (z < 0 ? ln.L : z) - (i < lanes.length - 1 ? SJ.CUT.bark / 2 : 0);
+      if (sb - sa > 8) bark(G, name, ln, w, sa, sb, n, rng, { len: o.len, kin: P ? [P.name] : [] });
+    });
     return { name, ln, w, from };
   }
 
@@ -577,7 +584,7 @@
     const c = pointAt(br.ln, Math.min(s, br.ln.L)), d = tangentAt(br.ln, Math.min(s, br.ln.L)), N = perp(d);
     for (const t of o.turns || [0, 10, -10, 20, -20, 30, -30]) {
       const pd = tip ? rot(d, t * D) : rot(d, sg * (o.spread + t) * D);
-      const edge = tip ? add(c, mul(d, br.w(br.ln.L) * 1.6)) : add(c, mul(N, (sg * br.w(s)) / 2));
+      const edge = tip ? add(c, mul(d, SJ.CUT.bark)) : add(c, mul(N, (sg * br.w(s)) / 2));
       const holes = [];
       let p1 = edge;
       if (o.stalk > 0) {
@@ -586,21 +593,16 @@
         holes.push(SJ.slit([p0, p1], { w: SJ.CUT.slit }));
       }
       const ctr = add(p1, mul(pd, SJ.CUT.bridge + 1 + o.r));
-      holes.push(...SJ.sunburst(ctr, o.r, rng));
+      holes.push(...SJ.sunburst(ctr, o.r, rng, { rays: o.rays }));
       const cut = holes.map((h) => SJ.scissor(h, rng));
       if (SJ.fits(G, cut, [br.name])) { cut.forEach((h) => G.add(h, br.name + '-head')); return ctr; }
     }
     return null;
   }
 
-  // ------------------------------------------------------------------ the grove (identical on every card)
-  // The kadamb (Neolamarckia cadamba) of the Yamuna banks, rising from the bottom-left corner: trunk and branches
-  // as bark-lane bands, large ovate leaves in opposite pairs, round flower heads. Every coordinate is placed by hand.
   // Leaves in opposite pairs all along a limb, from arc length `from` to `to`, a node every step[0]-step[1] px; sizes
-  // run from len[0] to len[1]; each pair tries its own angles, so the crown fills the way a tree's does.
-  // veins by a leaf's cut length, so every cell keeps about the same size: three a side over 78 px, one at 43-58;
-  // a young leaf of 42 px or less is cut whole
-  const LEAF_VEINS = (L) => (L > 78 ? [3, 3] : L > 58 ? [2, 2] : L > 42 ? [1, 1] : null);
+  // run from len[0] to len[1]; each pair tries its own angles, so the crown fills the way a tree's does. The kadamb's
+  // leaves are cut open, as two halves either side of a midrib bridge (veins [0, 0]).
   function dress(G, br, o, rng) {
     const R = (a) => a[0] + rng() * (a[1] - a[0]);
     let s = o.from, i = 0;
@@ -608,10 +610,10 @@
       const t = (s - o.from) / Math.max(1, o.to - o.from), L0 = o.len[0] + (o.len[1] - o.len[0]) * t;
       for (const sg of i % 2 ? [-1, 1] : [1, -1]) {
         if (o.sides && !o.sides.includes(sg)) continue;
-        const L = L0 * (0.92 + rng() * 0.16), Wd = L * (o.ratio || 0.52) * (0.95 + rng() * 0.1);
-        const ok = leafOn(G, br, s, sg, { veinsBy: LEAF_VEINS, v0: 0.18, v1: 0.66, veinAngle: 50, stalk: o.stalk || 9,
-          spread: R(o.spread), len: L, wid: Wd, bend: 6, asym: 0.86 + rng() * 0.12, lean: (rng() - 0.5) * 8,
-          turns: [0, 9, -9, 18, -18, 27, -27, 36, -36], scales: [1, 0.9, 0.8, 0.7, 0.62] }, rng);
+        const L = L0 * (0.94 + rng() * 0.12), Wd = L * (o.ratio || 0.5) * (0.95 + rng() * 0.1);
+        const ok = leafOn(G, br, s, sg, { veins: [0, 0], skew: 0.8, round: 0.8, stalk: o.stalk || 8,
+          spread: R(o.spread), len: L, wid: Wd, bend: 5, asym: 0.88 + rng() * 0.12, lean: (rng() - 0.5) * 8,
+          turns: [0, 9, -9, 18, -18, 27, -27, 36, -36], scales: o.scales || [1, 0.9, 0.8, 0.72] }, rng);
         if (!ok && !G.quiet) (G.missed = G.missed || []).push(`${br.name}@${Math.round(s)}${sg > 0 ? '+' : '-'} (${G.why})`);
       }
       s += R(o.step); i++;
@@ -619,115 +621,117 @@
   }
 
   function kadamb(G, rng) {
-    // limbs: centre lines through hand-placed points, widths along them ([arc length, px]; -1 = the tip)
-    const main = branch(G, 'kd-main', [[206, 1872], [210, 1800], [220, 1734], [236, 1674], [260, 1618], [300, 1572], [356, 1540],
-      [424, 1518], [492, 1506], [548, 1500]], [[0, 64], [150, 48], [280, 32], [-1, 8]], Craft.rng(61), { seg: [80, 150] });
-    const left = branch(G, 'kd-left', [[258, 1614], [222, 1578], [182, 1540], [146, 1496], [122, 1440], [108, 1376], [104, 1312],
-      [108, 1250], [104, 1194], [98, 1150]], [[0, 30], [260, 16], [-1, 8]], Craft.rng(62), { parent: 'kd-main', seg: [70, 130] });
-    const up = branch(G, 'kd-up', [[346, 1548], [354, 1508], [368, 1474], [388, 1448]], [[0, 17], [-1, 7]], Craft.rng(63),
-      { parent: 'kd-main', seg: [50, 90] });
-    const low = branch(G, 'kd-low', [[224, 1748], [268, 1734], [318, 1728], [366, 1732], [400, 1742]], [[0, 19], [-1, 7]],
-      Craft.rng(64), { parent: 'kd-main', seg: [60, 110] });
-    const drop = branch(G, 'kd-drop', [[448, 1516], [468, 1552], [480, 1590], [486, 1622]], [[0, 14], [-1, 6]], Craft.rng(65),
-      { parent: 'kd-main', seg: [50, 90] });
-    const twig = branch(G, 'kd-twig', [[150, 1502], [186, 1480], [222, 1466], [252, 1460]], [[0, 13], [-1, 6]], Craft.rng(60),
-      { parent: 'kd-left', seg: [50, 90] });
+    // the trunk, straight from the ground, narrowing at each tier where limbs leave it; its bark in five lanes at
+    // the foot, four, three and two above the tiers, and one in the leader
+    const trunk = limb(G, 'kd-trunk', [[232, 1876], [234, 1800], [237, 1722], [241, 1640], [245, 1560], [248, 1500], [250, 1470]],
+      [[0, 62], [150, 50], [156, 45], [266, 37], [272, 33], [372, 25], [378, 21], [-1, 9]], Craft.rng(61),
+      { lanes: [[0, 152, 5], [154, 270, 4], [270, 375, 3], [375, -1, 1]], len: [12, 25] });
+    // three tiers of limbs held out nearly level, each rising a little toward its tip (the lowest the widest)
+    const T = (nm, seed, pts, w0, n2) => limb(G, nm, pts, [[0, w0], [n2, w0 * 0.62], [-1, 7]], Craft.rng(seed),
+      { parent: trunk, lanes: [[0, n2, 2], [n2, -1, 1]], len: [28, 52] });
+    const aL = T('kd-a-left', 62, [[218, 1722], [180, 1716], [140, 1708], [106, 1696]], 22, 50);
+    const aR = T('kd-a-right', 63, [[256, 1724], [304, 1720], [362, 1714], [420, 1706], [468, 1694], [500, 1680]], 24, 110);
+    const bL = T('kd-b-left', 64, [[226, 1608], [186, 1602], [142, 1594], [102, 1582], [74, 1566]], 20, 60);
+    const bR = T('kd-b-right', 65, [[260, 1610], [314, 1604], [372, 1596], [428, 1584], [470, 1568]], 21, 90);
+    const cL = T('kd-c-left', 60, [[234, 1502], [200, 1496], [162, 1488], [128, 1476]], 16, 40);
+    const cR = T('kd-c-right', 59, [[264, 1504], [306, 1498], [352, 1490], [392, 1478]], 17, 50);
     const r = Craft.rng(66);
     const hd = (br, s, sg, o) => headOn(G, br, s, sg, o, r) || (G.missed = G.missed || []).push(`head ${br.name}@${Math.round(s)} (${G.why})`);
-    // the round flower heads first, one at every limb's tip and a few on short stalks: they are the tree's focus
-    hd(main, main.ln.L, 1, { r: 28, stalk: 0 });
-    hd(up, up.ln.L, 1, { r: 26, stalk: 0 });
-    hd(left, left.ln.L, 1, { r: 24, stalk: 0 });
-    hd(twig, twig.ln.L, 1, { r: 23, stalk: 0 });
-    hd(low, low.ln.L, 1, { r: 22, stalk: 0 });
-    hd(drop, drop.ln.L, 1, { r: 22, stalk: 0 });
-    hd(left, 300, -1, { r: 18, stalk: 8, spread: 34 });
-    // leaves: big and wide-set near the fork, smaller and steeper toward the tips and up the climbing limb, whose
-    // margin column is 116 px wide
+    // the round flower heads first, at the tips: they are the tree's focus
+    hd(trunk, trunk.ln.L, 1, { r: 23, stalk: 0 });
+    hd(bR, bR.ln.L, 1, { r: 25, stalk: 0 });
+    hd(aL, aL.ln.L, 1, { r: 24, stalk: 0 });
+    // the leaves, in opposite pairs along every limb: broad ovate, 50-70 px, larger toward the trunk
     const rl = Craft.rng(67);
-    dress(G, main, { from: 300, to: 556, step: [44, 56], len: [108, 86], spread: [48, 72] }, rl);
-    dress(G, up, { from: 24, to: 78, step: [40, 50], len: [94, 82], spread: [44, 62] }, rl);
-    dress(G, twig, { from: 34, to: 70, step: [36, 44], len: [88, 80], spread: [50, 66] }, rl);
-    dress(G, left, { from: 50, to: 210, step: [44, 54], len: [104, 84], spread: [44, 66] }, rl);
-    // up the margin column the pairs are set wide apart and each side is sized to its room: 52 px of it toward the
-    // trim, 38 px toward the text
-    dress(G, left, { from: 252, to: 480, step: [88, 88], len: [66, 56], spread: [28, 34], ratio: 0.46, sides: [-1] }, rl);
-    dress(G, left, { from: 252, to: 480, step: [88, 88], len: [48, 42], spread: [26, 30], ratio: 0.42, sides: [1] }, rl);
-    dress(G, low, { from: 50, to: 150, step: [44, 54], len: [94, 80], spread: [48, 66] }, rl);
-    dress(G, drop, { from: 36, to: 76, step: [36, 44], len: [86, 78], spread: [50, 64] }, rl);
+    const tier = (br, from, to, len, spread) => dress(G, br, { from, to, step: [40, 50], len, spread, ratio: 0.5 }, rl);
+    tier(cR, 20, 128, [72, 60], [34, 58]);
+    tier(cL, 20, 104, [70, 60], [34, 58]);
+    tier(bR, 24, 214, [80, 64], [34, 58]);
+    tier(bL, 22, 150, [78, 64], [34, 58]);
+    tier(aR, 26, 250, [82, 66], [34, 58]);
+    tier(aL, 22, 96, [80, 66], [34, 58]);
     // a second, smaller round between the first one's nodes fills the crown the way a tree's younger leaves do
     G.quiet = true;
-    dress(G, main, { from: 450, to: 556, step: [22, 28], len: [72, 60], spread: [56, 84], sides: [-1] }, rl);
-    dress(G, main, { from: 276, to: 560, step: [26, 34], len: [76, 62], spread: [40, 80] }, rl);
-    dress(G, up, { from: 10, to: 90, step: [24, 30], len: [70, 60], spread: [36, 70] }, rl);
-    dress(G, left, { from: 26, to: 230, step: [26, 32], len: [76, 62], spread: [36, 76] }, rl);
-    dress(G, low, { from: 28, to: 160, step: [26, 32], len: [72, 60], spread: [40, 76] }, rl);
-    dress(G, twig, { from: 14, to: 80, step: [24, 30], len: [66, 58], spread: [40, 70] }, rl);
-    dress(G, drop, { from: 14, to: 90, step: [24, 30], len: [66, 58], spread: [40, 70] }, rl);
+    const young = (br, from, to, len) => dress(G, br, { from, to, step: [18, 24], len, spread: [36, 84], ratio: 0.5, scales: [1, 0.9, 0.8, 0.7] }, rl);
+    for (const len of [[64, 56], [52, 46], [42, 38]]) {
+      young(aR, 14, 260, len); young(aL, 12, 110, len); young(bR, 14, 224, len); young(bL, 12, 160, len); young(cR, 10, 140, len);
+      young(cL, 10, 116, len); young(trunk, 40, 400, len);
+    }
     G.quiet = false;
   }
 
-  // The creeper (lata) down the right edge: a waved stem, cut as one slit broken at every node, its end on the top
-  // edge curled back above the text. As in a bel, each half-wave makes a pocket on its inner side, and each pocket
-  // holds one thing grown from the crest: a heart-shaped leaf, a five-petal flower or a curled tendril.
+  // The creeper (lata) down the right edge: it comes over the top edge of the card and forks, one arm curling back
+  // above the text, the other a waved stem cut as one slit broken at every node and ending in a curled tip above the
+  // card's object. As in a bel, each half-wave makes a pocket on its inner side, and each pocket holds one thing grown
+  // from the crest: a heart-shaped leaf (cut open, its two halves either side of a midrib), a five-petal flower or a
+  // curled tendril.
+  SJ.CREEPER_END = 1300;   // the stem's growing tip; everything below is the object's
   function creeper(G, rng) {
-    const name = 'cr-stem', Y0 = 150, X0 = 984, wr = Craft.rng(70);
+    const name = 'cr-stem', Y0 = 150, X0 = 984, wr = Craft.rng(70), b = SJ.CUT.bridge;
     // half-waves of seeded length (94-120 px), each as deep as a fifth of its length (so the stem never kinks where
     // two meet): it swings like a drawn bel, not a sine
     const halves = [];
-    for (let y = Y0, k = 0; y < 1520; k++) { const L = 94 + wr() * 26; halves.push({ y0: y, L, A: L * (0.19 + wr() * 0.04), sg: k % 2 ? -1 : 1 }); y += L; }
+    for (let y = Y0, k = 0; y < SJ.CREEPER_END + 40; k++) { const L = 94 + wr() * 26; halves.push({ y0: y, L, A: L * (0.19 + wr() * 0.04), sg: k % 2 ? -1 : 1 }); y += L; }
     const wave = (y) => { const h = halves.find((q) => y < q.y0 + q.L) || halves[halves.length - 1]; return X0 + h.sg * h.A * Math.sin((Math.PI * (y - h.y0)) / h.L); };
-    const pts = [[848, 82], [884, 66], [930, 62], [968, 70], [990, 96]];
-    for (let y = 140; y <= 1490; y += 15) pts.push([wave(y), y]);
-    pts.push([wave(1506), 1506]);
+    // the fork just under the top margin: the stem comes in over the edge (the stub), the main arm turns right and
+    // down the edge, the short arm runs left and curls
+    const F = [925, 58];
+    const stub = SJ.slit([[922, SJ.CUT.margin + 0.6], [924, F[1] - 5]], { w: SJ.CUT.slit });
+    const pts = [[F[0] + 7, F[1] + 2], [946, 64], [968, 72], [988, 98]];
+    for (let y = 140; y <= SJ.CREEPER_END - 10; y += 15) pts.push([wave(y), y]);
+    pts.push([wave(SJ.CREEPER_END), SJ.CREEPER_END]);
     const ln = Line(pts, 2);
+    const arm = Line([[F[0] - 7, F[1] + 3], [904, 66], [880, 70], [856, 82]], 2);
     const sAtY = (y) => { for (let i = 0; i < ln.p.length; i++) if (ln.p[i][1] >= y && ln.p[i][0] > 960) return ln.S[i]; return ln.L; };
     const sAtX = (x) => { for (let i = 0; i < ln.p.length; i++) if (ln.p[i][0] >= x) return ln.S[i]; return 0; };
-    // nodes: one on the top edge, then every crest of the wave
-    const crests = halves.filter((h) => h.y0 + h.L / 2 < 1470).map((h) => ({ y: h.y0 + h.L / 2, sg: h.sg }));
-    const nodes = [{ s: sAtX(946), sg: 1, top: true }, ...crests.map((c) => ({ s: sAtY(c.y), sg: c.sg }))];
-    // the stem, cut between the nodes
-    const cuts = [];
+    // nodes: one on the top edge, then every crest of the wave above the tip
+    const crests = halves.filter((h) => h.y0 + h.L / 2 < SJ.CREEPER_END - 50).map((h) => ({ y: h.y0 + h.L / 2, sg: h.sg }));
+    const nodes = [{ s: sAtX(952), sg: 1, top: true }, ...crests.map((c) => ({ s: sAtY(c.y), sg: c.sg }))];
+    // the stem, cut between the nodes, the stub and the short arm
+    const cuts = [stub, SJ.slit(arm, { w: SJ.CUT.slit })];
     let s0 = 0;
-    for (const n of nodes) { cuts.push(SJ.slit(ln, { from: s0, to: n.s - 3, pointStart: s0 === 0 })); s0 = n.s + 3; }
-    cuts.push(SJ.slit(ln, { from: s0, to: ln.L, pointEnd: true, taper: 14 }));
+    for (const n of nodes) { cuts.push(SJ.slit(ln, { from: s0, to: n.s - 3 })); s0 = n.s + 3; }
+    cuts.push(SJ.slit(ln, { from: s0, to: ln.L }));
     for (const c of cuts) { const cut = SJ.scissor(c, rng); if (SJ.fits(G, [cut], [name])) G.add(cut, name); else G.dropped = (G.dropped || 0) + 1; }
     const br = { name, ln, w: () => SJ.CUT.slit };
     const rl = Craft.rng(68);
     const plan = ['leaf', 'leaf', 'leaf', 'flower', 'leaf', 'leaf', 'tendril', 'leaf', 'flower', 'leaf', 'leaf', 'flower', 'leaf', 'tendril'];
     nodes.forEach((n, i) => {
       const what = plan[i] || 'leaf';
-      const leaf = () => leafOn(G, br, n.s, n.sg, { veins: [2, 2], v0: 0.22, v1: 0.66, veinAngle: 48, stalk: 8 + rl() * 3,
-        spread: n.top ? 84 : 40 + rl() * 14, len: 58 + rl() * 8, wid: 36 + rl() * 4, skew: 0.72, round: 0.72, bend: 5,
+      const leaf = () => leafOn(G, br, n.s, n.sg, { veins: [0, 0], stalk: 8 + rl() * 3,
+        spread: n.top ? 84 : 40 + rl() * 14, len: 62 + rl() * 8, wid: 40 + rl() * 4, skew: 0.72, round: 0.72, bend: 5,
         asym: 0.86 + rl() * 0.12, lean: (rl() - 0.5) * 10,
         turns: [0, -8, 8, -16, 16, -24, 24, -32], scales: [1, 0.92, 0.84, 0.76] }, rl);
       const ok = what === 'flower' ? flowerOn(G, br, n.s, n.sg, rl) || leaf()
         : what === 'tendril' ? tendrilOn(G, br, n.s, n.sg, rl) || leaf() : leaf();
       if (!ok) (G.missed = G.missed || []).push(`creeper ${what}@${Math.round(n.s)} (${G.why})`);
     });
-    // the stem's end on the top edge curls up and back
-    tendrilAt(G, name, pointAt(ln, 0), mul(tangentAt(ln, 2), -1), 1, rl, true);
+    // the short arm's end curls up and back; the stem's growing tip curls under
+    tendrilAt(G, name, pointAt(arm, arm.L), tangentAt(arm, arm.L - 2), 1, rl, true) || (G.missed = G.missed || []).push('creeper top curl');
+    tendrilAt(G, name, pointAt(ln, ln.L), tangentAt(ln, ln.L - 2), -halves[halves.length - 1].sg || 1, rl, true) || (G.missed = G.missed || []).push('creeper tip curl');
   }
   function flowerOn(G, br, s, sg, rng) {
     const c = pointAt(br.ln, s), d = tangentAt(br.ln, s);
     for (const t of [0, -10, 10, -20, 20, 30]) {
       const pd = rot(d, sg * (46 + t) * D);
       const p0 = add(c, mul(pd, SJ.CUT.gap)), p1 = add(p0, mul(pd, 8));
-      const r = 20 + rng() * 2, ctr = add(p1, mul(pd, SJ.CUT.bridge + 1 + r));
-      const holes = [SJ.slit([p0, p1], { w: SJ.CUT.slit }), ...SJ.flower5(ctr, r, rng)].map((h) => SJ.scissor(h, rng));
+      const r = 29 + rng() * 2, ctr = add(p1, mul(pd, SJ.CUT.bridge + 1 + r));
+      const holes = [SJ.slit([p0, p1], { w: SJ.CUT.slit }), ...SJ.flower5(ctr, r, rng, { eye: 4.2, aspect: 2 })].map((h) => SJ.scissor(h, rng));
       if (SJ.fits(G, holes, [br.name])) { holes.forEach((h) => G.add(h, br.name + '-flower')); return true; }
     }
     return false;
   }
+  // A tendril: a short lead and one open curl, its radius closing from about 12 px to 6.5 px over four fifths of a
+  // turn, so it never comes round past its own start and the paper inside it stays joined to the sheet by a neck of
+  // at least 6 px (a tighter spiral leaves strands of 2 px that would tear).
   function tendrilAt(G, kin, p0, d, sg, rng, isTip) {
-    for (const t of [0, 15, -15, 30, -30]) {
+    for (const t of [0, 15, -15, 30, -30, 45, -45]) {
       const dd = rot(d, sg * t * D), r0 = 11 + rng() * 2;
       const start = isTip ? add(p0, mul(dd, SJ.CUT.bridge + 1)) : p0;
       const reach = add(start, mul(dd, 12));
-      // a spiral turning toward side sg, its radius closing from r0 to 4 px over a turn and a quarter
       const n0 = perp(dd), ctr = add(reach, mul(n0, sg * r0)), a0 = Math.atan2(reach[1] - ctr[1], reach[0] - ctr[0]);
       const pts = [start, reach];
-      for (let i = 1; i <= 40; i++) { const u = i / 40, a = a0 + sg * u * 1.25 * TAU, rr = r0 + (4 - r0) * u; pts.push([ctr[0] + rr * Math.cos(a), ctr[1] + rr * Math.sin(a)]); }
+      for (let i = 1; i <= 32; i++) { const u = i / 32, a = a0 + sg * u * 0.8 * TAU, rr = r0 + (6.5 - r0) * u; pts.push([ctr[0] + rr * Math.cos(a), ctr[1] + rr * Math.sin(a)]); }
       const hole = SJ.scissor(SJ.slit(Line(pts, 1.5), { w: 3.6, pointEnd: true, endW: 2.4 }), rng);
       if (SJ.fits(G, [hole], [kin])) { G.add(hole, kin + '-tendril'); return true; }
     }
@@ -738,9 +742,11 @@
     return tendrilAt(G, br.name, add(c, mul(pd, SJ.CUT.gap)), pd, sg, rng, false);
   }
 
+  // The grove keeps out of the text field, out of the wedding's last line and its clearance (the venue ends at
+  // y 1356, so nothing is cut above y 1398 under the text column), and out of the object's slot on every card.
   SJ.grove = function (G) {
-    const forbid = G.forbid;
-    G.forbid = [...(forbid || []), SJ.FIELD, { x0: SJ.SLOT.x0 - SJ.CUT.gap, x1: W, y0: SJ.SLOT.y0 - SJ.CUT.gap, y1: H }];
+    const forbid = G.forbid, S = SJ.SLOT, g = SJ.CUT.gap;
+    G.forbid = [...(forbid || []), SJ.FIELD, { x0: 210, x1: 870, y0: SJ.FIELD.y0, y1: 1398 }, { x0: S.x0 - g, x1: W, y0: S.y0 - g, y1: H }];
     kadamb(G, Craft.rng(61));
     creeper(G, Craft.rng(62));
     G.forbid = forbid;
@@ -1359,7 +1365,10 @@
   // ------------------------------------------------------------------ the validator
   // (1) every hole is a simple polygon, (2) holes keep at least SJ.CUT.minBridge px between them and the margin
   // from the trim, (3) no hole comes within the clearance of a line of text, (4) a flood fill on a 2 px raster
-  // reaches every paper pixel from the margin: the sheet is one piece.
+  // reaches every paper pixel from the margin: the sheet is one piece, and (5) the paper keeps no strand narrower
+  // than 3 px anywhere, inside a single cut's turns as well as between cuts: on a 1 px raster the paper is eroded by
+  // one pixel (every paper pixel beside a cut goes), and no piece of 3 px or more may come loose from the sheet.
+  // (2) measures between different cuts; (5) is what catches a spiral whose turns leave a 2 px corridor.
   function textRects() {
     const out = [];
     for (const el of document.querySelectorAll('#card .tx')) {
@@ -1439,6 +1448,38 @@
     const main = fill(0);
     R.islandPx = R.paperPx - main;
     for (let i = 0; i < N; i++) if (paper[i] && !seen[i]) { R.islands++; fill(i); }
+    // (5) the 1 px erosion test
+    R.strands = [];
+    {
+      const cv1 = document.createElement('canvas');
+      cv1.width = W; cv1.height = H;
+      const g1 = cv1.getContext('2d');
+      g1.fillStyle = '#fff'; g1.fillRect(0, 0, W, H);
+      g1.fillStyle = '#000'; g1.fill(path, 'evenodd');
+      const q = g1.getImageData(0, 0, W, H).data, M = W * H, pp = new Uint8Array(M), er = new Uint8Array(M);
+      for (let i = 0; i < M; i++) pp[i] = q[i * 4] > 127 ? 1 : 0;
+      for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+        const i = y * W + x;
+        er[i] = pp[i] & pp[i - 1] & pp[i + 1] & pp[i - W] & pp[i + W];
+      }
+      const lab = new Uint8Array(M), st = new Int32Array(M), parts = [];
+      for (let i0 = 0; i0 < M; i0++) {
+        if (!er[i0] || lab[i0]) continue;
+        let sp = 0, n = 0;
+        st[sp++] = i0; lab[i0] = 1;
+        while (sp) {
+          const i = st[--sp];
+          n++;
+          if (er[i - 1] && !lab[i - 1]) { lab[i - 1] = 1; st[sp++] = i - 1; }
+          if (er[i + 1] && !lab[i + 1]) { lab[i + 1] = 1; st[sp++] = i + 1; }
+          if (er[i - W] && !lab[i - W]) { lab[i - W] = 1; st[sp++] = i - W; }
+          if (er[i + W] && !lab[i + W]) { lab[i + W] = 1; st[sp++] = i + W; }
+        }
+        parts.push({ n, x: i0 % W, y: (i0 / W) | 0 });
+      }
+      parts.sort((a, b) => b.n - a.n);
+      R.strands = parts.slice(1).filter((p) => p.n >= 3).map((p) => [p.x, p.y, p.n]);
+    }
     const C = SJ.CUT;
     if (R.selfCross) R.problems.push(`${R.selfCross} cut(s) cross themselves`);
     if (R.overlaps) R.problems.push(`${R.overlaps} pair(s) of cuts overlap`);
@@ -1446,6 +1487,7 @@
     if (R.minMargin < C.margin - 0.01) R.problems.push(`a cut is ${R.minMargin.toFixed(1)} px from the trim (the uncut margin is ${C.margin} px)`);
     if (R.minClear < C.clearance) R.problems.push(`a cut is ${R.minClear.toFixed(1)} px from the text (${R.clearWhere}; at least ${C.clearance} px)`);
     if (R.islands) R.problems.push(`the sheet falls apart: ${R.islands} island(s) of paper, ${R.islandPx} px at 2 px`);
+    if (R.strands.length) R.problems.push(`${R.strands.length} piece(s) of paper hang on a strand under 3 px (first at ${R.strands[0][0]}, ${R.strands[0][1]})`);
     for (const k of ['minBridge', 'minMargin', 'minClear']) R[k] = +R[k].toFixed(2);
     return R;
   };

@@ -2,7 +2,7 @@
   "slug": "kalava-knot",
   "title": "Kalava Knot",
   "kind": "suite",
-  "concept": "Kalava Knot takes the one ritual object every Hindu wedding in Bihar and Uttar Pradesh actually handles, the red-and-saffron kalava (mauli) thread, and lets it carry the whole suite: one two-ply cord lies on the card 64 px inside the trim and ties the knot that belongs to each function, so the five cards are one object seen five times rather than five decorated templates. On the wedding card two more lengths are wound twice round the border cord at y 800 and tied in a reef knot, the gathbandhan, between Pragya and Saurabh: the bride's family invites above the cord, the groom's family and the muhurat sit below it. It does not read as generated because the cord is a counted chain of seeded two-ply lenses with real 3 px under-crossing gaps, the knot is built from its six crossings rather than imagined, the ornament stops at the cord (no paisley, florals, mandala or gold), and the type is one kumkum-brown ink: Bodoni Moda italic for the people, roman for the facts, the invocation in Tiro Devanagari Sanskrit.",
+  "concept": "Kalava Knot takes the one ritual object every Hindu wedding in Bihar and Uttar Pradesh actually handles, the red-and-saffron kalava (mauli) thread, and lets it carry the whole suite: one two-ply cord lies on the card 64 px inside the trim and ties the knot that belongs to each function, so the five cards are one object seen five times rather than five decorated templates. On the wedding card two more lengths are wound twice round the border cord at y 800 and tied in a reef knot, the gathbandhan, between Pragya and Saurabh: the bride’s family invites above the cord, the groom’s family and the muhurat sit below it. It does not read as generated because the cord is a counted chain of seeded two-ply lenses with real 3 px under-crossing gaps, the knot is built from its six crossings rather than imagined, the ornament stops at the cord (no paisley, florals, mandala or gold), and the type is one ink on each card (kumkum brown on the wedding card): Bodoni Moda italic for the people, roman for the facts, Rozha One for the four function titles and Tiro Devanagari Sanskrit for the invocation.",
   "style": "TRADITIONAL",
   "traditions": [
     "HINDU"
@@ -21,7 +21,11 @@
       "#b3261e",
       "#b8913a",
       "#3f6b2a",
-      "#8a6a2a"
+      "#8a6a2a",
+      "#9a4a26",
+      "#6e3218",
+      "#c9773f",
+      "#6f8f4a"
     ],
     "per_function": {
       "haldi": {
@@ -84,6 +88,12 @@
           "soft": "#7a3410",
           "accent": "#8e2118",
           "accent2": "#e8b444"
+        },
+        "textZone": {
+          "x": 14,
+          "y": 11,
+          "w": 72,
+          "h": 41
         }
       }
     },
@@ -101,6 +111,12 @@
           "soft": "#e3d6b4",
           "accent": "#f2b65a",
           "accent2": "#4d592b"
+        },
+        "textZone": {
+          "x": 14,
+          "y": 46,
+          "w": 72,
+          "h": 44
         }
       }
     },
@@ -118,6 +134,12 @@
           "soft": "#d8cbb0",
           "accent": "#e2c37a",
           "accent2": "#19535a"
+        },
+        "textZone": {
+          "x": 14,
+          "y": 43,
+          "w": 72,
+          "h": 50
         }
       }
     },
@@ -135,6 +157,12 @@
           "soft": "#d3c4a4",
           "accent": "#e0c68a",
           "accent2": "#284a37"
+        },
+        "textZone": {
+          "x": 14,
+          "y": 8,
+          "w": 72,
+          "h": 69
         }
       }
     }
@@ -144,6 +172,9 @@
     "preset": "bhupali-santoor",
     "tonic": "E",
     "seed": 7,
+    "bars": {
+      "wedding": 3
+    },
     "transition": "fade",
     "arch": null,
     "particles": {

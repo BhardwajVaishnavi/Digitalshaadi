@@ -26,5 +26,32 @@
   "notes": "The Manjha. Imported 7 December 2026 from the render of 01:54 (newer than haldi.html); the separation went through after one quota cooldown (a 90 s wait, then the same upload). Every line came through as text with the card's words and the text check passes. Typography is Canva's nearest match: the title comes back as 'Manjha' shown in capitals, in a lighter face than Marcellus with the J sitting on the baseline instead of descending, its caps about a tenth shorter (78 px against 87 px) and more widely spaced at the card's overall width; the italic lines are in a narrower italic than Amiri's; the date keeps its bold; the venue and address share one text box in the venue's style. Line widths match the card within about 6 per cent and positions within 6 px; the brass title and name and the cream lines keep their colours, and the star, frame and vine border are intact. Whether Canva keeps lining figures in '15 December 2027' and '6:30 pm' cannot be judged at thumbnail size: check in Canva. If Canva lacks Marcellus or Amiri, add them to the Brand Kit. The card was not changed.",
   "replaced": [],
   "fix_in_canva": []
+ },
+ "mehendi": {
+  "design_id": "DAHdAzGjnSs",
+  "edit_url": "https://canva.link/ujwsftnt8yt6rlb",
+  "asset_id": "MAHdA71FRtQ",
+  "folder": "MEHENDI",
+  "title": "S05 Bidri Inlay · Mehendi",
+  "text_ok": false,
+  "notes": "The Mehndi. Imported 7 December 2026 from the render of 01:54 (newer than mehendi.html), after three quota cooldowns (90 s waits, the same upload). Every line came through as text with the card's words except two single characters (fix_in_canva): the zer under the meem of رسمِ حنا and the apostrophe in ladies’. A retry of the same upload (DAHdA4biI2Q, in REPLACED) returned exactly the same text, so the first import is kept. The Urdu line is joined and right to left in what looks like a Nastaliq at thumbnail size, about 15 per cent narrower than the card's (114 px against 134 px) and 7 px lower at its top; no stray mark is visible where the zer was. Typography is Canva's nearest match: the title comes back as 'Mehndi' shown in capitals, in a lighter face than Marcellus with caps about 6 per cent shorter and more widely spaced, at the card's width; the italic lines are in a narrower italic than Amiri's; the date keeps its bold; the venue and address share one text box in the venue's style. Other line widths match the card within 5 per cent and positions within 7 px; the silver star, frame and vine border on the green ground are intact. Whether Canva keeps lining figures in '16 December 2027' and '8:30 pm' cannot be judged at thumbnail size: check in Canva. If Canva lacks Marcellus, Amiri or Noto Nastaliq Urdu, add them to the Brand Kit. The card was not changed.",
+  "replaced": [
+   "DAHdA4biI2Q"
+  ],
+  "fix_in_canva": [
+   "رسمِ حنا, the Urdu line under the title (Noto Nastaliq Urdu 52 px, ink #ece8e0, centred at y 768-898): Canva has 'رسم حنا' (U+0631 0633 0645 0020 062D 0646 0627), joined and right to left but without the zer (kasra U+0650) under the meem; the card has U+0631 0633 0645 0650 0020 062D 0646 0627. Retype it as on the card, in Noto Nastaliq Urdu, with the user's approval.",
+   "A ladies’ evening in the courtyard, the italic note at the foot (Amiri italic 40 px, ink #ece8e0, centred at y 1405): Canva has a straight apostrophe U+0027 (ladies'); retype it with the right single quotation mark U+2019 as on the card, with the user's approval."
+  ]
+ },
+ "sangeet": {
+  "design_id": "DAHdA49yYWo",
+  "edit_url": "https://canva.link/az2x73eu5fjcnsa",
+  "asset_id": "MAHdA08w5G8",
+  "folder": "SANGEET",
+  "title": "S05 Bidri Inlay · Sangeet",
+  "text_ok": true,
+  "notes": "The Dholki. Imported 7 December 2026 from the render of 01:54 (newer than sangeet.html), after two quota cooldowns (90 s waits, the same upload). Every line came through as text with the card's words and the text check passes. Typography is Canva's nearest match: the title comes back as 'Dholki' shown in capitals, in a lighter face than Marcellus with caps about 5 per cent shorter (82 px against 86 px) and more widely spaced, at the card's width; the italic lines are in a narrower italic than Amiri's; the date keeps its bold; the venue and address share one text box in the venue's style. Line widths match the card within about 6 per cent and positions within 5 px; the cream lines keep their colour, and the copper rosette, frame and vine border on the warm black are intact. Whether Canva keeps lining figures in '14 December 2027' and the 8 of 'From 8 at night' cannot be judged at thumbnail size: check in Canva. If Canva lacks Marcellus or Amiri, add them to the Brand Kit. The card was not changed.",
+  "replaced": [],
+  "fix_in_canva": []
  }
 }

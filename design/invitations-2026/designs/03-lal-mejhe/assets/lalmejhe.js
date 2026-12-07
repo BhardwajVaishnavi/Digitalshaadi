@@ -421,10 +421,10 @@
     for (let i = 0; i < n; i++) { a += (rad(bend) * wt[i]) / W; px += Math.cos(a) * ds; py += Math.sin(a) * ds; pts.push([px, py]); }
     return pts;
   };
-  // A grain (dhaan): one dab from (x, y) along deg, about three times as long as it is wide. The finger lands lightly
+  // A grain (dhaan): one dab from (x, y) along deg, two to three times as long as it is wide. The finger lands lightly
   // at the stalk, swells as it runs out and closes again just before it lifts, so the grain is a rice grain: a narrow
-  // neck at the stalk, fullest about 60% along, a small round end. No stub, no lollipop head. (The wedding's paddy
-  // grains are 34–38 px by 12–14 px.)
+  // neck at the stalk, fullest about 60% along, a small round end. No stub, no lollipop head. (On the cards a grain
+  // is 12–14 px wide and 34 px long at the foot of its ear, each one 3% shorter towards the tip.)
   LM.RICE = (u) => (u < 0.6 ? 0.16 + 0.84 * Math.sin((Math.PI / 2) * (u / 0.6))
     : 0.34 + 0.66 * Math.sqrt(Math.max(0, 1 - Math.pow((u - 0.6) / 0.4, 2))));
   LM.grain = (dr, x, y, deg, len = 36, o = {}) =>

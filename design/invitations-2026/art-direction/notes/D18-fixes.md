@@ -433,3 +433,181 @@ In `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/
 
 Nothing new. No slate fact or script line changed, and round 1's three "slate statements that measure differently"
 still stand as written.
+
+## Round 3 (run of 6 December 2026; machine clock 7 December, 03:2x–03:3x UTC): the verifier's V3, V4 and V5
+
+All three are fixed in the shared asset `assets/herd-met-65576.webp`, where they were. Nothing was declined.
+
+**No slate fact or script line changed, and no HTML, design.json or credit.** The only file changed is
+`designs/18-godhuli-bela/assets/herd-met-65576.webp` (still 1840 × 745; 491,358 → 491,790 bytes), plus the render
+outputs and the two contact-sheet runs.
+
+### How the asset was patched
+
+`patch_r3.py` (scratch) applies `patch_r2.py`'s rules to round 2's lossless result and mask
+(`r2fix/frieze-src-r2.png`, `r2fix/frieze-debug-r2.npz`), as V3 asks:
+
+- one levels move (R ×1.032 −8, G ×0.968 +8, B ×0.763 +40.5);
+- a kept piece of leaf comes back whole, with its painted rim and 3 px of the master's own levelled ground;
+- removed leaf never shows: where it falls inside the mask it is filled with the ring median of the local ground plus
+  the matched grain (`frieze.py`'s noise, same seed);
+- the 3 px just outside a changed edge is backed by the local ground colour plus the same grain;
+- alpha is recomputed over the whole crop with the mask's 0.8 px gaussian feather.
+
+The encode is `enc.cjs`: sharp WebP, quality 90, alphaQuality 100, effort 6. Re-encoding round 2's lossless source with
+it reproduces the round-2 asset byte for byte, so the settings are still the designer's. Outside the patched zones
+(grown by 8 px):
+- alpha is identical to round 2's;
+- the colour moves by WebP's block noise only (mean 1.06 levels per channel, p99 7; the 15 pixels at 15–21 levels are
+  single pixels scattered over the whole herd);
+- the encode's error against its own lossless source is 2.897 levels per channel, as in rounds 1 and 2, and the
+  WebP's alpha equals the lossless alpha exactly.
+
+**If `frieze.py` is ever re-run, re-apply `patch_r2.py` and then `patch_r3.py` to its output, or these fixes are lost.**
+
+### V3 · should · both cards · cow 42's tail tip and tuft: fixed
+
+- **The piece.** The connected leaf at luminance ≥ 75 that holds the shown tail: 279 px, source x 2408–2453,
+  y 2084–2125, as the verifier measured. Before:
+  - 61 px showed as the master;
+  - 16 px were inside the mask but painted as ground by the designer's fill. They are the stub's end, x 2424–2428,
+    y 2106–2111, which the segmentation gave to cow 40, so the fill treated them as removed leaf;
+  - 202 px were transparent.
+- **Restored:**
+  - the whole piece;
+  - its painted rim: 85 px at luminance ≥ 45 within 2 px, nearer the tail than any other leaf;
+  - 3 px of the master's levelled ground round both.
+  The mask gains 473 px, and no hole needed filling.
+- **The old end.** The 43 px of old fill inside the new piece and margin get the master back: the 16 tail pixels and 27
+  of its rim and ground, at x 2421–2432, y 2106–2115. So the old end at x ≈ 2425 leaves no break and no tone step.
+- **The star-flower above-left stays out.** The crop's top line cuts it, and the scans see it joined at luminance 75
+  to cow 40's gold leg. At its closest it is 2.2 px from the tuft.
+  - 12 of its pixels fall inside the new margin: 6 of leaf and 6 of rim, at x 2438–2443, y 2083–2087. They are filled
+    with ring-median ground (#1f2b42) plus grain.
+  - The 3 px just outside the new edge are backed with ground plus grain, so the feather shows no gold.
+  - In the pixel table of the tuft's top, its petal tips inside the feathered edge read 2–9 levels from the ground
+    median, which is grain.
+- **Alpha** was recomputed over the whole crop. 692 px change, all within source x 2422–2459, y 2079–2109.
+- **No leaf of a removed cow comes back** besides the tail itself (0 px).
+- **The herd's top.**
+  - The new mask's top is source y 2081, as the verifier predicted.
+  - The asset's first row with alpha is still 2079, elsewhere, as before.
+  - On both cards the herd's highest leaf stays at y 1507 (x 681–687, the stubs above cow 42's head). The tuft's top
+    is at y 1508.
+- **Checked:**
+  - master | round 2 | round 3 at 6× in the asset;
+  - at 5× on both card renders, beside the master at card scale.
+  One continuous tail runs from the rump to the spoon-shaped tuft with its mauve core, as painted. There is no straight
+  edge, no step at the old end and no speck of the star-flower. The two cards show the herd identically.
+
+### V4 · could · both cards · the hoof tip of removed cow 7: fixed
+
+- **Filled** with ring-median ground (#212b43) plus the matched grain: 58 px at source x 1715–1724, y 2128–2138, all
+  inside the verifier's x 1713–1724, y 2127–2138:
+  - the 33 shown pixels of the leg's piece at luminance ≥ 55 (24 of them at ≥ 75). These were all of its shown pixels;
+    none showed outside that box;
+  - 11 px of its light rim (luminance ≥ 45);
+  - 14 px of its dark outline.
+  The rim and outline are taken within 2 px of the leg, nearer it than the star-flower. The distance is measured from
+  the whole leg, including its stub under the designer's fill, so a rim pixel at x 1721, y 2128, left between the old
+  fills, goes too.
+- **The star-flower is untouched.** None of its pixels changes. The ground of its 3 px margin keeps the master:
+  outline and ground pixels are filled only outside that margin, and the dim column at x 1725 (luminance 49–51) lies
+  inside it, so it stays. One filled pixel, the leg's own light rim (x 1724, y 2131, luminance 52), is 3 px from the
+  star-flower; no fill comes closer. The mask does not change.
+- **Checked:**
+  - at 9–10× in the asset, also with contrast stretched ×4 round the ground;
+  - at 8× on both cards.
+  The pale loop is gone, the fill carries the ground's own grain with no patch edge, and the star-flower is whole.
+
+### V5 · could · both cards · the removed star-flower's left petal tips: fixed
+
+- **Filled** with ring-median ground (#1a2442) plus grain: 103 px at source x 2797–2808, y 2705–2718. They are:
+  - the 42 shown pixels of the removed star-flower at luminance ≥ 55, the verifier's 43. Of these, 25 are at
+    luminance 55–75 and 17 are brighter, up to 127 at x 2799–2800, y 2710; the smudge was partly brighter than "dim";
+  - 9 px of their light rim;
+  - 52 px of the petals' dark outline and ground band, within 2 px of the flower and nearer it than the kept one.
+- **Why the band.** A first pass filled the leaf and light rim alone (51 px, `patch_r3.v1.py`). At 10× it left the
+  petals' dark-brown outline (luminance below 45) as specks where the tips had been. The band takes it. This is round 2's
+  own rule: a removed piece goes "with its painted rim within 2 px".
+- **The kept star-flower (x ≤ 2796) is untouched.** None of its pixels changes, and the ground of its 3 px margin keeps
+  the master. The one exception is a pixel of the removed petal's own light rim (x 2797, y 2708, luminance 46), which
+  lies 3 px from the kept flower. No fill comes closer than 3 px, and the mask does not change.
+- **Checked:**
+  - at 9–10× in the asset, also stretched ×4;
+  - at 8× on both cards.
+  There is no smudge and no outline, the kept star-flower is whole, and the bay's edge is as before.
+
+### Re-scan with the verifier's own scans
+
+I ran `verify2/scan.py` (luminance 75), `scanT.py` (at 55) and `detached.py` from copies (`r3fix/rescan_*.py`, writing to
+`r3fix/rescan/`), so the verifier's files are untouched. Against the verifier's round-2 results:
+
+- **Partial pieces at luminance 75: 4 → 2.**
+  - Gone: V3's tail (61 of 279 shown) and V4's hoof (24 of 581).
+  - Left: the V2 and F3 star-flowers, which the verifier accepted (each touches cow 23's removed leg).
+- **Cut edges at luminance 75: 4 → 3.** V4's is gone.
+- **Partial pieces at luminance 55: 10 → 7.** V4's hoof (36 of 645) and V5's two pieces (25 and 18 of 265) are gone.
+- **Cut edges at luminance 55: 61 → 58.**
+  - Gone: V3's stub end (x 2421–2432) and V5's run at the bay edge.
+  - Most of the rest are round 2's runs with counts moved by a pixel or two by the re-encode, mostly on the pond band
+    below the card's trim, which the verifier accepted.
+  - The runs at V4 and V5 now list pixels of the fills themselves. The scan counts a pixel as shown when it is within
+    30 levels of the master, and at master luminance 55–68 ground fill is within that.
+  - I checked them one by one against the fill maps: all 21 at V4 and all 15 at V5 are ground fills (this round's or
+    earlier ones), 1–7 levels from the ground median. None shows the master. Round 2's list had the same kind of entries
+    on the designer's old fills (for example x 1715, y 2134).
+- **Hidden pieces within 3 px of shown leaf: 7 → 8.** The new one is the star-flower cut by the crop's top line,
+  with cow 40's gold leg (382 px, x 2398–2443, y 2079–2103). It is now 2.2 px from the restored tuft and dropped
+  whole, as V3 asks.
+
+So the concept's "every cow is a painter’s, whole" (W1) now holds on the top contour too. No change to its text is
+needed.
+
+### Check
+
+- `render-design.cjs`: **0 problems**. The same 6 warnings as rounds 1 and 2: overlapping text boxes from Vesper Libre's
+  tall content box; no ink touches. Renders at 03:32 UTC, newer than the asset (03:32) and every other source.
+- Rows 1400–1919 of the two `.art.png` are still identical (0 differing bytes).
+- The ground above the herd is clean: its brightest pixel is luminance 51.7, which is grain. The herd's highest leaf is
+  at y 1507 on both cards.
+- Looked at, once each: `out/sheet.png` and `out/sheet-phone.png`. Nothing else on either card moved. The restored tail
+  reads on the silver cow at the herd's top centre.
+- Zoomed crops of every change, as listed above.
+
+### Films (contact sheets only)
+
+- **Main** (`films/18-godhuli-bela/out/contact.png`):
+  - 25.105 s, 26 frames, `"warnings": []`; 3 layers and 11 text images, with no rest layer;
+  - the herd layer was re-cut at 03:33 from the new asset, and it holds the tuft (96 light, opaque pixels from card
+    y 1508);
+  - it reads as in round 2: the poster at frame 0, the card built by 5 s and held to 15.8 s, one fade, and the close
+    with the names and the date.
+- **Save-the-date cut** (`films/18-godhuli-bela-save-the-date/out/contact.png`):
+  - 15.632 s, 16 frames, `"warnings": []`; 2 layers and 7 text images;
+  - its herd layer is identical to the main film's;
+  - it reads as in round 2: the names and "23 May 2027" over the herd at frame 0, complete by 3 s, then a still hold.
+
+### Scratch
+
+In `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/D18/r3fix/`:
+
+- the patch:
+  - `patch_r3.py`, with its report `patch_r3-report.json`;
+  - `patch_r3.v1.py`, the first pass, without the outline band;
+  - the lossless result `frieze-src-r3.png`, and the mask, fill and restore maps in `frieze-debug-r3.npz`;
+- the assets: `herd-met-65576.r3.webp` (installed), `herd-met-65576.before.webp` (round 2's) and `check-r2.webp` (the
+  byte-for-byte reproduction of round 2);
+- crops:
+  - `before-all.png`;
+  - `after-all.png` (master | round 2 | round 3);
+  - `v4v5-10x.png` (normal and ×4);
+  - `card-cmp.png` (master at card scale | round 2 | round 3 | wedding | save-the-date);
+- helpers: `probe.py`, `cmp.py`, `cmp3.py`, `cmpx.py`, `cardcmp.cjs`, `cardmeasure.cjs`, `webpcmp.cjs`, `bigdiff.cjs`;
+- re-scans: `rescan_*.py` and `rescan/`;
+- logs: `render.log`, `film-main.log`, `film-std.log`.
+
+### Slate
+
+Nothing new. No slate fact or script line changed. Round 1's three "slate statements that measure differently" still stand
+as written.

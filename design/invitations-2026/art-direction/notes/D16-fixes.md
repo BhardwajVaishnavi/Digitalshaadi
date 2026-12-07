@@ -196,3 +196,178 @@ card).
 ### Slate issues
 
 None found. No slate fact looks wrong; the departures above are geometry and type only.
+
+## Round 2 (7 December 2026): the verifier's V1–V7
+
+The must (V1) is fixed as the verifier specified and tested it. Each card now sets four font sizes, counted on the live
+page with spans included: the wedding card 120 / 60 / 40 / 36 px, the save-the-date 120 / 100 / 60 / 40 px. I compared
+the three cheap coulds before and after (V4 and V5 at 3×, V6 at 1×); each was clearly better, so all three are applied.
+V2 (should), V3 and V7 (coulds) are central by their own terms. I declined them here, with the reasons below; none
+needs a change in this design's files.
+
+Files changed (`design.json` is unchanged):
+
+- `designs/16-postmark-edition/wedding.html`: the labels' size and tops (V1), the hosts' "and" (V6), and the cancel's
+  comment.
+- `designs/16-postmark-edition/save-the-date.html`: the cancel's size and tops, and the engraving's clear box (V1).
+- `designs/16-postmark-edition/assets/postmark.js`: the far range's brink (V4) and the khejri's tufts (V5).
+- The two contact-sheet runs rewrote `films/16-postmark-edition/` and `films/16-postmark-edition-save-the-date/`.
+
+**No slate fact or script line changed.** Every word on both cards is as before, character for character. Two
+settings go back to the slate's own:
+
+- the save-the-date's JAISALMER and 2028 are 40 px again, the slate's size, now on the grown die;
+- the hosts' "and" is Outfit 40 px Regular, as the slate sets the host lines.
+
+**The final render has 0 problems and 0 warnings.** It is `render-design.cjs` with PDFs, at 03:15 UTC, after the last
+change to any source file (03:11). Both contact sheets were run at 03:14, also after that change, and print
+`warnings: []`. The main film is 28.263 s (open 3, wedding 3 and close 2 bars) and the save-the-date cut 15.632 s
+(open 2, close 2), as before.
+
+The departures from the slate's type, updated (the round-1 table otherwise stands):
+
+| what | slate | round 1 | now | finding |
+|---|---|---|---|---|
+| stamp labels | Outfit SemiBold 40 px | 34 px, top 386 | 36 px, top 385 | C6, V1 |
+| cancel words, wedding | 40 px | 36 px | 36 px (unchanged) | C5, V1 |
+| cancel words, save-the-date | 40 px | 36 px | 40 px, tops 621 / 670 | C5, V1 |
+| the hosts' "and" | Outfit 40 px (Regular) | Gloock 40 px | Outfit 400, 40 px | C7, V6 |
+
+### V1 · must · both · five font sizes per card: fixed
+
+- **Wedding.** `.label` goes from 34 px to 36 px, and the four label tops from 386 to 385.
+  - The strip's small lettering is now one size: the labels and the cancel's JAISALMER and 2028 are all Outfit
+    SemiBold 36 px, the labels in engraving blue and the cancel in the ring's ink. The 2 px near miss is gone.
+  - Measured on the render (ink, `full.png` against `art.png`): the caps run y 394–420, and the descenders of Sangeet
+    and Wedding reach 427.
+  - Above them there are 9 px of paper under the ring's foot (its lowest ink is at y 384). Below, the caps are 14 px
+    and the descenders 7 px above the frame's bottom rule (y 435).
+  - "Wedding" is 143 px wide and 15 and 18 px clear of its side rules. Mehendi is 19 / 21 px clear, Sangeet 20 / 22 and
+    Brunch 32 / 33.
+  - The worst contrast is 10.21:1.
+- **Save-the-date.** `.cancel` goes from 36 px to 40 px, JAISALMER's top from 623 to 621 and 2028's from 667 to 670.
+  The engraving's clear box under the words widens from `cancel.cx ∓ 104` to `∓ 112`, and its foot moves from
+  `cancel.cy + 64` to `+ 68`.
+  - JAISALMER's ink runs x 310–523, y 627–656, centred on the cancel's centre line (y 641). 2028's runs x 371–461,
+    y 676–705.
+  - JAISALMER's farthest corner is 108 px from the ring's centre, 14.5 px inside the inner ring's inner edge (122.5 px).
+    C5's complaint was about 8 px, on the old 260 / 236 die.
+  - The worst contrast is 10.91:1.
+- **Counted.** I read the computed `font-size` of every element with its own text, spans included, from both live
+  pages: the wedding card is 120 / 60 / 40 / 36 and the save-the-date 120 / 100 / 60 / 40. The hero-to-detail ratio
+  stays 3:1 on both cards (P11).
+- **Looked at:**
+  - the strip at 1×;
+  - the Wedding stamp, before and after, at 2×;
+  - the save-the-date's cancel, before and after, at 2×;
+  - the whole stamp, before and after, at 1×;
+  - both cards at phone width (`sheet-phone.png`).
+
+  The labels read as lettering on a stamp, not as buttons. JAISALMER at 40 px still reads as a strike across the ring.
+- **A side effect, checked and accepted: the slope's ripple marks were redrawn.**
+  - `PE.engraving` draws a ripple mark's lift from the seeded stream only for the marks it keeps. So the one extra mark
+    that the wider box leaves out shifts every mark drawn after it, and the rows nearer the viewer are a new seeded
+    draw.
+  - The slope has 32 marks where it had 40:
+    - inside the ring above the words, 15 (was 16);
+    - under the words, 1 (was 3);
+    - on the bars' side, 11 (was 13);
+    - right of the ring, 5 (was 8).
+  - At 1× and 2× the slope still reads as a sunlit slope with ripple marks. They thin toward the right, where the
+    cancel lands, as C1 intends, and the ring still lands on drawn ground above the words. I kept the verifier's tested
+    box.
+  - A note for whoever redraws the engraving for another destination: drawing `lift` whenever `keep` is true, before
+    the bounds and clear tests, keeps the slope stable when the cancel grows, so a box change drops only the marks it
+    touches.
+    - Tested in scratch: the ∓ 104, ∓ 112 and ∓ 120 boxes give 32, 31 and 30 marks, and the first two share 31.
+    - It is a new draw as well (31 marks here), so I have not applied it.
+
+### V2 · should (central) · main film · the card rebuilt and the strip bare: declined here, central by its own terms
+
+- The fix lives in `films/make-film.cjs` or `films/_engine/invite.js`. Both are shared files (PRODUCTION.md, ground
+  rule 1).
+- The design side is done, as the verifier says: `bars` {wedding: 3}, 28.263 s.
+- I did not take D18's design-side route (`"order": []` with `"bars": {"open": 6, "close": 2}`):
+  - PRODUCTION.md keeps `order` for a community's own function order. Brief 6.3 writes a single's main film as the
+    wedding card. D19's finisher declined the same route for that reason, and this design's verifier rules the design
+    side done.
+  - It would remove only the rebuild at 9–11 s. `make-film.cjs` writes `close_full` only for `--cut`, so the strip
+    would still show bare at 19 s.
+  - If the art director wants it before the central fix, it is a one-line change to the film block.
+- The re-run sheet still shows the card rebuilding at 9–11 s, and the strip alone at 19 s before the close re-strikes
+  by 21 s.
+- The central check stands: frames 9–11 s and 19–21 s must show the whole card.
+
+### V3 · could (central) · both films · the empty ring on the poster: declined here, central
+
+- The cancel's words must stay live text with the role `note` (W1). The card cannot put them on the poster; only the
+  poster filter in `textPlan()` in `invite.js` can.
+- I did not add a `data-poster` attribute: the engine would ignore it, so it would claim a behaviour the engine does
+  not have. D17's finisher declined an unread key for the same reason.
+- I did not move the cancel's words to `data-group="1"` either.
+  - They would land at about 1 s with the weekend line, instead of 4 s.
+  - But frame 0 would still show the ring empty.
+  - The timing of the strike is the slate's "central decision, not for the designer" (`film.engine_work`).
+- In the re-run, frame 0 of both films still shows the ring without its words. They land at 4 s in the main film and
+  at 2 s in the cut.
+
+### V4 · could · save-the-date · the far range's sharp dune: fixed
+
+- `brink: [[258, 206], [257, 214], [255, 223], [252, 232]]`; it was `…, [258, 223], [261, 232]]`.
+- The brink now runs down and west from the summit toward the viewer, as the near dunes' brinks do. The small dark face
+  is a slip face, not a curl.
+- Looked at before and after at 3×, and at 1× in the whole stamp. The cut's frame 0 shows the same art (parallax 0).
+
+### V5 · could · wedding · the Mehendi khejri's crown: fixed
+
+- In `tuft()`, the lobes now take `k = 0.94 + 0.16 * rnd()` and the notches `k = 0.72 + 0.16 * rnd()`. They were
+  1.00–1.06 and 0.80–0.87.
+- Every inner vertex of a tuft's top shifts by up to a third of a step either way (`(rnd() - 0.5) * 2 / 3`). The two
+  end vertices stay put, so each top still meets its fringe, and neighbouring vertices cannot cross.
+- It is still seeded (`C.rng(PE.SEED + 11)`). The extra draws touch only the crown, because nothing in the Mehendi
+  vignette draws from that stream after the tufts.
+- At 3× the seven tufts have lobes of different sizes and no shared scallop, so the crown no longer looks
+  cloud-pruned. At 1× and on the phone it is the same tree.
+
+### V6 · could · wedding · the hosts' "and": fixed
+
+- `class="tx gl"` becomes `class="tx"`: Outfit 400 at 40 px, the host lines' own weight and the slate's setting.
+- Side by side at 1×, the Gloock "and" was the heaviest small word in the host block. In Outfit, the three host lines
+  read as one group (P11).
+- Its baseline is on the host lines' 48 px pitch (ink y 763–792).
+- This takes back C7's Gloock connective. If the art director prefers the Gloock "and", restoring it is
+  `class="tx gl"`.
+- The card's sizes and families are unchanged.
+
+### V7 · could (central) · save-the-date cut · 15.632 s: declined here, central
+
+- The length is the engine's floor at 76 BPM: two bars each for the open and the close, plus the 3 s ending. D17, D18
+  and D20 have the same floor, and it goes with D17's VP9.
+- By the finding's own terms, the design-side `film.bpm` (80 or 84) needs the art director's nod.
+- The slate's film block leaves the tempo to the preset, and a faster tempo would also shorten the main film (27.0 s
+  at 80 BPM). Not applied.
+
+### What I ran and looked at in round 2
+
+- `render-design.cjs --no-pdf` after the changes, then again with PDFs: 0 problems and 0 warnings both times, and the
+  measured text zones are unchanged.
+- Measurements:
+  - the font sizes, read from the live pages with spans included;
+  - the ink extents, from `full.png` against `art.png`;
+  - the labels' clearances, measured on the render.
+- Images, each looked at once:
+  - the strip, with the Wedding stamp before and after at 2×;
+  - the coulds before and after (the khejri at 3×, the brink at 3×, the hosts at 1×);
+  - the save-the-date's cancel, before and after, at 2×;
+  - the whole stamp, before and after, at 1×;
+  - `sheet-phone.png`;
+  - both contact sheets.
+- Crops and scripts are in the scratch folder, under `work/D16/r2/`.
+- Facts rechecked:
+  - 3 to 6 February 2028 run Thursday to Sunday.
+  - At 8 pm IST on 4 February 2028 the moon is about 8.7 days old, about 64 % lit and waxing, as the Sangeet stamp
+    draws it.
+
+### Slate issues
+
+None found. No slate fact looks wrong.
