@@ -8,7 +8,11 @@
 // needed to the importer's minimum and kept on the card; text colours and lettering come from
 // each card's "site" block in design.json. A card whose art crowds the top or sides of its own text
 // zone (an arch head, a narrow window) sets "site": {"textZone": {"x", "y", "w", "h"}} in percent:
-// the website sets its first line at the zone's top, which the card's own text may not reach. Then run:
+// the website sets its first line at the zone's top, which the card's own text may not reach.
+// The wedding card is the main scene (used for every function without its own scene) unless design.json sets
+// "site_main": "<card name>" (a design whose wedding card is event-led may lead with a names-led card). A card's
+// "site": {"functions": [...]} offers its scene for several functions (a Roka card for ROKA and ENGAGEMENT).
+// Then run:
 //   npm run templates:import -- <out-pack-dir> --dry-run
 const fs = require('fs');
 const path = require('path');
@@ -24,6 +28,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const FN = { wedding: 'WEDDING', haldi: 'HALDI', mehendi: 'MEHENDI', sangeet: 'SANGEET', reception: 'RECEPTION',
   engagement: 'ENGAGEMENT', roka: 'ROKA', 'save-the-date': 'SAVE_THE_DATE', cocktail: 'SANGEET' };
 const STYLES = new Set(['ROYAL', 'FLORAL', 'MINIMAL', 'TRADITIONAL', 'MODERN', 'PHOTO', 'ILLUSTRATED']);
+const FUNCTIONS = new Set(['SAVE_THE_DATE', 'ROKA', 'ENGAGEMENT', 'HALDI', 'MEHENDI', 'SANGEET', 'WEDDING', 'RECEPTION', 'OTHER']);
 
 function zone(qa, site, note) {
   const emphasis = site.emphasis;
@@ -58,8 +63,14 @@ for (const dir of dirs) {
     const site = c.site || {};
     const file = `${meta.slug}-${fn}.png`;
     fs.copyFileSync(art, path.join(OUT, file));
+    const own = Array.isArray(site.functions) && site.functions.length ? site.functions : null;
+    if (own) {
+      const bad = own.filter((f) => !FUNCTIONS.has(f));
+      if (bad.length) throw new Error(`${meta.slug}: ${fn}: site.functions has ${bad.join(', ')} (allowed: ${[...FUNCTIONS].join(', ')})`);
+      report.push(`${meta.slug}: ${fn}: offered for ${own.join(' and ')} (site.functions)`);
+    }
     const sc = {
-      functions: [FN[fn] || (c.function || 'OTHER').toUpperCase()],
+      functions: own || [FN[fn] || (c.function || 'OTHER').toUpperCase()],
       background: file,
       palette: site.palette,
       textZone: zone(qa, site, (m) => report.push(`${meta.slug}: ${fn}: ${m}`)),
@@ -72,7 +83,10 @@ for (const dir of dirs) {
     return { fn, sc };
   }).filter(Boolean);
   if (!cards.length) continue;
-  const main = cards.find((c) => c.fn === 'wedding') || cards[0];
+  const lead = meta.site_main ? cards.find((c) => c.fn === meta.site_main) : null;
+  if (meta.site_main && !lead) report.push(`${meta.slug}: site_main "${meta.site_main}" is not one of its rendered cards; the wedding card leads`);
+  if (lead) report.push(`${meta.slug}: the ${lead.fn} card is the main scene (site_main)`);
+  const main = lead || cards.find((c) => c.fn === 'wedding') || cards[0];
   const entry = {
     slug: meta.slug,
     title: (meta.title || meta.slug).slice(0, 40),
@@ -89,6 +103,11 @@ for (const dir of dirs) {
     backdrop: main.sc.backdrop,
   };
   const scenes = cards.filter((c) => c !== main).map(({ sc }) => sc);
+  const seen = new Set();
+  for (const f of [...main.sc.functions, ...scenes.flatMap((sc) => sc.functions)]) {
+    if (seen.has(f)) throw new Error(`${meta.slug}: ${f} is given two scenes (the website allows one scene per function)`);
+    seen.add(f);
+  }
   if (main.fn !== 'wedding') scenes.unshift({ ...main.sc });   // keep the main card's own function explicit
   if (scenes.length) entry.scenes = scenes;
   manifest.push(entry);

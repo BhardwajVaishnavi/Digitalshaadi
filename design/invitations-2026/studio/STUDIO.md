@@ -270,6 +270,10 @@ The website sets its first line at the zone's top and spreads its lines to the b
 text may run: if the art crowds the measured zone (an arch head narrowing above your first line, a frame
 close to the sides), set `"textZone": {"x", "y", "w", "h"}` (percent of the card) in the card's `site` block
 to the area that is really clear (the pilot's wedding uses `{"x": 20, "y": 29, "w": 60, "h": 50}`).
+The wedding card is the website's main scene, used for every function that has no card of its own. A design
+whose wedding card is event-led can lead with a names-led card instead: set `"site_main": "<card name>"` at the
+top of `design.json` (D17 leads with its save-the-date). A card that suits more than one function lists them
+in its `site` block, `"functions": ["ROKA", "ENGAGEMENT"]`; each function may have only one scene.
 
 The `film` block (optional) sets the e-invitation film: `preset` (the score: yaman-sitar,
 bhupali-santoor, khamaj-bansuri, kafi-dholak, hijaz-qanun, mohanam-veena, hamsadhwani-veena,
