@@ -79,9 +79,9 @@ calls `NP.gaagar(592, 739, {h: 220})`.
 - The diamond is four lozenges, split by the diagonals. The top and bottom lozenges have horizontal floats in #F2C46B;
   the left and right ones have vertical floats in #E6B254. So the light changes between them, and the same valley runs
   along both diagonals.
-- There are nine passes in stitching order, each a `g[data-step="1…9"]` in `g#bagh-rows`. Each pass holds one row of
-  the top or bottom lozenge (`path.h`) and one column of the left or right one (`path.v`). Pass 5 is the square float at
-  the centre.
+- There are nine passes in stitching order in `g#bagh-rows`. Each pass holds one row of the top or bottom lozenge
+  (`path.h`) and one column of the left or right one (`path.v`). Pass 5 is the square float at the centre. (This round
+  put `data-step` on the nine wrapper `g`s; round 2 (V1) moved it onto the paths, as the handbook asks: see Round 2.)
 - No per-float shadow or highlight: flat tones and the card's tooth.
 - **Checked.** At 4× it reads as floss, not bars. On the phone the two tones read as a darned diamond, not a plain
   rhombus.
@@ -220,7 +220,7 @@ with the instruction to carry it into the Canva notes at import.
 |---|---|---|---|
 | tacking stitch | dashes 9-12, gaps 7-9, 3 px thread, 10-14 px in | 14-22, 8-14, 4 px, 12 px in ±3; madder mix over ivory floss | C2 |
 | cloth edge | 1 px contact shadow at 20% | 0-1 px wobble, hem crest, fold line, soft shadow at 25-35% | C14, C6 |
-| bagh | nine 3 px #F2C46B rows on a 10 px pitch, each a path | 7.5 px floats on 10 px, two directions and tones; nine passes, each a `g` of two paths | C3 |
+| bagh | nine 3 px #F2C46B rows on a 10 px pitch, each a path | 7.5 px floats on 10 px, two directions and tones; nine passes, each a `g.pass` of two paths sharing one `data-step` (round 2, V1) | C3 |
 | gaagar | five diyas with flat teardrop flames | darned in floss; flames of satin floats; three lamps in front, two behind | C1 |
 | poster headlines | 120 px | 160 px, line-height 1.5 | C7 |
 | formal secondary lines | 40 px | 32 px | C8 |
@@ -235,7 +235,10 @@ The Maiyan's madder thread, in place of the slate's #c98a1f (which vanishes on t
 and is unchanged.
 
 For the central film work: the slate's bagh "stitches itself row by row" from nine darn rows kept as separate paths.
-The nine passes are now `g[data-step]` groups, each holding two paths (`path.h`, `path.v`), so animate them per group.
+Corrected in round 2 (V1) to the handbook's form: nine passes in stitching order, each pass's `path.h` and `path.v`
+sharing one `data-step` from 1 to 9 (pass 5 is a single path), so 17 `path[data-step]` and no `g[data-step]`. The engine
+stitches them from `path[data-step]` alone, as it does S03's alpana. (Round 1 put the number on the wrapper `g`s and
+asked the engine to animate per group; that request is withdrawn.)
 
 ### Checks
 
@@ -279,3 +282,102 @@ The nine passes are now `g[data-step]` groups, each holding two paths (`path.h`,
   - ੴ 16 px under the band pressed against the cloth;
   - the Jaggo crop stopped 2-8 px inside the hem, 27 px short of each trim;
   - 21 bars at 76 bpm ran 69.3 s against §6.3's 45-65 s.
+
+## Round 2 (7 December 2026, UTC)
+
+Input: `S04-verify.md` round 1, findings V1 (must), V2 (must) and V3 (could). My crops and scripts are in
+`/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/S04/fin2/`.
+
+Outcome:
+- V1 and V2 are fixed. V3 is applied, with its 40 px clause widened so that the sentence holds on all five cards.
+- Nothing is declined.
+- No slate fact or script line changed, and no card moved a pixel: all 17 renders are byte-identical to the verifier's.
+
+Files changed:
+- `assets/phulkari.js`: `NP.bagh` (three lines) and its two comments.
+- `wedding.html`: the comment above `#bagh-diamond`.
+- `design.json`: the Mehndi's `site.palette.accent` and one phrase of `concept`.
+- `S04-design.md`: the engine-hook bullet in §3, and a pointer from the §1.3 plan to §3.
+- This file: the round-1 C3 bullet, the art-director table row and the central-work note, each marked as amended in
+  round 2.
+- Through make-film: `films/04-nanis-phulkari/` (`cards/`, `film.json`, `beats.json`, `out/contact.png`).
+
+### Fixed
+
+**V1 (must): the bagh's film hook is in the handbook's form.**
+- In `NP.bagh`, each `path.h` and `path.v` now carries `data-step="m"` (1-9), including the centre pass's single
+  `path.h`. The nine wrappers are `<g class="pass">` and carry no step.
+- **In node.** I ran `NP.bagh(540, 1550)` in a VM with `craft.js` and `phulkari.js`:
+  - it emits 17 `path[data-step]` and 0 `g[data-step]`;
+  - steps 1-4 and 6-9 each have one `path.h` and one `path.v`, and step 5 is one `path.h`;
+  - with the hook attributes stripped, the string is identical to round 1's, and every `d` and fill is unchanged.
+- **In the live page.** I loaded `wedding.html` in Chromium and waited for `window.ready`:
+  - `#bagh-diamond` holds 17 `path[data-step]`, in document order 1h 1v 2h 2v … 9h 9v, never decreasing;
+  - there is no `g[data-step]`, and nothing on the card but a path carries `data-step`;
+  - nine `g.pass` sit under `g#bagh-rows`, and `path#bagh-ground` is kept;
+  - `#bagh-diamond` is a top-level `.layer` in `#card`.
+- **The notes now agree.** Each of these says the same thing: nine passes, each pass's `path.h` and `path.v` sharing
+  one `data-step` from 1 to 9, pass 5 a single path, 17 `path[data-step]` and no `g[data-step]`.
+  - The `phulkari.js` header and the comment above `NP.bagh`.
+  - The `wedding.html` comment. It also gives the measured 79 px of air above the diamond, in place of 76 (the last
+    text ink ends at y 1423 and the diamond's ink starts at y 1503).
+  - `S04-design.md` §3, rewritten as built: centre 540, 1550; floats 7.5 px in two tones. It says it supersedes the
+    §1.3 plan, and §1.3 now points to it.
+  - The central-work note above, which is corrected. Round 1's request to animate per group is withdrawn.
+- The render shows no change (Checks), as expected: the step is an attribute and draws nothing.
+
+**V2 (must): the Mehndi's site accent clears 4.5:1.**
+- `design.json` `cards[MEHENDI].site.palette.accent` is now **#e6a94f**, kesri mixed 12% toward the Mehndi's cream ink
+  #f2e9d6. It was #e4a03c.
+- **Measured** on `mehendi.art.png` inside the declared zone {10, 40, 80, 36}: 4.82:1 against the zone's mean and
+  4.62:1 against its lightest 0.5%. It was 4.46 and 4.27.
+- All 15 site text colours now pass. The lowest is this accent (4.62 at worst); the next are the Maiyan soft (4.94 mean,
+  4.77 worst) and the Reception accent (5.08 mean, 4.91 worst).
+- **Looked at.** I set the new colour as 56 and 40 px text on the Mehndi's art, beside the old one. It is still the
+  suite's kesri, a shade lighter, and it reads more clearly on the green.
+- The card is unchanged. It sets no kesri text on the Mehndi, and its thread stays the slate's #e4a03c.
+
+**V3 (could): the concept says what the type does.**
+- In `design.json` `concept`, "Alegreya italic and roman at one size for everything else" now reads "Alegreya italic and
+  roman for everything else (32 px for the formal cards’ hosts, invitation and parents; 40 px for every other line, the
+  date, time and place among them)".
+- One change from the verifier's wording, which named 40 px only for the date, time and place. The function cards'
+  guest line and notes, and the "and" between the names, are also 40 px (checked in the cards' classes). So the
+  sentence says "every other line", which is true on all five cards.
+
+### Declined
+
+None.
+
+### Checks
+
+- **Render.** `render-design.cjs` with PDFs, 02:55-02:56 UTC: 0 problems, 0 warnings, exit 0.
+  - All 17 PNGs are byte-identical to the verifier's 02:42 render: five cards × full, art and phone, and both sheets.
+  - The hook moves no pixel, and design.json's site block and concept are not drawn.
+- **Film.** `make-film.cjs --contact-only`, run twice (02:57 and 02:59): 63.0 s, 21 bars at 84 bpm, `warnings: []`.
+  - The two runs are byte-identical to each other.
+  - Against the verifier's 02:46 run, these are byte-identical: the five `layers.json`, `film.json`, `beats.json`, and
+    54 of the 55 layer and text images.
+  - The one exception is the Jaggo's date text image (`T2-date.png`). It differs by anti-aliasing only: alpha within
+    63/255 at glyph edges, coverage −0.09%, and the same centroid to 0.005 px. That moves frames 27-33 of the contact
+    sheet by at most 4 levels.
+  - It is not this round's edit. Exporting the Jaggo card from a scratch copy gives today's bytes with round 1's
+    `phulkari.js` (from git HEAD) and with this round's alike. No shared film tool (`films/_engine`, `make-film.cjs`,
+    `tools/export-layers.cjs`) changed in between.
+- **Looked at,** once each:
+  - the sheet;
+  - the bagh at 4× on the card and on the phone render, still darned floss in four lozenges;
+  - the contact sheet: frame 0 is the finished poster with names, date and bagh; the bagh is in place through the Anand
+    Karaj scene (35-45 s); the close holds the names and the date;
+  - the Mehndi accent set as text on its art.
+- The design folder holds only the cards, `design.json`, `assets/` and `out/`.
+
+### Slate observations (no card change)
+
+- From round 1, still open: the slate calls the Anand Karaj card "thirteen lines", but its own list counts fourteen
+  (thirteen only if the "and" between the names is not a line). The card follows the list.
+- For the art director: the slate's Mehndi accent #e4a03c is 4.63:1 on the flat #2d4630 and under 4.5:1 on the textured
+  card. So it is not text-grade on that card.
+  - The site accent is now #e6a94f.
+  - The card keeps #e4a03c for its thread only, as the slate uses it.
+- The round-1 departures still need sign-off. Clearing the 84 bpm tempo with the music team is still open.

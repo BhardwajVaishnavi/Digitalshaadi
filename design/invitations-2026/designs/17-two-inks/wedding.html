@@ -56,8 +56,8 @@
   const V = { cx: 436, cy: 700, r: 320 }, I = { cx: 694, cy: 780, r: 270 };
   document.getElementById('bg').innerHTML = TI.paper(17);
   document.getElementById('vermilion').innerHTML = TI.discLayer('v', V, TI.INK.vermilion, 23, null);
-  // seeds: one ink recipe, the seeds chosen so that no disc is lighter at its centre than at its rim (within 1 L*)
-  document.getElementById('indigo').innerHTML = TI.discLayer('i', I, TI.INK.indigo, 73, TI.REG);
+  // seeds: one ink recipe, the seeds chosen so that no disc is lighter at its centre than at its rim (within 1 L*) and no indigo speckles more at phone width than its card's vermilion (V3)
+  document.getElementById('indigo').innerHTML = TI.discLayer('i', I, TI.INK.indigo, 17, TI.REG);
   // the date knocked out of the lens is paper, the colour of a pinhole, so no pinhole opens beside it. Boxes
   // [x, y, w, h]: the ink of "Saturday", "20", "November" and "2027" (x 494–666 y 634–670, x 478–678 y 687–820,
   // x 484–677 y 843–872, x 536–623 y 896–925), padded 12 px above and below and 24 px at the line's ends, where a

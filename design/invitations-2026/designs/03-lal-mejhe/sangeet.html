@@ -16,9 +16,10 @@
       font-kerning:normal;font-variant-ligatures:common-ligatures}
   .it{font-style:italic}
   .bn{font-family:'Tiro Bangla',serif;font-size:44px;line-height:1.6;font-variation-settings:normal}
-  .hero{font-size:130px;line-height:1;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1;color:var(--accent)}
+  .hero{font-size:130px;line-height:1.07;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1;color:var(--accent)}
   .name{font-size:100px;line-height:1;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1}
-  .date{font-size:44px;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1}
+  /* the date in the details' own 9 pt cut, a size up, so it leads its group */
+  .date{font-size:44px}
   [data-role="date"],[data-role="time"]{font-variant-numeric:lining-nums}
   [data-role="connector"]{height:210px}
 </style></head><body>
@@ -26,7 +27,7 @@
   <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
   <svg class="layer" id="alpana" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
 
-  <div class="tx hero" data-role="title" data-group="3" style="top:196px">Sangeet<br>Sondhya</div>
+  <div class="tx hero" data-role="title" data-group="3" style="top:191px">Sangeet<br>Sondhya</div>
   <div class="tx bn" lang="bn" data-role="subtitle" data-group="3" style="top:492px">তুমি রবে নীরবে হৃদয়ে মম</div>
   <div class="tx" data-role="connector" data-group="3" style="top:612px"></div>
   <div class="tx name" data-role="bride" data-group="3" style="top:898px">Srijita</div>
@@ -39,21 +40,24 @@
 <script>
 (function () {
   // Songs inside the house, the night card: a green-black oxide floor (never black) and the barest drawing of the
-  // suite: three conches laid on the floor in pale gold, each drawn the way a finger draws it, in at the pointed canal,
-  // round the body and into the whorl. The prajapati under the Tagore line carries a conch in each forewing.
+  // suite: three shankhas laid together on the floor at the foot, under the text, in pale gold, each drawn the way a
+  // finger draws it (the outline in one stroke round the body, over the stepped spire and back; the lip; the sutures).
+  // The two below lie spire to spire with their canals pointing out; the smaller one rests across them. The prajapati
+  // under the Tagore line carries a small shankha along each forewing.
   const P = LM.PAL.sangeet;
-  document.getElementById('bg').innerHTML = LM.floor({ ground: P.ground, seed: 23, fillet: P.paste, arcs: 0.01 });
+  document.getElementById('bg').innerHTML = LM.floor({ ground: P.ground, seed: 23, card: 3, arcs: 0.012,
+    keep: [248, 115, 983, 1574], fillet: P.paste });
 
   const dr = LM.drawing({ seed: 23 });
-  // each lies on the floor as a shell does, on its side; three sizes, three headings
-  LM.shankha(dr, { x: 118, y: 330, size: 200, deg: -24 });
-  LM.shankha(dr, { x: 116, y: 930, size: 160, deg: 200, flip: -1 });
-  LM.shankha(dr, { x: 232, y: 1690, size: 280, deg: -6 });
+  // (sized so the cluster keeps about 30 px of floor above the skirting's fillet and stays below the site's text field)
+  LM.shankha(dr, { x: 477, y: 1760, size: 248, deg: 186 });
+  LM.shankha(dr, { x: 759, y: 1760, size: 248, deg: -6, flip: -1 });
+  LM.shankha(dr, { x: 612, y: 1646, size: 186, deg: -8, sutures: 1 });
 
   document.getElementById('alpana').innerHTML =
     `<defs>${LM.defs('al', { seed: 23 })}</defs><g filter="url(#al-grit)">${dr.svg({ fill: P.accent })}</g>`;
 
-  // the prajapati: cream wings, a pale-gold conch in each forewing
+  // the prajapati: cream wings, a pale-gold shankha along each forewing
   document.querySelector('.tx[data-role="connector"]').innerHTML =
     LM.prajapatiSVG({ fill: 'conch', paste: P.paste, accent: P.accent, prefix: 'pj', seed: 23 });
   window.ready = Promise.resolve();

@@ -143,10 +143,12 @@
   // point or notch is finer than 4 px
   const tuft = (cx, cy, rx, ry, rnd) => {
     const v = [];
-    // the top, from the right round to the left, a notch every second vertex
+    // the top, from the right round to the left, a notch every second vertex; the notches vary in depth and the inner
+    // vertices shift by up to a third of a step, so no two tufts share one even scallop
     const nt = Math.max(6, 2 * Math.round((Math.PI * (rx + ry)) / 2 / 12));
     for (let i = 0; i <= nt; i++) {
-      const a = -(i / nt) * Math.PI, k = i % 2 ? 0.8 + 0.07 * rnd() : 1 + 0.06 * rnd();
+      const j = i > 0 && i < nt ? (rnd() - 0.5) * (2 / 3) : 0;
+      const a = -((i + j) / nt) * Math.PI, k = i % 2 ? 0.72 + 0.16 * rnd() : 0.94 + 0.16 * rnd();
       v.push([cx + rx * Math.cos(a) * k, cy + ry * Math.sin(a) * k]);
     }
     // the underside, from the left back to the right: drooping ends with notches between them
@@ -391,7 +393,7 @@
       // soft humps either side
       D(0, { soft: true, foot: 233, wind: [[-30, 229], [10, 227], [40, 225]], lee: [[40, 225], [80, 229], [118, 232]] }),
       D(0, { closed: true, foot: 233, wind: [[118, 232], [160, 226], [200, 217], [232, 210], [250, 207], [258, 206]],
-        lee: [[258, 206], [262, 210], [268, 217], [274, 224], [280, 229], [290, 232], [304, 233]], brink: [[258, 206], [257, 214], [258, 223], [261, 232]] }),
+        lee: [[258, 206], [262, 210], [268, 217], [274, 224], [280, 229], [290, 232], [304, 233]], brink: [[258, 206], [257, 214], [255, 223], [252, 232]] }),
       D(0, { soft: true, foot: 234, wind: [[304, 233], [340, 229], [372, 224], [394, 222]], lee: [[394, 222], [430, 225], [490, 231]] }),
       // the second dune, on the right: a rounded back to the west, its face running out of the picture
       D(1, { enter: true, foot: 338, wind: [[200, 318], [240, 302], [284, 284], [326, 268], [364, 255], [390, 248], [404, 246]],

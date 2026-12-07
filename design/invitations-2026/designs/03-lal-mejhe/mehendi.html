@@ -43,11 +43,11 @@
   // smaller towards the new growth at the top, a bindu at each leaf's node, three closed buds, and tendrils that close
   // into tight spirals. The text block sits lower than on the Gaye Holud, so the creeper climbs past the headline.
   const P = LM.PAL.mehendi;
-  document.getElementById('bg').innerHTML = LM.floor({ ground: P.ground, seed: 23, card: 2, arcs: 0.012,
+  document.getElementById('bg').innerHTML = LM.floor({ ground: P.ground, seed: 23, card: 2, arcs: 0.008,
     keep: [324, 115, 918, 1613], fillet: P.paste });
 
   const dr = LM.drawing({ seed: 23 });
-  const leaf = (y, side, len) => ({ y, kind: 'leaf', side, len, wid: Math.round(14 + len * 0.29), bend: -side * 8, bindu: true });
+  const leaf = (y, side, len) => ({ y, kind: 'leaf', side, len, wid: Math.round(10 + len * 0.34), bend: -side * 8, bindu: true });
   const bud = (y, side) => ({ y, kind: 'bud', side, angle: 54, stalk: 34, bend: -side * 34 });
   const curl = (y, side, r0) => ({ y, kind: 'curl', side, r0, r1: 11, turn: 560 });
   const top = [234, 236];

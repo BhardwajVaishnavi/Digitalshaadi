@@ -291,3 +291,145 @@ the herd's rows (2079–2826, the rosette row excluded):
 - **The border's upper rule.** The art source gives it as y 263–277. Rule-length gold runs reach y 279 in places,
   and the designer's per-column trace also follows vine tendrils down to y 291. The vine then starts at about y 280–286
   depending on the column.
+
+## Round 2 (run of 7 December 2026): the verifier's V1 and V2
+
+Both musts are fixed where they were, in the shared asset `assets/herd-met-65576.webp`. Scanning every other place
+where the herd's mask meets leaf found five more cuts of the same kind that the earlier rounds had missed: cow 41's
+hind hoof (fixed with V1) and F2–F5 below. They are fixed by the same rules. Nothing was declined.
+
+**No slate fact or script line changed, and no HTML, design.json or credit.** The only file changed is
+`designs/18-godhuli-bela/assets/herd-met-65576.webp` (still 1840 × 745; 488,928 → 491,358 bytes), plus the render
+outputs and the two contact-sheet runs.
+
+Note for anyone diffing against git: the central snapshot `e47dc80` (02:51 UTC) caught an intermediate version of the
+asset (491,148 bytes: V1, the hoof and V2, without F2–F5). The final file went in at 02:54 UTC.
+
+### How the asset was patched
+
+`frieze.py` was not re-run. Its `give` moves silver only, so it cannot hand gold back to a kept cow, and it needs
+scipy, which no Python here had. Instead `patch_r2.py` patches its lossless output (`work/D18/frieze-src.png`) and its
+saved mask (`frieze-debug.npz`), using `frieze.py`'s own rules:
+
+- each restored object is a whole connected piece of the master's leaf, brought back through the one levels move
+  (R ×1.032 −8, G ×0.968 +8, B ×0.763 +40.5) with 3 px of its own ground;
+- leaf of a removed cow, with its painted rim within 2 px, stays out, and the mask keeps 1 px clear of it; holes are
+  filled;
+- removed leaf that falls inside a kept object's margin is filled with the ring median of the local ground plus the
+  matched grain (`frieze.py`'s noise, same seed);
+- the 3 px just outside each changed edge is backed by the local ground colour plus the same grain;
+- alpha is recomputed over the whole crop with the mask's 0.8 px gaussian feather.
+
+The encode is sharp WebP, quality 90, alphaQuality 100, effort 6. On the old `frieze-src.png` these settings reproduce
+the old asset byte for byte, so they are the designer's. Outside the patched zones (grown by 8 px):
+- alpha is identical;
+- the colour moves by WebP's block noise only (mean 1.46 levels, p99 7, max 18);
+- the encode's error against its lossless source is unchanged (2.897 levels per channel, old and new).
+
+**If `frieze.py` is ever re-run, re-apply `patch_r2.py` to its output, or these fixes are lost.**
+
+### V1 · must · both cards · cow 41's tail and rump, two star-flowers: fixed
+
+What the straight cut at x ≈ 2651–2662 had taken (source px), now restored whole from the master:
+
+- **Cow 41's tail**, with the top of the rump where it leaves the body:
+  - its root and loop (y 2158–2200), and the descending stroke with its tuft (x 2690–2697, down to y 2235);
+  - in rows 2204–2228 the old edge was the rump's own painted edge (the master has ground between rump and tail
+    there), so it stays where it was.
+- **Cow 41's hind hoof** (x 2650–2665, y 2311–2334), not in the verifier's list: the 41/23 label line had cut it flat
+  at y 2311.
+- **The two halved star-flowers** below the hind leg: x 2674–2705, y 2256–2286 (326 of its 485 px had been cut away)
+  and x 2664–2693, y 2290–2319 (181 of 448; the same label line had also squared off its lower petals).
+- **The star-flower inside the tail loop** (x 2659–2689, y 2175–2204, 471 px). The designer had dropped it whole, which
+  the rule allows, but with the loop back an empty loop would not be the painter's.
+
+Cow 41 now shows all 9,185 px of its gold (8,234 before), and each star-flower shows whole. The mask gains 3,531 px.
+
+Cow 10 stays removed, and none of its silver was pasted. 13 px of the restored pieces fall under the silver test
+(r − b 13–39). All are warm (r > g > b) soft edges of the gold tail stroke and of the second star-flower, in pieces
+that are 99 % gold. No removed leaf fell inside the new margins.
+
+Checked at 3× against the master and at 300% on the card:
+- the rump and the tail loop as painted;
+- all three star-flowers whole;
+- no straight edge through any leaf;
+- no step in tone or grain at the new edges.
+
+### V2 · must · both cards · the leftover foreleg above calf 31: fixed (the star-flower kept whole inside the box)
+
+- The mask is cleared over source x 2574–2593, y 2476–2515, as asked. Visible leaf in that box, outside the kept
+  star-flower: 273 px before, 0 now. The calf keeps its mask from y 2516 down, with its 3 px margin.
+- **One change from the verifier's box.** The star-flower's left petal reaches x 2592, not 2594. Clearing the box as
+  given would have clipped the petal, the fault V1 is about. So the star-flower (x 2592–2622, y 2482–2511, 430 px) is
+  kept whole with its own 3 px margin. The 45 leg pixels that fall inside its margin or the calf's are filled with
+  ground (ring median plus grain).
+- Checked at 6× against the master and at 300% on the card:
+  - no silver above the calf;
+  - the calf's collar, legs and tail untouched;
+  - the star-flower whole.
+
+### The same fault elsewhere: F2–F5, fixed
+
+Two scans of the whole asset looked for it:
+- every place where the mask's edge runs through leaf (master luminance 75 or more);
+- every piece of leaf only partly inside the mask.
+
+Besides V1, V2 and the hoof they found four more:
+
+- **F2 · cow 20's tail tuft** (x 2518–2531, y 2427–2460), cut away by cow 23's bay: 7 of its 169 px had shown.
+  Restored with its own ground. 5 px of cow 23's leaf at the tuft's tip became ground.
+- **F3 · a star-flower 29 % cut away** (x 2536–2563, y 2460–2487: the stalk and the right petal), also by cow 23's
+  bay. Restored whole, gold only, because it touches cow 23's silver leg, which stays out.
+- **F4 · a light line over calf 13's back** (x 1233–1245, y 2151–2154; 21 px). It is the bottom row of removed cow 3's
+  hoof. The segmentation gave it to the calf, so neither cow 3's removal nor the designer's cut round the calf took
+  it. It sat 1–2 px above the calf's back, with a dark row between. Filled with ground; the calf's own edge is
+  untouched.
+- **F5 · a petal tip** (11 px at x 2817–2821, y 2606–2609) of the star-flower at x 2796–2825, y 2592–2612, cut by
+  cow 32's bay. Restored.
+
+What the scans still show is meant to be there:
+- the stubs of removed cows 2, 3, 7 and 40, under the designer's ground fill;
+- the designer's hand-traced cuts at cows 11, 13 and 42, between touching cows;
+- 6–10 px contacts where the F3 and V2 star-flowers and the calf touch cow 23's removed leg.
+
+No kept animal or star-flower is now cut by a bay, so the concept's "every cow is a painter's, whole" (W1) holds.
+
+### Check
+
+- `render-design.cjs`: **0 problems**. The same 6 warnings as round 1: overlapping text boxes from Vesper Libre's tall
+  content box; no ink touches.
+- The herd's rows (y 1505–1920) are pixel-identical in the two renders, so every crop below stands for both cards.
+- The changes start at about card y 1547, below the herd's top (y 1507), so the text zones and site blocks are
+  untouched.
+- Looked at:
+  - the right bay at 1:1 (card x 760–1080, y 1440–1920);
+  - 300% of card x 880–1015, y 1540–1770 (V1, V2, F2 and F3), and of F4 and F5;
+  - `out/sheet.png` and `out/sheet-phone.png`.
+- The bay reads as painted. Cow 41 ends in its rump and tail loop among whole star-flowers, and nothing stands on the
+  calf.
+
+### Films (contact sheets only)
+
+- **Main**: 25.105 s, 26 frames, `"warnings": []`. The herd layer is re-cut from the new asset. It reads as in
+  round 1.
+- **Save-the-date cut**: 15.632 s, 16 frames, `"warnings": []`. It reads as in round 1.
+
+### Scratch
+
+In `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/D18/r2fix/`:
+
+- `patch_r2.py` (the patch), with `common.py`, the report `patch_r2-report.json`, the lossless result
+  `frieze-src-r2.png`, and the new mask and fill map in `frieze-debug-r2.npz`;
+- `pylib/`: scipy, installed there for these scripts (nothing installed system-wide);
+- scans and measures: `cutscan.py`, `partscan.py`, `cover.py`, `hidden41.py`, `legleft.py`, `silver13.py`,
+  `f4prof.py`, `outside.py`;
+- node helpers: `enc.cjs` (the encoder), `dec.cjs`, `cmp3.cjs`, `quad.cjs`, `cardcrops.cjs`, `cardiff.cjs`;
+- crops: `v1-before-3x.png`, `v1-after-3x.png`, `hoof-before-3x.png`, `v2-before-6x.png`, `v2-after-6x.png`,
+  `fix-f2f3-5x.png`, `fix-f4f5-8x.png`, `card-final-crops.png`;
+- the old asset as `herd-met-65576.before.webp`;
+- logs: `render-final.log`, `film-main.log`, `film-std.log`.
+
+### Slate
+
+Nothing new. No slate fact or script line changed, and round 1's three "slate statements that measure differently"
+still stand as written.

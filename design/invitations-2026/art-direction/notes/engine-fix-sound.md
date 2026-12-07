@@ -53,8 +53,8 @@ Done:
 - *Corrected in round 2.* This round did not tune every drum, as the bullet above once claimed. The tabla's bayan and
   the dholak's bass head still glided to fixed pitches (about 121, 136 and 148 Hz; 122 and 144 Hz), outside the raga
   in most keys, and the closed strokes sat sharp of Sa: 1.02 × Sa on the tabla (34 cents), 1.01 × Sa on the
-  mridangam (17 cents). The bayan's 121 Hz was the strongest partial of the main film's final sam. Round 2 (R1)
-  tunes all of them.
+  mridangam (17 cents). The bayan's 120 Hz, 42 cents flat of Dha, was the strongest partial in the second after the
+  main film's final sam (56.95–57.95 s). Round 2 (R1) tunes all of them.
 - The final strike moved from Pa to Sa. On Pa, the bell's hum and prime ring far longer than a string, so they were
   the strongest peaks of the last 3 s and buried the final Sa (F5's complaint about the end). On Sa, the final Sa is
   the strongest peak of the last 3 s on all ten presets.

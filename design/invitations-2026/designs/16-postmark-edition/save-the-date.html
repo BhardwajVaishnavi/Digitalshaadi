@@ -20,7 +20,7 @@
   .mid{font-size:60px}
   .big{font-size:100px;line-height:1}
   .hero{display:block;font-size:120px;line-height:1;margin-top:7px}
-  .cancel{width:260px;text-align:center;color:var(--cancel);font-weight:600;font-size:36px;line-height:1}
+  .cancel{width:260px;text-align:center;color:var(--cancel);font-weight:600;font-size:40px;line-height:1}
   [data-role="date"],.cancel{font-variant-numeric:lining-nums}
 </style></head><body>
 <main id="card" data-function="SAVE_THE_DATE">
@@ -28,8 +28,8 @@
   <svg class="layer" id="stamp" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
   <svg class="layer" id="postmark" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
 
-  <div class="tx cancel" data-role="note" data-group="3" style="left:287px;top:623px">JAISALMER</div>
-  <div class="tx cancel" data-role="note" data-group="3" style="left:287px;top:667px">2028</div>
+  <div class="tx cancel" data-role="note" data-group="3" style="left:287px;top:621px">JAISALMER</div>
+  <div class="tx cancel" data-role="note" data-group="3" style="left:287px;top:670px">2028</div>
   <div class="tx gl big" data-role="names" data-group="3" style="top:869px">Rhea &amp; Aman</div>
   <div class="tx semi caps" data-role="title" data-group="2" style="top:1025px">SAVE THE DATE</div>
   <div class="tx gl mid" data-role="date" data-group="4" style="top:1088px">Saturday<br><span class="hero">5 February 2028</span></div>
@@ -54,7 +54,7 @@
 
   // the engraving, in the picture's own coordinates; no ink under the postmark's words or its bars
   const E = PE.engraving(P.w, P.h, { id: 'eng', clear: [
-    { x0: cancel.cx - 104 - P.x, y0: cancel.cy - 22 - P.y, x1: cancel.cx + 104 - P.x, y1: cancel.cy + 64 - P.y },
+    { x0: cancel.cx - 112 - P.x, y0: cancel.cy - 22 - P.y, x1: cancel.cx + 112 - P.x, y1: cancel.cy + 68 - P.y },
     { x0: -80, y0: cancel.cy - 33 - P.y, x1: cancel.cx - R - 12 - P.x + 8, y1: cancel.cy + 33 - P.y },
   ] });
   const o = FR.inset + FR.lw / 2;

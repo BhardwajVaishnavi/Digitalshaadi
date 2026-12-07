@@ -43,7 +43,7 @@
   // tattwa: a red-oxide fish in each forewing and a betel leaf in each hindwing.
   const P = LM.PAL.haldi;
   document.getElementById('bg').innerHTML = LM.floor({ ground: P.ground, seed: 23, card: 1, arcs: 0.012,
-    keep: [270, 115, 961, 1344], border: { fill: P.accent, h: 120 }, skirting: P.ink, fillet: P.paste });
+    keep: [270, 115, 961, 1344], border: { fill: P.accent, h: 144 }, skirting: P.ink, fillet: P.paste });
 
   const dr = LM.drawing({ seed: 23 });
   // ripe ears: the stalk stands and the head bows over (ripe 1.6); the grains packed on the upper half of the stalk
@@ -53,10 +53,11 @@
   ear({ x: -40, y: 210, deg: 0, len: 284, bend: 72, side: -1 });
   ear({ x: -40, y: 210, deg: 22, len: 270, bend: 60, side: 1 });
   // the sheaf: seven stalks gathered by the tie into a bundle about 40 px wide, splaying a little below it and fanning
-  // out above it with their heads bowing outwards. The stalks are cut square on one line 36 px below the tie, standing
-  // on the red border. The sheaf clears the card's edge by 40 px; only the handful meets the edge.
-  const T = [206, 1704], yB = T[1] + 36;
-  const sheaf = [[-122, 278, -100], [-110, 344, -84], [-99, 404, -66], [-89, 440, 56], [-79, 404, 70], [-68, 346, 86], [-57, 284, 102]];
+  // out above it with their heads bowing outwards. The tie sits on the yellow floor just above the red border and the
+  // stalks are cut square on one line 36 px below it, standing on the border. The sheaf clears the card's edge by
+  // 59 px and the site's text field (x 270 on, down to y 1344) by 19 px; only the handful meets the edge.
+  const T = [230, 1692], yB = T[1] + 36;
+  const sheaf = [[-119, 217, -78], [-108, 268, -66], [-98, 315, -52], [-89, 343, 44], [-80, 315, 55], [-70, 270, 67], [-60, 222, 80]];
   sheaf.forEach(([deg, len, bend], i) => {
     const base = [T[0] + (i - 3) * 8, yB], tie = [T[0] + (i - 3) * 4.6, T[1]];
     const up = LM.sweep(tie[0], tie[1], deg, len, bend, 60, 1.6);

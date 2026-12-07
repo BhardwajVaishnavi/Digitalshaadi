@@ -2,7 +2,7 @@
  "slug": "lal-mejhe",
  "title": "Lal Mejhe",
  "kind": "suite",
- "concept": "Lal Mejhe (“red floor”) is a Bengali bari on the morning after the alpana: a flat red-oxide floor polished by the trowel, one rice-paste line drawn with a finger, a black-oxide skirting band at the foot, and the prajapati butterfly that every Bengali wedding card carries, sitting between the names. The suite is one hand on five floors. Every alpana mark is a single stroke that behaves the way paste leaves a finger: it lands lightly, so each stroke starts narrow and swells over about 30 px; its width wanders slowly between 9 and 14 px and thickens a little in the bends where the finger slows; and where the finger lifts, the paste pools into a dot 1.4 times the line’s width. Where one stroke starts on another the paste doubles into a small brighter blob, never a clean tangent. On the wedding floor the line comes in at the top edge, runs down the left side as a creeper with drooping paddy ears and open curls, turns along the floor under the text and ends in a spiral, so about two thirds of the floor stays bare. The prajapati is built on a polar grid and mirrored exactly; only each stroke’s own taper, wander and pool differ from wing to wing, and its wings are refilled on every card (paddy loops for the Biye, fish and betel leaves for the Gaye Holud, a creeper for the Mehendi, conch spirals for the Sangeet Sondhya, a fish pair for the Bou Bhaat). References used as principles, not copied: how alpana is physically made (pituli rice paste, one finger, red-oxide floors of Kolkata houses), the paddy and creeper vocabulary of Bengali floor drawing, and the restraint of red-and-white Bengali wedding stationery. It does not look AI-made because nothing in it is generic ornament: every mark has a start and an end, the floor is one flat colour with only grain and faint trowel arcs, the Bengali is set in faces made for the script (Tiro Bangla for text, Galada only for the headline at 100 px), and there are no glows, gradients, foil, people or deities.",
+ "concept": "Lal Mejhe (“red floor”) is a Bengali bari on the morning after the alpana: a flat red-oxide floor polished by the trowel, one rice-paste line drawn with a finger, a black-oxide skirting band at the foot, and the prajapati butterfly that every Bengali wedding card carries, between the names on the Biye and the Bou Bhaat and under the headline on the other three. The suite is one hand on five floors. Every alpana mark is a single stroke that behaves the way paste leaves a finger: it lands lightly, so each stroke starts narrow and swells over about 30 px; its width wanders slowly between 9 and 14 px and thickens a little in the bends where the finger slows; and where the finger lifts, the paste pools into a dot 1.4 times the line’s width. Where one stroke starts on another the paste doubles into a small brighter blob, never a clean tangent. On the wedding floor the line comes in at the top edge, runs down the left side as a creeper with drooping paddy ears and open curls, turns along the floor under the text and ends in a spiral, so about two thirds of the floor stays bare. The prajapati is built on a polar grid and mirrored exactly; only each stroke’s own taper, wander and pool differ from wing to wing, and its wings are refilled on every card (paddy loops for the Biye, fish and betel leaves for the Gaye Holud, a creeper for the Mehendi, a shankha for the Sangeet Sondhya, a fish pair for the Bou Bhaat). References used as principles, not copied: how alpana is physically made (pituli rice paste, one finger, red-oxide floors of Kolkata houses), the paddy and creeper vocabulary of Bengali floor drawing, and the restraint of red-and-white Bengali wedding stationery. It does not look AI-made because nothing in it is generic ornament: every mark has a start and an end, the floor is one flat colour with only grain and faint trowel arcs, the Bengali is set in faces made for the script (Tiro Bangla for the Bengali lines, Galada only for the three Bengali headlines, never below 100 px), and there are no glows, gradients, foil, people or deities.",
  "style": "ILLUSTRATED",
  "traditions": [
   "HINDU"
@@ -68,12 +68,12 @@
      "ink": "#f7efe2",
      "soft": "#f0cf7a",
      "accent": "#f7efe2",
-     "accent2": "#1d1b19"
+     "accent2": "#6e2117"
     },
     "textZone": {
-     "x": 25,
+     "x": 27,
      "y": 9.5,
-     "w": 70,
+     "w": 68,
      "h": 68
     }
    }
@@ -114,7 +114,7 @@
      "ink": "#f5eedf",
      "soft": "#e6dcc4",
      "accent": "#f0cf7a",
-     "accent2": "#1d1b19"
+     "accent2": "#2a4431"
     },
     "textZone": {
      "x": 30,
@@ -137,7 +137,7 @@
      "ink": "#efe7d7",
      "soft": "#cfc6b4",
      "accent": "#d9b866",
-     "accent2": "#1d1b19"
+     "accent2": "#2b3b33"
     },
     "textZone": {
      "x": 23,
@@ -174,6 +174,7 @@
  "film": {
   "preset": "khamaj-bansuri",
   "tonic": "G",
+  "bpm": 84,
   "seed": 23,
   "transition": "mandala",
   "arch": null,

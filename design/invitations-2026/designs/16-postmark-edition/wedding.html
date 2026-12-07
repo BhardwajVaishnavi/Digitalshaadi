@@ -17,7 +17,7 @@
   .gl{font-family:'Gloock',serif;font-weight:400}
   .title{font-size:60px}
   .names{font-size:120px;line-height:1}
-  .label{width:234px;text-align:center;color:var(--blue);font-weight:600;font-size:34px}
+  .label{width:234px;text-align:center;color:var(--blue);font-weight:600;font-size:36px}
   .cancel{width:260px;text-align:center;color:var(--cancel);font-weight:600;font-size:36px;line-height:1}
   .bars{width:240px;height:53px;line-height:0}
   .bars svg{display:block}
@@ -30,16 +30,16 @@
 
   <div class="tx cancel" data-role="note" data-group="3" style="left:527px;top:229px">JAISALMER</div>
   <div class="tx cancel" data-role="note" data-group="3" style="left:527px;top:273px">2028</div>
-  <div class="tx label" data-role="note" data-group="3" style="left:72px;top:386px">Mehendi</div>
-  <div class="tx label" data-role="note" data-group="3" style="left:306px;top:386px">Sangeet</div>
-  <div class="tx label" data-role="note" data-group="3" style="left:540px;top:386px">Wedding</div>
-  <div class="tx label" data-role="note" data-group="3" style="left:774px;top:386px">Brunch</div>
+  <div class="tx label" data-role="note" data-group="3" style="left:72px;top:385px">Mehendi</div>
+  <div class="tx label" data-role="note" data-group="3" style="left:306px;top:385px">Sangeet</div>
+  <div class="tx label" data-role="note" data-group="3" style="left:540px;top:385px">Wedding</div>
+  <div class="tx label" data-role="note" data-group="3" style="left:774px;top:385px">Brunch</div>
 
   <div class="tx" data-role="day" data-group="1" style="top:492px">Thursday 3 to Sunday 6 February 2028</div>
   <div class="tx bars" data-role="divider" data-group="1" style="top:556px"></div>
   <div class="tx gl title" data-role="title" data-group="1" style="top:615px">The Wedding Weekend</div>
   <div class="tx" data-role="hosts" data-group="2" style="top:705px">Mrs. Shalini &amp; Mr. Rajiv Sachdev</div>
-  <div class="tx gl" data-role="hosts" data-group="2" style="top:753px">and</div>
+  <div class="tx" data-role="hosts" data-group="2" style="top:753px">and</div>
   <div class="tx" data-role="hosts" data-group="2" style="top:801px">Mrs. Poonam &amp; Mr. Deepak Grover</div>
   <div class="tx light" data-role="invite" data-group="2" style="top:869px">request the honour of your presence</div>
   <div class="tx light" data-role="invite" data-group="2" style="top:917px">at the wedding of their children</div>
@@ -76,8 +76,8 @@
     `<g filter="url(#st-rgrain)">${C.misregister(red, 0.8, -0.6)}</g>`;
 
   // the cancel: centred on the Wedding stamp's width, JAISALMER on the ring's centre line (193 px inside the inner
-  // ring's 248), high on the stamp: the die's 272 px outer ring reaches the strip's top edge and stops 10 px above the
-  // label; its inner ring crosses the hole columns at an angle
+  // ring's 248), high on the stamp: the die's 272 px outer ring reaches the strip's top edge and stops 9 px above the
+  // labels' caps (36 px, the cancel's own size); its inner ring crosses the hole columns at an angle
   document.getElementById('postmark').innerHTML = PE.postmark({ cx: 657, cy: 247, id: 'pm', clip: perf.d });
 
   // the divider: five killer bars, 240 px, waves in step

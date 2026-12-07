@@ -5,22 +5,32 @@
  * (Craft.rng): a card renders the same every time and in every frame of the film.
  *
  *   LM.GRID, LM.TYPE, LM.STROKE, LM.PAL        the suite's numbers: grid, type ladder, stroke family, colours per card
- *   LM.floor({ground, seed, veins, ...})       #bg layer content: flat oxide, grain, trowel arcs (+ marble veins), the
- *                                              black-oxide skirting (64 px) and its 2 px fillet
+ *   LM.floor({ground, seed, card, keep, ...})  #bg layer content: flat oxide, grain, long shallow trowel sweeps seeded
+ *                                              per card and kept out of the text field (keep: x0, y0, x1, y1), the
+ *                                              Bou Bhaat's marble veins as soft drifts outside it, an optional border
+ *                                              band, the skirting (64 px; black oxide unless the card tints it) and its
+ *                                              2 px fillet
  *   LM.spline(points, {closed})                a smooth centreline through points (centripetal Catmull-Rom)
  *   LM.bezier(p0, p1, p2, p3) / LM.arc(...)    centreline helpers;  LM.polar(r, deg) a point on the prajapati's grid
  *   LM.stroke(points, opts)                    one finger stroke as a filled outline path: width 9–14 px wandering
- *                                              slowly, a 30 px tapered entry, a pool 1.4x the width at the lift
+ *                                              slowly, a 30 px tapered entry, a pool 1.4x the width at the lift; or a
+ *                                              dab (drop, or a shaped profile: LM.RICE, LM.LEAF, LM.SHANKHA_DAB)
  *   LM.drawing({seed})                         collects strokes in drawing order; .svg() writes one <path> per stroke
- *                                              with data-step="1", "2", … (the film draws the alpana on in this order)
+ *                                              with data-step="1", "2", … (the film draws the alpana on in this order);
+ *                                              .group(fn) puts one motif's strokes in one <g> at the paste's opacity,
+ *                                              so where its strokes cross nothing shows through
  *   LM.defs(prefix, {seed})                    the paste's grit filter (ids are document-global: one prefix per svg)
- *   motifs (draw into a drawing): LM.paddyEar (ripe: a bowing head), LM.tendril, LM.creeper, LM.vine (a
- *                                              creeper with its ears, leaves and curls in drawing order), LM.grain,
- *                                              LM.shankha (a conch), LM.fish (wing scale), LM.machh (floor
- *                                              scale), LM.betelLeaf, LM.leaf (a henna leaf: one loop stroke),
- *   LM.prajapati(dr, {cx, cy, fill})           the butterfly, 300 x 210, built on a polar grid and mirrored exactly;
- *                                              fill: 'paddy' | 'fishBetel' | 'creeper' | 'conch' | 'fishPair' | fn
- *   LM.prajapatiSVG({fill, paste, ...})        the butterfly as a ready inline <svg> (the wedding's connector)
+ *   motifs (draw into a drawing): LM.paddyEar (a stalk with rice-shaped grain dabs; ripe: a bowing head),
+ *                                              LM.grain, LM.tendril, LM.creeper, LM.vine (a creeper with its ears,
+ *                                              leaves, buds, bindus and curls in drawing order), LM.leaf (a filled
+ *                                              leaf: two shaped dabs either side of a bare midrib), LM.bud, LM.bindu,
+ *                                              LM.shankha (the conch from its side: stepped spire, body, lip, canal),
+ *                                              LM.shankhaDab (the same at wing scale, as one dab), LM.fish (wing
+ *                                              scale), LM.machh (floor scale), LM.betelLeaf
+ *   LM.prajapati(dr, {cx, cy, fill, scale})    the butterfly, 300 x 210 at scale 1, built on a polar grid and
+ *                                              mirrored exactly, drawn as one group; fill: 'paddy' | 'fishBetel' |
+ *                                              'creeper' | 'conch' | 'fishPair' | fn
+ *   LM.prajapatiSVG({fill, paste, scale, ...}) the butterfly as a ready inline <svg> (each card's connector)
  *
  * Never use Craft's `ink` filter here: the floor, the skirting and the fillet stay crisp; the hand is in the strokes.
  */
@@ -520,8 +530,8 @@
   // lower shoulder, out along the front edge to the canal's point, back along the back, over the shoulder, up the
   // spire's steps, round the apex and down the other side, lifting where it began; (2) the lip, from the shoulder
   // along the opening until it runs into the front edge near the canal; (3) the sutures across the spire, one at each
-  // step (`sutures`, 0–2). size is apex to canal point (the Sangeet floor: 180–300 px; a wing: 60–70 px, no lip and
-  // one suture); deg the heading from the apex to the point; flip mirrors it across its own axis.
+  // step (`sutures`, 0–2). size is apex to canal point (the Sangeet floor: 180–300 px; at wing scale use
+  // LM.shankhaDab); deg the heading from the apex to the point; flip mirrors it across its own axis.
   LM.SHANKHA = {
     front: [[-34, 57], [-20, 58.5], [0, 55], [22, 45], [44, 31], [64, 18.5], [82, 11], [100, 6.5], [114, 3.5], [124, 1]],
     back: [[114, -3.5], [100, -6.5], [82, -10.5], [64, -17], [44, -29], [22, -43], [0, -52.5], [-20, -55.5], [-35, -54]],
@@ -544,6 +554,25 @@
     dr.add(S([...K.front, ...K.back, ...K.spire]), { job, fill, tag, taperShare: 0.08 });
     if (lip) dr.add(S(K.lip), { job: 'fine', fill, tag, taperShare: 0.25 });
     K.sutures.slice(0, sutures).forEach((q) => dr.add(S(q), { job: 'fine', fill, tag, taperShare: 0.4, pool: 1.15 }));
+  };
+  // The shankha at wing scale (60–80 px), where an outline of 9–14 px strokes closes into a blob: one shaped dab, the
+  // conch's silhouette pressed in paste. The finger lands at the canal's point, swells through the body to the
+  // shoulder and steps down the spire's whorls, lifting at the apex. LM.SHANKHA_DAB is the half-width along the
+  // dab (0 at the canal's point, 1 at the apex) as a fraction of R: knots joined by smoothsteps, a ledge at each whorl.
+  const KNOTS = [[0, 0.14], [0.1, 0.24], [0.36, 0.5], [0.56, 0.94], [0.64, 1], [0.7, 0.94], [0.73, 0.64], [0.8, 0.56],
+    [0.83, 0.4], [0.9, 0.32], [0.925, 0.2], [1, 0.06]];
+  LM.SHANKHA_DAB = (u) => {
+    for (let i = 1; i < KNOTS.length; i++) {
+      if (u <= KNOTS[i][0]) { const [u0, h0] = KNOTS[i - 1], [u1, h1] = KNOTS[i]; return lerp(h0, h1, smooth((u - u0) / (u1 - u0))); }
+    }
+    return KNOTS[KNOTS.length - 1][1];
+  };
+  // (x, y) the middle of the shell, deg the heading from the apex to the canal's point, len apex to point, R half the
+  // width at the shoulder
+  LM.shankhaDab = function (dr, { x, y, len = 72, R = 13, deg = 0, fill, tag = 'conch' } = {}) {
+    const a = rad(deg), ux = Math.cos(a), uy = Math.sin(a), n = 36, pts = [];
+    for (let i = 0; i <= n; i++) { const t = len / 2 - (len * i) / n; pts.push([x + ux * t, y + uy * t]); }
+    return dr.add(pts, { profile: LM.SHANKHA_DAB, R, drift: 0, fill, tag });
   };
   // A fish (machh): body outline from the mouth over the back to the tail root and back along the belly, a tail,
   // the head line (the gill) and the eye as a single dab. len is nose to tail tip; deg is the heading of the nose.
@@ -663,13 +692,15 @@
       const [bx, by] = G(-24, 0);
       LM.bud(f, { x: bx, y: by, deg: PJ.fieldHind.deg, stalk: 14, len: 24, wid: 14, fill: o.fill });
     },
-    // sangeet: a shankha in each forewing (o.accent: the slate's pale gold), lying along the wing's long axis with its
-    // spire towards the body and its canal pointing out to the wing's tip; a grain in each hindwing
+    // sangeet: a shankha in each forewing (o.accent: the slate's pale gold), pressed as one slim dab (LM.shankhaDab)
+    // lying along the wing's long axis, its spire's ledges towards the body and its canal drawn out to the wing's tip;
+    // a grain in each hindwing. (An outlined shankha at this size closes into a gold diamond, and a pair of those
+    // read as eyes at 25%.)
     conch(dr, T, o) {
       const F = frame(PJ.fieldFore);
       const f = { add: (pts, so) => dr.add(T(pts), so), rnd: dr.rnd };
-      const [sx, sy] = F(2, 0);
-      LM.shankha(f, { x: sx, y: sy, size: 68, deg: PJ.fieldFore.deg, flip: -1, lip: false, sutures: 0, job: 'fine', fill: o.accent || o.fill });
+      const [sx, sy] = F(4, 0);
+      LM.shankhaDab(f, { x: sx, y: sy, len: 72, R: 13, deg: PJ.fieldFore.deg, fill: o.accent || o.fill });
       hindGrain(dr, T, o);
     },
     // reception (Bou Bhaat): a fish in each forewing swimming towards the body, so the two face each other: the pair

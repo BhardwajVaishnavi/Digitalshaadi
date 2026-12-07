@@ -399,3 +399,142 @@ The date reads "Saturday 20 November 2027" with no full stops, and "Shruti & Mel
 - No slate fact looks wrong, and no text changed this round.
 - 20 November 2027 is a Saturday (computed).
 - The Devanagari lines are untouched: शुभ विवाह, and Kabir's line on both cards.
+
+## Round 3 (7 December 2026)
+
+Findings from the verifier's round 2 (`D17-verify.md`): V3 (should), and the four items it hands on to the central
+passes: C2 (must), V2 (should), C6-site (should) and VP9 (could). V3 is fixed, exactly as the finding gives it. The
+other four are central by their own terms, so nothing in the design folder can or should change for them; each is
+recorded below with its reason. Scratch for this round is in the scratchpad `work/D17/r3f/`, outside the repository:
+the round-2 renders as `before/`, the crop `c1-indigo.png`, the scripts in `tools/`, the logs and the two cut runs.
+
+**Result.** `render-design.cjs` with PDFs: **0 problems** and the same 4 warnings as rounds 1 and 2 (text-box overlaps
+from Anek's tall line boxes). `wedding.qa.json` is byte-identical to round 2's, so every ink gap and contrast figure is
+unchanged. Both contact sheets were re-run:
+- main film: 29.667 s (open 3 bars, wedding 3, close 2), `"warnings": []`;
+- save-the-date cut: 16.333 s (open 2, close 2), `"warnings": []`.
+
+Files changed: `wedding.html`, lines 59 and 60 only. `assets/twoinks.js`, `save-the-date.html` and `design.json` are
+unchanged, and the save-the-date's `full`, `art` and `phone` renders are byte-identical to round 2's. No fact, script
+line, position, size, weight or colour changed.
+
+### V3 · should · wedding · the indigo disc reads as a starfield at phone width: fixed
+
+**The change** (`wedding.html`, the finding's own text):
+- line 60: `TI.discLayer('i', I, TI.INK.indigo, 17, TI.REG)`, where it was seed 73;
+- line 59: the seeds comment now ends "… (within 1 L*) and no indigo speckles more at phone width than its card's
+  vermilion (V3)".
+
+Nothing else changed: not `TI.riso` or `TI.SHUT`, not the vermilion's seed (23) or the lens's (31), not the keep boxes.
+Seed 17 gives the indigo plate the noise seeds 17 (density), 118 (pinholes) and 219 (tooth). The paper's tooth also uses
+seed 17, but at 0.9, a noise 128 times finer than the density's 0.007, and under the disc the paper shows only through
+the voids, so the two do not correlate on the card.
+
+**Measured** on the final `out/wedding.art.png`, with the indigo at its printed centre (695, 781). The scripts are the
+verifier's `phonespecks.cjs` and `voids.cjs`, the craft reviewer's `pins.cjs` and `radial.cjs`, and `c7.cjs` (inner
+third against outer third). First I reproduced the finding's baseline on the round-2 render: the same figures to the
+decimal.
+
+| indigo, wedding | seed 73 (round 2) | seed 17 (now) | for reference |
+|---|---|---|---|
+| specks per 10k phone px² (strong, > 20 L*) | 35.7 (23.3) | **19.1 (9.1)** | this card's vermilion 21.0 (7.3); save-the-date indigo 14.5 (9.0) |
+| bare paper / half-lifted | 0.21 / 0.22% | **0.06 / 0.14%** | save-the-date indigo 0.07 / 0.11% |
+| clumps per 1,000 px | 0.37 | **0.16** | save-the-date indigo 0.16 |
+| median clump; single-pixel clumps | 4 px; 20% | **3 px; 27%** | C1: 3 px or more; under 40% |
+| C7, inner third minus outer third | +0.24 L* | **+0.39 L*** | C7: within 1 L* |
+| range across 8 sectors | 1.70 L* | **1.16 L*** | this card's vermilion 1.81 L* |
+
+- The indigo now speckles less at phone width than its own card's vermilion, as `TI.SHUT` intends. It also measures
+  like the save-the-date's indigo: bare paper 0.06 against 0.07%, and 0.16 clumps per 1,000 px on both. On C1's "same
+  ink on both cards within ±0.2 points", the two cards' indigo goes from 0.14 points apart to 0.01.
+- The new comment is true on both cards. The save-the-date's indigo (14.5) speckles less than its vermilion (17.3), and
+  C7 is within 1 L* on all four discs: wedding vermilion +0.49 and indigo +0.39; save-the-date vermilion −0.32 and
+  indigo −0.54.
+- By sixths from centre to rim, outside the lens, the indigo reads 31.67, 30.96, 30.62, 31.35 and 31.20 L* (the
+  innermost sixth lies under the lens). That is a range of 1.05 L*, a slightly darker cloud across the middle ring.
+  Seed 73 was flatter by radius (0.37) but patchier by sector (1.70). The cloud does not show in the crops at 1:1 or at
+  phone width (below).
+
+**Where the pixels changed** (`wedding.full.png`, round 2 to now). 106,202 px changed, the verifier's prototype count
+exactly, all inside the indigo disc's box (x 425–964, y 511–1050):
+- 100,690 in the indigo outside the lens;
+- 3,180 on its outer rim;
+- 2,332 within 3 px of the lens's two edges, on the indigo side or in the lens's anti-aliased edge, which shows the
+  indigo under it.
+
+None is in the lens's interior, the vermilion, the paper or the type (0 px of text ink). The voids near the type are
+unchanged: the nearest are still 25.2 and 27.0 px from the date, both in the lens. Voids of 3 px or more on the whole
+card drop from 87 to 74, all of them in the indigo.
+
+**Looked at.**
+- `sheet-phone.png`, the whole set at phone width. The wedding's indigo reads as a well-inked solid with a light, even
+  speckle, the same as the save-the-date's indigo. Nothing else on either card changed.
+- `r3f/c1-indigo.png`:
+  - the indigo at phone width at 2.5×, seed 73 beside seed 17, with the save-the-date's indigo for reference;
+  - the text-free art at 1:1 (the website's art), before and after, across the whole indigo outside the lens.
+
+  At phone width the starfield is gone. At 1:1 the solid keeps a few irregular 2–5 px voids and its soft mottle, with a
+  clean rim and no band, box or patch. The lens and its lower tip are untouched.
+
+**Film.**
+- The main film reads the new plate. `L2-indigo.png`, composited over `L0-bg.png`, matches the new `wedding.art.png` in
+  the indigo outside the lens: no pixel differs by more than 12, summed over R, G and B. It does not match the round-2
+  art (41,876 px differ). Its extent is unchanged (x 425–964, y 511–1050), and it still exports as its own top-level
+  `.layer` for the committed disc slide.
+- Main sheet:
+  - frame 0 is the poster (discs, lens date, names);
+  - the open builds the card by 5 s;
+  - the wedding scene opens on the discs at 10 s and is whole again by 13 s;
+  - the close wipes the names in at 21 s and holds the names, the date and the invite line to the end.
+- Cut: unchanged in content.
+- On both sheets nothing is cut off, and there are no particles and no glow.
+- **For whoever compares hashes.** The cut's `contact.png` changes on every run, even on identical input.
+  - I ran the cut twice in a row. The art layers (`L0`–`L3`) came out byte-identical.
+  - The six text crops (`T0`–`T5`) differed in 0.57–1.35% of their pixels, with the same dimensions. Every differing
+    pixel is a partly transparent glyph-edge pixel.
+  - That is the shared text export's anti-aliasing, not this design. Compare the `L*` layers, not `contact.png`.
+
+**Proofs.** `pdffonts` lists Anek Devanagari only (Type 3) on both proofs.
+
+### C2 · must (central, film engine) · main film: declined here, still open centrally
+
+- Nothing in the design folder can reach it.
+  - `films/_engine/invite.js` is unchanged since 6 December (17:56), and line 402 still reads
+    `const z = lerp(1.04, 1, e);`. It is a shared file this role may not edit.
+  - The slate fixes `transition: "fade"`, and no `design.json` field reaches the zoom.
+  - `films-next/` is still not promoted.
+- The central step stands as the finding writes it:
+  - promote `films-next/`, whose `fade` is a plain cross-fade at zoom 1, and render D17's master only on the promoted
+    engine;
+  - delete `bars` in the same step (V2);
+  - check both fades at 100% (about 5.8–6.7 s and 19.1–20.0 s on the staged plan): no frame may show a doubled rim;
+  - start the disc slide from a single, still pair.
+
+### V2 · should (central, at the promotion of `films-next/`) · main film: not applied now, by the finding's own terms
+
+- The finding says to delete `"bars"` "in the same step that promotes films-next/, not before". The live engine is
+  unchanged, so `"bars": {"wedding": 3}` stays. On the live engine the film runs 29.667 s with no warnings; without
+  `bars` it would run 33 s (C12).
+- The central step: delete `"bars"` from D17's film block when `films-next/` is promoted. The verifier's staged replay
+  without it gives 29.67 s and no warnings.
+
+### C6-site · should (central) · wedding · the site pack's lead card: declined here, central
+
+- `tools/make-site-pack.cjs` line 75 still reads `cards.find((c) => c.fn === 'wedding') || cards[0]`. It is a shared
+  tool.
+- I added no `site_main` key to `design.json`. No tool reads it, and the central change should choose the name. As the
+  finding says, an unread key would claim behaviour the pack does not have.
+- Until then the finding's fallback holds: the wedding template stays event-led on `textZone` {8, 56, 84, 41}. V3 moves
+  no disc, so the zone is still clear of the art.
+
+### VP9 · could (central) · save-the-date cut · its length: declined here, central
+
+- The cut runs 16.333 s: the 2-bar floors of the open and the close plus the 3 s ring-out at 72 bpm. That is the
+  shortest cut the engine makes at this tempo, and no design field can shorten it.
+- The remedy is the engine's, as `engine-verify-picture.md` records: a 1-bar close for cuts at slow tempi, or a faster
+  tempo for the cut.
+
+### Slate
+
+- No slate fact looks wrong, and no text changed this round. 20 November 2027 is a Saturday (computed).
+- The seeds are not slate facts. The slate's craft text stands as round 1 left it, with the departures recorded there.

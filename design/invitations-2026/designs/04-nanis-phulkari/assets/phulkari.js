@@ -19,10 +19,12 @@
  *   NP.stitchRun(a, b, n, opts)     one run of running stitch (SVG), used by NP.panel; a, b = [x, y]; n = inward normal;
  *                                   stitches 14–22 px, gaps 8–14 px, a 4 px thread with its twist and shadow (NP.ST)
  *   NP.bagh(cx, cy, {size: 96})     the bagh diamond (SVG string, for an <svg class="layer" id="bagh-diamond">): its
- *                                   filters, path#bagh-ground, then g#bagh-rows holding nine passes of darned floss,
- *                                   each a <g data-step="1…9"> in stitching order (the film can stitch it pass by
- *                                   pass); four lozenges, floats 7.5 px on a 10 px pitch in two directions and two
- *                                   tones; counted, so it is exactly symmetric
+ *                                   filters, path#bagh-ground, then g#bagh-rows holding nine passes of darned floss
+ *                                   in stitching order, each a plain g.pass; film hook: each pass’s path.h and path.v
+ *                                   share one data-step, 1…9 (pass 5 is a single path.h), so 17 path[data-step] and
+ *                                   no g[data-step] (the film can stitch it pass by pass); four lozenges, floats
+ *                                   7.5 px on a 10 px pitch in two directions and two tones; counted, so it is
+ *                                   exactly symmetric
  *   NP.gaagar(cx, base, {h: 220})   the Jaggo gaagar (SVG string): a Punjabi brass gaagar h px tall (foot to rim),
  *                                   darned in floss as a phulkari motif, with five dough diyas round its mouth (three
  *                                   in front, two behind), each flame satin floats of kesri round one cream core
@@ -337,10 +339,12 @@
   // same valley runs along both diagonals where the lozenges meet. A band is many passes of floss laid side by side, so
   // its ends follow the motif's outline (the diamond's edge, the diagonals) as a bagh's do. Darning is counted, so it is
   // exactly symmetric (the hand shows in the tacking stitch); flat tones and the card's tooth only, no per-float shadow
-  // or highlight. Nothing in it repeats finer than 10 px. Nine passes in stitching order, each a <g data-step="1…9"> in
-  // g#bagh-rows (the film can stitch it pass by pass): pass m holds the m-th row of the top or bottom lozenge and the
-  // m-th column of the left or right one, so the darning runs from the top and left tips to the bottom and right
-  // tips; pass 5 is the square float at the centre, where the four lozenges meet.
+  // or highlight. Nothing in it repeats finer than 10 px. Nine passes in stitching order in g#bagh-rows, each a plain
+  // g.pass: pass m holds the m-th row of the top or bottom lozenge (path.h) and the m-th column of the left or right
+  // one (path.v), so the darning runs from the top and left tips to the bottom and right tips; pass 5 is a single
+  // path.h, the square float at the centre, where the four lozenges meet. Film hook (PRODUCTION, Engine hooks: each
+  // row its own <path data-step>, the paths of one row sharing a number): both paths of pass m carry data-step="m",
+  // 1…9, so the film can stitch it pass by pass; no g carries a step. 17 path[data-step] in all.
   //   NP.bagh(cx, cy, {size: 96, pitch: 10, float: 7.5, tones: [h, v], ground, seed}) -> SVG string
   NP.bagh = function (cx, cy, o = {}) {
     const S = o.size ?? 96, A = S / 2, pitch = o.pitch ?? 10, t = (o.float ?? 7.5) / 2;
@@ -361,14 +365,14 @@
       let inner;
       if (kk === 0) {
         const s = pitch - t - valley;   // the centre float, square, a valley from the four innermost bands
-        inner = `<path class="h" d="${poly([[cx - s, cy - s], [cx + s, cy - s], [cx + s, cy + s], [cx - s, cy + s]])}" fill="${toneH}"/>`;
+        inner = `<path class="h" data-step="${m}" d="${poly([[cx - s, cy - s], [cx + s, cy - s], [cx + s, cy + s], [cx - s, cy + s]])}" fill="${toneH}"/>`;
       } else {
         const b = band(c);
         const hRow = b.map(([u, v]) => [cx + u, cy + sg * v]);   // top lozenge (kk < 0) or bottom (kk > 0)
         const vCol = b.map(([u, v]) => [cx + sg * v, cy + u]);   // left lozenge (kk < 0) or right (kk > 0)
-        inner = `<path class="h" d="${poly(hRow)}" fill="${toneH}"/><path class="v" d="${poly(vCol)}" fill="${toneV}"/>`;
+        inner = `<path class="h" data-step="${m}" d="${poly(hRow)}" fill="${toneH}"/><path class="v" data-step="${m}" d="${poly(vCol)}" fill="${toneV}"/>`;
       }
-      passes += `<g data-step="${m}">${inner}</g>`;
+      passes += `<g class="pass">${inner}</g>`;   // the step is on the paths (PRODUCTION, Engine hooks), never on the g
     }
     return `<defs>${NP.tooth('bagh-tooth', seed + 21)}${NP.tooth('bagh-floss', seed + 23, { streak: 0 })}</defs>` +
       `<path id="bagh-ground" d="M${f(cx)} ${f(cy - A)} L${f(cx + A)} ${f(cy)} L${f(cx)} ${f(cy + A)} L${f(cx - A)} ${f(cy)} Z" fill="${ground}" filter="url(#bagh-tooth)"/>` +

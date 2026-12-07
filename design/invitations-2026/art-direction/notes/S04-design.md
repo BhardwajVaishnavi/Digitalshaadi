@@ -53,7 +53,8 @@ Four things only: the textile panel, the tacking stitch, the bagh diamond, the g
   shadow; nothing at the gaps (the thread is under the cloth).
 - `NP.bagh(cx, cy, {size: 96})`: the bagh diamond as an SVG string: `#bagh-ground` (one solid #E3A73A diamond path) and
   nine darn rows, 3 px #F2C46B floats on a 10 px pitch, each row its own `<path data-step="1…9">` in stitching order
-  (top to bottom, the needle running left-right then right-left).
+  (top to bottom, the needle running left-right then right-left). (As built after the finisher’s rounds, the bagh and
+  its hook are described in §3.)
 - `NP.gaagar(cx, base, {h: 220})`: the brass Jaggo gaagar with five diyas, flat teardrop flames, no glow.
 - `assets/phulkari.css`: the type system as classes (below), shared by all five cards.
 
@@ -170,11 +171,15 @@ cusped, particles none everywhere, parallax 0, vignette 0, shimmer 0, grain 0.03
   holds to the last frame. One transition type, nothing doubled or cut off.
 - Layers: L0 `bg`, L1 `cloth` (crop, contact shadow and stitch as one layer, so the thread never parts from the
   cloth), L2 `bagh-diamond`; eleven text images.
-- **Engine hook (central work, committed in the slate):** the layer `#bagh-diamond` (an inline `<svg class="layer"
-  data-depth="1">`) holds `path#bagh-ground` (the solid #E3A73A diamond, 96 px, centre 540, 1640) and `g#bagh-rows`
-  (one filter for the floss) with nine stroked `<path data-step="1…9">`, 3 px #F2C46B floats on a 10 px pitch, top to
-  bottom; inside each path the segments run in needle order (odd steps left to right, even steps right to left). The
-  current engine shows the diamond complete; the stitching is for the central build.
+- **Engine hook (central work, committed in the slate; as built after the finisher’s rounds 1 and 2, which supersede
+  the plan in §1.3):** the layer `#bagh-diamond` (an inline `<svg class="layer" data-depth="1">`) holds
+  `path#bagh-ground` (the solid #E3A73A diamond, 96 px, centre 540, 1550) and `g#bagh-rows` (one filter for the floss)
+  with nine passes in stitching order, each a plain `g.pass`. Pass m holds the m-th row of the top or bottom lozenge
+  (`path.h`, #F2C46B) and the m-th column of the left or right one (`path.v`, #E6B254), floats 7.5 px thick on a 10 px
+  pitch. Both paths of a pass carry `data-step="m"`, 1–9; pass 5 is a single `path.h`, the square float at the centre.
+  That is 17 `path[data-step]` and no `g[data-step]`: the handbook’s form (each row its own `<path data-step>`, the
+  paths of one row sharing a number), so the engine stitches it pass by pass from `path[data-step]` alone. The current
+  engine shows the diamond complete; the stitching is for the central build.
 
 ## 4. Self-review: A1–A25 (any “yes” is a must-fix)
 
