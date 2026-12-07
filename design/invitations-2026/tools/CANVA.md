@@ -3,8 +3,8 @@
 Canva's own "create design" redraws a card with AI and changes it, so it is not used. The faithful
 route is Canva's **layer separation**: upload the full render as an image and let Canva split it into a
 background, ornament images and live text. The result keeps the 1080×1920 size, the art pixel for pixel,
-and the text as editable text in matching fonts (Devanagari, Gurmukhi and Urdu included; Tamil and
-Malayalam are not read: see "Limits").
+and the text as editable text in matching fonts (Devanagari, Gurmukhi, Bengali and Urdu included; Tamil,
+Malayalam, Telugu and Gujarati are not read: see "Limits").
 
 ## Steps (Canva MCP tools)
 
@@ -64,7 +64,7 @@ Malayalam are not read: see "Limits").
   it as missing. Retrying gives the same result, and small changes to the line only shuffle which
   characters are misread. Keep the import if every other line is right, and record the character in
   canva.json under `fix_in_canva`: it is put right in Canva only with the user's approval.
-- **Scripts the separation cannot read.** It reads Latin, Devanagari, Gurmukhi and Urdu, but not Tamil,
+- **Scripts the separation cannot read.** It reads Latin, Devanagari, Gurmukhi, Bengali and Urdu, but not Tamil,
   Malayalam, Telugu or Gujarati (7 December 2026: S06 and D15 for Tamil and Malayalam, D14 for Telugu, S07 for
   Gujarati, whose five lines all came back as Devanagari look-alikes, શુભ લગ્ન as ‘शुद्ध पृभ्त’). Such a line is
   erased from the art and comes back as live text in another script, different on each try: Gurmukhi,
@@ -75,8 +75,11 @@ Malayalam are not read: see "Limits").
   and no change to the card (size, contrast, tracking) does either. Do not retry for such a line: keep the
   import if every other line is right, and record each such line under `fix_in_canva` with the exact string,
   its font, size, colour and place, to be retyped in Canva (with the user's approval). Where the erased
-  line touched other art (a rule under a word), the art layer is left paler there; note it. Bengali and
-  Kannada are untested: treat a wrong-script result the same way.
+  line touched other art (a rule under a word), the art layer is left paler there; note it. Bengali came
+  through on the S03 wedding (7 December 2026): ওঁ প্রজাপতয়ে নমঃ in Tiro Bangla 44 px and শুভ বিবাহ in Galada
+  100 px matched the card code point for code point, including the visarga ঃ (U+0983) and the য় written as
+  YA plus NUKTA (U+09AF U+09BC). Still check Bengali lines that way on every card. Kannada is untested: treat
+  a wrong-script result the same way.
 - **Quranic spelling in Arabic.** The Bismillah set in Amiri with its Quranic marks (بِسْمِ ٱللَّٰهِ
   ٱلرَّحْمَٰنِ ٱلرَّحِيمِ) comes back joined and right to left but respelt in the common print form: plain alef
   U+0627 for each alef wasla U+0671, no fatha before the dagger alef, and a sukun added on the ya of

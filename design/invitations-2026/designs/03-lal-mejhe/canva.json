@@ -1,0 +1,13 @@
+{
+  "wedding": {
+    "design_id": "DAHdD4iK3FA",
+    "edit_url": "https://canva.link/i09vuj1qoa7ez7f",
+    "asset_id": "MAHdDuFvBik",
+    "folder": "WEDDING",
+    "title": "S03 Lal Mejhe · Wedding",
+    "text_ok": true,
+    "notes": "Imported 7 December 2026 at 15:46 UTC (first call of the window) from an upload at 14:49 UTC of out/wedding.full.png as rendered at 04:33 (a scratch render made before the upload came out byte-identical). canva-textcheck: every line is live text with its own spacing. The two Bengali lines are the first Bengali through the separation here. Read code point by code point from the raw design_content, both came back with the card's own characters: the invocation ওঁ প্রজাপতয়ে নমঃ (Tiro Bangla 44 px), with its candrabindu U+0981, its য় as YA plus NUKTA (U+09AF U+09BC) as on the card, and its visarga as U+0983 rather than a colon; and the title শুভ বিবাহ (Galada 100 px; U+09B6 U+09C1 U+09AD U+0020 U+09AC U+09BF U+09AC U+09BE U+09B9). See CANVA.md, ‘Scripts the separation cannot read’. Two pairs of lines come back as one text box each: the hosts with the two lines of the request, and the time with the venue. All are Fraunces 40 px in the same colour, so nothing changes on the page. The groom's parents keep their own box, broken before the ampersand as on the card. Seen on the thumbnail, not a text-check failure (CANVA.md, ‘Typography is Canva's nearest match’): Fraunces' variable axes do not travel. The card sets the body lines at opsz 9, SOFT 50, WONK 1 and the names at opsz 144. The date, the time and the venue come back in a similar serif, a little narrower, with lining figures as on the card. The italics (the hosts, the request and the groom's parents) come back in a similar italic serif. The names Srijita and Anirban (120 px) come back in a very close display serif, and the Bengali in faces close to Tiro Bangla and Galada. The OFL Fraunces 9pt Soft static file, added to the Brand Kit, would bring the 9 pt optical size back. The art matches the card, compared at the thumbnail's scale (335 px wide, about a third of the card); a fringe under about 3 card pixels would not show at that scale. The paddy creeper down the left side, with its ears, nodes and curls, is in place. The prajapati between the names is drawn art in the connector's text element on the card; it comes back as art, whole, with no cut or halo. The dark floor border at the foot keeps its 2 px cream edge line: the thumbnail's row at that height is lighter than both the red and the border, as the card's is. Changes in Canva need the user's approval.",
+    "replaced": [],
+    "fix_in_canva": []
+  }
+}
