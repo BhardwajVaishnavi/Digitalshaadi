@@ -1,1 +1,1867 @@
-[]
+[
+  {
+    "slug": "bidri-inlay",
+    "title": "Bidri Inlay",
+    "style": "ROYAL",
+    "traditions": [
+      "MUSLIM"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 14,
+          "y": 33,
+          "w": 72,
+          "h": 46
+        },
+        "palette": {
+          "ink": "#ece8e0",
+          "soft": "#c9ccd1",
+          "accent": "#ece8e0",
+          "accent2": "#2a292e"
+        },
+        "photoZone": null,
+        "lettering": "royal",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/bidri-inlay.webp",
+        "thumb": "/artwork/bidri-inlay.thumb.webp"
+      },
+      {
+        "functions": [
+          "HALDI"
+        ],
+        "textZone": {
+          "x": 14,
+          "y": 29,
+          "w": 72,
+          "h": 50
+        },
+        "palette": {
+          "ink": "#f3e6bf",
+          "soft": "#d9c49a",
+          "accent": "#c9a45c",
+          "accent2": "#2a292e"
+        },
+        "photoZone": null,
+        "lettering": "royal",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/bidri-inlay--2.webp",
+        "thumb": "/artwork/bidri-inlay--2.thumb.webp"
+      },
+      {
+        "functions": [
+          "MEHENDI"
+        ],
+        "textZone": {
+          "x": 14,
+          "y": 29,
+          "w": 72,
+          "h": 50
+        },
+        "palette": {
+          "ink": "#ece8e0",
+          "soft": "#c9ccd1",
+          "accent": "#ece8e0",
+          "accent2": "#1f4436"
+        },
+        "photoZone": null,
+        "lettering": "royal",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/bidri-inlay--3.webp",
+        "thumb": "/artwork/bidri-inlay--3.thumb.webp"
+      },
+      {
+        "functions": [
+          "SANGEET"
+        ],
+        "textZone": {
+          "x": 14,
+          "y": 29,
+          "w": 72,
+          "h": 50
+        },
+        "palette": {
+          "ink": "#f1e4d8",
+          "soft": "#d9c8b9",
+          "accent": "#f1e4d8",
+          "accent2": "#312a28"
+        },
+        "photoZone": null,
+        "lettering": "royal",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/bidri-inlay--4.webp",
+        "thumb": "/artwork/bidri-inlay--4.thumb.webp"
+      },
+      {
+        "functions": [
+          "RECEPTION"
+        ],
+        "textZone": {
+          "x": 14,
+          "y": 33,
+          "w": 72,
+          "h": 46
+        },
+        "palette": {
+          "ink": "#f2eee6",
+          "soft": "#c9ccd1",
+          "accent": "#f2eee6",
+          "accent2": "#322f37"
+        },
+        "photoZone": null,
+        "lettering": "royal",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/bidri-inlay--5.webp",
+        "thumb": "/artwork/bidri-inlay--5.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "calendar-leaf",
+    "title": "Calendar Leaf",
+    "style": "MODERN",
+    "traditions": [
+      "UNIVERSAL"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 13,
+          "y": 36,
+          "w": 74,
+          "h": 55
+        },
+        "palette": {
+          "ink": "#151515",
+          "soft": "#1f3f8a",
+          "accent": "#c71f1c",
+          "accent2": "#c9c6bd"
+        },
+        "photoZone": null,
+        "lettering": "bold",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/calendar-leaf.webp",
+        "thumb": "/artwork/calendar-leaf.thumb.webp"
+      },
+      {
+        "functions": [
+          "SAVE_THE_DATE"
+        ],
+        "textZone": {
+          "x": 13,
+          "y": 36,
+          "w": 74,
+          "h": 55
+        },
+        "palette": {
+          "ink": "#151515",
+          "soft": "#1f3f8a",
+          "accent": "#c71f1c",
+          "accent2": "#c9c6bd"
+        },
+        "photoZone": null,
+        "lettering": "bold",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/calendar-leaf--2.webp",
+        "thumb": "/artwork/calendar-leaf--2.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "goan-azulejo",
+    "title": "Goan Azulejo",
+    "style": "MINIMAL",
+    "traditions": [
+      "CHRISTIAN"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 22,
+          "y": 20.6,
+          "w": 56,
+          "h": 52
+        },
+        "palette": {
+          "ink": "#1b2d5a",
+          "soft": "#2051a3",
+          "accent": "#1b2d5a",
+          "accent2": "#d5d1c8"
+        },
+        "photoZone": null,
+        "lettering": "script",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/goan-azulejo.webp",
+        "thumb": "/artwork/goan-azulejo.thumb.webp"
+      },
+      {
+        "functions": [
+          "SAVE_THE_DATE"
+        ],
+        "textZone": {
+          "x": 22.5,
+          "y": 28.5,
+          "w": 55,
+          "h": 60
+        },
+        "palette": {
+          "ink": "#1b2d5a",
+          "soft": "#2051a3",
+          "accent": "#1b2d5a",
+          "accent2": "#d5d1c8"
+        },
+        "photoZone": null,
+        "lettering": "script",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "soft",
+        "src": "/artwork/goan-azulejo--2.webp",
+        "thumb": "/artwork/goan-azulejo--2.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "godhuli-bela",
+    "title": "Godhuli Bela",
+    "style": "ILLUSTRATED",
+    "traditions": [
+      "HINDU"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 7,
+          "y": 8,
+          "w": 86,
+          "h": 64
+        },
+        "palette": {
+          "ink": "#f0e4c7",
+          "soft": "#e8e1d0",
+          "accent": "#c99b4f",
+          "accent2": "#8e9095"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/godhuli-bela.webp",
+        "thumb": "/artwork/godhuli-bela.thumb.webp"
+      },
+      {
+        "functions": [
+          "SAVE_THE_DATE"
+        ],
+        "textZone": {
+          "x": 7,
+          "y": 13,
+          "w": 86,
+          "h": 60
+        },
+        "palette": {
+          "ink": "#f0e4c7",
+          "soft": "#e8e1d0",
+          "accent": "#cfa871",
+          "accent2": "#8e9095"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/godhuli-bela--2.webp",
+        "thumb": "/artwork/godhuli-bela--2.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "kalam-and-madder",
+    "title": "Kalam & Madder",
+    "style": "FLORAL",
+    "traditions": [
+      "HINDU"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 14,
+          "y": 23,
+          "w": 72,
+          "h": 50
+        },
+        "palette": {
+          "ink": "#f3e8d2",
+          "soft": "#ead6b6",
+          "accent": "#f1dcae",
+          "accent2": "#e3c9a0"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/kalam-and-madder.webp",
+        "thumb": "/artwork/kalam-and-madder.thumb.webp"
+      },
+      {
+        "functions": [
+          "ENGAGEMENT"
+        ],
+        "textZone": {
+          "x": 14,
+          "y": 24,
+          "w": 72,
+          "h": 46
+        },
+        "palette": {
+          "ink": "#f3e8d2",
+          "soft": "#ead6b6",
+          "accent": "#f1dcae",
+          "accent2": "#e3c9a0"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/kalam-and-madder--2.webp",
+        "thumb": "/artwork/kalam-and-madder--2.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "kalava-knot",
+    "title": "Kalava Knot",
+    "style": "TRADITIONAL",
+    "traditions": [
+      "HINDU"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 12,
+          "y": 46,
+          "w": 76,
+          "h": 47
+        },
+        "palette": {
+          "ink": "#5e1a1d",
+          "soft": "#7d4a3a",
+          "accent": "#b3261e",
+          "accent2": "#ecdfc6"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/kalava-knot.webp",
+        "thumb": "/artwork/kalava-knot.thumb.webp"
+      },
+      {
+        "functions": [
+          "HALDI"
+        ],
+        "textZone": {
+          "x": 14,
+          "y": 11,
+          "w": 72,
+          "h": 41
+        },
+        "palette": {
+          "ink": "#5a200c",
+          "soft": "#7a3410",
+          "accent": "#8e2118",
+          "accent2": "#e8b444"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/kalava-knot--2.webp",
+        "thumb": "/artwork/kalava-knot--2.thumb.webp"
+      },
+      {
+        "functions": [
+          "MEHENDI"
+        ],
+        "textZone": {
+          "x": 14,
+          "y": 46,
+          "w": 72,
+          "h": 44
+        },
+        "palette": {
+          "ink": "#f6eedc",
+          "soft": "#e3d6b4",
+          "accent": "#f6c46e",
+          "accent2": "#4d592b"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/kalava-knot--3.webp",
+        "thumb": "/artwork/kalava-knot--3.thumb.webp"
+      },
+      {
+        "functions": [
+          "SANGEET"
+        ],
+        "textZone": {
+          "x": 14,
+          "y": 43,
+          "w": 72,
+          "h": 50
+        },
+        "palette": {
+          "ink": "#f3e9d6",
+          "soft": "#d8cbb0",
+          "accent": "#e2c37a",
+          "accent2": "#19535a"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/kalava-knot--4.webp",
+        "thumb": "/artwork/kalava-knot--4.thumb.webp"
+      },
+      {
+        "functions": [
+          "RECEPTION"
+        ],
+        "textZone": {
+          "x": 14,
+          "y": 8,
+          "w": 72,
+          "h": 69
+        },
+        "palette": {
+          "ink": "#f1e3c8",
+          "soft": "#d3c4a4",
+          "accent": "#e0c68a",
+          "accent2": "#284a37"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/kalava-knot--5.webp",
+        "thumb": "/artwork/kalava-knot--5.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "kanchi-korvai",
+    "title": "Kanchi Korvai",
+    "style": "ROYAL",
+    "traditions": [
+      "HINDU"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 28,
+          "y": 13,
+          "w": 65,
+          "h": 70
+        },
+        "palette": {
+          "ink": "#f6ebd5",
+          "soft": "#e8d5b0",
+          "accent": "#d1aa55",
+          "accent2": "#5e1520"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "left",
+        "backdrop": "none",
+        "src": "/artwork/kanchi-korvai.webp",
+        "thumb": "/artwork/kanchi-korvai.thumb.webp"
+      },
+      {
+        "functions": [
+          "HALDI"
+        ],
+        "textZone": {
+          "x": 28,
+          "y": 13,
+          "w": 65,
+          "h": 70
+        },
+        "palette": {
+          "ink": "#3e0c12",
+          "soft": "#5e2a1a",
+          "accent": "#7a1b25",
+          "accent2": "#a57c20"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "left",
+        "backdrop": "none",
+        "src": "/artwork/kanchi-korvai--2.webp",
+        "thumb": "/artwork/kanchi-korvai--2.thumb.webp"
+      },
+      {
+        "functions": [
+          "MEHENDI"
+        ],
+        "textZone": {
+          "x": 28,
+          "y": 13,
+          "w": 65,
+          "h": 70
+        },
+        "palette": {
+          "ink": "#f4ead3",
+          "soft": "#e2cfa8",
+          "accent": "#dcbc72",
+          "accent2": "#1a3f1e"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "left",
+        "backdrop": "none",
+        "src": "/artwork/kanchi-korvai--3.webp",
+        "thumb": "/artwork/kanchi-korvai--3.thumb.webp"
+      },
+      {
+        "functions": [
+          "SANGEET"
+        ],
+        "textZone": {
+          "x": 28,
+          "y": 13,
+          "w": 65,
+          "h": 70
+        },
+        "palette": {
+          "ink": "#f1e8d4",
+          "soft": "#dccfb4",
+          "accent": "#dcbc72",
+          "accent2": "#0b393e"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "left",
+        "backdrop": "none",
+        "src": "/artwork/kanchi-korvai--4.webp",
+        "thumb": "/artwork/kanchi-korvai--4.thumb.webp"
+      },
+      {
+        "functions": [
+          "RECEPTION"
+        ],
+        "textZone": {
+          "x": 28,
+          "y": 13,
+          "w": 65,
+          "h": 70
+        },
+        "palette": {
+          "ink": "#f5ead6",
+          "soft": "#e3cdb0",
+          "accent": "#d6a73c",
+          "accent2": "#441a3c"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "left",
+        "backdrop": "none",
+        "src": "/artwork/kanchi-korvai--5.webp",
+        "thumb": "/artwork/kanchi-korvai--5.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "kasavu-and-cross",
+    "title": "Kasavu & Cross",
+    "style": "MINIMAL",
+    "traditions": [
+      "CHRISTIAN"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 12,
+          "y": 15,
+          "w": 76,
+          "h": 60
+        },
+        "palette": {
+          "ink": "#3b3326",
+          "soft": "#625645",
+          "accent": "#70531f",
+          "accent2": "#e9e1cf"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/kasavu-and-cross.webp",
+        "thumb": "/artwork/kasavu-and-cross.thumb.webp"
+      },
+      {
+        "functions": [
+          "ENGAGEMENT"
+        ],
+        "textZone": {
+          "x": 12,
+          "y": 15,
+          "w": 76,
+          "h": 61
+        },
+        "palette": {
+          "ink": "#3b3326",
+          "soft": "#625645",
+          "accent": "#70531f",
+          "accent2": "#e9d5c3"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/kasavu-and-cross--2.webp",
+        "thumb": "/artwork/kasavu-and-cross--2.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "kinkhab-swatchbook",
+    "title": "Kinkhab Swatchbook",
+    "style": "ROYAL",
+    "traditions": [
+      "HINDU"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 13,
+          "y": 36,
+          "w": 80,
+          "h": 53
+        },
+        "palette": {
+          "ink": "#2b1416",
+          "soft": "#664240",
+          "accent": "#8a1832",
+          "accent2": "#d1ccc5"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "left",
+        "backdrop": "none",
+        "src": "/artwork/kinkhab-swatchbook.webp",
+        "thumb": "/artwork/kinkhab-swatchbook.thumb.webp"
+      },
+      {
+        "functions": [
+          "HALDI"
+        ],
+        "textZone": {
+          "x": 13,
+          "y": 41,
+          "w": 80,
+          "h": 48
+        },
+        "palette": {
+          "ink": "#2b1416",
+          "soft": "#664240",
+          "accent": "#a8234f",
+          "accent2": "#cdceb4"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "left",
+        "backdrop": "none",
+        "src": "/artwork/kinkhab-swatchbook--2.webp",
+        "thumb": "/artwork/kinkhab-swatchbook--2.thumb.webp"
+      },
+      {
+        "functions": [
+          "MEHENDI"
+        ],
+        "textZone": {
+          "x": 13,
+          "y": 41,
+          "w": 80,
+          "h": 48
+        },
+        "palette": {
+          "ink": "#2b2224",
+          "soft": "#5e4a4c",
+          "accent": "#2f5a3b",
+          "accent2": "#d9c4bf"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "left",
+        "backdrop": "none",
+        "src": "/artwork/kinkhab-swatchbook--3.webp",
+        "thumb": "/artwork/kinkhab-swatchbook--3.thumb.webp"
+      },
+      {
+        "functions": [
+          "SANGEET"
+        ],
+        "textZone": {
+          "x": 13,
+          "y": 41,
+          "w": 80,
+          "h": 48
+        },
+        "palette": {
+          "ink": "#efe6d6",
+          "soft": "#bdb4a6",
+          "accent": "#6c9fbf",
+          "accent2": "#3a393a"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "left",
+        "backdrop": "none",
+        "src": "/artwork/kinkhab-swatchbook--4.webp",
+        "thumb": "/artwork/kinkhab-swatchbook--4.thumb.webp"
+      },
+      {
+        "functions": [
+          "RECEPTION"
+        ],
+        "textZone": {
+          "x": 13,
+          "y": 41,
+          "w": 80,
+          "h": 48
+        },
+        "palette": {
+          "ink": "#3a1420",
+          "soft": "#6e4650",
+          "accent": "#a0275e",
+          "accent2": "#ddd4ca"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "left",
+        "backdrop": "none",
+        "src": "/artwork/kinkhab-swatchbook--5.webp",
+        "thumb": "/artwork/kinkhab-swatchbook--5.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "lal-mejhe",
+    "title": "Lal Mejhe",
+    "style": "ILLUSTRATED",
+    "traditions": [
+      "HINDU"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 27,
+          "y": 9.5,
+          "w": 68,
+          "h": 68
+        },
+        "palette": {
+          "ink": "#f7efe2",
+          "soft": "#f0cf7a",
+          "accent": "#f7efe2",
+          "accent2": "#6e2117"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/lal-mejhe.webp",
+        "thumb": "/artwork/lal-mejhe.thumb.webp"
+      },
+      {
+        "functions": [
+          "HALDI"
+        ],
+        "textZone": {
+          "x": 25,
+          "y": 6,
+          "w": 64,
+          "h": 64
+        },
+        "palette": {
+          "ink": "#1f3a22",
+          "soft": "#3a1512",
+          "accent": "#5a1d14",
+          "accent2": "#f7efe2"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/lal-mejhe--2.webp",
+        "thumb": "/artwork/lal-mejhe--2.thumb.webp"
+      },
+      {
+        "functions": [
+          "MEHENDI"
+        ],
+        "textZone": {
+          "x": 30,
+          "y": 6,
+          "w": 55,
+          "h": 78
+        },
+        "palette": {
+          "ink": "#f5eedf",
+          "soft": "#e6dcc4",
+          "accent": "#f0cf7a",
+          "accent2": "#2a4431"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/lal-mejhe--3.webp",
+        "thumb": "/artwork/lal-mejhe--3.thumb.webp"
+      },
+      {
+        "functions": [
+          "SANGEET"
+        ],
+        "textZone": {
+          "x": 23,
+          "y": 6,
+          "w": 68,
+          "h": 76
+        },
+        "palette": {
+          "ink": "#efe7d7",
+          "soft": "#cfc6b4",
+          "accent": "#d9b866",
+          "accent2": "#2b3b33"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/lal-mejhe--4.webp",
+        "thumb": "/artwork/lal-mejhe--4.thumb.webp"
+      },
+      {
+        "functions": [
+          "RECEPTION"
+        ],
+        "textZone": {
+          "x": 21,
+          "y": 6,
+          "w": 73,
+          "h": 75
+        },
+        "palette": {
+          "ink": "#3a1512",
+          "soft": "#6b4a40",
+          "accent": "#a3271c",
+          "accent2": "#b8b0a3"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/lal-mejhe--5.webp",
+        "thumb": "/artwork/lal-mejhe--5.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "marine-drive-deco",
+    "title": "Marine Drive Deco",
+    "style": "MODERN",
+    "traditions": [
+      "UNIVERSAL"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 17,
+          "y": 16,
+          "w": 67,
+          "h": 62
+        },
+        "palette": {
+          "ink": "#1d1b1e",
+          "soft": "#5b4744",
+          "accent": "#6a4419",
+          "accent2": "#e9e4dc"
+        },
+        "photoZone": null,
+        "lettering": "bold",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/marine-drive-deco.webp",
+        "thumb": "/artwork/marine-drive-deco.thumb.webp"
+      },
+      {
+        "functions": [
+          "HALDI"
+        ],
+        "textZone": {
+          "x": 18,
+          "y": 24,
+          "w": 65,
+          "h": 47
+        },
+        "palette": {
+          "ink": "#1d1b1e",
+          "soft": "#5e4a1c",
+          "accent": "#6a4419",
+          "accent2": "#e6d798"
+        },
+        "photoZone": null,
+        "lettering": "bold",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/marine-drive-deco--2.webp",
+        "thumb": "/artwork/marine-drive-deco--2.thumb.webp"
+      },
+      {
+        "functions": [
+          "MEHENDI"
+        ],
+        "textZone": {
+          "x": 10,
+          "y": 36,
+          "w": 80,
+          "h": 45
+        },
+        "palette": {
+          "ink": "#1d1b1e",
+          "soft": "#3e4f42",
+          "accent": "#6a4419",
+          "accent2": "#bed0c1"
+        },
+        "photoZone": null,
+        "lettering": "bold",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/marine-drive-deco--3.webp",
+        "thumb": "/artwork/marine-drive-deco--3.thumb.webp"
+      },
+      {
+        "functions": [
+          "SANGEET"
+        ],
+        "textZone": {
+          "x": 20,
+          "y": 24,
+          "w": 61,
+          "h": 47
+        },
+        "palette": {
+          "ink": "#f1e9d8",
+          "soft": "#b9c2d4",
+          "accent": "#c9a25a",
+          "accent2": "#3f495f"
+        },
+        "photoZone": null,
+        "lettering": "bold",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/marine-drive-deco--4.webp",
+        "thumb": "/artwork/marine-drive-deco--4.thumb.webp"
+      },
+      {
+        "functions": [
+          "RECEPTION"
+        ],
+        "textZone": {
+          "x": 12,
+          "y": 24,
+          "w": 76,
+          "h": 52
+        },
+        "palette": {
+          "ink": "#1d1b1e",
+          "soft": "#47505c",
+          "accent": "#6a4419",
+          "accent2": "#f7f4ee"
+        },
+        "photoZone": null,
+        "lettering": "bold",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/marine-drive-deco--5.webp",
+        "thumb": "/artwork/marine-drive-deco--5.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "nanis-phulkari",
+    "title": "Nani’s Phulkari",
+    "style": "TRADITIONAL",
+    "traditions": [
+      "SIKH"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 12,
+          "y": 20,
+          "w": 76,
+          "h": 54
+        },
+        "palette": {
+          "ink": "#f3ead7",
+          "soft": "#cdbfa6",
+          "accent": "#e4a03c",
+          "accent2": "#77302b"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/nanis-phulkari.webp",
+        "thumb": "/artwork/nanis-phulkari.thumb.webp"
+      },
+      {
+        "functions": [
+          "HALDI"
+        ],
+        "textZone": {
+          "x": 36,
+          "y": 40,
+          "w": 57,
+          "h": 36
+        },
+        "palette": {
+          "ink": "#29324a",
+          "soft": "#575d70",
+          "accent": "#8f3322",
+          "accent2": "#b07a3e"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/nanis-phulkari--2.webp",
+        "thumb": "/artwork/nanis-phulkari--2.thumb.webp"
+      },
+      {
+        "functions": [
+          "MEHENDI"
+        ],
+        "textZone": {
+          "x": 10,
+          "y": 40,
+          "w": 80,
+          "h": 36
+        },
+        "palette": {
+          "ink": "#f2e9d6",
+          "soft": "#cdd3bd",
+          "accent": "#e6a94f",
+          "accent2": "#8c3c34"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/nanis-phulkari--3.webp",
+        "thumb": "/artwork/nanis-phulkari--3.thumb.webp"
+      },
+      {
+        "functions": [
+          "SANGEET"
+        ],
+        "textZone": {
+          "x": 17,
+          "y": 41,
+          "w": 76,
+          "h": 36
+        },
+        "palette": {
+          "ink": "#efe5d1",
+          "soft": "#c9c0ad",
+          "accent": "#e4a03c",
+          "accent2": "#7c462f"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/nanis-phulkari--4.webp",
+        "thumb": "/artwork/nanis-phulkari--4.thumb.webp"
+      },
+      {
+        "functions": [
+          "RECEPTION"
+        ],
+        "textZone": {
+          "x": 10,
+          "y": 18,
+          "w": 80,
+          "h": 58
+        },
+        "palette": {
+          "ink": "#f6ecda",
+          "soft": "#e6d2bd",
+          "accent": "#e4a03c",
+          "accent2": "#8f4431"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/nanis-phulkari--5.webp",
+        "thumb": "/artwork/nanis-phulkari--5.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "paithani-shot-silk",
+    "title": "Paithani Shot Silk",
+    "style": "ROYAL",
+    "traditions": [
+      "HINDU"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 9,
+          "y": 9,
+          "w": 82,
+          "h": 52
+        },
+        "palette": {
+          "ink": "#f6ead1",
+          "soft": "#e3d0a6",
+          "accent": "#e6bc5c",
+          "accent2": "#2b5730"
+        },
+        "photoZone": null,
+        "lettering": "bold",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/paithani-shot-silk.webp",
+        "thumb": "/artwork/paithani-shot-silk.thumb.webp"
+      },
+      {
+        "functions": [
+          "ENGAGEMENT"
+        ],
+        "textZone": {
+          "x": 9,
+          "y": 16,
+          "w": 82,
+          "h": 45
+        },
+        "palette": {
+          "ink": "#f6e8d0",
+          "soft": "#e4cfae",
+          "accent": "#e0b04c",
+          "accent2": "#6a2149"
+        },
+        "photoZone": null,
+        "lettering": "bold",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/paithani-shot-silk--2.webp",
+        "thumb": "/artwork/paithani-shot-silk--2.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "panetar-gharchola",
+    "title": "Panetar & Gharchola",
+    "style": "TRADITIONAL",
+    "traditions": [
+      "HINDU"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 19,
+          "y": 15,
+          "w": 62,
+          "h": 66
+        },
+        "palette": {
+          "ink": "#3b0e0f",
+          "soft": "#8a1418",
+          "accent": "#b21f1f",
+          "accent2": "#d9b8b0"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/panetar-gharchola.webp",
+        "thumb": "/artwork/panetar-gharchola.thumb.webp"
+      },
+      {
+        "functions": [
+          "HALDI"
+        ],
+        "textZone": {
+          "x": 19,
+          "y": 15,
+          "w": 62,
+          "h": 66
+        },
+        "palette": {
+          "ink": "#3b1d0b",
+          "soft": "#865214",
+          "accent": "#b21f1f",
+          "accent2": "#edd7b1"
+        },
+        "photoZone": null,
+        "lettering": "bold",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/panetar-gharchola--2.webp",
+        "thumb": "/artwork/panetar-gharchola--2.thumb.webp"
+      },
+      {
+        "functions": [
+          "MEHENDI"
+        ],
+        "textZone": {
+          "x": 19,
+          "y": 15,
+          "w": 62,
+          "h": 66
+        },
+        "palette": {
+          "ink": "#1f3a22",
+          "soft": "#2f6b35",
+          "accent": "#b21f1f",
+          "accent2": "#becfb7"
+        },
+        "photoZone": null,
+        "lettering": "bold",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/panetar-gharchola--3.webp",
+        "thumb": "/artwork/panetar-gharchola--3.thumb.webp"
+      },
+      {
+        "functions": [
+          "SANGEET"
+        ],
+        "textZone": {
+          "x": 19,
+          "y": 15,
+          "w": 62,
+          "h": 66
+        },
+        "palette": {
+          "ink": "#1f2c55",
+          "soft": "#26346b",
+          "accent": "#b21f1f",
+          "accent2": "#c0c0c5"
+        },
+        "photoZone": null,
+        "lettering": "bold",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/panetar-gharchola--4.webp",
+        "thumb": "/artwork/panetar-gharchola--4.thumb.webp"
+      },
+      {
+        "functions": [
+          "RECEPTION"
+        ],
+        "textZone": {
+          "x": 19,
+          "y": 15,
+          "w": 62,
+          "h": 66
+        },
+        "palette": {
+          "ink": "#4a1028",
+          "soft": "#6b1b2e",
+          "accent": "#b21f1f",
+          "accent2": "#d1b9b6"
+        },
+        "photoZone": null,
+        "lettering": "bold",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/panetar-gharchola--5.webp",
+        "thumb": "/artwork/panetar-gharchola--5.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "postmark-edition",
+    "title": "Postmark Edition",
+    "style": "MINIMAL",
+    "traditions": [
+      "UNIVERSAL"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 7,
+          "y": 26,
+          "w": 86,
+          "h": 68
+        },
+        "palette": {
+          "ink": "#f3ebdd",
+          "soft": "#c3c5c6",
+          "accent": "#da9482",
+          "accent2": "#3b2f4a"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "left",
+        "backdrop": "none",
+        "src": "/artwork/postmark-edition.webp",
+        "thumb": "/artwork/postmark-edition.thumb.webp"
+      },
+      {
+        "functions": [
+          "SAVE_THE_DATE"
+        ],
+        "textZone": {
+          "x": 7,
+          "y": 45,
+          "w": 86,
+          "h": 50
+        },
+        "palette": {
+          "ink": "#23395b",
+          "soft": "#4f5e78",
+          "accent": "#a63a24",
+          "accent2": "#c3c5c6"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "left",
+        "backdrop": "none",
+        "src": "/artwork/postmark-edition--2.webp",
+        "thumb": "/artwork/postmark-edition--2.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "rajwada-dusk",
+    "title": "Rajwada Dusk",
+    "style": "ROYAL",
+    "traditions": [
+      "HINDU"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 20,
+          "y": 29,
+          "w": 60,
+          "h": 50
+        },
+        "palette": {
+          "ink": "#5a1522",
+          "soft": "#8b4a3e",
+          "accent": "#6e1a2b",
+          "accent2": "#a3201b"
+        },
+        "photoZone": null,
+        "lettering": "script",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/rajwada-dusk.webp",
+        "thumb": "/artwork/rajwada-dusk.thumb.webp"
+      },
+      {
+        "functions": [
+          "HALDI"
+        ],
+        "textZone": {
+          "x": 20,
+          "y": 29,
+          "w": 60,
+          "h": 50
+        },
+        "palette": {
+          "ink": "#43592a",
+          "soft": "#8a4b26",
+          "accent": "#b0236f",
+          "accent2": "#efc96c"
+        },
+        "photoZone": null,
+        "lettering": "script",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/rajwada-dusk--2.webp",
+        "thumb": "/artwork/rajwada-dusk--2.thumb.webp"
+      },
+      {
+        "functions": [
+          "MEHENDI"
+        ],
+        "textZone": {
+          "x": 20,
+          "y": 29,
+          "w": 61,
+          "h": 50
+        },
+        "palette": {
+          "ink": "#46521f",
+          "soft": "#a82a5a",
+          "accent": "#46521f",
+          "accent2": "#d9d6b0"
+        },
+        "photoZone": null,
+        "lettering": "script",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/rajwada-dusk--3.webp",
+        "thumb": "/artwork/rajwada-dusk--3.thumb.webp"
+      },
+      {
+        "functions": [
+          "SANGEET"
+        ],
+        "textZone": {
+          "x": 22,
+          "y": 29,
+          "w": 56,
+          "h": 53
+        },
+        "palette": {
+          "ink": "#efe4cf",
+          "soft": "#d4ae68",
+          "accent": "#e2b4a2",
+          "accent2": "#1a1f3c"
+        },
+        "photoZone": null,
+        "lettering": "script",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/rajwada-dusk--4.webp",
+        "thumb": "/artwork/rajwada-dusk--4.thumb.webp"
+      },
+      {
+        "functions": [
+          "RECEPTION"
+        ],
+        "textZone": {
+          "x": 20,
+          "y": 29,
+          "w": 61,
+          "h": 50
+        },
+        "palette": {
+          "ink": "#f1e4d0",
+          "soft": "#dfa894",
+          "accent": "#f1e4d0",
+          "accent2": "#43101d"
+        },
+        "photoZone": null,
+        "lettering": "script",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/rajwada-dusk--5.webp",
+        "thumb": "/artwork/rajwada-dusk--5.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "sanjhi-cutwork",
+    "title": "Sanjhi Cutwork",
+    "style": "FLORAL",
+    "traditions": [
+      "HINDU"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 19,
+          "y": 7,
+          "w": 62,
+          "h": 63
+        },
+        "palette": {
+          "ink": "#3a120e",
+          "soft": "#7a4a3a",
+          "accent": "#b5281f",
+          "accent2": "#e7c9c1"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/sanjhi-cutwork.webp",
+        "thumb": "/artwork/sanjhi-cutwork.thumb.webp"
+      },
+      {
+        "functions": [
+          "HALDI"
+        ],
+        "textZone": {
+          "x": 19,
+          "y": 7,
+          "w": 62,
+          "h": 60
+        },
+        "palette": {
+          "ink": "#3a1d0a",
+          "soft": "#6b4b22",
+          "accent": "#855a0a",
+          "accent2": "#efe2c3"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/sanjhi-cutwork--2.webp",
+        "thumb": "/artwork/sanjhi-cutwork--2.thumb.webp"
+      },
+      {
+        "functions": [
+          "MEHENDI"
+        ],
+        "textZone": {
+          "x": 19,
+          "y": 7,
+          "w": 62,
+          "h": 60
+        },
+        "palette": {
+          "ink": "#2c3317",
+          "soft": "#545a3e",
+          "accent": "#5d6b2f",
+          "accent2": "#d5d6c5"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/sanjhi-cutwork--3.webp",
+        "thumb": "/artwork/sanjhi-cutwork--3.thumb.webp"
+      },
+      {
+        "functions": [
+          "SANGEET"
+        ],
+        "textZone": {
+          "x": 19,
+          "y": 7,
+          "w": 62,
+          "h": 60
+        },
+        "palette": {
+          "ink": "#1f2a44",
+          "soft": "#4f5872",
+          "accent": "#1f2a44",
+          "accent2": "#d2d4da"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/sanjhi-cutwork--4.webp",
+        "thumb": "/artwork/sanjhi-cutwork--4.thumb.webp"
+      },
+      {
+        "functions": [
+          "RECEPTION"
+        ],
+        "textZone": {
+          "x": 19,
+          "y": 7,
+          "w": 62,
+          "h": 60
+        },
+        "palette": {
+          "ink": "#4a2340",
+          "soft": "#6e4a64",
+          "accent": "#4a2340",
+          "accent2": "#dbd3d9"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/sanjhi-cutwork--5.webp",
+        "thumb": "/artwork/sanjhi-cutwork--5.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "shagun-thaal",
+    "title": "Shagun Thaal",
+    "style": "ILLUSTRATED",
+    "traditions": [
+      "HINDU"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 11,
+          "y": 7,
+          "w": 77,
+          "h": 58
+        },
+        "palette": {
+          "ink": "#f6e9d6",
+          "soft": "#e2c27a",
+          "accent": "#e2c27a",
+          "accent2": "#c7c9cc"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/shagun-thaal.webp",
+        "thumb": "/artwork/shagun-thaal.thumb.webp"
+      },
+      {
+        "functions": [
+          "ROKA",
+          "ENGAGEMENT"
+        ],
+        "textZone": {
+          "x": 22,
+          "y": 13,
+          "w": 56,
+          "h": 48
+        },
+        "palette": {
+          "ink": "#f6e9d6",
+          "soft": "#f5d9a8",
+          "accent": "#f5d9a8",
+          "accent2": "#c7c9cc"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/shagun-thaal--2.webp",
+        "thumb": "/artwork/shagun-thaal--2.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "two-inks",
+    "title": "Two Inks",
+    "style": "MODERN",
+    "traditions": [
+      "UNIVERSAL"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 8,
+          "y": 49,
+          "w": 84,
+          "h": 46
+        },
+        "palette": {
+          "ink": "#2b3a8c",
+          "soft": "#5b2a55",
+          "accent": "#5b2a55",
+          "accent2": "#e4ddcf"
+        },
+        "photoZone": null,
+        "lettering": "bold",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/two-inks.webp",
+        "thumb": "/artwork/two-inks.thumb.webp"
+      },
+      {
+        "functions": [
+          "SAVE_THE_DATE"
+        ],
+        "textZone": {
+          "x": 8,
+          "y": 49,
+          "w": 84,
+          "h": 46
+        },
+        "palette": {
+          "ink": "#2b3a8c",
+          "soft": "#5b2a55",
+          "accent": "#5b2a55",
+          "accent2": "#e4ddcf"
+        },
+        "photoZone": null,
+        "lettering": "bold",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/two-inks--2.webp",
+        "thumb": "/artwork/two-inks--2.thumb.webp"
+      },
+      {
+        "functions": [
+          "WEDDING"
+        ],
+        "textZone": {
+          "x": 8,
+          "y": 56,
+          "w": 84,
+          "h": 41
+        },
+        "palette": {
+          "ink": "#2b3a8c",
+          "soft": "#5b2a55",
+          "accent": "#5b2a55",
+          "accent2": "#e4ddcf"
+        },
+        "photoZone": null,
+        "lettering": "bold",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "src": "/artwork/two-inks--3.webp",
+        "thumb": "/artwork/two-inks--3.thumb.webp"
+      }
+    ]
+  },
+  {
+    "slug": "two-scripts",
+    "title": "Two Scripts",
+    "style": "MINIMAL",
+    "traditions": [
+      "UNIVERSAL"
+    ],
+    "scenes": [
+      {
+        "functions": [],
+        "textZone": {
+          "x": 8,
+          "y": 31,
+          "w": 84,
+          "h": 57
+        },
+        "palette": {
+          "ink": "#1b4a3c",
+          "soft": "#3d6a5c",
+          "accent": "#9a3f1c",
+          "accent2": "#e8b49a"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "left",
+        "backdrop": "none",
+        "src": "/artwork/two-scripts.webp",
+        "thumb": "/artwork/two-scripts.thumb.webp"
+      },
+      {
+        "functions": [
+          "ENGAGEMENT"
+        ],
+        "textZone": {
+          "x": 8,
+          "y": 22,
+          "w": 84,
+          "h": 61
+        },
+        "palette": {
+          "ink": "#1b4a3c",
+          "soft": "#3d6a5c",
+          "accent": "#9a3f1c",
+          "accent2": "#e8b49a"
+        },
+        "photoZone": null,
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "left",
+        "backdrop": "none",
+        "src": "/artwork/two-scripts--2.webp",
+        "thumb": "/artwork/two-scripts--2.thumb.webp"
+      }
+    ]
+  }
+]
