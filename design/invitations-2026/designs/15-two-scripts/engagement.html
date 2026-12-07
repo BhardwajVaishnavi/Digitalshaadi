@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Two Scripts · Nischayathartham</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arima:wght@300;400;500&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/specimen.js"></script>
+<style>
+  :root{ --paper:#eef2ef; --pine:#1b4a3c; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--paper)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  /* The pine plate overprints the terracotta plate (multiply), and spreads 0.3 px as ink does on uncoated stock. */
+  .tx{position:absolute;left:90px;top:0;white-space:nowrap;color:var(--pine);font-family:'Arima',serif;font-weight:400;
+      font-size:40px;line-height:48px;font-kerning:normal;font-variant-numeric:lining-nums;
+      mix-blend-mode:multiply;-webkit-text-stroke:.3px var(--pine)}
+  .spec{font-size:110px;font-weight:500;line-height:1.7}     /* Tamil and Malayalam: never tracked */
+  .name{font-size:132px;font-weight:500;line-height:1.2}
+  .conn{font-weight:300}
+  .ind{font-size:44px;line-height:1.7}
+</style></head><body>
+<main id="card" data-function="ENGAGEMENT">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="plate" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx spec" lang="ta" data-role="title" data-group="1" data-base="336" data-ink>நிச்சயதார்த்தம்</div>
+
+  <div class="tx" data-role="hosts" data-group="2" data-base="576" data-ink>Thiru. N. Sundaram &amp;</div>
+  <div class="tx" data-role="hosts" data-group="2" data-base="624" data-ink>Tmt. S. Revathi</div>
+  <div class="tx" data-role="invite" data-group="2" data-base="672" data-ink>invite you to the engagement of</div>
+
+  <div class="tx name" data-role="bride" data-group="3" data-base="912" data-ink>Keerthana</div>
+  <div class="tx name conn" id="e-and" data-role="connector" data-group="3" data-base="1056" data-ink>and</div>
+  <div class="tx name" data-role="groom" data-group="3" data-base="1056" data-follows="e-and">Nikhil</div>
+
+  <div class="tx" data-role="date" data-group="4" data-base="1200" data-ink>Wednesday, 20 October 2027</div>
+  <div class="tx" data-role="time" data-group="4" data-base="1248" data-ink>At 6.30 pm · Dinner to follow</div>
+  <div class="tx" data-role="venue" data-group="4" data-base="1344" data-ink>The Sundaram home</div>
+  <div class="tx" data-role="address" data-group="4" data-base="1392" data-ink>Race Course, Coimbatore</div>
+
+  <div class="tx ind" lang="ml" data-role="invite" data-group="4" data-base="1688" data-ink>ഏവരെയും സാദരം ക്ഷണിക്കുന്നു</div>
+</main>
+<script>
+(function () {
+  // Head: the Tamil family's word between its metric pair, the baseline it stands on and the top line 96 px above
+  // (240 / 336); no rule crosses its body. Foot band: the Malayali side's welcome set free in the band between a rule
+  // above and the closing rule (1632 / 1728), on baseline 1688, so no rule runs through its vowel signs.
+  document.getElementById('bg').innerHTML = TS.paper('#eef2ef', 16);
+  document.getElementById('plate').innerHTML = TS.plate({ rules: [240, 336, 1632, 1728] });
+  window.ready = TS.set(document.getElementById('card'));
+})();
+</script>
+</body></html>

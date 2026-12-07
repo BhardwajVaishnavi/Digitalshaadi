@@ -1,0 +1,208 @@
+{
+ "slug": "kanchi-korvai",
+ "title": "Kanchi Korvai",
+ "kind": "suite",
+ "concept": "Kanchi Korvai is a Tamil suite woven rather than drawn: every card is a piece of Kanchipuram silk laid flat. A contrast border runs down the left edge (a field 190 px wide, about a fifth of the card with its teeth) and is joined to the silk body by korvai temple teeth, the interlock by which Kanchi weavers join a separately woven border to the body; a 2 px line of body colour shows where the two cloths meet, and the border’s zari is two 3 px lines with pick breaks where the weaver changed the thread. The text is ranged left at x 300 like a weaver’s ticket, instead of the centred temple arch most Tamil cards use. The Muhurtham is arakku silk with a parrot-green korvai; the Mangala Snanam, Mehendi, Kutcheri and Varaverpu change only the colour pair (mustard with arakku, bottle green with rani, peacock with vadamalli, vadamalli with mambazham), as a family’s silks change across the wedding days. The muhurtham is printed as Tamil families print it, as a window (9.00 to 10.30 am) under சுப முகூர்த்தம் between two zari rules, and the names are the collection’s only foil. The references are used as principles: the korvai interlock and the real Kanchi colour pairs, the Tamil card’s pillaiyar suzhi and muhurtham window, and letterpress restraint. It does not read as AI-made because there is no gopuram, lamp, Ganesha or glossy gold border: the ornament is the construction of the cloth itself, in flat colour, with the loom’s own logic (stepped temple teeth in an exact repeat on an 80 px pitch, large enough to stay temples on a phone, and zari pick breaks at irregular intervals), one faint sheen, and no glow, sparkle or gradient metal.",
+ "style": "ROYAL",
+ "traditions": [
+  "HINDU"
+ ],
+ "region": "Chennai and Kanchipuram, Tamil Nadu (and the Tamil diaspora)",
+ "fonts": [
+  "Bodoni Moda",
+  "Tiro Tamil"
+ ],
+ "palette": {
+  "paper": "#7a1b25",
+  "ink": "#f6ebd5",
+  "accent": "#d1aa55",
+  "others": [
+   "#3f8f4a",
+   "#d6a73c"
+  ],
+  "per_function": {
+   "wedding": {
+    "ground": "#7a1b25",
+    "border": "#3f8f4a",
+    "ink": "#f6ebd5",
+    "accent": "#d1aa55"
+   },
+   "haldi": {
+    "ground": "#dca52b",
+    "border": "#7a1b25",
+    "ink": "#3e0c12",
+    "accent": "#7a1b25"
+   },
+   "mehendi": {
+    "ground": "#225428",
+    "border": "#c2185b",
+    "ink": "#f4ead3",
+    "accent": "#c2185b"
+   },
+   "sangeet": {
+    "ground": "#0f4c52",
+    "border": "#5a2350",
+    "ink": "#f1e8d4",
+    "accent": "#d1aa55"
+   },
+   "reception": {
+    "ground": "#5a2350",
+    "border": "#d6a73c",
+    "ink": "#f5ead6",
+    "accent": "#d6a73c"
+   }
+  },
+  "notes": "Arakku #7a1b25 body with cream ink #f6ebd5 (8.8:1); old-gold zari #d1aa55 (4.8:1 on arakku) is the paired lines, the rules and the foil names. Each card is one Kanchi colour pair (assets/korvai.js KK.PAL). The Kutcheri’s vadamalli border is the Varaverpu’s vadamalli ground, #5a2350. Gold is never laid where it cannot be seen: the Varaverpu’s mambazham border is itself zari-coloured, so its paired lines are in the body colour; the Mangala Snanam’s rules on its mustard body are arakku. On the function cards the title is set flat in the card’s own metal (KK.PAL title): arakku on the Mangala Snanam (4.7:1 on mustard), zari on the Mehendi and the Kutcheri (4.05 and 4.41:1 flat, 3.9 and 4.2:1 measured under the sheen, at 130 px; the Mehendi’s rani is 1.5:1 on bottle green, so it stays in the border) and mambazham on the Varaverpu (5.3:1); everything else is in the card’s ink."
+ },
+ "cards": [
+  {
+   "function": "WEDDING",
+   "file": "wedding.html",
+   "headline": "Muhurtham",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "names",
+    "align": "left",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#f6ebd5",
+     "soft": "#e8d5b0",
+     "accent": "#d1aa55",
+     "accent2": "#5e1520"
+    },
+    "textZone": {
+     "x": 28,
+     "y": 13,
+     "w": 65,
+     "h": 70
+    }
+   }
+  },
+  {
+   "function": "HALDI",
+   "file": "haldi.html",
+   "headline": "Mangala Snanam",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "event",
+    "align": "left",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#3e0c12",
+     "soft": "#5e2a1a",
+     "accent": "#7a1b25",
+     "accent2": "#a57c20"
+    },
+    "textZone": {
+     "x": 28,
+     "y": 13,
+     "w": 65,
+     "h": 70
+    }
+   }
+  },
+  {
+   "function": "MEHENDI",
+   "file": "mehendi.html",
+   "headline": "Mehendi",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "event",
+    "align": "left",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#f4ead3",
+     "soft": "#e2cfa8",
+     "accent": "#dcbc72",
+     "accent2": "#1a3f1e"
+    },
+    "textZone": {
+     "x": 28,
+     "y": 13,
+     "w": 65,
+     "h": 70
+    }
+   }
+  },
+  {
+   "function": "SANGEET",
+   "file": "sangeet.html",
+   "headline": "Kutcheri",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "event",
+    "align": "left",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#f1e8d4",
+     "soft": "#dccfb4",
+     "accent": "#dcbc72",
+     "accent2": "#0b393e"
+    },
+    "textZone": {
+     "x": 28,
+     "y": 13,
+     "w": 65,
+     "h": 70
+    }
+   }
+  },
+  {
+   "function": "RECEPTION",
+   "file": "reception.html",
+   "headline": "Varaverpu",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "event",
+    "align": "left",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#f5ead6",
+     "soft": "#e3cdb0",
+     "accent": "#d6a73c",
+     "accent2": "#441a3c"
+    },
+    "textZone": {
+     "x": 28,
+     "y": 13,
+     "w": 65,
+     "h": 70
+    }
+   }
+  }
+ ],
+ "film": {
+  "preset": "mohanam-veena",
+  "tonic": "C",
+  "seed": 31,
+  "transition": "fade",
+  "arch": null,
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "haldi": "none",
+   "mehendi": "none",
+   "sangeet": "none",
+   "reception": "none",
+   "close": "none"
+  },
+  "order": [
+   "mehendi",
+   "sangeet",
+   "reception",
+   "haldi",
+   "wedding"
+  ],
+  "bars": {
+   "card": 3,
+   "wedding": 4
+  },
+  "parallax": 0,
+  "vignette": 0,
+  "shimmer": 0,
+  "grain": 0.02,
+  "paper": "#7a1b25",
+  "gold": "#d1aa55"
+ },
+ "credits": []
+}

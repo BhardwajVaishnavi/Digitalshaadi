@@ -1,0 +1,70 @@
+{
+ "title": "Kanchi Korvai: e-invitation",
+ "slug": "06-kanchi-korvai",
+ "formats": [
+  "9x16"
+ ],
+ "open_card": "wedding",
+ "close_card": "wedding",
+ "music": {
+  "preset": "mohanam-veena",
+  "tonic": "C",
+  "seed": 31
+ },
+ "style": {
+  "transition": "fade",
+  "arch": "pointed",
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "haldi": "none",
+   "mehendi": "none",
+   "sangeet": "none",
+   "reception": "none",
+   "close": "none"
+  },
+  "paper": "#7a1b25",
+  "gold": "#d1aa55",
+  "transition_s": 0.852,
+  "vignette": 0,
+  "grain": 0.02,
+  "parallax": 0,
+  "shimmer": 0
+ },
+ "timeline": [
+  {
+   "scene": "open",
+   "bars": 4
+  },
+  {
+   "scene": "card",
+   "card": "mehendi",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "sangeet",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "reception",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "haldi",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "wedding",
+   "bars": 4
+  },
+  {
+   "scene": "close",
+   "bars": 2
+  }
+ ],
+ "duration": 63.0
+}

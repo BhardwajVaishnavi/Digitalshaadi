@@ -1,0 +1,52 @@
+{
+ "title": "Two Scripts: e-invitation",
+ "slug": "15-two-scripts",
+ "formats": [
+  "9x16"
+ ],
+ "open_card": "wedding",
+ "close_card": "wedding",
+ "music": {
+  "preset": "mohanam-veena",
+  "tonic": "F",
+  "seed": 117
+ },
+ "style": {
+  "transition": "fade",
+  "arch": "pointed",
+  "particles": {
+   "open": "none",
+   "engagement": "none",
+   "wedding": "none",
+   "close": "none"
+  },
+  "paper": "#f5f5f1",
+  "gold": "#c4572a",
+  "transition_s": 0.852,
+  "vignette": 0,
+  "grain": 0.01,
+  "parallax": 0,
+  "shimmer": 0
+ },
+ "timeline": [
+  {
+   "scene": "open",
+   "bars": 2
+  },
+  {
+   "scene": "card",
+   "card": "engagement",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "wedding",
+   "bars": 4
+  },
+  {
+   "scene": "close",
+   "bars": 2
+  }
+ ],
+ "duration": 33.0
+}

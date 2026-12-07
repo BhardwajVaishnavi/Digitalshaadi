@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Kanchi Korvai · Muhurtham</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,600;1,600&family=Tiro+Tamil:ital@0;1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="assets/korvai.css">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/korvai.js"></script>
+</head><body>
+<!-- The Muhurtham: arakku silk with a parrot-green korvai. Text ranged left at x 300 (column x 300-1000); baselines
+     on a 52 px step inside each group. Film groups: 1 invocation; 2 hosts and invitation; 3 names, parentage, date
+     and the Tamil label of the muhurtham block (the engine's open scene drops group-4 roles other than the details,
+     so a group-4 label would leave the block empty on the poster); 4 the block's rules, time and place. -->
+<main id="card" data-function="WEDDING">
+  <svg class="layer" id="silk" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="korvai" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="sheen" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx ta mark" lang="ta" data-role="invocation" data-group="1" style="top:258px;left:297px">உ</div>
+  <div class="tx it" data-role="hosts" data-group="2" style="top:404px">Sri S. Venkatesan &amp; Smt. V. Uma</div>
+  <div class="tx it" data-role="invite" data-group="2" style="top:456px">request the honour of your presence<br>at the wedding of their daughter</div>
+  <div class="tx hero foil" data-role="names" data-group="3" style="top:640px">Janani<br><span class="amp">&amp;</span> Aravind</div>
+  <div class="tx it" data-role="parents" data-group="3" style="top:997px">son of Sri R. Krishnan<br>&amp; Smt. K. Kalyani</div>
+  <div class="tx date" data-role="date" data-group="3" style="top:1154px">Friday, 5 November 2027</div>
+  <div class="tx rule" data-role="divider" data-group="4" style="top:1256px"></div>
+  <div class="tx ta" lang="ta" data-role="subtitle" data-group="3" style="top:1283px">சுப முகூர்த்தம்</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1369px">Muhurtham 9.00 to 10.30 am</div>
+  <div class="tx rule" data-role="divider" data-group="4" style="top:1437px"></div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1502px">Thirumagal Kalyana Mandapam</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1554px">T. Nagar, Chennai</div>
+</main>
+<script>window.ready = KK.dress('wedding');</script>
+</body></html>
