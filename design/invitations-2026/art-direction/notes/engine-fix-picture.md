@@ -629,3 +629,473 @@ This was not in the verifier's list. I found it replaying the slate.
    `order: ["wedding"]`. Which should the documents give? And should such a film's close hold the card through to
    the end, as a cut's does (`close_full`, no fade), instead of fading and bringing the names and date back? Its
    finisher asks for the second. make-film sets `close_full` only for a cut.
+
+## Round 3 (engine round 3, 7 December 2026)
+
+This round builds the art director's decisions in `engine-decisions.md` for this area: VQ8 and E12, P-Q1, VP2 (1),
+VP9, VQ2 and VP10, VP11, VP12, E2, E4, E6 and E6+, E16, E23, E24, E26, E27, E32, E34, E35, make-film's halves of E38
+and E30, and E19 (a doc update). All are done; none is declined. The measurements come from the staged engine in
+`films-next/`, run with `nice -n 15` and at most one full render at a time, unless a test says otherwise. "Probe" is
+round 1's lossless probe: every frame seeked straight from the engine in Chromium and hashed.
+
+Files changed in this round:
+
+- `films-next/_engine/invite.js`:
+  - scenes on the same card (`continues`, `planScenes`, and each scene's `leaving` lines);
+  - `data-poster` and "Save the date" lines on the poster;
+  - the ink reveal on Latin script only;
+  - groups in numeric order;
+  - the mandala's first ring at 120 px;
+  - an outgoing invocation or blessing fading out before a window's edge reaches it;
+  - the last half pixel of a line's rise drawn in whole pixels;
+  - no keyframe for a continuing scene whose picture does not change;
+  - `open_full` and `close_full` read from film.json, with the old defaults when they are missing;
+  - the header.
+- `films-next/make-film.cjs`:
+  - the single, and `close_full`;
+  - the cut's 3-bar floor;
+  - notes beside the warnings (P-Q1, VP2);
+  - the checks for E4, E26, E38 and E30;
+  - `arch` written as design.json gives it;
+  - each card's `data-poster` lines, read in a browser;
+  - the `TOOLS` constant;
+  - the header and the film-block docs.
+- `films-next/render.cjs`, outside `encodeSound()` and the audio code (I re-read the file before each edit):
+  - the QP 26 and QP 29 steps, and `whatsapp_qp` in the result;
+  - `--at` with `--stills <dir>`, and `out/stills/` emptied before a plain `--at`;
+  - the contact sheet's label band;
+  - the header lines that describe these.
+- `designs/14-kalam-and-madder/design.json`: `"close_full": true` in the film block (E24).
+- `data-poster` attributes, with no other change (E2):
+  - `designs/15-two-scripts/wedding.html`, lines 30–31;
+  - `designs/16-postmark-edition/wedding.html`, lines 31–32.
+- A central commit (532bacb, 06:39) has already taken these three design edits into git. The live make-film reads
+  neither `close_full` from design.json nor `data-poster`, so design runs on the live engine do not change.
+- Deleted (VP12), both made by round 2's engine:
+  - `films-next/01-rajwada-dusk-beds/out/stills/` (29 PNGs);
+  - `films-next/01-rajwada-dusk-sound/out/contact.png`.
+
+Two things hold for every film this round:
+
+- `TOOLS` is `films-next/tools/` when `films-next/tools/export-layers.cjs` exists, and `design/invitations-2026/tools/`
+  otherwise. `films-next/tools/` does not exist yet, so the live export-layers exported every film this round.
+- The engine still loads a film.json written by the old make-film: every new key has a default ("Old film.json files",
+  below).
+
+### VQ8 and E12: a card shown once, and a scene that continues the one before
+
+A single:
+
+- make-film plans a single when the film is not a cut and every name in `order` is the main card. So `order: []`,
+  `order: ["wedding"]`, and no `order` on a design whose only other card is the save-the-date, all give the same plan.
+- A single has two scenes, the open and the close, and nothing between them.
+  - The open is the whole card (`open_full`): the poster at frame 0, the other lines arriving from 0.6 s, then the card
+    held.
+  - The close holds the whole card, still, to the end (`close_full`). Nothing fades, and nothing arrives a second time.
+- The close counts toward the card's hold, so the open needs only what the hold still asks for after the close and
+  its 3 s ring-out.
+- While the film is under brief 6.3's 20 s, the open gets more bars, reported as a note, unless design.json sets the
+  open's bars. A `bars` key other than `open` and `close` is reported as not used.
+- `planFilm` decides a single's scenes in one place (`scenesOf`). A comment there marks where a later film-block key
+  for D17's disc slide ("moves") would keep the main card's own scene. No film move is built.
+
+Scenes on the same card (E12): `continues(prev, next)` is true when the two scenes are on the same card.
+
+- The engine draws no transition between them.
+- Every line both scenes show stays still from the later scene's first frame (`kept`).
+- Lines that only the later scene shows arrive, as in any scene.
+- Lines that only the earlier scene shows are that scene's `leaving` lines. They fade out in the slot the transition
+  would have taken.
+- make-film times the bars with the same plans. A card's still, complete text runs to one of three ends:
+  - the next transition;
+  - the fade of its leaving lines;
+  - or, through a continuing scene that shows all of its text, on to that scene's first arrival or the film's end.
+- `window.keyframes` adds no keyframe for a continuing scene in which nothing leaves, nothing arrives and the particles
+  stay the same, because its picture does not change.
+
+Where this changes films:
+
+- Every film whose `order` ends on the main card now continues the main card's scene into the close: the two-card
+  films (11–15) and S06.
+  - On D15 the close keeps still the titles, the couple, the invite line (group 3) and the date. Five lines leave: the
+    time, the venue, the address and the two parents' lines.
+  - On S06 the names and the date stay still, and 10 lines leave.
+  - With `close_full` (D14), nothing leaves: the wedding's hold runs on through the close.
+- An old film.json whose open and next scene are on the same card now plays as one card. The live D16 film.json, which
+  round 2's make-film wrote from `order: ["wedding"]`, plays the open, then a wedding scene in which the rest of the
+  card arrives with no rebuild, then the close, as 11 lines fade out.
+
+Measured (probe; keyframes from `window.keyframes(30)`):
+
+| Film | Plan | Keyframes (frames) | Holds |
+|---|---|---|---|
+| D16 single, 84 bpm | open 4 + close 2 bars: 20.17 s; text in by 3.43 s; hold 8 s; still 16.71 s | 0, 101 | frames 98–604 are one image |
+| D14 (`close_full`), 92 bpm | open 3, engagement 4, wedding 3, close 2: 34.33 s | 0, 354, 662 | the wedding's hold, frames 662–1029 (368 frames), runs on through the close |
+| D15, 88 bpm | open 2, engagement 3, wedding 4, close 2: 33.0 s | 0, 260, 513, 737 | the close continues the wedding with 5 lines leaving; 737 is its first still frame |
+| D16 cut, 84 bpm | open 1 + close 2 bars: 11.6 s | 0, 51 | the hold, from frame 51, runs on through the close |
+
+- D16's last arrivals change frames 91–93 by up to 113 levels, and frames 94–98 by at most 3 levels (the tail of the
+  opacity). From frame 98 to the last frame (604) the picture is one image. The engine's landing, and its keyframe, is
+  frame 101.
+- D18 (`order: []`, 76 bpm): open 5 bars (set in design.json) and close 2, 25.13 s; text in by 2.71 s; still 22.4 s.
+- `check3.cjs`: D16 and D18 plan identically with `order: []` and with `order: ["wedding"]`.
+
+### E24: `close_full` in the film block
+
+- make-film passes the film block's `close_full` into film.json. A single and a cut always have it.
+- It is on in D14's design.json. D14 now runs 34.33 s at 92 bpm: open 3, engagement 4, wedding 3 and close 2 bars.
+  - Round 2's warning on its wedding (3.14 s of still text) is gone: the wedding's still now runs on through the close
+    (12.17 s).
+  - New note: the engagement gave up a bar to keep the film inside 35 s, and holds 5.58 s (VP2).
+  - New warning: "open: 3 bars hold the still poster 7.01 s; 2 bars (4.4 s) are enough". The 3 bars are D14's own.
+
+### E2: `data-poster`
+
+- A line is on the poster (frame 0) when any of these holds:
+  - its role is a poster role (invocation, blessing, names, bride, groom, connector, date, day, venue);
+  - its card marks it `data-poster`, whatever its role;
+  - it reads "Save the date", whatever its role;
+  - it is a title on a card with no names.
+- export-layers does not record `data-poster`, so make-film reads each card in a browser and writes `"poster": true`
+  into that line's entry in layers.json.
+- The marked lines:
+  - D15: the two titles, சுப முகூர்த்தம் and ശുഭമുഹൂർത്തം (lines 30–31);
+  - D16: JAISALMER and 2028 in the cancel ring (class `tx cancel`, role `note`; lines 31–32). The stamp labels are not
+    marked.
+- What the posters now show:
+  - D15: both titles, the bride, the connector "and", the groom, the date and the venue;
+  - D16: the cancel ring's two words, with the couple, the date and the venue (make-film reports the marked lines as
+    `{"wedding": ["JAISALMER", "2028"]}`);
+  - D20's cut: its "Save the date" title.
+- The attribute changes nothing on the card:
+  - D16's wedding card has the same md5 (28021373e237) in every render, before the edit and after it.
+  - D15's wedding card gave 9d6b24901952 twice before the edit. After it, two renders gave 90769a4ebd59 (53,267 px
+    changed, by up to 211 levels, in the box 89,243–982,1680), and a third gave 9d6b24901952 exactly.
+  - Four renders of scratch mirrors, with and without the attribute, all gave 9d6b24901952. So the difference comes
+    from loading the live web fonts (E39), not from the attribute.
+- Backups of the three design files are in the scratch folder (`picture3/same/`).
+
+### P-Q1: a hold within 0.5 s of its rule is a note
+
+- `short()` in `planFilm` sorts a still, complete text that falls short of its hold:
+  - short by 0.08 of a bar or less (what whole bars round to): nothing;
+  - short by up to 0.5 s (`NEAR`): a note;
+  - short by more: a warning, unless the length rule shortened the card (VP2, a note).
+- S01's only remark is now a note: "wedding: 5 bars leave 7.61 s of still, complete text, 0.39 s short of its 8.0 s
+  hold: within 0.5 s of it (P-Q1) (bars set in design.json)". There are no warnings.
+
+### VP2 (1): a function card may hold down to 4.5 s to fit the range
+
+- The length rule is round 2's. A card that it shortens below its rule is now a note that names the range and VP2,
+  for example "one bar fewer keeps the film near the 65 s brief 6.3 allows a suite (VP2: a function card may hold down
+  to 4.5 s)". The main card, and bars set in design.json, are never shortened.
+- Replayed with the designers' bars: 04 has 4 such notes (its reception holds 4.63 s), 05 has 4 (5.01–5.36 s), 09 has
+  4, 03 and 08 have 3 each, and 14 has 1. With the designers' bars deleted, the replay gives 26.
+
+### VP9: a cut of 3 bars
+
+- `CUT_MIN` is now `{ open: 1, close: 1, total: 3 }`.
+  - The open lasts the arrivals and 1 s: 1 bar when they fit, otherwise 2.
+  - The close adds what the card's hold still needs after the open's still and the ring-out, at least 1 bar.
+  - A cut has at least 3 bars, and gets more close bars while it is under 10 s.
+- The five save-the-date cuts:
+
+| Cut | bpm | Open + close bars | Length | Text in | Hold | Still | Round 2 (2 + 2 bars) |
+|---|---|---|---|---|---|---|---|
+| D16 | 84 | 1 + 2 | 11.6 s | 1.77 s | 5 s | 9.8 s | 14.43 s |
+| D17 | 72 | 1 + 2 | 13.0 s | 1.65 s | 5.7 s | 11.35 s | 16.33 s |
+| D18 | 76 | 1 + 2 | 12.5 s | 1.65 s | 4.5 s | 10.82 s | 15.63 s |
+| D19 | 104 | 1 + 3 | 12.23 s | 1.3 s | 4.4 s | 10.93 s | 12.23 s |
+| D20 | 72 | 1 + 2 | 13.0 s | 1.3 s | 4 s | 11.7 s | 16.33 s |
+
+- A 1-bar close comes only with a 2-bar open: D16 at 94–103 bpm (10.67–10.00 s), D17 and D18 at 98–103 bpm, and never
+  D19 or D20 from 72 to 104 bpm.
+- So no current cut has a 1-bar close at its own tempo, and no cut shipped today plays score.py's 1-bar cadence.
+  score.py has it (lines 21–22 and 298–303: a 1-bar close cadences into Sa from the bar before it); the sound side
+  and the render step check it. Open question 1.
+- S01's wedding cut is still 2 + 2 bars by the plan (12.9 s at 97 bpm). It was not rendered again.
+- D16's cut gives the E26 warning (below).
+- D16's cut poster shows SAVE THE DATE, the names, the date and the venue, but the cancel ring on the save-the-date card
+  is empty at frame 0. That card's JAISALMER and 2028 are not marked `data-poster` (E2 named the wedding card's), so
+  they arrive by 1.0 s. Open question 3.
+
+### VQ2 and VP10: QP 26 and QP 29 before two passes
+
+- While the WhatsApp copy is over 16 MB, render.cjs re-encodes it at QP 26, then at QP 29, with the same forced
+  keyframes. Only after that does it use two passes.
+  - Each step logs "WhatsApp copy was N MB: re-encoded at QP 26" (or 29).
+  - The result's JSON has `whatsapp_qp`: 23, 26, 29 or "two-pass".
+- S01 has 7 holds and 20 keyframes inside them. Every copy has the same 35 I-frames, and every hold starts on a
+  keyframe. film-frames' measure at each keyframe inside a hold:
+
+| S01 copy | Worst tile | Largest pixel step | Video size |
+|---|---|---|---|
+| master, QP 18 | 0.05 | 6 | – |
+| WhatsApp, QP 23 | 0.13 | 36 | about 3.54 MB |
+| QP 26, from the same frames | 0.07 | 39 | 2,606,041 B |
+| QP 29, from the same frames | 0.08 | 47 | 2,012,125 B (0.57 of QP 23) |
+
+- So every hold stays as still at QP 26 and 29 as at QP 23: the mean is 0.00 at every keyframe and the worst tile at
+  most 0.13, against film-frames' hold limits of 0.1 (mean) and 0.5 (worst tile). Round 2's two-pass copy measured
+  0.11–0.21 / 0.27–0.57 on the same holds.
+- At 0.57 of the size, QP 29 fits a 65 s film whose QP 23 copy is up to about 27 MB.
+- The ladder itself ran on a scratch copy of render.cjs whose 16 MB limit an environment variable lowers (`WA_LIMIT`),
+  on D16's cut (11.6 s):
+  - With the limit under every step: QP 23 (612,313 B) → QP 26 (505,935 B) → QP 29 (436,594 B) → two passes at
+    10,475 kbit/s (3.1 MB), and `whatsapp_qp` "two-pass".
+  - With the limit just under the QP 23 copy: it stopped at QP 26 (0.5 MB), and `whatsapp_qp` 26. In that copy the
+    I-frames are 0, 51, 111, 171, 231 and 291. The hold (frames 51–347) starts on a keyframe and has 4 keyframes
+    inside it: worst tile 0.44, largest step 38.
+
+### VP11: whole pixels at the end of a rise
+
+- In a fade-up, once less than 0.5 px of the 16 px rise is left, the line is drawn at its own place in whole pixels,
+  and only its opacity finishes.
+- In the probes the frames just before a landing change by at most 2–3 levels (the opacity's tail: D16, frames 94–98),
+  and every hold is bit-still from its keyframe (S01, D14, D15, D16, the D16 cut, and the live 01 and 16 film.json
+  files).
+
+### VP12, E6 and E6+: stills
+
+- Round 2's stale stills and sheet are deleted (above).
+- `render.cjs <film> --at t,…` empties `out/stills/` before it writes. `--stills <dir>` writes into that directory
+  instead: it makes the directory when it is missing and removes nothing in it.
+- On S01:
+  - `--at 0,0.6,40` wrote three stills, and a following `--at 1.5` left only `t1.50.png` in `out/stills/`;
+  - `--at 2 --stills keep` and `--at 3 --stills keep` (in the scratch folder) added `t2.00.png` and `t3.00.png` beside
+    a marker file already in `keep/`, and `out/stills/` was untouched.
+  - I then removed that test's `t1.50.png`, so `films-next/01-rajwada-dusk/out/` holds no stills.
+- The sound round has since rendered `01-rajwada-dusk-sound` again on the staged engine (06:16), so a fresh
+  `contact.png` (06:56) is in its `out/` now; the one deleted above was round 2's.
+- VP12's STUDIO wording is in the doc_updates.
+
+### E16: each tile's time under it
+
+- The contact sheet has a 22 px band under each tile with the tile's time in it, so the whole frame shows in the tile.
+  Seen on S01's sheet and on the E4 test's sheet (below).
+
+### E23: no window slices the invocation
+
+- `windowTouch` finds the first moment a window's edge reaches a line's ink: 32 steps through the transition, then
+  bisection, on the line's alpha, with a 12 px margin. The engine's `ends` map fades an outgoing invocation or blessing
+  out before that moment.
+- Measured by rendering the same frames with the invocation's image blanked, and comparing:
+
+| Film | Transition | The window first reaches the ink | The invocation is gone from |
+|---|---|---|---|
+| S05 (pointed arch; Bismillah box 377, 132, 326 × 120) | open → sangeet | frame 166 | 165 |
+| | wedding → reception | 1366 | 1365 |
+| | reception → close | 1623 (93.6% inside: round 2's slice frame) | 1622 |
+| S07 (mandala; invocation box 379, 289, 322 × 74) | open → mehendi | 127 (48% inside) | 127 (a trace of 4 levels at 126) |
+| | wedding → reception | 1235 | 1235 (a trace of 2 levels at 1234) |
+
+### E34: the mandala's first ring at 120 px
+
+- `MANDALA_R0` is 120 px. It was 4 px in round 2's staged engine, and it is 30 px in the live engine.
+- On S07, 120 px does not clear the outgoing names, because they sit near the frame's centre:
+  - The ink of "& Maulik" (alpha 26 or more) spans x 276–711 and y 829–909, 52.0–279.1 px from the ring's centre
+    (540, 960). The ink of "Nirali" lies 173.0–276.7 px from it.
+  - The ring's radius by frame: 117 → 120 px, 118 → 120.8, 119 → 125, 120 → 135.7, 121 → 155.7, 122 → 188,
+    123 → 235.6, 124 → 301.4.
+  - So the ring lies across "& Maulik" from its first frame (117, fading in over 0.1 s), and has passed both names by
+    frame 124.
+- A montage is in the scratch folder (`win/s07-ring.png`). Open question 4.
+
+### E27: the ink reveal on Latin script only
+
+- In `planScene`, a names line gets the ink reveal only when its text is in Latin script (`latinOnly`: the line has
+  letters, and every letter is Latin). A names line in any other script, or in two scripts, fades in like every other
+  line. `inkReveal` keeps its right-to-left path, but no line reaches it.
+- make-film adds a note when a film asks for a reveal and gets none, and says why.
+- No current film changes. No main card has names in a script other than Latin. D13's and D14's engagement names are
+  not Latin, but the reveal never runs on an engagement card.
+
+### E32: groups in numeric order
+
+- `planScene` sorts groups as numbers, so groups 1, 2, 9 and 10 go in that order (the live engine gives 1, 10, 2, 9).
+- The designs use groups 1–5 only (69, 117, 169, 322 and 1 lines), so no film changes.
+
+### E35: `arch` as given
+
+- make-film writes design.json's `arch` into film.json as given: `null` stays `null` (15 designs). A missing key still
+  becomes "pointed", and the engine draws "pointed" when a film with a null arch asks for an arch.
+
+### E4: an `order` name with no card
+
+- make-film skips the name, with a warning.
+- Tested in a scratch mirror on a copy of D19 whose `order` is `["wedding", "haldi"]` (D19 has no Haldi card).
+  make-film warned "order names "haldi", but the design has no haldi card (haldi.html): skipped", and planned the
+  single (14.57 s, with D19's own open bars).
+
+### E26: the film's paper
+
+- make-film warns in two cases:
+  - the film block sets no `paper`, and the paper the film would use (the palette's, or the default) differs from the
+    main card's own ground;
+  - a card's own ground (a colour, or a background image) differs from the film's paper, and its art leaves part of the
+    frame open (under 250 of 255 alpha). The warning gives the pixels and their share of the frame.
+- A sweep of every card in the 20 designs:
+  - every card whose ground differs from the film's paper leaves 0 px open;
+  - the only warning is D16's cut. It sets no `paper`, so the film paints the palette's #2e2440 under the art, but the
+    save-the-date card's own ground is #efe9dd. Nothing shows, because that card's art covers the frame, and setting
+    `film.paper` clears it (film production sets it for every design, as E26 says);
+  - design 09 and D16's main film have no `film.paper` either, but their palette's paper equals the wedding card's
+    ground, so they do not warn.
+
+### E38 and E30: make-film's checks of the exported images
+
+- make-film warns:
+  - when a text image is not transparent at its four corners (a veil, or a background painted in its box);
+  - when the export has a `rest.png` (part of the card that is neither a layer nor a text line);
+  - when ink (alpha 26 of 255 or more) touches a text image's edge (the export's padding cut the line).
+- make-film made 10 films this round (S01, S05, S06, S07, D14, D15, D16 and its cut, D18, and D20's cut), with none of
+  these warnings.
+- A scan of every live export (75 card folders, 697 text images) found no `rest.png`, and no corner or edge hit.
+- export-layers' halves (hiding with `display:none`; padding by the measured overhang) belong to the tools area, and
+  `films-next/tools/` is not there yet. Open question 2.
+
+### E19: the connective "and" between parents' lines
+
+- A doc update to PRODUCTION.md: a connective "and" between the parents' lines is role `hosts`, never `connector`,
+  because the engine treats `connector` as part of the couple's names and puts it on the poster.
+- D10's and D16's "and" lines are already `hosts`.
+
+### Old film.json files
+
+- The engine reads `open_full` and `close_full` from film.json. When they are missing it uses the old defaults: the
+  open is whole when the main card has no scene of its own, and the close is whole only in a cut.
+- The probe ran the staged engine on the live `films/01-rajwada-dusk` and `films/16-postmark-edition` film.json files,
+  which the old make-film wrote. Both load with no page error, and every hold is bit-still.
+  - Live 01: keyframes at frames 0, 290, 587, 888, 1231, 1481 and 1764.
+  - Live 16: the open, then a wedding scene that continues it (11 lines leave at its end), then a continued close.
+    Keyframes at frames 0, 353 and 600.
+
+### Tests
+
+- `node --check` passes on make-film.cjs and render.cjs, and the engine imports in Node.
+- S01, made by make-film and rendered in full (172 s): 64.87 s at 97 bpm.
+  - Bars: open 2, haldi 4, mehendi 4, sangeet 4, wedding 5, reception 4, close 2.
+  - Still, complete text: haldi 6.8 s, mehendi 6.8, sangeet 6.68, wedding 7.61, reception 6.68. The poster holds
+    4.18 s and the close 5.98 s.
+  - The only remark is the P-Q1 note.
+  - The master is 22,334,227 B (22.3 MB, 2.75 Mbps). The WhatsApp copy is 4,579,389 B (4.6 MB, 0.56 Mbps), at QP 23.
+  - film-check gives no problems. Both files are Main profile, yuv420p, 30 fps and BT.709, with no B-frames, and AAC at
+    48 kHz at −16 LUFS. Their true peaks are −2.9 dBTP (master) and −2.8 dBTP (WhatsApp). Video and audio both run
+    64.866 s.
+  - film-frames: all 7 holds have mean 0 and worst tile 0. There are no dark transitions, and the poster's luma is
+    194.7.
+- make-film also made S05, S06, S07, D14, D15, D16 and its cut, D18 and D20's cut. I looked at contact sheets or
+  `--at` stills of each.
+- `hows.cjs` prints each scene's lines as the engine plans them. On S06's wedding scene, the invocation "உ" and the
+  subtitle "சுப முகூர்த்தம்" fade in, "Janani & Aravind" gets the ink reveal, and the dividers draw as rules.
+- `probe4.cjs` (holds) ran on S01, D14, D15, D16, the D16 cut, and the live 01 and 16. The results are above.
+- `replay.cjs` (with and without the designers' bars) and `tempo.cjs` replay make-film's plan on all 20 designs. The
+  table is below.
+- `cuts.cjs` plans every save-the-date cut from 72 to 104 bpm. `e26sweep.cjs` sweeps the paper. `edges.cjs` scans the
+  exports for E38 and E30.
+- The QP ladder and the E4 test ran in scratch mirrors (above).
+- The scratch folder, which may be cleared, is
+  `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/picture3/`.
+
+### Every film's plan
+
+With the designers' bars, as design.json stands today:
+
+| Design | Length | What make-film reports |
+|---|---|---|
+| 01 | 64.87 s | the P-Q1 note |
+| 02 | 63.00 s | warning: wedding 4.35 s, 3.65 s short (bars set) |
+| 03 | 65.87 s | 3 VP2 notes; warning: 0.87 s over the range |
+| 04 | 63.00 s | 4 VP2 notes (reception 4.63 s) |
+| 05 | 63.00 s | 4 VP2 notes |
+| 06 | 57.57 s | 5 warnings (bars set): mehendi 4.75 s, sangeet 4.86, reception 4.75, haldi 5.1 (against 6); wedding 6.61 (against 8) |
+| 07 | 60.70 s | warning: wedding 4.52 s, 3.48 s short (bars set) |
+| 08 | 63.00 s | 3 VP2 notes; warning: wedding 4.11 s (bars set) |
+| 09 | 63.00 s | 4 VP2 notes |
+| 10 | 61.47 s | warning: wedding 5.35 s (bars set) |
+| 11 | 33.00 s | warnings: wedding 5.3 s (bars set); open 3 bars (6.2 s) |
+| 12 | 34.43 s | warnings: engagement 5.13 s and wedding 4.23 s (bars set); open 3 bars (7.68 s) |
+| 13 | 36.87 s | warnings: engagement 4.91 s and wedding 4.77 s (bars set); open 3 bars (8.33 s); 1.87 s over the range |
+| 14 | 34.33 s | VP2 note: engagement 5.58 s; warning: open 3 bars (7.01 s) |
+| 15 | 33.00 s | warnings: engagement 4.04 s and wedding 6.53 s (bars set) |
+| 16 | 20.17 s | note: 2 bars added to reach 20 s |
+| 17 | 23.00 s | notes: 2 bars added; bars "wedding" not used (VQ8) |
+| 18 | 25.13 s | – |
+| 19 | 14.57 s | warning: under 20 s (its open's 3 bars are set) |
+| 20 | 19.67 s | note: bars "wedding" not used; warning: under 20 s (its open's 3 bars are set) |
+
+With the designers' bars deleted (VQ5; S01 keeps its wedding 5), at each design's tempo:
+
+- 02 and 08: 66.00 s at 80 bpm; each fits at 82 bpm (64.47 s).
+- 03: 65.87 s at 84 bpm (63.00 s at 88 bpm, as VQ4 proposes).
+- 04, 05, 06, 07 and 09: 63.00 s. 10: 64.57 s.
+- 11: 35.33 s at 104 bpm; it fits at 105 bpm (35.00 s).
+- 12: 37.30 s at 84 bpm. VQ5 allows 8 bpm over the preset's written 72 (bilawal-chimes), so 80 at most, and the design
+  is at 84 already: no tempo fits.
+- 13: 36.87 s at 78 bpm; no tempo up to 86 bpm fits.
+- 14: 31.70 s (open 2, engagement 5, wedding 2, close 2, with `close_full`).
+- 15: 38.47 s at 88 bpm; no tempo up to 96 bpm fits.
+- The singles: 16 20.17 s, 17 23.00 s, 18 21.97 s (open 4), 19 21.47 s (open 6), 20 23.00 s.
+- VQ4's 33.8 s for D13 (its open from 3 bars to 2) keeps the designer's wedding 3 bars. With VQ5's deletion D13 runs
+  36.87 s (open 2, engagement 3, wedding 4). Open question 5.
+
+Against round 2, the singles' main films are shorter: D16 28.73 → 20.17 s, D17 26.33 → 23.00 s, D19 26.10 → 14.57 s
+(bars set) or 21.47 s (bars deleted), and D20 29.67 → 19.67 s or 23.00 s.
+
+### Documents
+
+- The headers of invite.js, make-film.cjs (with its film-block docs) and render.cjs describe the engine as it now is.
+- The documents themselves are not edited. This round's return lists 34 doc_updates, which replace round 2's 31:
+  - 16 of round 2's carry on unchanged.
+  - 12 of round 2's are revised:
+    - brief 6.1's poster and holds;
+    - the pilot's master and WhatsApp cells in 6.2 (this round's figures), the WhatsApp settings, the status cuts row
+      and the 16 MB paragraph;
+    - 6.3's length rule, with VP2 (1)'s floor and P-Q1's note;
+    - 6.5's engine settings;
+    - T6's cell in 6.6;
+    - PRODUCTION.md's `parallax` sentence (only re-wrapped) and its `shimmer` sentence;
+    - STUDIO.md's poster paragraph, with VP12's words "(or, when the film shows the card once, in the open)".
+  - 3 of round 2's are replaced by an update of the whole row, bullet or sentence around them:
+    - brief 6.3's "Single with a save-the-date" row, which now gives VQ8's two spellings;
+    - PRODUCTION.md's "What the film holds" bullet;
+    - STUDIO.md's film block, which now starts at `particles`.
+  - 3 are new:
+    - brief 6.1's sentence on a single's main film and on scenes on the same card;
+    - PRODUCTION.md's sentence on make-film's warnings;
+    - E19 (with `data-poster`), in PRODUCTION.md's "The film reads the cards".
+- Each old text occurs exactly once in its file, and no two overlap. Each replaced update's old text lies inside the old
+  text that replaces it. The updates also apply one after another.
+- Brief 6.1's update stops before "the film ends on a held frame; audio is …", which the sound round updates.
+- Brief 6.5's rule 2 ("a wipe on Urdu or Arabic runs right to left") stays true: under E27 no Urdu or Arabic line is
+  wiped, and the right-to-left path is still there. So it has no update.
+- The checker is `doc_updates3.py`, in the scratch folder. It checks the set and can write the three documents as they
+  would read (`--apply <dir>`), for a diff.
+
+### Open questions for the art director (round 3)
+
+1. VP9: no current save-the-date cut has a 1-bar close at its own tempo. A 1-bar close needs a 2-bar open: D16 at
+   94–103 bpm, D17 and D18 at 98–103 bpm. So the shipped cuts never play score.py's 1-bar cadence. If the render step
+   finds that the cadence does not land, `CUT_MIN` goes back to `{ open: 2, close: 2, total: 4 }`, and brief 6.3 records
+   a slow cut's floor as 2 + 2 bars: 16.33 s at 72 bpm, 15.63 at 76, 15.31 at 78 and 15.0 at 80.
+2. `films-next/tools/` does not exist yet, so this round's films were exported by the live export-layers. Once the
+   staged exporter (E38, E30, E28) is in place, the E38 and E30 checks should run again on its exports.
+3. D16's cut poster has an empty cancel ring: the save-the-date card's JAISALMER and 2028 are not marked `data-poster`.
+   E2 named the wedding card's lines, and the save-the-date card is outside what I may edit. Mark them too?
+4. E34: at 120 px, S07's ring still lies across "& Maulik" for 7 frames (117–123, fading in over the first 3), because
+   S07's names sit near the frame's centre. Accept this, or fade the outgoing names out before the ring reaches them
+   (the ruling's other branch, "or after the outgoing text has left")?
+5. D13: VQ4's 33.8 s (open 2 bars, the designer's wedding 3 bars) and VQ5's deletion of the designers' bars (36.87 s,
+   wedding 4 bars) give different films. Which governs? With VQ5, no tempo up to 86 bpm brings D13 inside 35 s.
+6. P-Q2 keeps the 0.55 × duration wait after a names line "across a group boundary too". As built since round 2's VP5
+   (whose exception VQ6 confirms), that wait applies inside a group; at a group boundary the next group waits 0.35 s,
+   or 0.66 s after the ink reveal. So after a faded names line that ends its group, the next group waits 0.35 s, not
+   0.495 s. P-Q2 was not among this area's items, so nothing changed. If it means the longer wait, it is a one-line
+   change in `planScene`, which adds 0.145 s to the arrivals of each of S01's function cards.
+7. D17 plans as a single until the moves key exists: 23.00 s, with 2 bars added to the open. The designer's
+   `bars.wedding` is reported as not used.
+8. The pilot's cells in brief 6.2 come from my staged S01 render (06:06): 22,334,227 B and 4,579,389 B over
+   64.866 s, so 22.3 MB at 2.8 Mbps and 4.6 MB at 0.56 Mbps. The sound round's own render at 06:16
+   (`films-next/01-rajwada-dusk-sound/out/`) measures 22,333,356 B and 4,583,159 B over 64.867 s: the same cells,
+   except that its WhatsApp copy rounds to 0.57 Mbps. SQ-rerender refreshes them after the final S01 render; until
+   then, take whichever render is the later one.

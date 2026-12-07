@@ -1,0 +1,15 @@
+{
+  "wedding": {
+    "design_id": "DAHdCETSmBY",
+    "edit_url": "https://canva.link/qru3g0wnegvim2a",
+    "asset_id": "MAHdCIodook",
+    "folder": "WEDDING",
+    "title": "D20 Goan Azulejo · Wedding",
+    "text_ok": true,
+    "notes": "Imported 7 December 2026 at 08:37 UTC from an upload of out/wedding.full.png as delivered (first call of the window). canva-textcheck: nothing missing, no spacing problems. The thumbnail shows one layer-order fault: a separated tile layer sits over the right half of the names, so “nne” and “raig” show faint through it. Changes in Canva need the user's approval.",
+    "replaced": [],
+    "fix_in_canva": [
+      "Bring the names text box (Leanne / & Craig) to the front, above the tile panel's layers, or delete the separated layer that covers the right half of the names."
+    ]
+  }
+}
