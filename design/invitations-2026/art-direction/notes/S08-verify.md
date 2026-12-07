@@ -20,7 +20,7 @@ director's ruling before the suite is released.
   per card rises from 4.4–4.7% to 5.0–5.6%. The finding aims at 10–15%; the remaining gap is declined to the art
   director. The reason holds:
   - the finding says that accepting the remaining gap "is the AD's call";
-  - the finisher's arithmetic is sound (see the table below).
+  - the finisher's arithmetic is sound (see C6 in the findings table below).
 - **W1.** W1 is unchanged and waits for the art director, as its fix prescribes. As printed, the haldi and mehendi
   invitation lines bring the groom to the bride's rites at Goyal Niwas.
 - **The coulds.**
@@ -120,13 +120,13 @@ design.json" below.
 | C4 (should) marigolds | Fixed | Two compact bushes of genda heads (ruffled rings) with pinnate leaves. They no longer read as dandelions. | Right |
 | C5 (should) lotus | Fixed | A cup of broad petals, a bud, and pads with the V-notch and paper veins. | Right |
 | C6 (should) cut share | Fixed in its three steps; the rest declined to the AD | The share is now 5.00–5.63%. The text field (46% of the card) and the margin (12%) must stay uncut, and the slate's grove is asymmetric. The finding itself leaves the remaining gap to the AD. | Decline holds |
-| C7 (should) object band | Fixed | `SJ.SLOT` now starts at y 1360. The bands are 322, 292, 321 and 221 px (they were 392–516). The two above the finding's estimate are set by the field's floor (sangeet) and by C4's compact bushes (haldi). The parrots are 1.2×, not 1.4×, for the slate's "small". The function cards' `textZone` is h 60, with 0 cut pixels. | Right; the partial reasons hold |
-| C8 (should) date | Fixed | On all five cards the date is Tiro Devanagari Sanskrit at 44 px, with lining figures. It is the strongest detail line on every card and on the film's poster frame. | Right; the face departs from the slate (AD point 1) |
+| C7 (should) object band | Fixed | `SJ.SLOT` now starts at y 1360. The bands are now about 210–320 px (the finisher measures 322, 292, 321 and 221 px; they were 392–516). The two above the finding's estimate are set by the field's floor (sangeet) and by C4's compact bushes (haldi). The parrots are 1.2×, not 1.4×, for the slate's "small". The function cards' `textZone` is h 60, with 0 cut pixels. | Right; the partial reasons hold |
+| C8 (should) date | Fixed | On all five cards the date is Tiro Devanagari Sanskrit at 44 px, with lining figures. It now reads as the lead detail line on every card. | Right; the face departs from the slate (AD point 1) |
 | C9 (should) invocation | Fixed | The ink is at y 168–205, which is y 144.2 under the open's 1.03 push-in. Its centre is x 540.5. | Right |
 | C10 (should) strands | Fixed | The tendril curls are open. `SJ.validate` has a fifth check, a 1 px erosion in which no piece of 3 px or more may come loose. There are 0 strands on all cards. The finding's 2 px erosion would sever every legal 4 px bridge, so it is rightly not taken. | Right |
 | C11 (should) `accent2` | Fixed | #e7c9c1, #efe2c3, #d5d6c5, #d2d4da and #dbd3d9, in `design.json` and in the site pack. | Right |
 | C12 (could) length | Applied | `"bars": {"wedding": 3}` gives 63.0 s, with no warnings. | Right |
-| C13 (could) haldi underlay | Declined: the slate's palette | The haldi art still reads; it is the palest card, but it holds. | Holds (AD point 5) |
+| C13 (could) haldi underlay | Declined: the slate's palette | The underlay is the slate's #e0a526. On the phone sheet the haldi's grove and gendas read, though it is the palest card. | Holds (AD point 5) |
 | C14 (could) creeper top | Applied | The stem starts at the frame margin (y 44.6), so the creeper comes over the top edge. | Right |
 | C15 (could) creeper flowers | Applied | The petals are teardrops, and each flower is 1.4× larger. They read as flowers on the phone sheet. | Right |
 | C16 (could) time style | Declined: the slate's facts | The time lines are the slate's, verbatim. | Holds (AD point 6) |
@@ -279,7 +279,9 @@ Every card meets every limit. Every line's ink is centred on x 540 within ±2 px
 - **C6 (point 4).** I recommend accepting the gap:
   - the five objects now carry each function;
   - the sangeet and the reception are told apart by their objects (the moon, the ghat) as well as their underlays;
-  - a 10–15% share would mean either cutting into the text field or abandoning the slate's white sheet.
+  - a 10–15% share would need one of two things. Either the whole grove and object area is cut as densely as the
+    crown's lace, against C2–C5's open objects. Or lace runs along the whole border, which the review itself says the
+    slate's asymmetric grove rules out.
 - **V1.** Confirm the invocation at 40 px, or ask for 44 px.
 
 ### For other roles
