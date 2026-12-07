@@ -79,7 +79,11 @@
      "soft": "#f5d9a8",
      "accent": "#f5d9a8",
      "accent2": "#c7c9cc"
-    }
+    },
+    "functions": [
+     "ROKA",
+     "ENGAGEMENT"
+    ]
    }
   }
  ],

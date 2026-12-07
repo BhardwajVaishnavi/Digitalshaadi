@@ -776,3 +776,325 @@ One figure in **point 4** (the haldi hue guard) has moved.
     575fd3e (MD5 19d0b54f…).
   - Commit the working tree as it is. Do not restore d436cde's copy.
 - **Before release.** The family's purohit confirms the pheras muhurat.
+
+## Art director's rulings (7 December 2026)
+
+I verified the finisher's work on the art director's rulings AD1 and AD2 (S02-fixes.md, "Art director's rulings
+(7 December 2026)") against the source and the render, and hunted the two changed cards, the haldi and the sangeet,
+with fresh eyes. I edited nothing in the design or film folders. My renders went through the tools, and every output
+they rewrote is byte-identical to the finisher's: the 17 PNGs in `out/` and `check.json`, and the film's `contact.png`
+and `film.json`. My scripts and crops are in scratch only
+(`/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/S02/verify-ad/`).
+
+### Verdict
+
+**Ships.** Both rulings are in, and done well. No must or should remains. I found two coulds (V5, V6) and have two
+points for the art director (V7, V8).
+
+- **AD1 (in).** The haldi kalash carries five mango leaves with the doob among their bases, as ruled.
+  - The stems go down into the mouth, and no stem or cut end shows above the rim.
+  - The middle leaf stands 4° off upright, and the others fan out at 31–35° and then 56–63°.
+  - Every leaf is its own.
+  - The leaves keep the old tones and take the cord's one grain.
+  - Nothing else on the card moved.
+  - The fan clears every line and both edges by more than the two leaves did.
+- **AD2 (in).**
+  - The sangeet's venue line reads "Sinha Niwas, the front lawn". It keeps the same face, size, colour and
+    centring, on one line.
+  - The film's venue layer carries the new words.
+  - `design.json` has no events block, so its half of the ruling had nothing to change. The finisher was right not
+    to invent one.
+- The render, the text, the film contact sheet and the site import are clean.
+
+### What I ran and looked at
+
+- `git diff 575fd3e` (round 3's snapshot; read only). Since round 3, the only source changes in the design and film
+  folders are:
+  - `KK.kalashWind` in `assets/kalava.js`: the leaves, and the comment above it;
+  - the script comment in `haldi.html`;
+  - the venue line in `sangeet.html`.
+
+  Snapshot b8b220f holds them, and the working tree matches it.
+- `render-design.cjs designs/02-kalava-knot` (with PDFs): **0 problems, 12 warnings**, exit 0.
+  - The warnings are the accepted line-box overlaps.
+  - The sangeet's venue-and-address overlap is now 504 × 7 px (495 × 7 before), because the line is wider.
+- My own text check (`adtext.cjs`, round 3's `v3text.cjs` run again): **0 mismatches.**
+- `variants.cjs` (new). It renders the haldi from the real `haldi.html`, in memory, in three ways: with no leaves,
+  with each piece alone, and with the whole fan. The page's unaltered render equals `out/haldi.art.png` byte for
+  byte.
+- `fan.cjs`, `overlap.cjs`, `lowrows.cjs` and `mouthcol.cjs` (new). They measure:
+  - each piece's extent, overlaps and visible share;
+  - the clearances;
+  - the pixels in and below the mouth;
+  - the hue guard, by round 3's method.
+- `green-test.cjs` (new): the same fan with longer outer leaves, to see how much green the clearances allow.
+- `v5-test.cjs` and `v5b-test.cjs` (new): the fan with the inner right shortened, or the inner left lengthened, for V5.
+- `flat.cjs`: dead-flat 4 × 4 tiles, and the grain on the leaves.
+- `ink64.cjs`: brief 6.4 on the haldi and the sangeet.
+- `pdftotext` and `pdffonts` on `haldi.pdf` and `sangeet.pdf`.
+- `make-film.cjs --contact-only`: 63.0 s, 20 bars, `"warnings": []`.
+- `filmcheck.cjs` (new): rebuilds the haldi and the sangeet from the film's exported layers, and compares them with
+  the design's renders.
+- `make-site-pack.cjs`, then `npm run templates:import -- <pack> --dry-run`: 1 added, 0 errors, 0 warnings.
+- I looked at:
+  - `haldi.full.png`, `haldi.phone.png` and `sangeet.full.png`;
+  - the kalash before and after, at 100%;
+  - the fan at 300%;
+  - the mouth at 400% and 800%;
+  - the kalash at phone width (3×);
+  - the venue line at 300% and at phone width (3×);
+  - the whole contact sheet, and its frames at 22 s and 31 s at 3×.
+
+### AD1, checked in the source and in the render
+
+- **The source.** Only `KK.kalashWind` changed (`assets/kalava.js`, lines 1029–1091).
+  - A table of five leaves and the doob is drawn back to front.
+  - Each leaf rises from the mouth's far rim, and its 30 px stem runs back down into the water.
+  - A clip keeps what lies above the mouth's front edge. The lip's front band (`K.lip`) is drawn again on top.
+  - `KK.leaf`, `KK.doob` and `KK.kalash` are unchanged.
+  - The art goes into `under.knot`, which `KK.scene` wraps in the knot layer's grain (V4).
+  - `haldi.html` calls `KK.kalashWind` as before.
+- **The pieces.** Each one drawn alone over the kalash without leaves:
+
+  | Piece | Off upright | Above the rim | Extent | Top | Visible in the fan |
+  |---|---|---|---|---|---|
+  | Middle leaf | 4° right | 144 px | x 523–566 | y 1184 | 87% |
+  | Doob | 14° left | 66 px | x 496–536 | y 1228 | 52% |
+  | Inner left (underside) | 35° left | 170 px | x 425–538 | y 1194 | 89% |
+  | Inner right | 31° right | 163 px | x 544–645 | y 1194 | 70% |
+  | Outer left | 63° left | 200 px | x 333–539 | y 1251 | 100% |
+  | Outer right (underside) | 56° right | 193 px | x 543–725 | y 1228 | 100% |
+
+- **In the mouth.**
+  - The roots lie within x 518–561, on the far rim.
+  - No leaf pixel lies below the mouth's front edge.
+  - At 400% and 800%, each stem runs on into the dark opening and under the front band. No stem or cut end shows
+    above the rim.
+  - Over the opening, the outer left's lower edge runs almost level (y 1327–1329) for about 45 px.
+    - I traced it in `KK.leaf`'s outline: there the blade widens as fast as it rises. It is the leaf's own edge, not
+      a cut.
+    - It reads as the leaf rising out of the water.
+- **The fan.**
+  - The middle leaf stands near upright.
+  - The other four open at increasing angles to each side: 31–35° and then 56–63° off upright.
+  - Their tips point up and outward. Each outer leaf's highest and outermost point is its tip. The outer right's tip
+    falls level at the very end.
+- **The bases overlap.** Each leaf overlaps a neighbour near the rim:
+
+  | Pair | Overlap | Rows |
+  |---|---|---|
+  | Inner right / outer right | 1,500 px | y 1247–1336 |
+  | Inner left / outer left | 569 px | y 1278–1336 |
+  | Doob / inner left | 479 px | y 1248–1329 |
+  | Middle / inner right | 400 px | y 1265–1320 |
+  | Middle / doob | 141 px | y 1264–1301 |
+
+  - The middle leaf and the inner left do not touch. The doob covers the 13 px between their roots.
+  - The front leaves lie over the back ones: the outer pair over the inner pair, and the inner right over the middle.
+  - The outer right covers 30% of the inner right, all below y 1247. The inner right's tip stays free.
+- **No two alike, no mirror.**
+  - Each leaf has its own length, width, angle, droop and seed.
+  - Within each pair, one leaf shows its underside and the other its upper side.
+  - One near-echo remains: the inner pair's tips sit level, at y 1194 (V5).
+- **Tones and grain.**
+  - The leaves keep #3f6b2a and the underside #6f8f4a, with the midrib and veins in the ground colour.
+  - No 4 × 4 tile on the card is dead flat.
+  - On the leaf-green tiles, the luminance's standard deviation averages 4.09 (2.92 in round 3).
+- **Nothing else moved.** Against round 3's art:
+  - from y 1337 down, 0 pixels changed. That covers the lip's front band, the body and its copper, the cord's wind
+    and both its ends, and the shadow;
+  - 31,701 pixels changed, all inside x 295–781, y 1156–1336, which holds the old fan and the new;
+  - every text line and the text zone are unchanged.
+- **Clearances.** My figures are the finisher's, within 1 px.
+  - The text ink is `full` against `art`.
+  - The fan is the art with the leaves against the art without them.
+  - Each cell gives the vertical gap and then the nearest distance, in px.
+
+  | From | Two leaves | Five leaves |
+  |---|---|---|
+  | Title | 758 / 780.1 | 785 / 788.9 |
+  | Invitation line | 640 / 650.4 | 667 / 668.1 |
+  | Date | 487 / 500.0 | 514 / 525.1 |
+  | Time | 446 / 447.0 | 473 / 474.0 |
+  | Venue | 338 / 349.8 | 365 / 371.2 |
+  | Address | 284 / 289.8 | 311 / 312.1 |
+  | Dress code | 186 / 211.7 | 213 / 216.8 |
+  | Left / right card edge | 295 / 298 | 333 / 354 |
+  | Border cord's inner edge, left / right | 223 / 227 | 261 / 283 |
+
+  The five leaves keep more than the two leaves' clearance from every line and both edges, by both measures.
+- **The hue guard** (round 3's measure, over all 2,073,600 pixels of `haldi.full.png`):
+
+  | Measure | Round 3 (two leaves) | Now (five leaves) |
+  |---|---|---|
+  | Outside hue 20–60° | 7.347% (152,346 px) | 7.350% (152,419 px) |
+  | of which under 20° or from 300° | 6.265% | 6.244% |
+  | of which 60–300° | 1.082% | 1.106% |
+  | Green (hue 70–170°, saturation 15% or more) | 1.049% (21,748 px) | 1.060% (21,990 px) |
+
+  These match the finisher's figures to the pixel.
+- **The look.**
+  - At 100%, the five leaves read as a crown on the kalash, with the middle one upright.
+  - At 300%, the leaves differ in bow, margin and veins. The doob's blades show among the bases, below the three
+    upper tips, so it cannot read as a lone shoot.
+  - At phone width, it reads as a dressed kalash, not a potted plant.
+  - In the film, the leaves are whole from 27 s.
+- **The records.** The comment in `kalava.js` and the fixes note both say the doob is lower than every leaf. It is
+  not (V6).
+
+### AD2, checked in the source and in the render
+
+- **The words.** `sangeet.html`, line 30, `data-role="venue"`, top 1124 px: "Sinha Niwas, the front lawn".
+  - It equals the slate's `events[3].venue` code point for code point.
+  - The comma is ASCII, and there is no odd space.
+- **The type.**
+  - The class is still `.tx`: Bodoni Moda 11pt, 40/54 px, #f3e9d6, centred, no wrap.
+  - Chromium paints all 27 glyphs in Bodoni Moda 11pt.
+- **The line.**
+  - The ink lies in x 290–790 (501 px), y 1134–1170, centred on x 540.0.
+  - It is one line, and QA clips nothing.
+  - At 300% and at phone width it reads cleanly, spaced like the address line under it.
+- **Nothing else changed.**
+  - In `sangeet.full.png`, 7,491 pixels changed, all inside x 290–790, y 1134–1175.
+  - `sangeet.art.png` is unchanged.
+- **The PDF.** `pdftotext` returns the new words. Only Rozha One and Bodoni Moda 11pt are embedded.
+- **The film.**
+  - `cards/sangeet/layers.json` `text[4]` and `T4-venue.png` carry "Sinha Niwas, the front lawn".
+  - Rebuilt from the film's exported layers, the sangeet equals `sangeet.full.png` within 1 level, and the haldi
+    equals its render within 2.
+  - The frame at 22 s reads the new line.
+- **`design.json`.**
+  - It has no events block. Neither do 18 of the other 19 designs, and STUDIO.md's schema has none.
+  - The events live in the slate, and its `events[3].venue` already reads "Sinha Niwas, the front lawn".
+  - So there was nothing to change. The finisher was right to record this, and not to add data that no tool reads.
+- **Old copies.** "Sinha Niwas, the courtyard" now appears only in notes:
+  - S02-design.md (the plan);
+  - S02-review-culture.md;
+  - S02-fixes.md.
+
+### Independent hunt (the haldi and the sangeet)
+
+I found no must and no should.
+
+- **Facts and script lines.**
+  - On all five cards, the 20 facts and both host lines equal the slate.
+  - The five script lines equal it code point for code point. The invocation's `lang` is `sa`, and the titles'
+    `lang` is `hi`.
+  - The weekdays are right: 19 January 2028 is a Wednesday, and 20 January a Thursday.
+- **Fonts.**
+  - Chromium paints every line in Rozha One or Bodoni Moda 11pt. No system font is used.
+  - The haldi and sangeet PDFs embed only those faces, each on one page of 810 × 1440 pt.
+- **Phone, cut-off and safe areas.**
+  - The smallest text is 40 px.
+  - QA clips nothing.
+  - `ink64` fails nothing on either card.
+- **Website art.**
+  - `haldi.art.png` and `sangeet.art.png` are whole, with no text left in them.
+  - No tile is dead flat.
+  - Inside each zone the art is byte-identical to round 3's, only paper grain, so round 3's contrast figures stand.
+- **AI look.**
+  - The fan is not an icon. Its leaves differ, two show their undersides, and each has its own veins and grain.
+  - The haldi's hue shares barely moved.
+- **One hand.** The new fan uses the same leaf, the same two greens and the same grain as before, on the same
+  kalash. The card still reads with the suite.
+- **Looked at and left** (not findings):
+  - The outer right covers the lower part of the inner right. Near a common base that overlap is natural, and the
+    tip is free.
+  - The outer left's edge runs level over the opening (see above).
+
+### Film and design.json
+
+- **Brief 6.4** (the ink, from `full` against `art`):
+
+  | Card | Line | Size | Ink |
+  |---|---|---|---|
+  | Haldi | title | 150 px | x 402–677, y 274–398 |
+  | Haldi | invitation line | 40 px italic | x 314–764, y 475–516 |
+  | Haldi | date | 44 px | x 268–811, y 624–668 |
+  | Haldi | time to dress code | 40 px | x 258–821, y 669–970 |
+  | Sangeet | title | 150 px | x 169–909, y 474–599 |
+  | Sangeet | invitation line | 40 px italic | x 248–828, y 832–873 |
+  | Sangeet | date | 44 px | x 250–828, y 981–1025 |
+  | Sangeet | time to note | 40 px | x 223–855, y 1026–1327 |
+
+  - Everything lies inside x 72–1008 and y 144–1700.
+  - Both dates lie inside y 600–1300.
+- **The contact sheet.**
+  - The re-run gives 63.0 s and 20 bars at 80 bpm, preset `bhupali-santoor`, with `"warnings": []`.
+  - The timeline is unchanged:
+
+    | Scene | Time |
+    |---|---|
+    | Open | 0–9 s |
+    | Mehendi | 9–18 s |
+    | Sangeet | 18–27 s |
+    | Haldi | 27–36 s |
+    | Wedding | 36–45 s |
+    | Reception | 45–54 s |
+    | Close | 54–63 s |
+
+  - `contact.png` and `film.json` are byte-identical to the finisher's. `film.json`'s MD5 (19d0b54f…) is round 3's.
+  - It reads:
+    - the venue line fades in with its group at 19 s;
+    - the haldi's art is whole, with the five leaves, from 27 s;
+    - nothing is doubled or cut off.
+- **design.json.**
+  - It is unchanged.
+  - The five `site` blocks still fit their art:
+    - the haldi's zone (x 151–929, y 211–998) ends 186 px above the fan;
+    - the sangeet's art did not change.
+  - The site pack (5 scenes) imports with no warning. Its haldi background is the new `haldi.art.png` (MD5
+    6415086f…).
+
+### Remaining
+
+- **V5 (could, haldi).** The inner pair's tips sit level, both at y 1194 (170 · cos 35° ≈ 163 · cos 31°), and reach
+  115 and 105 px from the axis. At a glance, that pair is the one near-mirror in the fan.
+  - Fix: in `KK.kalashWind`'s `FAN` (`assets/kalava.js`, line 1061), change the inner right's `blade` from 163 to
+    155. I rendered this in memory (`v5-test.cjs`):
+    - its tip drops 7 px, to y 1202, and comes 4 px nearer the axis;
+    - the fan's box and its nearest distance to the dress line (216.8 px) do not change, so every clearance holds;
+    - the green falls to 1.049% (round 3's figure, 0.011 percentage point less), and the outside share to 7.339%.
+  - Not the other way round. Lengthening the inner left to 178 px instead adds 0.013 point of green, but lifts its
+    tip to within 3 px of the middle leaf's.
+  - Then re-render the haldi, re-measure the hue guard, and re-run the contact sheet.
+- **V6 (could, records).** The doob is called "lower than every leaf" in two places:
+  - the comment above `KK.kalashWind` (`assets/kalava.js`, line 1035);
+  - S02-fixes.md, line 836 ("lower than every leaf tip").
+
+  Its top, at y 1228, is level with the outer right's tip (y 1228) and 23 px above the outer left's (y 1251).
+  - Fix: in both places, write "shorter than every leaf (66 px), its top (y 1228) below the three upper tips
+    (y 1184–1194)".
+  - The picture is right. Only the words are wrong.
+
+### For the art director
+
+The finisher's points stand, and my figures confirm them:
+- point 1, the slate's leaf wording;
+- point 2, the hue guard;
+- point 3, round 1's points 1 and 8;
+- point 4, W4, now settled by AD2.
+
+- **V7. The ruling's reason, more green, is not met.**
+  - Five leaves inside the two leaves' clearances add 0.011 percentage point of green (242 px). The dress line holds
+    the middle leaf, so it is shorter than the old leaves.
+  - I lengthened only the outer pair, in memory (`green-test.cjs`), to 245 and 238 px. The green rises to 1.20%, or
+    to 1.26% if they also widen to 56 and 54 px.
+  - At 245 px the left tip reaches x 293, 2 px past the two leaves' edge, so about 243 px is the limit.
+  - Inside these clearances, about 1.25% green is the most the haldi can carry.
+- **V8. Restate the guard, and reword the slate.**
+  - The slate's 4% leaf share is out of reach unless the clearance or the ground changes. Restate the guard from the
+    measured figures: 7.35% outside hue 20–60°, and 1.06% green.
+  - Rewrite the slate's `concept`, `craft_system`, `art_source.notes` and `cards[1].mood` to describe the five leaves.
+    The finisher's wording fits: "five mango leaves (pancha pallava) standing in the kalash's mouth, with a doob
+    sprig among them".
+
+### For other roles
+
+- **Canva import.**
+  - Import the haldi and the sangeet from this round's renders. The haldi's art changed below its zone, and the
+    sangeet's venue is live text with new words.
+  - Take the words from the cards, not from S02-design.md. That is the plan, and its sangeet venue and two-leaf
+    kalash are stale.
+- **Site pack.** Rebuild it from this round's renders before publishing.
+- **Before release.** The family's purohit confirms the pheras muhurat.

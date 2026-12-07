@@ -1032,8 +1032,9 @@
   // lengths, frayed. The kalash is dressed as it is for a puja, with pancha pallava: five mango leaves stand in its
   // mouth, the middle one near upright (4 degrees right of it) and two to each side fanned at increasing angles
   // (31-35 and 56-63 degrees off upright), tips up and outward and falling a little, overlapping at their bases;
-  // a short doob sprig (66 px, 14 degrees off upright) stands among the bases, lower than every leaf (V2: a lone
-  // stem as tall as the leaves reads as a seedling's shoot in a pot). Each leaf rises from the mouth's far rim and
+  // a short doob sprig (66 px, 14 degrees off upright) stands among the bases, shorter than every leaf, its top
+  // below the tips of the middle leaf and the inner pair (V2: a lone stem as tall as the leaves reads as a
+  // seedling's shoot in a pot). Each leaf rises from the mouth's far rim and
   // its stem runs on down into the water: everything under the mouth's front edge is clipped and the lip's front
   // band is drawn again over the stems, so no stem or cut end shows outside the mouth. Drawn back to front (the
   // middle leaf, the doob, the inner pair, the outer pair), so the front leaves overlap the back ones at the base.
@@ -1058,7 +1059,7 @@
       { at: 3, deg: -86, blade: 144, width: 42, droop: 5, seed: 29 },                    // the middle leaf
       { doob: true, at: -8, deg: -104, length: 66, bend: 6, seed: 5 },                    // the doob
       { at: -10, deg: -125, blade: 170, width: 47, droop: -10, seed: 31, under: true },   // inner left
-      { at: 12, deg: -59, blade: 163, width: 45, droop: 12, seed: 37 },                   // inner right
+      { at: 12, deg: -59, blade: 155, width: 45, droop: 12, seed: 37 },                   // inner right (V5: shorter than the inner left, so the pair's tips are not level)
       { at: -22, deg: -153, blade: 200, width: 51, droop: -16, seed: 19 },                // outer left
       { at: 21, deg: -34, blade: 193, width: 49, droop: 11, seed: 23, under: true },      // outer right
     ];
