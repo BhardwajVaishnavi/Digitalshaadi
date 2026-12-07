@@ -96,7 +96,9 @@ The scratch copies have been deleted. Their logs and music results are in the se
     cap of 8.
   - I took VQ4, the ruling that names these two films, as the one that governs them. See open point 1.
 
-No main card was shortened, and no film is over its range after these changes (see the table).
+The four films were then rendered again in full at their new tempos, between about 09:20 and 09:35 UTC. Each now plays
+63.0 s. Each passed the file check and the music check: all 14 score tests, and the 11 file tests on both the master
+and the WhatsApp copy. No main card was shortened, and no film is over its range after these changes (see the table).
 
 ### Singles and scenes on the same card (VQ8, E12)
 
@@ -137,7 +139,33 @@ move, an animation or a slate idea: none of the 25 mentions one.
 
 ## The films
 
-<!--TABLE-->
+| Film | Length | Range | Tempo, preset | Scenes (bars) | Master | WhatsApp | Loudness, true peak | File check | Music check | Message |
+|---|---|---|---|---|---|---|---|---|---|---|
+| S01 `01-rajwada-dusk` | 64.87 s | 45–65 s | 97 bpm, yaman-sitar | open 2, haldi 4, mehendi 4, sangeet 4, wedding 5, reception 4, close 2 | 22.3 MB | 4.6 MB | −16.1 LUFS, −2.9 dBTP max | no problems | pass | 823 |
+| S02 `02-kalava-knot` | 63.00 s | 45–65 s | 84 bpm, bhupali-santoor | open 2, mehendi 3, sangeet 3, haldi 3, wedding 5, reception 3, close 2 | 27 MB | 5.6 MB | −16 LUFS, −3.3 dBTP max | no problems | pass | 936 |
+| S03 `03-lal-mejhe` | 63.00 s | 45–65 s | 88 bpm, khamaj-bansuri | open 2, mehendi 3, sangeet 3, haldi 3, wedding 5, reception 4, close 2 | 27.9 MB | 4.7 MB | −16.1/−16 LUFS, −3.3 dBTP max | no problems | pass | 947 |
+| S04 `04-nanis-phulkari` | 63.00 s | 45–65 s | 88 bpm, pahadi-bansuri | open 2, haldi 3, mehendi 3, sangeet 3, wedding 5, reception 4, close 2 | 16.4 MB | 5.6 MB | −16 LUFS, −2.7 dBTP max | no problems | pass | 962 |
+| S05 `05-bidri-inlay` | 63.00 s | 45–65 s | 84 bpm, hijaz-qanun | open 2, sangeet 3, haldi 3, mehendi 3, wedding 5, reception 3, close 2 | 13.3 MB | 3.6 MB | −16.1 LUFS, −3.4 dBTP max | no problems | one failure: `no_cut` on the daf-only WhatsApp copy (open point 2) | 974 |
+| S06 `06-kanchi-korvai` | 63.00 s | 45–65 s | 88 bpm, mohanam-veena | open 2, mehendi 3, sangeet 3, reception 4, haldi 3, wedding 5, close 2 | 10.7 MB | 3.8 MB | −16.1 LUFS, −3.1 dBTP max | no problems | pass | 906 |
+| S07 `07-panetar-gharchola` | 63.00 s | 45–65 s | 104 bpm, kafi-dholak | open 2, mehendi 4, haldi 4, sangeet 4, wedding 6, reception 4, close 2 | 22.9 MB | 7.3 MB | −16.1 LUFS, −2.5 dBTP max | no problems | pass | 931 |
+| S08 `08-sanjhi-cutwork` | 63.00 s | 45–65 s | 84 bpm, bhupali-santoor | open 2, mehendi 3, haldi 3, sangeet 3, wedding 5, reception 3, close 2 | 19.7 MB | 6.4 MB | −16 LUFS, −2.5 dBTP max | no problems | pass | 855 |
+| S09 `09-kinkhab-swatchbook` | 63.00 s | 45–65 s | 84 bpm, yaman-sitar | open 2, mehendi 3, sangeet 3, haldi 3, wedding 5, reception 3, close 2 | 24.3 MB | 6.2 MB | −16 LUFS, −2.5 dBTP max | no problems | pass | 799 |
+| S10 `10-marine-drive-deco` | 64.57 s | 45–65 s | 78 bpm, charukeshi-santoor | open 2, haldi 3, mehendi 3, sangeet 3, wedding 4, reception 3, close 2 | 16.3 MB | 5 MB | −16 LUFS, −3.1 dBTP max | no problems | pass | 810 |
+| D11 `11-shagun-thaal` | 26.10 s | 25–35 s | 104 bpm, kafi-dholak | open 2, engagement 4, wedding 2, close 2 | 5.8 MB | 1.8 MB | −16.1 LUFS, −2.9 dBTP max | no problems | pass | 511 |
+| D12 `12-kasavu-and-cross` | 31.60 s | 25–35 s | 84 bpm, bilawal-chimes | open 2, engagement 4, wedding 2, close 2 | 4.3 MB | 1.5 MB | −16 LUFS, −4.5 dBTP max | no problems | pass | 690 |
+| D13 `13-paithani-shot-silk` | 31.60 s | 25–35 s | 84 bpm, charukeshi-santoor | open 2, engagement 4, wedding 2, close 2 | 7.3 MB | 2.2 MB | −16.1/−16 LUFS, −3 dBTP max | no problems | pass | 517 |
+| D14 `14-kalam-and-madder` | 31.70 s | 25–35 s | 92 bpm, hamsadhwani-veena | open 2, engagement 5, wedding 2, close 2 | 17.5 MB | 4.8 MB | −16.1 LUFS, −3 dBTP max | no problems | pass | 600 |
+| D15 `15-two-scripts` | 30.30 s | 25–35 s | 88 bpm, mohanam-veena | open 2, engagement 4, wedding 2, close 2 | 5.5 MB | 1.8 MB | −16 LUFS, −2.7 dBTP max | no problems | pass | 529 |
+| D16 `16-postmark-edition` | 20.17 s | 20–30 s | 84 bpm, pahadi-bansuri | open 4, close 2 | 3.4 MB | 1.4 MB | −16 LUFS, −3.3 dBTP max | no problems | pass | 482 |
+| D16 cut `16-postmark-edition-save-the-date` | 11.60 s | 10–15 s | 84 bpm, pahadi-bansuri | open 1, close 2 | 3.2 MB | 0.7 MB | −16 LUFS, −3.9 dBTP max | no problems | pass | 110 |
+| D17 `17-two-inks` | 23.00 s | 20–30 s | 72 bpm, khamaj-bansuri | open 4, close 2 | 5.3 MB | 1.3 MB | −16.1/−16 LUFS, −3.3 dBTP max | no problems | pass | 394 |
+| D17 cut `17-two-inks-save-the-date` | 13.00 s | 10–15 s | 72 bpm, khamaj-bansuri | open 1, close 2 | 2.5 MB | 0.5 MB | −16 LUFS, −4.2 dBTP max | no problems | pass | 210 |
+| D18 `18-godhuli-bela` | 21.97 s | 20–30 s | 76 bpm, pahadi-bansuri | open 4, close 2 | 8 MB | 2.5 MB | −16 LUFS, −3.5 dBTP max | no problems | pass | 320 |
+| D18 cut `18-godhuli-bela-save-the-date` | 12.50 s | 10–15 s | 76 bpm, pahadi-bansuri | open 1, close 2 | 3.8 MB | 1.1 MB | −16.1 LUFS, −3.8 dBTP max | no problems | pass | 126 |
+| D19 `19-calendar-leaf` | 21.47 s | 20–30 s | 104 bpm, kafi-dholak | open 6, close 2 | 3.2 MB | 1 MB | −16.1/−16 LUFS, −3 dBTP max | no problems | pass | 254 |
+| D19 cut `19-calendar-leaf-save-the-date` | 12.23 s | 10–15 s | 104 bpm, kafi-dholak | open 1, close 3 | 1.7 MB | 0.5 MB | −16.1/−16 LUFS, −3.1 dBTP max | no problems | pass | 112 |
+| D20 `20-goan-azulejo` | 23.00 s | 20–30 s | 72 bpm, bilawal-chimes | open 4, close 2 | 4.9 MB | 1.3 MB | −16.1/−16 LUFS, −4.1 dBTP max | no problems | pass | 409 |
+| D20 cut `20-goan-azulejo-save-the-date` | 13.00 s | 10–15 s | 72 bpm, bilawal-chimes | open 1, close 2 | 2.2 MB | 0.5 MB | −16 LUFS, −5 dBTP max | no problems | pass | 106 |
 
 How to read the table:
 
@@ -168,7 +196,8 @@ How to read the table:
   single's main film has `open_full` too (VQ8). It now decides by whether the film has a design folder of its own
   (a cut does not). With that change, all ten films of D16 to D20 were checked again, and none has a problem.
 - **check_music.py.** Run on every film. One fails, S05; every other film passes (see open point 2).
-- **Posters.** All 25 were looked at in montages.
+- **Posters.** All 25 were looked at in montages. For the four films rendered again, frame 0 of each new contact
+  sheet was looked at, with the rest of the sheet.
 - **D16's cut.** Frame 0 was looked at (above).
 
 ## Open points for the art director
@@ -202,7 +231,8 @@ How to read the table:
 
 - **No round-3 verifier** has run, for picture or sound, and round 3's sound notes were not written.
 - **No review of the films themselves.** There was no per-film adversarial review, and `film-frames` was not run on
-  these final films. Only the posters and D16's cut frame 0 were looked at.
+  these final films. Only the posters, D16's cut frame 0 and the contact sheets of the four films rendered
+  again were looked at.
 - **No human listening.** Every music judgment here is check_music's.
 - **No committed moves and no slate film ideas** were built.
 - **No films in Canva.** Canva's upload for agents rejects video (`tools/CANVA.md`, "Films"). The films go out with the
