@@ -1,0 +1,15 @@
+{
+  "wedding": {
+    "design_id": "DAHdDk18W0s",
+    "edit_url": "https://canva.link/mvwfjq0rajmcxj2",
+    "asset_id": "MAHdDZjM-qA",
+    "folder": "WEDDING",
+    "title": "D18 Godhuli Bela · Wedding",
+    "text_ok": false,
+    "notes": "Imported 7 December 2026 at 14:45 UTC (first call of the window) from an upload at 13:47 UTC of out/wedding.full.png as rendered at 05:00 (a scratch render made before the upload came out byte-identical). canva-textcheck: every line is live text with its own spacing except the invocation, where both double dandas came back as two vertical bars and the visarga as a colon; see fix_in_canva and CANVA.md, ‘The double danda read as Latin letters or bars’ and ‘Visarga’. Read code point by code point, the rest of the invocation (श्री गणेशाय नम) and the title शुभ विवाह (U+0936 U+0941 U+092D U+0020 U+0935 U+093F U+0935 U+093E U+0939) came back with the card's own characters. Three groups of lines come back as one text box each, as set on the card: the hosts with the two lines of the request, the time with ‘Dinner to follow’, and the venue with ‘Bikaner, Rajasthan’ (all Vesper Libre 40 px in the same colour, so nothing changes on the page). Seen on the thumbnail, not a text-check failure (CANVA.md, ‘Typography is Canva's nearest match’): Vesper Libre's Latin comes back as a similar serif, a little heavier, whose ampersand in the hosts' and the groom's parents' lines is the looped et form where Vesper Libre's is the plain one; the names Megha & Ankit (Gilda Display 120 px) come back in a very close display serif; the Devanagari in a face close to Vesper Libre. The pichhwai's vine border at the top, the short gold rule and the herd are as on the card: compared at the thumbnail's scale (335 px wide, about a third of the card), every cow and calf is in place with its legs and tail and no halo shows, though a fringe under about 3 card pixels would not show at that scale. Changes in Canva need the user's approval.",
+    "replaced": [],
+    "fix_in_canva": [
+      "॥ श्री गणेशाय नमः ॥ (the invocation, the first line under the frieze: Vesper Libre 40 px, gold #c99b4f, centred on x 540, line box x 394–685 and y 177–253): Canva has ‘|| श्री गणेशाय नम: ||’, its text recognition having read each double danda ॥ (U+0965) as two vertical bars (U+007C U+007C) and the visarga ः (U+0903) of नमः as a colon (U+003A). Replace both pairs of bars with ॥ (U+0965) and the colon with ः (U+0903), with the user's approval, and check they arrive in the Devanagari face; the other characters came through right."
+    ]
+  }
+}

@@ -91,11 +91,13 @@ Malayalam are not read: see "Limits").
   digit 1: the S04 wedding's label Milni (Alegreya SC 400, 40 px, tracked .06em) came back as ‘M11N1’,
   while Anand Karaj on the same line and the 96 px names in the same family came through. The text check
   reports the line. Record the word under `fix_in_canva` rather than spend a second separation on it.
-- **The double danda read as two capital I's.** On the S09 wedding the invocation's ॥ (U+0965; Eczar 500,
-  34 px) came back on both sides as ‘II’ (two U+0049), with the Devanagari between them right, its visarga
-  included (7 December 2026). The same marks came through as U+0965 in Tiro Devanagari Hindi at the same
-  size (S01) and in Tiro Devanagari Marathi at 44 px (D13), so it depends on the face. The text check reports
-  the line; record it under `fix_in_canva` rather than retry, and read every ॥ code point by code point.
+- **The double danda read as Latin letters or bars.** On the S09 wedding the invocation's ॥ (U+0965; Eczar
+  500, 34 px) came back on both sides as ‘II’ (two U+0049), with the Devanagari between them right, its
+  visarga included; on the D18 wedding (Vesper Libre 40 px) as ‘||’ (two U+007C), and there the visarga of
+  नमः came back as a colon too (7 December 2026). The same marks came through as U+0965 in Tiro Devanagari
+  Hindi at 34 px (S01) and in Tiro Devanagari Marathi at 44 px (D13), so it depends on the face. The text
+  check reports the line; record it under `fix_in_canva` rather than retry, and read every ॥ code point by
+  code point.
 - **Dropped lines.** A separation can drop a line it read correctly before (the S01 wedding's parents
   line, once, after an unrelated change at the top of the card). That is why every import is checked.
   The visarga came through correctly on the S01 wedding's 6 December import, so it is not a fixed rule.
