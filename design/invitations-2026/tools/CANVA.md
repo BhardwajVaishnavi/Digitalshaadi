@@ -3,7 +3,8 @@
 Canva's own "create design" redraws a card with AI and changes it, so it is not used. The faithful
 route is Canva's **layer separation**: upload the full render as an image and let Canva split it into a
 background, ornament images and live text. The result keeps the 1080×1920 size, the art pixel for pixel,
-and the text as editable text in matching fonts (Devanagari, Gurmukhi and Urdu included).
+and the text as editable text in matching fonts (Devanagari, Gurmukhi and Urdu included; Tamil and
+Malayalam are not read: see "Limits").
 
 ## Steps (Canva MCP tools)
 
@@ -48,6 +49,15 @@ and the text as editable text in matching fonts (Devanagari, Gurmukhi and Urdu i
   it as missing. Retrying gives the same result, and small changes to the line only shuffle which
   characters are misread. Keep the import if every other line is right, and record the character in
   canva.json under `fix_in_canva`: it is put right in Canva only with the user's approval.
+- **Scripts the separation cannot read.** It reads Latin, Devanagari, Gurmukhi and Urdu, but not Tamil or
+  Malayalam (7 December 2026, S06 and D15). A Tamil or Malayalam line is erased from the art and comes back
+  as live text in another script, different on each try: Gurmukhi, Cyrillic, Odia, Thai. Round Thai letters
+  can pass for Malayalam at a glance, so check those lines by reading, not by eye. Retrying does not help,
+  and no change to the card (size, contrast, tracking) does either. Do not retry for such a line: keep the
+  import if every other line is right, and record each such line under `fix_in_canva` with the exact string,
+  its font, size, colour and place, to be retyped in Canva (with the user's approval). Where the erased
+  line touched other art (a rule under a word), the art layer is left paler there; note it. Telugu, Bengali,
+  Gujarati and Kannada are untested: treat a wrong-script result the same way.
 - **Dropped lines.** A separation can drop a line it read correctly before (the S01 wedding's parents
   line, once, after an unrelated change at the top of the card). That is why every import is checked.
   The visarga came through correctly on the S01 wedding's 6 December import, so it is not a fixed rule.
