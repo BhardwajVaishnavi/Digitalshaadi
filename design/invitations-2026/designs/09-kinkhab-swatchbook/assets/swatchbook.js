@@ -44,10 +44,11 @@
   KS.GRAIN = 0.02;               // the boards' pulp grain
   const FNBOX = { x: 144, y: 150, size: 600 };
   KS.FN = {
-    // the wedding's tapes have no lip above the cloth (dy = half the tape's height), so the invocation above the swatch
-    // keeps its air
+    // the wedding's tapes have a 6 px lip above the cloth (dy 12, under the other cards' 9 px), so the invocation above
+    // the swatch keeps its air (about 29 px to the left tape) and each 4 deg tape still covers the cloth's teeth at its
+    // inner end, where it dips lowest
     wedding:   { board: '#e3e0d8', ink: '#2b1416', accent: '#8a1832', swatch: { x: 144, y: 220, size: 460, angle: 0.8 },
-                 src: 'assets/brocade-cma-107863.jpg', seed: 79, tape: { dy: 18 } },
+                 src: 'assets/brocade-cma-107863.jpg', seed: 79, tape: { dy: 12 } },
     haldi:     { board: '#dfe3c6', ink: '#2b1416', accent: '#a8234f', swatch: { ...FNBOX, angle: -1.0 },
                  src: 'assets/brocade-cma-108090.jpg', seed: 80 },
     mehendi:   { board: '#ecd6d0', ink: '#2b2224', accent: '#2f5a3b', swatch: { ...FNBOX, angle: 0.6 },
@@ -55,11 +56,12 @@
     // the sangeet's cloth is tipped onto an ivory mount that lies square to the charcoal board; its tapes hold the cloth
     // and stay on the mount: the cloth's 1.1 deg turn carries its top-left corner 5.7 px up and its top-right corner
     // 5.7 px right (8.3 px from the mount's edges there), so the left tape sits lower and the right one further in, each
-    // ending about midway between the cloth's teeth and the mount's edge (left tape 4.7 px under the mount's top, right
-    // tape 3.8 px inside its right edge and about 4 px past the cloth's teeth)
+    // ending about midway between the cloth's teeth and the mount's edge (left tape about 2.8 px under the mount's top,
+    // dy 15 so it still covers the teeth at its inner end; right tape 3.8 px inside its right edge and about 4 px past
+    // the cloth's teeth)
     sangeet:   { board: '#262629', ink: '#efe6d6', accent: '#6c9fbf', swatch: { ...FNBOX, angle: 1.1 },
                  src: 'assets/brocade-cma-108099.jpg', seed: 82, mount: { pad: 14 }, mountShadow: { color: '#0b0b0c', alpha: 0.45 },
-                 tape: { dx: [34, 43], dy: [17, 9] } },
+                 tape: { dx: [34, 43], dy: [15, 9] } },
     reception: { board: '#efe9dd', ink: '#3a1420', accent: '#a0275e', swatch: { ...FNBOX, angle: -0.7 },
                  src: 'assets/brocade-cma-108171.jpg', seed: 83 },
   };

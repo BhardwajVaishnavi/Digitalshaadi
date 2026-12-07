@@ -1027,9 +1027,11 @@
   // The cord wound five times round the kalash's neck (five "\" wraps, the wedding's handedness); both its ends
   // come out together from under the fifth wrap, right of centre, and hang over the shoulder to different
   // lengths, frayed. The kalash is dressed as it is for a puja: two mango leaves stand in its mouth, their stalks
-  // in the water, fanned about 50 degrees either side of upright with their tips falling a little, and a doob
-  // sprig stands between them; the lip's front rim is drawn again over the stalks, so they come out of the mouth.
-  // Nothing is under the cord. Crossing table: the fifth wrap over both ends. Returns {frame, knot}.
+  // in the water, fanned about 50 degrees either side of upright with their tips falling a little, and a short doob
+  // sprig (75 px) leans in among the base of the left leaf, 28 degrees off upright. Nothing stands straight up
+  // between the leaves: a lone central stem as tall as the leaf tips reads as a seedling's shoot in a pot (V2). The
+  // lip's front rim is drawn again over the stalks, so they come out of the mouth. Nothing is under the cord.
+  // Crossing table: the fifth wrap over both ends. Returns {frame, knot}.
   KK.kalashWind = (o = {}) => {
     const cx = o.cx ?? 540, base = o.base ?? 1756, fn = o.fn || 'haldi', prefix = o.prefix || 'h', pitch = 16.2;
     const K = KK.kalash(cx, base, { id: prefix + '-kalash' });
@@ -1043,7 +1045,7 @@
     const art = K.svg +
       KK.leaf(cx - 12, ys, -37, { length: 300, width: 62, droop: 24, under: true, seed: 23, ...(lv.right || {}) }) +
       KK.leaf(cx + 14, ys, -141, { length: 316, width: 66, droop: -22, seed: 19, ...(lv.left || {}) }) +
-      KK.doob(cx + 3, ys, -95, { length: 150, bend: 8, seed: 5, ...(lv.doob || {}) }) +
+      KK.doob(cx - 1, ys, -118, { length: 75, bend: 8, seed: 5, ...(lv.doob || {}) }) +
       K.lip;
     const strands = [
       KK.border(),

@@ -259,3 +259,105 @@ text colour, and nothing on the cards or in the film reads it.
    past y 1300 (S09-design.md §9).
 4. **The sangeet's mount (C2).** The slate's "tipped onto an ivory mount … and the mount onto the board" is read as the
    mount lying square to the board and only the cloth turned. Please confirm.
+
+## Art director's rulings (7 December 2026)
+
+One ruling, AD1 (S09 verify V1, a could, now a ruling). Applied exactly as written; nothing declined. Times are UTC.
+
+### AD1 (applied): the hinge tapes cover the pinked teeth at their inner ends (wedding, sangeet)
+
+**What changed.** Only `assets/swatchbook.js` (edited 04:14:22): the two per-card tape overrides, and the two comments
+above them that stated the old measures. No card file, `swatchbook.css`, cloth or `design.json` changed.
+
+| | Before | After |
+|---|---|---|
+| `KS.FN.wedding.tape` | `{ dy: 18 }` (no lip above the cloth) | `{ dy: 12 }` (a 6 px lip, under the other cards' 9 px) |
+| `KS.FN.sangeet.tape` | `{ dx: [34, 43], dy: [17, 9] }` | `{ dx: [34, 43], dy: [15, 9] }` (only the left tape moves, 2 px up) |
+
+**Why it works.** Each tape lies at ±4° to the board while the cloth is turned 0.8° (wedding) or 1.1° (sangeet), so a
+tape's top edge sits lowest at its inner end: 45 px × sin 3.2° = 2.5 px below its lip at the wedding's left tape,
+45 × sin 4.8° = 3.8 px at its right tape, and 45 × sin 2.9° = 2.3 px at the sangeet's left tape. With dy 18 and 17 that
+put those ends below the cloth's tooth tips.
+
+**Measured from the design's own code** (`craft.js` and `swatchbook.js` loaded in node: the seeded pinked outline and the
+tape polygons with their seeded end cuts). "Cover" is how far the tape's top edge lies above a tooth tip under the tape;
+a negative cover is a tip that shows.
+
+| Tape | Before: tips showing | After: least cover | Tape's highest point | Lip over the cloth's corner |
+|---|---|---|---|---|
+| wedding, left | 3 tips, by 0.5, 1.3 and 2.0 px | 3.95 px | y 213.97 → 207.97 | 0.7 → 6.7 px |
+| wedding, right | 4 tips, by 0.01 to 3.4 px | 2.58 px | y 219.99 → 213.99 | 1.1 → 7.1 px |
+| sangeet, left | 1 tip, by 0.24 px | 1.76 px | y 140.75 → 138.75 | 2.7 → 4.7 px |
+| the other seven (sangeet right; haldi, mehendi, reception both) | none | 5.08-7.33 px, unchanged | unchanged | unchanged |
+
+- The cloth's corners stay covered: each sits 6.7 / 7.1 / 4.7 px under its tape's top edge, 29.3 / 29.0 / 31.3 px above
+  its bottom edge and 31.5 / 31.8 / 11.3 px in from its outer end (wedding left, wedding right, sangeet left).
+- The sangeet's left tape now lies 2.75 px inside the mount's top edge (was 4.75; the ruling's "about 2.9 px"; 2.85 px
+  if the tape's seeded 1.4 px end cut is left out) and 8.5 px inside its left edge. Both sangeet tapes stay on the ivory
+  mount.
+- Haldi, mehendi and reception: identical. Their tapes take no override, their computed geometry is byte-identical, and
+  their `.art.png` renders are pixel-identical to the 02:18 renders.
+
+**Checked in the renders** (scratch `work/S09/ad/`; `before/` holds copies of the 02:18 renders and the old script):
+- The pixel row each tape's top edge passes through must be a mix of the linen and the page behind it (`edge.cjs`).
+  Before: crimson in that row on both wedding tapes (up to 298 from the linen-board mix at x 174-203 on the left, up to
+  305 at x 548-593 on the right) and a pink tint of 51 at (219, 146) on the sangeet. After: the worst pixel on all ten
+  tapes is 15.7 (board grain and weave), and none is over 20.
+- The band 0.75-7 px above each tape, within its length (`above.cjs`). Before: 2 crimson pixels above the wedding's left
+  tape (x 202-203, y 218) and 12 above its right (x 548-566, y 223-225). After: the worst on all ten tapes is 16.8, so
+  only board and linen are there.
+- Detached specks, found as the verifier found them (`specks.cjs`). The specks of V1 are gone: 9 px at x 563-566, 3 px at
+  x 578-579 and 2 px at x 188-189 on the wedding, and 1 px at (219, 146) on the sangeet. What remains is the same as
+  before: 1-2 px bits of each tape's own 1 px contact shadow on the board, and cream threads inside the sangeet's cloth.
+- 8× crops: before and after for the three changed tapes (`c2-wedding-left-8x.png`, `c3-wedding-right-8x.png`,
+  `c4-sangeet-left-8x.png`), and after for the inner end of all ten tapes (`c5-inner-ends-after-8x.png`).
+  - No tooth tip shows above any tape on any of the five cards.
+  - Beside each inner end the cloth's teeth are whole and joined to the cloth.
+  - The cloth's top corners are hidden under their tapes, and the side teeth come out below the tapes as ordinary teeth.
+- The wedding's invocation (ink y 145-178, x 144-395, unchanged; measured in the render, `air.cjs`):
+  - 29 px of air down to the left tape's highest point (its raised outer end, row 208 at x 117);
+  - 31 px directly under the ink (x 146);
+  - before, 35 and 37 px;
+  - the right tape's top is now row 214, well right of the invocation's last glyph.
+  At 2× in context (`c1-wedding-top-2x.png`), the tapes cross the corners with a small lip, as on the other four pages.
+
+**Render** (`render-design.cjs` with PDFs, 04:14-04:15):
+- 0 problems. The warnings are the same four box-only "title and invite/hosts overlap … × 25 px" as before.
+- `check.json` is identical to the previous one, including every card's measured text zone.
+- No text moved on any card. The wedding and sangeet renders differ from the 02:18 ones only inside x 110-642, y 207-262
+  and x 137-230, y 138-183 (their tapes).
+- The site blocks in `design.json` stand. The art changed only at the top of the swatch, far above the textZones (from
+  y 36 % = 691 px on the wedding, 41 % = 787 px on the function cards).
+- One difference I did not cause, recorded for anyone who diffs against the 02:18 renders. The haldi's `.full.png`
+  differs only in its three Eczar lines (title, names, date): the ink centroids moved by 0.09 px or less, the ink extents
+  are the same, and the largest pixel change is 112, on glyph edges. Its art, tapes and EB Garamond lines are identical.
+  AD1 does not reach the haldi page. A second render of the haldi alone, into scratch, is pixel-identical to today's, so
+  today's render is stable.
+
+**Looked at:**
+- `out/sheet.png`: the suite reads as before, and the one visible change is the wedding's 6 px lip.
+- `out/sheet-phone.png` (each card at 390 px): every line reads, and the wedding's tapes read as two small linen strips
+  over the swatch's corners.
+- The crops above.
+
+**Film** (`make-film.cjs --contact-only`, 04:20):
+- 63.0 s, 21 bars at 84 bpm (yaman-sitar). `warnings: []`, and the log has no other warning line.
+- Scenes: open 3 bars, mehendi 3, sangeet 3, haldi 3, wedding 4, reception 3, close 2.
+- Each card exports 2 art layers. Text layers: wedding 11, mehendi 8, sangeet 8, haldi 8, reception 9.
+- `film.json`, `beats.json`, `index.html` and every `layers.json` are identical to the previous run. The wedding and
+  sangeet swatch layers (`L1-swatch.png`) differ only in their tape regions.
+- Against the previous contact sheet, only the tape bands change, in the wedding frames (0-8, 34-45 and 54-62 s) and the
+  sangeet frames (17-25 s).
+- Frame 0 is the poster: the swatch, Ishita & Utkarsh, and Sunday, 12 December 2027 (seen at 3×, with frames 21 and 40).
+- Nothing is cut off, and nothing is doubled outside the 0.89 s fades.
+
+**Slate.**
+- AD1 makes no slate fact or line wrong. The slate's craft text ("two linen hinge tapes … cross the top corners at
+  ±4°") still describes the build, and the slate's S09 entry has no uncommitted change.
+- Every name, date, weekday, time, venue, hashtag and script line on the five cards is still the slate's, verbatim (the
+  QA text, with the weekdays recomputed).
+- The S09 text still differs from the build where V2 said it would (points 1, 2, 3 and 5: the invocation at 44 px, the
+  ladder's 40 px, the haldi crop at 0.375×, and "Ishita & Utkarsh" on every function card where the reception reads
+  "Utkarsh & Ishita").
+- One more such point, not in V2: the concept still breaks the groom's parents as "son of Smt. Archana & / Shri Devendra
+  Tripathi", where the card (C5) reads "son of" over "Smt. Archana & Shri Devendra Tripathi".

@@ -12,20 +12,24 @@
  * render-card reports as a problem), keeps the numbers in window.SJ_CHECK and sets window.ready.
  *
  * The same on every card (never change per card): SJ.CUT (the cut family), SJ.FIELD (the uncut text field),
- * SJ.grove() (kadamb and creeper: identical holes on all five cards), SJ.SHEET and its laid texture, SJ.SHADOW.
- * Per card: SJ.TONES[fn] (the underlay, its shadow tone and the text ink) and ONE cut object, a function
- * (G, rng) => void that adds holes inside SJ.SLOT through SJ.put(G, holes, motif, kin), or SJ.putAll for a set
- * of cells that must fit together or not at all. The wedding's is SJ.lotusPond; the haldi's SJ.marigolds (three
- * marigold bushes), the mehendi's SJ.parrots (two parakeets on a henna sprig), the sangeet's SJ.moon (the full
- * moon, its paper face held in a cut ring of 22-sided near-circles, +-1.5 px, over the Yamuna) and the
- * reception's SJ.diyas (five diyas on the top step of a ghat), all cut from the same primitives (the stage 2
- * section below). An object that cannot fit a piece leaves it out and names it in SJ_CHECK.missed.
+ * SJ.grove() (identical holes on all five cards: the kadamb, its trunk, three tiers of level limbs, broad leaf
+ * pairs and ball-flower heads cut as lace in the bottom-left corner, and the creeper coming over the top edge and
+ * down the right edge), SJ.SHEET and its laid texture, SJ.SHADOW. Per card: SJ.TONES[fn] (the underlay, its
+ * shadow tone and the text ink) and ONE cut object, a function (G, rng) => void that adds holes in the lower right
+ * (SJ.SLOT, outside SJ.FIELD) through SJ.put(G, holes, motif, kin), or SJ.putAll for a set of cells that must fit
+ * together or not at all. The wedding's is SJ.lotusPond (a side-view lotus cup, a bud and notched pads); the
+ * haldi's SJ.marigolds (two compact bushes of frilled genda heads and pinnate leaves); the mehendi's SJ.parrots
+ * (two rose-ringed parakeets on a henna shrub); the sangeet's SJ.moon (the full moon, its paper face held in a cut
+ * ring of 22-sided near-circles, +-1.5 px, with two linked maria, risen over the Yamuna and its column of light);
+ * and the reception's SJ.diyas (five diyas, three and two, on the stone steps of a ghat under its chhatri), all
+ * cut from the same primitives. An object that cannot fit a piece leaves it out and names it in SJ_CHECK.missed.
  *
  * Primitives (each returns hole polygons, arrays of [x, y]): SJ.leaf, SJ.slit, SJ.sunburst, SJ.flower5,
- * SJ.nearCircle, SJ.teardrop, SJ.pad, SJ.petalFan, and SJ.scissor (the runs every cut goes through); stage 2
- * adds SJ.keyhole, SJ.marigold (a head seen from the front), SJ.marigoldSide (a head in profile),
- * SJ.marigoldBud, SJ.pinnate, SJ.parrot and SJ.diya. Every random choice comes from Craft.rng(61 + n): the sheet
- * is identical on every render and in every frame of the film.
+ * SJ.nearCircle, SJ.teardrop, SJ.pad, SJ.petalFan, and SJ.scissor (the runs every cut goes through); the objects
+ * add SJ.lotusCup, SJ.lotusBud, SJ.lily, SJ.keyhole, SJ.genda (a marigold head seen from the front),
+ * SJ.gendaLeaf (its leaf, one comb-shaped cut), SJ.parrot (drawn at a scale s), SJ.diya (its bowl at scale s, its
+ * flame at fs) and SJ.chhatri. Every random choice comes from Craft.rng(61 + n): the sheet is identical on every
+ * render and in every frame of the film.
  */
 (function (global) {
   'use strict';
@@ -1195,14 +1199,15 @@
       });
     });
     // leaves: every place along every stem where one fits, tried in a shuffled order so that no stem takes them all;
-    // a leaf leaves its stem a bridge off it, angled toward the stem's head, and is cut as large as it will fit
+    // a leaf leaves its stem a bridge off it, angled toward the stem's head, and is cut as large as it will fit, with
+    // five to seven pairs of leaflets (fewer would read as a fern, not as the genda's feathery leaf)
     const tries = [];
     for (const { ln } of lines) for (let s = 8; s < ln.L - 8; s += 7) for (const side of [1, -1]) tries.push([ln, s, side, rng()]);
     tries.sort((p, q) => p[3] - q[3]);
     for (const [ln, s, side] of tries) {
       const c = pointAt(ln, s), d = tangentAt(ln, s), at = add(c, mul(perp(d), side * (w / 2 + SJ.CUT.bridge + 0.6)));
       let ok = false;
-      for (const [pairs, lf] of [[5, 16], [4, 15], [3, 14]]) {
+      for (const [pairs, lf] of [[7, 13], [6, 12], [5, 11], [5, 9]]) {
         for (const t of [50, 36, 64, 78]) {
           const cells = SJ.gendaLeaf({ at, angle: angOf(rot(d, side * t * D)), pairs, leaflet: lf, spread: 60, bend: side * 3 }, rng);
           if (under(cells) && SJ.putAll(G, cells, name + '-leaf', kinLeaf, rng)) { ok = true; break; }
@@ -1218,8 +1223,8 @@
       const p = [bx + Math.cos(u) * rx * q, by - Math.sin(u) * ry * q];
       if (p[1] > 1862 || p[1] < crown(p[0])) continue;
       const out = angOf(sub(p, [bx, by + 150])) + (rng() - 0.5) * 50;
-      for (const [pairs, lf] of [[5, 16], [4, 15], [3, 13]]) {
-        const cells = SJ.gendaLeaf({ at: p, angle: out, pairs, leaflet: lf, spread: 60, bend: (rng() - 0.5) * 8 }, rng);
+      for (const [pairs, lf] of [[6, 11], [5, 10], [5, 8]]) {
+        const cells = SJ.gendaLeaf({ at: p, angle: out, pairs, leaflet: lf, spread: 70, wid: 4.8, bend: (rng() - 0.5) * 8 }, rng);
         if (under(cells) && SJ.putAll(G, cells, name + '-leaf', kinLeaf, rng)) break;
       }
     }
@@ -1372,7 +1377,7 @@
   SJ.moon = function (G, rng) {
     const name = 'moon', b = SJ.CUT.bridge;
     G.forbid = [SJ.FIELD];
-    const C = [790, 1560], Ro = 118, Ri = 106;
+    const C = [790, 1505], Ro = 118, Ri = 106;   // its top at the text field's floor (y 1380), the river below it
     const outer = densify(SJ.nearCircle(C, Ro, 22, 1.5, rng), 2), inner = densify(SJ.nearCircle(C, Ri, 22, 1.5, rng), 2);
     const nb = 6, a0 = rng() * TAU, cuts = [];
     for (let k = 0; k < nb; k++) cuts.push(a0 + ((k + (rng() - 0.5) * 0.3) * TAU) / nb);

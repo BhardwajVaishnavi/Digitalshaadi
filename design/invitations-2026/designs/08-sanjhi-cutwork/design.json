@@ -79,7 +79,7 @@
      "ink": "#3a120e",
      "soft": "#7a4a3a",
      "accent": "#b5281f",
-     "accent2": "#b5281f"
+     "accent2": "#e7c9c1"
     },
     "textZone": {
      "x": 19,
@@ -102,13 +102,13 @@
      "ink": "#3a1d0a",
      "soft": "#6b4b22",
      "accent": "#855a0a",
-     "accent2": "#e0a526"
+     "accent2": "#efe2c3"
     },
     "textZone": {
      "x": 19,
      "y": 7,
      "w": 62,
-     "h": 63
+     "h": 60
     }
    }
   },
@@ -125,13 +125,13 @@
      "ink": "#2c3317",
      "soft": "#545a3e",
      "accent": "#5d6b2f",
-     "accent2": "#5d6b2f"
+     "accent2": "#d5d6c5"
     },
     "textZone": {
      "x": 19,
      "y": 7,
      "w": 62,
-     "h": 63
+     "h": 60
     }
    }
   },
@@ -148,13 +148,13 @@
      "ink": "#1f2a44",
      "soft": "#4f5872",
      "accent": "#1f2a44",
-     "accent2": "#1f2a44"
+     "accent2": "#d2d4da"
     },
     "textZone": {
      "x": 19,
      "y": 7,
      "w": 62,
-     "h": 63
+     "h": 60
     }
    }
   },
@@ -171,13 +171,13 @@
      "ink": "#4a2340",
      "soft": "#6e4a64",
      "accent": "#4a2340",
-     "accent2": "#4a2340"
+     "accent2": "#dbd3d9"
     },
     "textZone": {
      "x": 19,
      "y": 7,
      "w": 62,
-     "h": 63
+     "h": 60
     }
    }
   }
@@ -186,6 +186,9 @@
   "preset": "bhupali-santoor",
   "tonic": "F",
   "seed": 61,
+  "bars": {
+   "wedding": 3
+  },
   "transition": "fade",
   "arch": null,
   "particles": {
