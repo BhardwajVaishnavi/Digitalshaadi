@@ -710,3 +710,11 @@ and the cut runs 16.333 s (2 + 2 bars at 72 BPM).
   - the save-the-date "ground" #f4f3ee equals the tile glaze.
 
 Memory: none was used (this session's memory holds no notes).
+
+## Art director, site pack trial (7 December 2026)
+
+- **Save-the-date site block: `"backdrop": "soft"`.** In a dry-run import of the eight signed-off designs, the
+  save-the-date's text zone {22.5, 28.5, 55, 60} measured a variation of 42 over the 3 × 3 panel's joints, above the
+  importer's limit of 38 for `"backdrop": "none"`. With the soft glow (limit 60) the dry run imports it with no warning.
+  The card and its renders are unchanged; only the website's own text gets the glow. Check it in the site render at
+  the real import.

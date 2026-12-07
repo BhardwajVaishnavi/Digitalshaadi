@@ -55,7 +55,7 @@
     "lettering": "script",
     "emphasis": "names",
     "align": "center",
-    "backdrop": "none",
+    "backdrop": "soft",
     "palette": {
      "ink": "#1b2d5a",
      "soft": "#2051a3",
