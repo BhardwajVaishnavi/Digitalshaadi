@@ -1,0 +1,13 @@
+{
+  "wedding": {
+    "design_id": "DAHdEIvBHzg",
+    "edit_url": "https://canva.link/seqrvi1jow7wgpk",
+    "asset_id": "MAHdD8oRqxU",
+    "folder": "WEDDING",
+    "title": "D12 Kasavu & Cross · Wedding",
+    "text_ok": true,
+    "notes": "Imported 7 December 2026 at 16:48 UTC (first call of the window) from an upload at 15:51 UTC of out/wedding.full.png as rendered at 04:31 (a scratch render made before the upload came out byte-identical). canva-textcheck: every line is live text with its own spacing. The one non-ASCII character, the curly apostrophe of St. Ephrem’s, came through as U+2019. Text boxes differ from the card's lines in two ways. Four groups come back as one text box each: the hosts with Kalarickal House, Kottayam; the two lines of the request; the groom's parents with Pallathussery House, Changanassery; and the time with the venue. The smaller 36 px house lines keep their smaller size inside the merged boxes on the thumbnail. The names line Aleena with Abin, one line on the card with ‘with’ set smaller, comes back as three text boxes, placed as on the card. Changing a name means re-spacing the three boxes by hand. Seen on the thumbnail, not a text-check failure (CANVA.md, ‘Typography is Canva's nearest match’): Cormorant Upright (600; the blessing, the request and the names) comes back as an upright roman in the same style. Its cursive letterforms become roman ones: the single-storey a becomes double-storey, and the f no longer drops below the line, as in ‘of’. Forum (the hosts, the groom's parents, the date, the time and the venue) comes back as a similar flared face, close in width and weight. The art matches the card, compared at the thumbnail's scale (335 px wide, about a third of the card); a fringe under about 3 card pixels would not show at that scale. The kasavu at the head and the foot is as on the card, with its gold bands, zari lines and woven texture, and no smudge under any text. So are the cross on its lotus and the 3 px gold divider above the date, which is in place in its gold. Changes in Canva need the user's approval.",
+    "replaced": [],
+    "fix_in_canva": []
+  }
+}

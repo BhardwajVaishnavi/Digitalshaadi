@@ -107,7 +107,11 @@ Malayalam, Telugu and Gujarati are not read: see "Limits").
 - **Typography is Canva's nearest match.** The words come through exactly, but Canva sets them in its own
   font settings. Small caps from an SC cut (Cormorant SC) come back in roman or as tracked upper and lower
   case; lining figures come back old-style; a short line set under another (a city under a venue) can be
-  merged into one text box in the first line's style. None of this fails the text check. Write it in the
+  merged into one text box in the first line's style, though on the D12 wedding the merged 36 px house lines
+  kept their smaller size. The other way round, a line with a word set in another size (D12's names line
+  Aleena with Abin, ‘with’ smaller) comes back as one text box per run, placed as on the card. Upright
+  cursives such as Cormorant Upright come back as an upright roman: the single-storey a becomes double-storey
+  and the f no longer drops below the line. None of this fails the text check. Write it in the
   card's canva.json `notes` (not `fix_in_canva`, which is for misread characters); a family editing the
   template sees correct words in a slightly plainer setting. Changing it means editing the Canva design,
   which needs the user's approval.
