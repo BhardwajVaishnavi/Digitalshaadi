@@ -309,3 +309,266 @@ Frame 1 shows the 8 px window's content (dark merlot) without its rim, for one f
    further?
 6. Please confirm the extensions: the cross-fade without its push, particles from frame 0 (with the new warnings),
    the ink-mapped wipe and the right-to-left reveal for Arabic script.
+
+## Round 2 (7 December 2026)
+
+Answers `engine-verify-picture.md` (VP1–VP9). Done: VP1, VP2, VP3, VP5, VP7, VP8 and VP9, and VP6 as doc_updates.
+Declined: VP4 (designer files). The measurements come from the staged S01 film, made by make-film and rendered in
+full with this round's code (`nice -n 15`, 2 min 26 s), unless a test says otherwise.
+
+### VP1 (must): constant QP, and a keyframe where each hold starts
+
+- `render.cjs`, the encode lines only. I re-read the file before each edit, and the sound fixer's lines are untouched.
+  - The master is at `-qp 18` (was `-crf 20`). The WhatsApp copy is at `-qp 23` (was `-crf 24 -maxrate 3M -bufsize 6M`).
+  - `-force_key_frames` is at frame 0 and at every frame `window.keyframes(30)` lists, written as (n − 0.5) / 30 s. It
+    applies to both encodes and to the two-pass fallback.
+  - `-g 60` stays, and x264 counts its 2 s again from each forced keyframe.
+  - The 16 MB check and its two-pass fallback are unchanged. The header's first six lines say all this.
+- The engine names the frames. The verifier's formula (t0 + `settled` − half a frame) does not give the first still
+  frame: an ease only approaches its end, so the last visible change comes 80–90 ms before `settled`, and a frame in
+  that window can still change. So the plan now also gives `still`:
+  - Each line is drawn as its final image once what is left of its arrival is under 1/256 px of rise and a quarter
+    of a grey level (`stillAt` and `drawText`). That is the last 13% of a fade-up, 3% of a divider and 1% of an ink
+    reveal.
+  - `window.SCENES` reports `still`.
+  - `window.keyframes(fps)` lists frame 0 and, for each scene that can hold still, the first frame drawn still, if it
+    comes before the scene's outgoing wipe. A scene with particles never holds still. A cut's close continues the
+    open's hold. Neither adds a keyframe.
+- Engine probe on S01 (every frame read losslessly from the canvas):
+  - The keyframes are 0, 216, 513, 813, 1157, 1481 and 1764.
+  - Every frame from each keyframe to the next wipe (or the end) is the same image: 126, 207, 207, 203, 231, 204 and
+    182 frames.
+  - The frame before each keyframe differs from it in 2,325–2,836 px, by at most 10–14 levels. That is the last line's
+    last 1/16-px step: in Haldi the steps 4–9 frames earlier are 13–23 levels. The two frames before that are
+    identical.
+- The encodes have the same I-frames in both files (ffprobe): 0 60 120 180 **216** 276 336 396 456 **513** 573 633 693
+  753 **813** 873 933 993 1053 1113 **1157** 1217 1277 1337 1397 1457 **1481** 1541 1601 1661 1721 **1764** 1824 1884
+  1944. Each forced keyframe (bold) is on its frame.
+- The table gives film-frames' measure on every keyframe inside a hold, against the frame before it. The measure is
+  a 1/8 low-pass in grey, as the mean / the worst 10×10 tile; its hold limits are 0.1 / 0.5.
+
+  | Hold | Frames | Keyframes inside | WhatsApp | Master |
+  |---|---|---|---|---|
+  | Open | 0–125 | 60, 120 | 0.00 / 0.05 | 0.00 / 0.03 |
+  | Haldi | 216–422 | 276, 336, 396 | 0.00 / 0.05 | 0.00 / 0.02 |
+  | Mehendi | 513–719 | 573, 633, 693 | 0.00 / 0.13 | 0.00 / 0.02 |
+  | Sangeet | 813–1015 | 873, 933, 993 | 0.00 / 0.04 | 0.00 / 0.02 |
+  | Wedding | 1157–1387 | 1217, 1277, 1337 | 0.00 / 0.05 | 0.00 / 0.03 |
+  | Reception | 1481–1684 | 1541, 1601, 1661 | 0.00 / 0.06 | 0.00 / 0.05 |
+  | Close | 1764–1945 | 1824, 1884, 1944 | 0.00 / 0.04 | 0.00 / 0.02 |
+
+  - Within a hold every keyframe gives the same figure: each one codes the same picture again, and only the P-frames'
+    small refinements between them are reset.
+  - In raw RGB the mean difference is 0.003–0.011 levels on the WhatsApp copy and 0.004–0.022 on the master.
+- One step remains, on each forced keyframe itself, where the last line lands. It measures 0.17–0.29 / 0.55–0.70 on
+  the WhatsApp copy and 0.09–0.13 / 0.28–0.33 on the master; the step from the frame before is 0.00 / 0.00. It is the
+  fresh picture replacing the arrival's P-frames, on the frame where the text makes its last move. The verifier
+  predicted 0.25 / 0.59 (Haldi) and 0.16 / 0.46 (the close).
+- film-frames on the main film: every hold measures 0.00 / 0.00, and the end holds (0.00 / 0.00 at every step).
+- film-check finds no problems. Both files are −16 LUFS, at −2.6 and −2.5 dBTP, with 64.866667 s of picture.
+- Sizes for 64.87 s:
+  - master 22.6 MB (22,634,012 bytes, 2.79 Mbps);
+  - WhatsApp copy 4.6 MB (4,628,007 bytes, 0.57 Mbps);
+  - round 1's CRF render, for comparison, was 25.1 MB and 6.29 MB for 62.4 s.
+- The cut (VP9, 12.9 s):
+  - keyframes 0 and 69, and frames 69–386 are one image;
+  - I-frames 0, 60, 69, 129, 189, 249, 309 and 369;
+  - every keyframe inside the hold measures 0.00 / 0.03 (master) and 0.00 / 0.05 (WhatsApp);
+  - the landing step measures 0.05 / 0.29 and 0.11 / 0.54;
+  - film-frames' holds measure 0.00 / 0.00 and 0.00 / 0.05, and the end holds;
+  - 4.9 MB (3.05 Mbps) and 0.95 MB (0.59 Mbps).
+- The two-pass fallback brings the pulse back.
+  - I ran it by hand on the S01 master (a render deletes its silent video) at the brief's 1,768 kbps, with the same
+    keyframes. Every keyframe inside a hold measured 0.11–0.21 / 0.27–0.57.
+  - QP 23 from the same input measured 0.00 / ≤ 0.13.
+  - S01's copy is 4.6 MB, far from 16 MB, but a design that trips the fallback would pulse again (open question 2).
+
+### VP2 (must): the length rule
+
+- The decision is to fit the film to its range.
+  - A film is first timed as before: each card gets the fewest whole bars for its arrivals, its hold and the
+    transition.
+  - Then, while the film is over brief 6.3's range for its kind, a function card that make-film timed gives up a bar.
+    The card with the most still beyond its own hold goes first (then fewer characters, then later in the film). A
+    card gives up a bar only if it keeps at least 4.5 s of still, complete text.
+  - The main card, and any scene whose bars design.json sets, are never shortened.
+- The verifier's example was one bar fewer whenever the still stays at least 4.5 s. It gives the same films on today's
+  slate (below), but it would also shorten films already inside their range, below their hold rule, for nothing.
+- The ranges (`RANGES`) follow brief 6.2 and 6.3: one card 20–30 s, two cards 25–35 s, three or more 45–65 s, and a
+  one-card cut 10–15 s.
+- make-film warns when a film is outside its range and says what would bring it in. It prints a card shortened for the
+  length as a note, and it warns about seven or more functions (brief 6.3 splits them).
+- The close now counts its 3 s ring-out toward its 5 s. Before, it held the last frame for 5 s of bars and then 3 s
+  more while the score rang out. At 104 bpm that is one bar fewer (S07's close goes from 3 bars to 2).
+- The table replays make-film's timing on every design today (planFilm on the existing card exports).
+  - 02 and 08 have only their wedding exported, so they replay as singles.
+  - "Short" means a still, complete text under its hold rule less 0.08 of a bar. The hold rule is 6 s for every
+    function card here and 8 s for the wedding.
+  - "set" means the bars are set in design.json, and an asterisk marks a card shortened for the length.
+
+  | Design | bpm | Length (s) | Range (s) | Bars: open; cards; close | Still, complete text (s) | make-film says |
+  |---|---|---|---|---|---|---|
+  | 01 | 97 | 64.87 | 45–65 | 2; 4 4 4 5 4; 2 | cards 6.68–6.80; wedding 7.61 | wedding 0.39 s short (set) |
+  | 02 | 80 | 30.00 | 20–30 (wedding only) | 2; 5; 2 | wedding 10.35 | – |
+  | 03 | 72 | 69.67 | 45–65 | 2; 3 3 3 4 3; 2 | cards 5.81–7.13; wedding 8.56 | over: no card can give a bar |
+  | 04 | 76 | 66.17 | 45–65 | 2; 3 3 3 4 3*; 2 | cards 5.53–6.49; wedding 7.86 | over by 1.2 s; reception shortened |
+  | 05 | 84 | 63.00 | 45–65 | 2; 3* 3* 3* 5 3*; 2 | cards 5.01–5.36; wedding 10.18 | four cards shortened |
+  | 06 | 88 | 57.57 | 45–65 | 2; 3 3 3 3 4; 2 | cards 4.75–5.10; wedding 6.61 | all five short (set) |
+  | 07 | 104 | 60.70 | 45–65 | 2; 4 4 4 4 5; 2 | cards 5.84–8.03; wedding 4.52 | wedding 3.48 s short (set) |
+  | 08 | 80 | 30.00 | 20–30 (wedding only) | 2; 5; 2 | wedding 10.11 | – |
+  | 09 | 84 | 63.00 | 45–65 | 2; 3* 3* 3* 5 3*; 2 | cards 5.36–5.48; wedding 10.06 | four cards shortened |
+  | 10 | 78 | 61.47 | 45–65 | 2; 3 3 3 3 3; 2 | cards 5.78–6.02; wedding 5.35 | wedding 2.65 s short (set) |
+  | 11 | 104 | 33.00 | 25–35 | 3; 4 4; 2 | engagement 5.96; wedding 5.30 | wedding 2.7 s short (set); open 3 bars |
+  | 12 | 84 | 34.43 | 25–35 | 3; 3 3; 2 | engagement 5.13; wedding 4.23 | both short (set); open 3 bars |
+  | 13 | 78 | 36.87 | 25–35 | 3; 3 3; 2 | engagement 4.91; wedding 4.77 | over; both short (set); open 3 bars |
+  | 14 | 92 | 34.33 | 25–35 | 3; 4* 3; 2 | engagement 5.58; wedding 3.14 | wedding 4.86 s short (set); open 3 bars |
+  | 15 | 88 | 33.00 | 25–35 | 2; 3 4; 2 | engagement 4.04; wedding 6.53 | both short (set) |
+  | 16 | 76 | 31.43 | 20–30 | 2; 5; 2 | wedding 10.83 | over (the main card is never shortened) |
+  | 17 | 72 | 26.33 | 20–30 | 2; 3; 2 | wedding 5.89 | wedding 2.11 s short (set) |
+  | 18 | 76 | 28.27 | 20–30 | 2; 4; 2 | wedding 8.40 | – |
+  | 19 | 104 | 26.10 | 20–30 | 3; 5; 2 | wedding 8.30 | open 3 bars |
+  | 20 | 72 | 29.67 | 20–30 | 3; 3; 2 | wedding 5.11 | wedding 2.89 s short (set); open 3 bars |
+
+  The verifier's replay gave 05 and 09 63.0 s and 04 66.2 s, as here. 06 and 07 have since had their bars set by
+  their finishers.
+
+### VP3 (should): the pilot's wedding, and a warning for every short hold
+
+- In `designs/01-rajwada-dusk/design.json`, `film.bars.wedding` goes from 4 to 5. The wedding now holds 7.61 s of
+  still, complete text (it was 5.13 s), and the film runs 64.87 s, inside 45–65 s. Six bars would make it 67.33 s.
+- make-film now warns whenever a scene's still is shorter than its hold rule less barsFor's 0.08-bar tolerance. The
+  warning names the scene, its bars, its still and the shortfall, and says whether design.json set the bars.
+- The open and the close have their own warnings: the open when it holds the poster longer than 2 bars need, the
+  close when it is shorter than its 5 s with the ring-out. A cut warns the same way for its one card.
+- On the pilot this leaves one warning: "wedding: 5 bars leave 7.61 s of still, complete text, 0.39 s short of its
+  8.0 s hold (bars set in design.json)" (open question 3).
+- I also removed `"parallax": 0` from the film block, because nothing reads it.
+
+### VP4 (should): declined
+
+D11's and D15's film blocks are designer files, outside this area. make-film now names both.
+
+- D11 (open 3, engagement 4, wedding 4; 104 bpm):
+  - Today the wedding's still is 5.30 s, 2.7 s short of 8 s, and the open holds the poster 6.2 s.
+  - The verifier's bars (open 2, wedding 5) replay as 33.0 s, with a 7.61 s wedding. That is still 0.39 s short, as
+    on S01.
+- D15 (88 bpm). Its finisher has since set open 2, engagement 3, wedding 4.
+  - Today the film is 33.0 s. The engagement's still is 4.04 s (1.96 s short of 6 s), and the wedding's 6.53 s
+    (1.47 s short).
+  - The verifier's bars (open 2, engagement 4, wedding 4) replay as 35.73 s, over 25–35 s, with stills of 6.77 s
+    and 6.53 s.
+  - A fifth wedding bar on top makes 38.47 s.
+
+### VP5 (could): the step at a group boundary
+
+- In `planScene`, after a names line the next line of the same group starts 0.55 of the names line's duration later.
+  The next group starts 0.35 s (`group_gap`) after its group's last start, as P2 reads literally.
+- One exception: after an ink reveal, the next group waits 0.55 of the reveal (0.66 s).
+  - At 0.35 s the reveal is 19.6% written, and at 0.66 s it is 57.8% written.
+  - A faded names line is 93.5% in at 0.35 s, so it needs no exception.
+- The effect on S01's arrivals (text in): Haldi and Mehendi go from 2.465 s to 2.32 s, Sangeet and Reception from
+  2.585 s to 2.44 s, and the close from 2.11 s to 1.965 s. The wedding stays at 3.99 s.
+
+### VP6 (could): documents
+
+This round's return carries the doc_updates (none applied here):
+
+- brief 6.2's pilot cells, with this render's figures;
+- brief 6.1's frame 0: the invocation, the couple, the date and the venue;
+- the five §5 "Film:" lines' "parallax 0" (lines 904, 920, 938, 965 and 991).
+
+"Documents" below lists the rest.
+
+### VP7 (could): the window's content fades in with its edge
+
+- In `transition()` (arch and mandala), the next card inside the window and the window's gold edge now fade in
+  together over the first 0.1 s (`opening = clamp(p × transLen / 0.1)`). So the window's first frame is no longer a
+  dark speck with no rim.
+- I took stills of the first six frames of the arch wipe into the Reception, at full size (46.27–46.43 s). The window
+  is at 29%, 63% and 96%, then full, and its edge comes in with it.
+
+### VP8 (could): no reveal in a cut
+
+A cut's film.json now has `style.name_reveal` "none": the names are in its poster, so no reveal runs. The cut's
+film.json from this round says so.
+
+### VP9 (could): the cut's length
+
+- The open lasts its arrivals and 1 s, at least 2 bars.
+- The close then only adds what the card's hold still needs after the open's still and the 3 s ring-out, at least 2
+  bars. The ring-out plays on the same held frame.
+- A design's `bars` belong to its main film, so a cut ignores them.
+- S01's wedding cut is 2 + 2 bars: 12.9 s, with 10.54 s of still, complete text against its 8 s rule. make-film gives
+  no warnings.
+- At 72–76 bpm, the 2 + 2 bars and the ring-out already pass 15 s, and make-film warns (open question 4). The
+  save-the-date cuts of 16 and 18 run 15.63 s, and those of 17 and 20 run 16.33 s. 19's runs 12.23 s.
+
+### Comments and documents (P8)
+
+- Headers:
+  - invite.js: the hold is bit-still; the landing rule; `window.keyframes`; 0.35 s between groups, or 0.55 of the
+    reveal after an ink reveal; the window's content and edge fading in together.
+  - make-film.cjs: the length rule, the close's ring-out, the cut, the warnings and notes, and `bars` set in
+    design.json never being shortened.
+  - render.cjs: the first six lines (QP and keyframes).
+- The documents are not edited. This round's return lists 31 doc_updates, which replace round 1's 17.
+  - Round 1's three updates to brief 6.1's camera clause, 6.2's keyframe sentence and 6.3's pilot length are merged
+    into round 2's updates of the same sentences.
+  - The new ones cover:
+    - brief 6.1 (the poster, the holds, the encode);
+    - brief 6.2 (QP and keyframes in the table, the pilot's cells, the status cuts and the 16 MB paragraph);
+    - brief 6.3 (the cut, the pilot's 64.9 s and the length rule);
+    - brief 6.5 (rule 4's step after a names line and after the ink reveal, and the cut's `name_reveal`);
+    - §5's five parallax lines;
+    - PRODUCTION.md "What the film holds" (the length rule and `bars`);
+    - STUDIO.md's film block (`bars`).
+  - Each old text occurs exactly once in its file, and the updates also apply one after another.
+  - Brief 6.1's update stops before "the film ends on a held frame; audio is …", which the sound round updates.
+- The checker is `doc_updates2.py`, in the scratch folder below.
+
+### Tests
+
+- `node --check` passes on make-film.cjs and render.cjs, and the engine imports in Node (make-film's planFilm).
+- `nice -n 15 node films-next/make-film.cjs designs/01-rajwada-dusk --contact-only`, then a full render. I checked
+  the contact sheet.
+- `make-film --cut wedding`, made and rendered in full. I checked its contact sheet: the poster at 0 s, the hosts by
+  1 s, the parents and the time by 2 s, then held to the end.
+- `probe2.cjs` reads straight from the engine: the keyframes, a hash of every frame of every hold, and the step into
+  each keyframe. I ran it on three films:
+  - the main film;
+  - the cut;
+  - the main film with the old make-film's film.json (the live `films/01-rajwada-dusk/film.json`: no `style.pace` or
+    `name_reveal`, parallax 0, open 3 bars). It loads, falls back to the defaults, and gives the same keyframes and
+    still holds. The scene times come from beats.json.
+- `tail.cjs` measures the last 24 frame steps before the Haldi and wedding keyframes.
+- `render.cjs --at 46.2667,…,46.4333` gives the first six frames of the arch wipe into the Reception.
+- film-check.cjs and film-frames.cjs (the review's tools) ran on the main film and the cut.
+- `kf2.cjs` takes film-frames' measure on every I-frame inside a hold (the I-frames come from ffprobe), on both
+  files of the main film and the cut. The verifier's `kfat.cjs` measured the landing steps.
+- I ran the two-pass fallback by hand on the master (`twopass/run.sh`), with a QP 23 control from the same input.
+- `replay.cjs` and `replay-one.cjs` replay make-film's timing on every design, and on D11, D15 and S01 with other
+  bars.
+- The scratch folder, which may be cleared, is
+  `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/picture2/`.
+
+### Open questions for the art director (round 2)
+
+1. Which length rule do you want: fit to the range (as built), or always one bar fewer while 4.5 s remains? They are
+   identical on today's slate. Please also confirm that the close's 5 s now includes its 3 s ring-out.
+2. The two-pass fallback pulses (0.11–0.21 / 0.27–0.57 on S01's holds). The render owner could step the QP up instead
+   (24, 25, … until the copy fits) and keep two passes as the last resort. I have not done it: VP1 asked to keep the
+   fallback, and render.cjs is not mine.
+3. S01's wedding has 7.61 s against 8 s, so make-film warns on the pilot itself, and 6 bars make 67.33 s. Accept the
+   warning, cut detail text, or lower the main card's hold rule?
+4. These films are still over their range:
+   - 03 (69.7 s at 72 bpm);
+   - 04 (66.2 s);
+   - 13 (36.9 s, bars set);
+   - 16 (31.4 s; its only card is the main card, which the rule never shortens);
+   - the save-the-date cuts at 72–76 bpm (15.6–16.3 s at the 2 + 2-bar minimum).
+   Faster tempi, or 1-bar scenes in a cut, if the score can phrase them?
+5. Designers' `bars` were set for the old pacing. 06, 07, 10, 11, 12, 13, 14, 15, 17, 19 and 20 now warn, and 14's
+   wedding is 3.14 s, under the 4 s floor. Who updates these designer files? VP4 is the same question for 11 and 15.
+6. VP5's exception: after an ink reveal the next group waits 0.66 s, not 0.35 s. Confirm.
+7. render.cjs: VP1 needed its encode lines, outside the poster line this area owns. The render owner should review
+   them.

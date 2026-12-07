@@ -25,5 +25,16 @@
   "notes": "The Mangala Snanam. Imported on 7 December 2026 from the render of 01:42 (haldi.full.png, newer than haldi.html); the first separation call met a quota cooldown and went through on the second, with the same upload. Text check: every line is live text with its own spacing (the title, Janani, the date, the time, the venue, the city and the two-line note). Seen on the thumbnail, not a text-check failure: Canva put the date and the time into one text box and set the time in a thinner, lighter face than the card's Tiro Tamil, so 'At 6 in the morning' reads paler on the mustard than on the card; the venue and the city share one text box in the same roman. The card was not changed for the import.",
   "replaced": [],
   "fix_in_canva": []
+ },
+ "mehendi": {
+  "design_id": "DAHdAvJreiY",
+  "edit_url": "https://canva.link/9hrlilysnosa344",
+  "asset_id": "MAHdAlPjBkM",
+  "folder": "MEHENDI",
+  "title": "S06 Kanchi Korvai · Mehendi",
+  "text_ok": true,
+  "notes": "Imported on 7 December 2026 from the render of 01:42 (mehendi.full.png, newer than mehendi.html); two separation calls met a quota cooldown and the third went through, with the same upload. Text check: every line is live text with its own spacing ('Do join us for', 'Janani’s' with its typographic apostrophe, the zari title, the date, the time, the venue, the city and the two-line note). Seen on the thumbnail, not a text-check failure: Canva put the date and the time into one text box and set the date in a lighter roman rather than the card's Bodoni Moda SemiBold; the venue and the city share one text box in the same roman. The card was not changed for the import.",
+  "replaced": [],
+  "fix_in_canva": []
  }
 }

@@ -16,7 +16,7 @@
   .cobalt{color:var(--cobalt)}
   .name{font-family:'Corinthia',cursive;font-weight:400;font-size:150px;line-height:180px;font-variant-numeric:normal}
   .amp{margin:0 -8px 0 9px}   /* Corinthia: the ink gaps either side of the ampersand are 12 and 29 px; this evens them at 21 */
-  .stack{font-size:56px}   /* the date painted on the tile: the day and month in the line ink, italic; the figure in cobalt */
+  .stack{font-size:56px}   /* the date painted on the 3 x 3 panel: the day and the month across its top and bottom rows in the line ink, italic; the figure alone on the centre tile in cobalt */
   .stack>span{display:block;width:fit-content;margin-left:auto;margin-right:auto}
   .d56{font-size:56px;line-height:70px}
   .d200{font-size:200px;line-height:220px}
@@ -26,25 +26,31 @@
   <svg class="layer" id="plinth" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
   <svg class="layer" id="tiles" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
 
+  <div class="tx it cobalt" data-role="title" data-group="3" data-base="520">Save the date</div>
   <div class="tx name" data-role="names" data-group="3" data-base="684">Leanne <span class="amp">&amp;</span> Craig</div>
-  <div class="tx it cobalt" data-role="title" data-group="3" data-base="780">Save the date</div>
-  <div class="tx stack" data-role="date" data-group="4"><span class="d56 it" data-base="957">Saturday</span> <span class="d200 cobalt" data-base="1116">8</span> <span class="d56 it" data-base="1191">January 2028</span></div>
-  <div class="tx" data-role="venue" data-group="4" data-base="1378">Siolim, Goa</div>
-  <div class="tx it" data-role="note" data-group="4" data-base="1430">Invitation to follow</div>
+  <div class="tx stack" data-role="date" data-group="4"><span class="d56 it" data-base="952">Saturday</span> <span class="d200 cobalt" data-base="1160">8</span> <span class="d56 it" data-base="1284">January 2028</span></div>
+  <div class="tx" data-role="venue" data-group="4" data-base="1456">Siolim, Goa</div>
+  <div class="tx it" data-role="note" data-group="4" data-base="1508">Invitation to follow</div>
 </main>
 <script>
 window.ready = (async function () {
-  // the same wall and laterite foot as the wedding card; one large tile set into it carries the date
+  // the same wall and laterite foot as the wedding card, the wedding's cross tile at the top, and a 3 x 3 panel of the
+  // nameplate's 180 px tiles (x 262-818, y 820-1376) set into the wall with the date painted across it
   document.getElementById('wall').innerHTML = AZ.wall('w-', 163);
   document.getElementById('plinth').innerHTML = AZ.plinth('p-', 163);
   document.getElementById('tiles').innerHTML = `<defs>${AZ.tileDefs('t-', 163)}</defs>` +
-    AZ.bigTile('t-', { x: 300, y: 820, seed: 163 });
+    AZ.crossTile('t-', { x: 480, y: 150, seed: 167 }) +
+    AZ.panel('t-', { x: 262, y: 820, cols: 3, rows: 3, seed: 163 });
   await Promise.all(['400 150px Corinthia', '400 40px "Crimson Pro"', 'italic 400 40px "Crimson Pro"', 'italic 400 56px "Crimson Pro"', '400 200px "Crimson Pro"']
     .map((fnt) => document.fonts.load(fnt)));
   await document.fonts.ready;
   AZ.setBaselines();
-  // the date is one element, the day, the figure and the month stacked as one typographic unit
-  AZ.stackBaselines(document.querySelector('.tx[data-role="date"]'));
+  // the date is one element, the day, the figure and the month stacked as one typographic unit; it is painted across
+  // the tiles, so the panel's vertical joints run through the day and the month, as they run through the names on the
+  // wedding's nameplate (the figure sits alone on the centre tile, clear of every joint)
+  const date = document.querySelector('.tx[data-role="date"]');
+  AZ.stackBaselines(date);
+  AZ.groutCut(date, [[446, 450], [630, 634]], []);
 })();
 </script>
 </body></html>

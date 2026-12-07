@@ -236,3 +236,166 @@ time and both Devanagari lines are all unchanged.
 - **C5's 40 px tier** and **C6's option (b)** remain open choices. Both change the slate's ladder or geometry.
 - **The site team** needs to lead D17's pack with the save-the-date (C6 (a)): the pack tool picks the wedding card as
   the main card.
+
+## Round 2 (7 December 2026)
+
+Findings from the verifier's round 1 (`D17-verify.md`): V1 (should), and the items handed on to the central passes, C2
+(must), V2 (should), C6-site (should) and VP9 (could). V1 is fixed. The other four are central by their own terms, so
+nothing in the design folder can or should change for them; each is recorded below with its reason. Scratch for this
+round (renders before and at 12 px, crops `c1`–`c6`, scripts, logs) is in the scratchpad `work/D17/r2f/`, outside the
+repository.
+
+**Result.** `render-design.cjs` with PDFs: **0 problems** and the same 4 warnings as round 1 (text-box overlaps from
+Anek's tall line boxes; the ink gaps are unchanged). Both contact sheets were re-run, because the film reads the
+changed layers:
+- main film: 29.667 s (open 3 bars, wedding 3, close 2), `"warnings": []`;
+- save-the-date cut: 16.333 s (open 2, close 2), `"warnings": []`.
+
+Files changed: `assets/twoinks.js`, `wedding.html` and `save-the-date.html`. `design.json` is unchanged. No fact,
+script line, position, size, weight or colour changed: the only pixels that differ are former pinholes beside the
+knocked-out type.
+
+### V1 · should · both cards · pinholes touching the knocked-out type: fixed
+
+**`assets/twoinks.js`.** `TI.riso(id, seed, shut = 0, keep = [])`.
+- When `keep` holds boxes, the pins table's result is named `pins0`.
+- Then come one opaque black `feFlood` per box, a `feMerge` of them (`keep`), and
+  `feComposite in="pins0" in2="keep" operator="arithmetic" k2="1" k3="1"` as `pins`, clamped at 1.
+- Inside a box no pinhole opens. The density mottle and the tooth are untouched, so the ink there mottles like the rest
+  of the solid.
+- With no boxes the filter string is byte-identical to round 1 (checked in Node). The wedding's two discs take no boxes,
+  and they render pixel-identical.
+- `TI.discLayer(p, c, ink, seed, reg, keep = [])` and `TI.lensLayer(p, A, B, ink, seed, keep = [])` pass `keep` on.
+  The header comment and the riso comment block document it.
+
+**`wedding.html`.** The lens takes one box per line of the date:
+`[[470, 622, 221, 61], [454, 675, 249, 158], [460, 831, 242, 54], [512, 884, 136, 54]]`.
+
+**`save-the-date.html`.** `const KEEP = [[126, 607, 830, 108]]`, passed to the vermilion, indigo and lens layers.
+
+**The boxes, re-measured.** I measured the ink rows of `full.png` minus `art.png`; thresholds 20 and 60 give the same
+extents. The comments in both cards record them, for re-measuring if the type or the discs move.
+
+| line | ink extent |
+|---|---|
+| Saturday | x 494–666, y 634–670 |
+| 20 | x 478–678, y 687–820 |
+| November | x 484–677, y 843–872 |
+| 2027 | x 536–623, y 896–925 |
+| the save-the-date names | x 150–931, y 619–702 |
+
+These agree with the verifier's boxes. The finding's widths (195, 224, 217, 111, 805) are 1–2 px short of a full 12 px
+pad on the right.
+
+**One departure from the finding's numbers: the line ends are padded 24 px, not 12.** Above and below the type stay at
+12 px.
+- I rendered the finding's 12 px boxes first (kept in scratch `pad12/`). The date lost every chip.
+- At phone width, though, two voids still sat where punctuation goes (`c3`, `c6`, phone render at 4×). They were there
+  before, just outside the finding's 16 px radius:
+  - 3 × 4 px on the baseline, 18 px after "Saturday", at (685, 660);
+  - 3 × 2 px at mid-cap height, 15 px before "November", at (468, 860).
+
+  They read "Saturday ·" and "· November", the same fault as V1, only weaker.
+- The 24 px ends close exactly these two, plus one 4 px void 20 px left of the "2" of "20" (457, 762).
+- On the save-the-date they close only a 1 px notch at the vermilion rim beside the S's foot (127, 702).
+- Between the 12 px and 24 px versions nothing else differs: 39 px on the wedding, 7 px on the save-the-date, all
+  inside the boxes.
+- The same rule applies on both cards.
+
+**Measured on the final renders.**
+- **Voids near type** (the verifier's `voids.cjs`).
+  - Wedding: voids of 3 px or more within 16 px of the date go from 11 to 0. Before, the nearest were 1.0, 1.1, 2.5,
+    3.2 and 3.5 px. The nearest now are 25.2 px (4 × 4 px, about 22 px under the 7 of "2027") and 27.0 px (3 × 2 px,
+    26 px left of the N, level with its top).
+  - Save-the-date: voids within 10 px of the names go from 10 to 0. The nearest now are 21.7 px (3 × 2 px, 16 px under
+    "Melvin") and 27.3 px (23 px under "Shruti").
+- **Pixel diff, round 1 render → final.**
+  - 173 px changed on the wedding's `full.png` and 256 px on the save-the-date's.
+  - Every changed pixel is inside a keep box, and every one is darker: a void or a half-lifted pixel closed.
+  - No box edge shows anywhere.
+
+**Pinholes** (the craft reviewer's `pins.cjs`, C1's measure, on `art.png`):
+
+| card | ink | bare paper before → after | median clump | single-pixel clumps |
+|---|---|---|---|---|
+| wedding | vermilion | 0.13% → 0.13% (identical) | 3 px | 26% |
+| wedding | indigo | 0.21% → 0.21% (identical) | 4 px | 20% |
+| wedding | lens | 0.12% → 0.05% (24 → 9 clumps) | 4 px | 11% |
+| save-the-date | vermilion | 0.16% → 0.14% | 4 px | 25% |
+| save-the-date | indigo | 0.09% → 0.07% | 4 px | 22% |
+| save-the-date | lens | 0.08% → 0.06% | 6 px | 33% |
+
+- The wedding's lens drops most because its boxes cover 66.6% of the lens. On the card, that is the area under and
+  right beside the date.
+- Every C1 target still holds:
+  - median clump 3 px or more;
+  - single-pixel clumps under 40%;
+  - bare paper at most 0.5% on indigo and plum, and at most 0.8% on vermilion;
+  - the same ink within ±0.2 points across the two cards (vermilion 0.13 / 0.14, indigo 0.21 / 0.07, lens 0.05 / 0.06).
+
+**Looked at.**
+- `sheet.png` and `sheet-phone.png`.
+- The lens date at 2×, before and after (`c1`).
+- The lens date's phone render at 4×: original against final (`c3`), and 12 px against 24 px ends (`c6`).
+- The save-the-date names at 1.6× (`c2`) and their phone render at 3× (`c4`), before and after.
+- The wedding's text-free art at 1:1 (`c5`), which the website uses. The lens's middle, where the date sits on the card,
+  is now quieter, and voids remain near its rim and tips. It reads as a well-inked solid, with no rectangle or band.
+  The discs keep every speck.
+
+The date reads "Saturday 20 November 2027" with no full stops, and "Shruti & Melvin" is clean on all three inks.
+
+**Film.**
+- The exported layers carry the keep-out. In `L3-lens.png`, (659, 874), (626, 917), (484, 875), (559, 873) and
+  (493, 804) are solid plum. In the cut's `L1-vermilion.png`, the S's former voids are solid vermilion.
+- Main sheet:
+  - frame 0 is the poster;
+  - the open builds the card by 5 s;
+  - the wedding scene runs 10–20 s from the discs alone;
+  - the close from 20 s holds the names, the date and the invite line.
+- Cut:
+  - frame 0 is the names and the date;
+  - Kabir, SAVE THE DATE, "Lucknow" and "Invitation to follow" arrive in turn;
+  - the close holds the whole card.
+- On both sheets nothing is cut off, and there are no particles and no glow.
+- For the committed disc slide: on the wedding only the lens carries boxes, and the slate has the lens appear once the
+  discs have stopped. So nothing that moves depends on where the date is.
+
+### C2 · must (central, film engine) · main film: declined here, still open centrally
+
+- Nothing in the design can reach it. `films/_engine/invite.js` line 402 still reads `const z = lerp(1.04, 1, e);`. The
+  slate fixes `fade`, and no `design.json` field reaches the zoom.
+- `films-next/` is not promoted. Its `fade` (now at line 539 of `films-next/_engine/invite.js`, not 537) is the plain
+  cross-fade at zoom 1 that the finding describes.
+- The central step stands as written:
+  - promote `films-next/`, and render D17's master only on the promoted engine;
+  - delete `bars` in the same step (V2);
+  - check both fades at 100% (about 5.8–6.7 s and 19.1–20.0 s on the staged plan) for a doubled rim;
+  - start the disc slide from a single, still pair.
+
+### V2 · should (central, at the promotion of `films-next/`) · main film: not applied now, by the finding's own terms
+
+- The finding says to delete `"bars"` "in the same step that promotes films-next/ (not before)". The live engine is
+  unchanged, so `"bars": {"wedding": 3}` stays. On the live engine the film runs 29.667 s with no warnings; without
+  `bars` it runs 33 s (C12).
+- The central step: delete `"bars"` from D17's film block when `films-next/` is promoted. The verifier's replay without
+  it gives 29.67 s and no warnings.
+
+### C6-site · should (central) · wedding · the site pack's lead card: declined here, central
+
+- `tools/make-site-pack.cjs` line 75 still reads `cards.find((c) => c.fn === 'wedding') || cards[0]`.
+- The finding says nothing in the design folder changes. I did not add a `site_main` key to `design.json`: no tool reads
+  it yet, the name is the central change's choice, and an unread key would claim a behaviour the pack does not have.
+- The wedding's site block stays valid: `event` emphasis, `textZone` {8, 56, 84, 41}, clear of the discs.
+
+### VP9 · could (central) · save-the-date cut · its length: declined here, central
+
+- The cut runs 16.333 s: open 2 bars, close 2 bars and the 3 s ring-out at 72 bpm. That is the shortest cut the engine
+  makes at this tempo, and no design field can shorten it.
+- It is the central choice recorded in `engine-verify-picture.md`: a 1-bar close for cuts at slow tempi, or a faster
+  tempo for the cut.
+
+### Slate
+
+- No slate fact looks wrong, and no text changed this round.
+- 20 November 2027 is a Saturday (computed).
+- The Devanagari lines are untouched: शुभ विवाह, and Kabir's line on both cards.

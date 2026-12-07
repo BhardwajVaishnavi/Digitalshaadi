@@ -961,6 +961,46 @@
     const place = (p) => add(base, add(mul(d, p[0]), mul(n, p[1])));
     return [dedupe(cup.map(place)), dedupe(dome.map(place))];
   };
+  // a marigold head in profile, along direction d from `base`: a calyx cup and, a bridge over it, a dome wider than
+  // the cup, cut as a band whose outer edge is ruffled into `bumps` frills (split by short bridges into `cells`)
+  // round a smooth inner dome; every piece rests on the flat base a bridge above the cup.
+  // o: { cells (3), bumps (8), ruff (the frills' depth as a share of the radius, 0.18), h (the dome's height / r) }
+  SJ.marigoldSide = function (base, d, r, rng, o = {}) {
+    const b = SJ.CUT.bridge, g = b + 0.6, n = perp(d), holes = [];
+    const fr = (p) => add(base, add(mul(d, p[0]), mul(n, p[1])));
+    const Lc = 0.5 * r, wc = 0.86 * r, x0 = Lc + g, cup = [];
+    for (let i = 0; i <= 10; i++) { const t = i / 10; cup.push([t * Lc, (wc / 2) * Math.pow(Math.sin((Math.PI / 2) * t), 0.7)]); }
+    for (let i = 10; i >= 1; i--) { const t = i / 10; cup.push([t * Lc, (-wc / 2) * Math.pow(Math.sin((Math.PI / 2) * t), 0.7)]); }
+    holes.push(dedupe(cup.map(fr)));
+    const Rw = r, Rh = (o.h ?? 0.9) * r, m = o.bumps ?? 8, Ad = o.ruff ?? 0.18, band = Math.max(7, 0.36 * r), cells = o.cells ?? 3;
+    const ph = (rng() - 0.5) * 0.5;
+    const outer = (phi) => {
+      const s = 1 - Ad * (1 - Math.pow(Math.abs(Math.sin(m * (phi + Math.PI / 2) + ph)), 0.55));
+      return [x0 + Rh * s * Math.cos(phi), Rw * s * Math.sin(phi)];
+    };
+    const inner = (phi, k) => [x0 + (Rh - band - k) * Math.cos(phi), (Rw - band - k) * Math.sin(phi)];
+    // the bridge between two cells of the band runs out from the middle of the base, toward the dome's edge at phi
+    const side = (phi, sg) => {
+      const e = unit([Math.cos(phi) * Rh, Math.sin(phi) * Rw]), nn = [-e[1] * sg, e[0] * sg];
+      return (p) => (p[0] - x0) * nn[0] + p[1] * nn[1] - b / 2;
+    };
+    const onBase = (p) => p[0] - x0;
+    for (let j = 0; j < cells; j++) {
+      const a0 = -Math.PI / 2 + (Math.PI * j) / cells, a1 = -Math.PI / 2 + (Math.PI * (j + 1)) / cells, P = [];
+      for (let i = 0; i <= 40; i++) P.push(outer(a0 + ((a1 - a0) * i) / 40));
+      for (let i = 40; i >= 0; i--) P.push(inner(a0 + ((a1 - a0) * i) / 40, 0));
+      let C = P;
+      if (j > 0) C = clip(C, side(a0, 1));
+      if (j < cells - 1) C = clip(C, side(a1, -1));
+      C = dedupe(clip(C, onBase));
+      if (sound(C, 30)) holes.push(C.map(fr));
+    }
+    const core = [];
+    for (let i = 0; i <= 30; i++) core.push(inner(-Math.PI / 2 + (Math.PI * i) / 30, g));
+    const cc = dedupe(clip(core, onBase));
+    if (sound(cc, 30)) holes.push(cc.map(fr));
+    return holes;
+  };
   // A pinnate leaf, the marigold's: a slit stalk running on as the midrib, and narrow pointed leaflets set
   // alternately either side of it, a bridge off, one more at the tip. o: { at, angle, stalk, len (the leaflets'
   // run along the midrib), pairs, leaflet (the first leaflet's length), ratio, spread (deg) }
@@ -994,16 +1034,16 @@
         { pts: [[862, 1866], [864, 1800], [868, 1730], [872, 1672]], head: 38, side: 1, from: 60 },
         { pts: [[851, 1866], [842, 1812], [822, 1762], [796, 1724]], head: 32, side: -1 },
         { pts: [[873, 1866], [890, 1810], [918, 1764], [950, 1734]], head: 32, side: 1 },
-        { pts: [[884, 1866], [910, 1840], [944, 1826], [970, 1823]], head: 23, side: -1, none: true },
+        { pts: [[884, 1866], [910, 1840], [944, 1826], [970, 1823]], head: 23, profile: true, side: -1, none: true },
         { pts: [[840, 1866], [820, 1838], [798, 1818], [780, 1808]], bud: 1.1, none: true },
       ],
       [
         { pts: [[656, 1866], [650, 1812], [636, 1762], [624, 1730]], head: 30, side: -1 },
-        { pts: [[667, 1866], [678, 1828], [694, 1800], [708, 1786]], head: 24, side: 1, none: true },
+        { pts: [[667, 1866], [678, 1828], [694, 1800], [708, 1786]], head: 24, profile: true, side: 1, none: true },
         { pts: [[645, 1866], [630, 1840], [612, 1826]], bud: 1, none: true },
       ],
       [
-        { pts: [[508, 1866], [505, 1836], [496, 1810]], head: 21, none: true },
+        { pts: [[508, 1866], [505, 1836], [496, 1810]], head: 21, profile: true, none: true },
         { pts: [[519, 1866], [530, 1848], [544, 1836]], bud: 0.9, none: true },
       ],
     ];
@@ -1012,25 +1052,31 @@
       const ln = Line(st.pts, 2), what = `marigold ${bi}.${si}`;
       SJ.putAll(G, [SJ.slit(ln, { w: SJ.CUT.slit })], name, [name], rng) || missed(G, what + ' stem');
       const d = tangentAt(ln, ln.L), end = pointAt(ln, ln.L);
-      if (st.head) SJ.putAll(G, SJ.marigold(add(end, mul(d, st.head + b + 2)), st.head, rng), name + '-head', [name], rng) || missed(G, what + ' head');
+      // the open heads face out of the card; the smaller ones are seen from the side, a cup holding a ruffled dome
+      if (st.head && st.profile) SJ.putAll(G, SJ.marigoldSide(add(end, mul(d, b + 1)), d, st.head, rng), name + '-head', [name], rng) || missed(G, what + ' head');
+      else if (st.head) SJ.putAll(G, SJ.marigold(add(end, mul(d, st.head + b + 2)), st.head, rng), name + '-head', [name], rng) || missed(G, what + ' head');
       else SJ.putAll(G, SJ.marigoldBud(add(end, mul(d, b + 1)), d, st.bud, rng), name + '-bud', [name], rng) || missed(G, what + ' bud');
       stems.push({ ln, st });
     }));
-    // pinnate leaves on short stalks, alternately either side of each stem, wherever they fit
+    // pinnate leaves on short stalks up every stem, alternately either side where they fit (else on the other
+    // side), so the bush is leafy below its flowers as a genda plant is; the side stems take only smaller leaves
     for (const { ln, st } of stems) {
-      if (st.none) continue;
-      let sg = st.side;
-      for (let s = st.from ?? 34; s < ln.L - 30; s += 40) {
-        const c = pointAt(ln, s), d = tangentAt(ln, s), at = add(c, mul(perp(d), sg * (SJ.CUT.slit / 2 + b + 1.5)));
+      let sg = st.side ?? 1;
+      const scales = st.none ? [0.85, 0.7] : [1, 0.85, 0.7];
+      for (let s = st.from ?? (st.none ? 22 : 28); s < ln.L - 26; s += 30) {
+        const c = pointAt(ln, s), d = tangentAt(ln, s);
         let ok = false;
-        for (const sc of [1, 0.88]) {
-          for (const t of [0, 12, -12, 24]) {
-            const cells = SJ.pinnate({ at, angle: angOf(rot(d, sg * (50 + t) * D)), stalk: 6, len: 58 * sc, pairs: 3, leaflet: 18 * sc, ratio: 0.42, spread: 66 }, rng);
-            if (cells && SJ.putAll(G, cells, name + '-leaf', [name], rng)) { ok = true; break; }
+        for (const side of [sg, -sg]) {
+          const at = add(c, mul(perp(d), side * (SJ.CUT.slit / 2 + b + 1.5)));
+          for (const sc of scales) {
+            for (const t of [0, 12, -12, 24]) {
+              const cells = SJ.pinnate({ at, angle: angOf(rot(d, side * (50 + t) * D)), stalk: 6, len: 58 * sc, pairs: 3, leaflet: 18 * sc, ratio: 0.42, spread: 66 }, rng);
+              if (cells && SJ.putAll(G, cells, name + '-leaf', [name], rng)) { ok = true; break; }
+            }
+            if (ok) break;
           }
-          if (ok) break;
+          if (ok) { sg = -side; break; }
         }
-        sg = -sg;
       }
     }
     G.forbid = null;

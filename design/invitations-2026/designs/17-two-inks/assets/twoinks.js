@@ -13,10 +13,11 @@
  *                              bare paper (2–5 px voids, about 0.1–0.2% of a solid), times a faint sand; clipped to
  *                              the shape's own alpha (no edge displacement: the shapes are exact circles, and an ink
  *                              wobble on geometry stair-steps).
- *                              keep: boxes [x, y, w, h] in card px where no pinhole opens: the ink boxes of the type
- *                              knocked out of this ink, padded 12 px. A void is bare paper, the colour of that type,
- *                              so beside a letter it reads as a full stop or a chip, the voids a printer retouches
- *                              on the proof. Only the pinholes close there: the mottle and the tooth still run.
+ *                              keep: boxes [x, y, w, h] in card px where no pinhole opens: the ink box of each line of
+ *                              type knocked out of this ink, padded 12 px above and below and 24 px at the line's
+ *                              ends. A void is bare paper, the colour of that type, so beside a letter it reads as a
+ *                              chip, and at a line's end as a full stop or a bullet: the voids a printer retouches on
+ *                              the proof. Only the pinholes close there: the mottle and the tooth still run.
  *                              Re-measure the boxes from the type's ink rows if the type or the discs move.
  *   TI.SHUT                    how much less each ink opens (the dark inks a little less than vermilion)
  *   TI.discLayer(p, c, ink, seed, reg, keep)   one disc {cx, cy, r} on its own plate (reg: plate offset, or null;
@@ -80,8 +81,8 @@
   //    0.8 × (0.97 − density)), as a starving drum does.
   //  - tooth: a fine noise (0.7, 2 octaves) thins the ink by up to 5% in a sand far too faint to read as specks.
   //  - keep-out: inside the keep boxes the pinhole mask is lifted to solid (pins = pins0 + box, clamped at 1), so no
-  //    void sits against a knocked-out letter; the density and the tooth are untouched, so the ink there mottles like
-  //    the rest of the solid. With no boxes the filter is exactly the one without a keep-out.
+  //    void sits against a knocked-out letter or at the end of its line; the density and the tooth are untouched, so
+  //    the ink there mottles like the rest of the solid. With no boxes the filter is exactly the one without a keep-out.
   // The type is never filtered: it stays live and flat for Canva.
   TI.SHUT = { vermilion: 0.01, indigo: 0.02, plum: 0.02 };
   const step = (a, b) => Array.from({ length: 101 }, (_, i) => { const x = i / 100; return x <= a ? 1 : x >= b ? 0 : +((b - x) / (b - a)).toFixed(3); }).join(' ');

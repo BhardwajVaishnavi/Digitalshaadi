@@ -1,0 +1,290 @@
+# D18 Godhuli Bela: finisher's record
+
+## Round 1 (run of 6 December 2026): the craft review (C1–C9) and the culture review (W1)
+
+All four shoulds (C1–C4) were applied. Of the coulds, C5, C7, C8 and W1 were applied; C6 and C9 were declined, each
+on the reviewer's own fallback (below).
+
+**No slate fact or script line changed.** Every name, parents line, date and weekday, time, venue, city and the three
+Devanagari lines are character for character as before, so the culture review's code-point table still holds. What
+changed are layout values the slate's concept also states (sizes, one colour, the save-the-date's herd position, the
+border crop). Each comes from a finding and is listed under "For the art director".
+
+Files changed:
+
+- `designs/18-godhuli-bela/wedding.html`, `save-the-date.html`, `design.json`;
+- `assets/vine-met-65576.webp` (re-cropped, C7);
+- `assets/godhuli.js` (the palette entry `GB.P.ochre` only; it draws nothing with it);
+- the contact-sheet runs in `films/18-godhuli-bela/` and `films/18-godhuli-bela-save-the-date/`.
+
+Scratch (outside the repository), in `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/D18/`:
+
+- `fin_border.py`: the designer's `border.py` with the top at y 285;
+- `fin_edges.py` and `fin_edges2.py`: the C9 window test;
+- `fin_vine_probe*.py`: the rule measurements for C7;
+- `fin/`: crops, `inkrows.cjs`, `colgaps.cjs`, `crops.cjs`, and the old strip as `vine-met-65576.before.webp`.
+
+**Check.** `render-design.cjs`: 0 problems. The same 6 warnings as before: overlapping text boxes from Vesper Libre's
+1.9 em content box. No ink touches; the tightest ink gap is 15 px. Both films: 0 warnings.
+
+### Final positions (ink, px, measured as full minus art)
+
+| Card | Line | Ink y | Gap above |
+|---|---|---|---|
+| Wedding | vine band | 0–87 (was 0–94) | – |
+| Wedding | ॥ श्री गणेशाय नमः ॥, 40 px | 189–227 | 101 (was 91) |
+| Wedding | शुभ विवाह | 279–376 | 51 |
+| Wedding | hosts, request | 442–588 | 65 |
+| Wedding | Megha & Ankit | 679–801 | 90 |
+| Wedding | parents | 861–899 | 59 |
+| Wedding | Sunday, 23 May 2027, 56 px (520 px wide) | 978–1032 | 78 |
+| Wedding | the two time lines, 40 px | 1054–1137 | 21 |
+| Wedding | venue and city | 1200–1292 | 62 |
+| Wedding | rule | 1352–1354 | 59 |
+| Wedding | herd | from 1507 (bleeds 22 px past the foot) | 152 |
+| Save-the-date | शुभ विवाह की तिथि, 400 (602 px wide) | 349–445 | 349 from the top |
+| Save-the-date | Save the Date, 44 px (254 px wide) | 488–520 | 42 |
+| Save-the-date | Megha & Ankit | 673–795 | 152 |
+| Save-the-date | Sunday | 886–928 | 90 |
+| Save-the-date | 23 May 2027 | 957–1038 | 28 |
+| Save-the-date | city and note | 1084–1167 | 45 |
+| Save-the-date | herd | from 1507 (bleeds 22 px past the foot) | 339 |
+
+Every line is centred within 3 px of x 540.
+
+Brief 6.4 still holds on both cards:
+
+- Latin date, time and venue are 40 px or more; names 120 px; the rule 3 px of flat ink.
+- Essential text sits inside y 189–1354 and x 135–948.
+- Names and date sit inside y 600–1300: wedding 679–801 and 978–1032; save-the-date 673–795 and 886–1038.
+
+### C1 · should · save-the-date · the herd as an island over a bare foot: fixed
+
+- The herd plate's top moved from 1319 to 1505, as on the wedding card. It now bleeds 22 px past the foot, so the
+  card's edge trims the rosette row and the herd runs off the sheet.
+- The two cards' feet are now pixel-identical: rows 1400–1919 of both `.art.png` differ by 0. The craft review had
+  already judged the wedding's foot at 1:1.
+- The whole text block moved down 50 px (the reviewer's range was 40–60):
+  - 349 px of ground lie above the heading's ink and 339 px below the note, to the herd's highest head;
+  - the block's centre (y 758) sits 7 px above the centre of the ground above the herd (about y 765, measured to the
+    herd's mass at about 1530), which is optical centring.
+- `site.textZone` h went from 50 to 60, so the zone is {7, 13, 86, 60}: y 250–1402, which is clear ground, 105 px
+  above the herd's highest head. The measured zone is now {10, 15, 80, 50}.
+- The text-free art is now the herd standing on the card's edge under an open indigo field, a calm, complete piece.
+- The pair still differs by:
+  - the border;
+  - the invocation;
+  - the families, the rule and the details;
+  - the large date.
+- The `design.json` concept's save-the-date sentence was updated to match: "the herd walking across the foot as on
+  the wedding card".
+- The HTML comments were updated too.
+
+### C2 · should · wedding · the date was not the second level: fixed
+
+- "Sunday, 23 May 2027" is now Vesper Libre 400 at 56 px, line-height 72 (class `.s56`), in cream. Its ink is
+  978–1032 and 520 px wide.
+- The two time lines went from 44 to 40 px, on the card's default 54 px pitch. The invocation also went from 44 to
+  40 px; its baseline stays at 222, so the top changed from 180 to 184.
+- The card now has four sizes: 120 / 88 / 56 / 40.
+- Air: 78 px from the parents line to the date (target about 79) and 21 px from the date to the time (target about
+  22).
+- At 1:1 the date clearly heads the details; on the phone render it is the one line after the names that the eye
+  finds.
+- Vesper Libre's 3 and 7 dip about 3 px at 56 px, which is visible only at 2×. The figures stay in Vesper, as the slate
+  requires.
+- The invocation at 40 px, at 3×:
+  - श्री forms its conjunct, the e-matra sits over ण, नमः ends in the two-dot visarga U+0903, and the dandas are
+    U+0965;
+  - on the phone render (about 14 px there) it still reads, with the visarga's two dots;
+  - `lang="sa"`, no tracking, line-height 1.55 (62 px).
+- The culture review asked to rescale the `.dd` margin (−6 px, tuned at 44 px) to −5 px or re-measure.
+  - At −5 the ink gaps were 19 px after the opening ॥ and 18 px before the closing one. In the 3× crop the closing gap
+    still read wider, because the visarga's two dots leave space above and below them.
+  - It is now −6 px: 19 and 17 px, the same 2 px optical correction the designer measured at 44 px (21 and 19).
+  - The text and its code points are unchanged.
+- Not taken: the reviewer's alternative of the date in Gilda Display. The slate gives Gilda to the names alone (see
+  "For the art director").
+
+### C3 · should · save-the-date · "Save the Date" too faint: fixed
+
+- The ochre is now #cfa871, at 6.44:1 on #1f2a44 (6.85:1 on the grain's dark), up from 4.57:1.
+- The line is now 44 px (class `.s44`, the size of "Sunday"), with its baseline kept: ink 488–520, 254 px wide.
+- The save-the-date keeps the slate's four sizes: 120 / 88 / 44 / 40.
+- The colour was changed in every place it is set:
+  - `--ochre` in `save-the-date.html`;
+  - `design.json` `palette.per_function.save-the-date.accent`, `palette.others` (#b58a55 replaced) and the
+    save-the-date card's `site.palette.accent`;
+  - `GB.P.ochre` in `godhuli.js`, for consistency.
+- At 2× it reads as the same godhuli ochre, lighter.
+- The words and capitals are the slate's.
+
+### C4 · should · main film · the same card built twice, two ghosting dissolves, 31.4 s: fixed
+
+- `design.json` film block now has `"order": []` and `"bars": {"open": 5, "close": 2}`.
+  - make-film accepts the empty list, and the timeline is open 5 bars, close 2 bars.
+  - The film runs 25.105 s (was 31.4 s), inside brief 6.3's 20–30 s, with 0 warnings and clean text layers
+    (`rest: false`).
+- On the contact sheet (`films/18-godhuli-bela/out/contact.png`):
+  - frame 0 is the poster with the names and the date;
+  - at 1 s the invocation and शुभ विवाह arrive, the heading as a whole line with no wipe;
+  - the hosts and request arrive at 2 s, the parents at 3 s, and the times, venue, city and rule by 5 s;
+  - the complete card holds still to 15.8 s;
+  - there is one fade, into the close, which holds the names and the date to 25.1 s.
+- It is still the wedding card alone, as 6.3 asks: the open scene is the wedding card.
+- At frame 16.00 (0.2 s into the fade, enlarged) the herd shows single at this sampling.
+- What remains is the engine's, and is reported under "For central".
+- Brief 6.3 writes the single's timeline as `order: ["wedding"]`, and PRODUCTION.md keeps `order` for a community's
+  own function order.
+  - Here `[]` reorders nothing and adds no function. It only drops the second showing of the card the open already
+    shows.
+  - The culture review has no objection.
+  - This differs from D19, whose reviewer made the same change conditional on the art director. This reviewer
+    prescribes it.
+  - It is a one-line revert if the art director prefers 6.3's letter.
+
+### C5 · could · save-the-date · the heading outweighed the names and date: fixed
+
+- शुभ विवाह की तिथि is now Vesper Libre 400. It is 602 px wide, as the slate measured it (606).
+- The names are now the heaviest mass on the card. The wedding's short शुभ विवाह keeps 500.
+- At 1.5× the shaping is intact: ि stands before व, त and थ, ु hangs under श, की is whole, and the headline bar is
+  unbroken.
+- The save-the-date no longer uses Vesper's 500, so its font link loads `wght@400` only.
+
+### C6 · could · save-the-date · "23 May 2027" in Gilda Display: declined
+
+- The slate's type notes give Gilda Display to the names alone and Vesper Libre to "everything else, … figures
+  included, so no line switches face at its numbers".
+- Risk (5) adds: "never switch to another face for the figures alone".
+- The reviewer makes the fix conditional on the art director accepting a slate change and otherwise says to "accept
+  the bounce as Vesper's character", which is the fallback taken.
+- Put to the art director below, with C2's matching alternative.
+
+### C7 · could · wedding · a wavering gold sliver at the top edge: fixed
+
+- The strip is rebuilt from source y 285 instead of 270: `fin_border.py`, the designer's script with only the top
+  changed.
+  - Bottom: the lower rule's own traced edge, as before.
+  - The same single levels move.
+  - The same conversion: 2160 px wide, WebP quality 90, alpha quality 100, 195,860 bytes.
+- It shows as 1080 × 87.5 px, so the band ends at y 87 (was 94).
+- Why 285 is clean, although the designer's traced lower edge of the upper rule reaches y 287–291 in places:
+  - Those deeper values are vine tendrils and leaf tips touching the dark band under the rule, not the rule. Checked
+    at 4× at x 630–770 and 2560–2800.
+  - Measured per source row, rule-length gold runs (197–369 px) end at y 279. From y 280 down, the longest gold run is
+    62 px (a leaf); at y 285 it is 53 px.
+- On the card, the old strip's rows 0–3 were the rule: gold in 31–85% of columns, with runs up to 277 px. The new
+  strip's top rows carry only leaf-sized runs (28 px at most).
+- At 3× and 1:1, the vine and its roses are cut by the card's top edge and the lower gold rule alone closes the band,
+  a deliberate bleed like the herd's at the foot.
+- The freed 7 px went to the gap above the invocation, which stays in place (91 → 101 px, with C2's smaller
+  invocation).
+- The vine credit's `use` in `design.json` now says y 285.
+
+### C8 · could · wedding · the time and venue groups ran together: fixed
+
+- The venue, city and rule moved down 19 px:
+  - the venue's top 1175 → 1194;
+  - the city 1229 → 1248;
+  - the rule 1333 → 1352.
+- It is 19 px rather than the reviewer's 14 because C2's sizes moved the time block's ink bottom from 1131 to 1137.
+- The gap is now 62 px (3.2% of the card's height, inside brief §4.3's 3–8%), against 21 px inside the date and time
+  block and 15 px inside a block.
+- The air from the rule to the herd's highest head is 152 px (the reviewer's floor is 150), and 165–230 px to the rest
+  of its top edge.
+
+### C9 · could · both cards · the stepped flanks: declined (no cleaner window exists)
+
+The reviewer's own fallback applies: "If none is cleaner, accept the flanks as they are."
+
+The test used every 1840 px window from x 880 to x 1120 in 20 px steps, listing the segmented cows each side crosses in
+the herd's rows (2079–2826, the rosette row excluded):
+
+| Window | Left side crosses | Right side crosses |
+|---|---|---|
+| 900–2740 | (master: five cow-sized pieces at x 900) | 10, 23 and kept cow 35 |
+| 920–2760 to 960–2800 | 8, 16, 19, 33, 36 | 10, 23, kept 35 (6 too at 940 and above) |
+| 980–2820 | 8, 15, 16, 19, 33, 36 | 9, 10, 23, 32, kept 35 |
+| 1000–2840 (now) | 8, 15, 33, 36 | 9, 10, 23, 32 |
+| 1020–2860 to 1040–2880 | 8, 15, kept 24, 33, 36 | 9, 10, 23, 32 (26 too at 2880) |
+| 1060–2900 | 8, 15, kept 24 | 9, 10, 26, 32 |
+| 1080–2920 to 1120–2960 | 8, 15, kept 24 and 30 | 9, 10, 26, 32 (master: five pieces at x 2940 and 2960) |
+
+- No window has both sides between cows, and none has one clean side either.
+- The windows that free one flank cut kept cows on the other:
+  - cow 35 on the right when the window moves left;
+  - cows 24 and 30 on the left when it moves right.
+  So each gains one bay for one or two new ones.
+- The reviewer's two clean windows came from the cows' boxes in `cows.json`. The designer segmented only x 900–2940,
+  so boxes that end at x 902 (cows 16, 19, 33 and 36) or x 2937 (6, 9, 10, 26 and 32) are clipped there.
+- Read on the master, the columns at x 880, 900, 2940 and 2960 each cross four to six cow-sized pieces of leaf (1,680
+  to 27,212 px) through the herd rows. So those cows run on past the window edges.
+- The current window stays, as the slate gives it (x 1000–2840).
+- The top-left calf stays, as the craft review advises.
+
+### W1 · could · design.json · the gallery lead: fixed
+
+- The first two sentences of `concept` are now the reviewer's text, verbatim. The lead now says the twelve lines
+  "give the pheras time at godhuli", carries no checklist codes, and uses the slate's "every figure in the painting,
+  herders included".
+- The rest of the concept is unchanged, except the save-the-date sentence. C1 made "the herd lifted to centre-low"
+  untrue, so it now reads "the herd walking across the foot as on the wedding card".
+
+### Films
+
+**Main** (`films/18-godhuli-bela/out/contact.png`):
+
+- 25.105 s; open 5 bars, close 2 bars at 76 bpm.
+- 0 warnings; 3 layers and 11 text images, with no rest layer.
+- See C4 for the timeline.
+
+**Save-the-date cut** (`films/18-godhuli-bela-save-the-date/out/contact.png`):
+
+- 15.632 s; open 2 bars, close 2; 0 warnings; 2 layers and 7 text images, with no rest layer.
+- Frame 0 shows the names and "23 May 2027" over the herd at the foot.
+- At 1 s the heading (whole) and "Save the Date" arrive.
+- At 2 s "Sunday" and the city arrive; the note is in by 3 s.
+- Then a still hold.
+- Its length comes from the engine's cut, as the craft review noted.
+
+### For central (films/_engine, not mine to edit)
+
+1. **The fade scales the incoming frame** from 1.04 to 1.0 even when both scenes show the same card. That ghosts any
+   still art for about half a second. The arch and mandala transitions draw it at scale 1, and so should the fade.
+   The craft review's C4 asks for this too.
+2. **The close re-reveals its text after the dissolve.** At 16.00 s no line is on screen; the names return by 17 s and
+   the date by 18 s.
+   - For a single whose open already shows the whole card (`order: []`), the close could carry the names and the date
+     through the fade, as `close_full` already does for one-card cuts.
+   - Today make-film sets `close_full` only for `--cut`, so a design cannot ask for it.
+
+### For the art director
+
+- **Slate layout values changed by findings.** Every fact and script line stays as the slate has it. These changed:
+  - **Save-the-date herd.** It is at the foot (plate top 1505, bleeding) instead of the slate's centre-low y 1330–1756,
+    which rendered as an island over a bare foot (C1).
+  - **Sizes.**
+    - The wedding date 44 → 56 px.
+    - The wedding time lines and invocation 44 → 40 px (C2).
+    - "Save the Date" 40 → 44 px (C3).
+    - So the wedding's ladder is 120 / 88 / 56 / 40; the save-the-date's stays the slate's 120 / 88 / 44 / 40.
+  - **Godhuli ochre.** It is #b58a55 → #cfa871 (C3). The slate's 4.57:1 sat on the 4.5:1 line (4.39:1 against the
+    grain).
+  - **Vine border.** It starts below the upper gold rule (source y 285) instead of showing the band between both rules
+    (C7).
+  - **Film block.** It gains `order: []` and `bars` (C4; see there for brief 6.3).
+- **Open options** (not taken, because the slate gives Gilda Display to the names alone): set the save-the-date's
+  "23 May 2027" (C6) and the wedding's date line (C2's alternative) in Gilda Display, whose figures are true lining.
+  Each is a one-line change.
+
+### Slate statements that measure differently (kept as given; reported)
+
+- **Vesper Libre's figures.** The type notes call them "cap-height lining figures". They are not:
+  - they stand at 85–91% of the cap height;
+  - the font has no `lnum`, so the cards' `lining-nums` does nothing;
+  - 3, 4, 5 and 9 dip 5–6% of the em below the baseline, and 7 dips 4% (craft C6's measurements).
+  On the cards this shows as a 3 px dip at 56 px and 4–5 px at 88 px.
+- **The save-the-date's centre-low frieze** (y 1330–1756) does not hold up in the render (C1).
+- **The border's upper rule.** The art source gives it as y 263–277. Rule-length gold runs reach y 279 in places,
+  and the designer's per-column trace also follows vine tendrils down to y 291. The vine then starts at about y 280–286
+  depending on the column.

@@ -48,9 +48,10 @@
   document.getElementById('bg').innerHTML = TI.paper(17);
   // seeds: one ink recipe, the seeds chosen so that no disc is lighter at its centre than at its rim (within 1 L*) and
   // the vermilion runs full behind "Shruti"
-  // the names knocked out of all three inks are paper, the colour of a pinhole: no pinhole opens within 12 px of
-  // their ink. Box [x, y, w, h]: the names' ink (x 150–931, y 619–702), padded 12 px. Re-measure if they move.
-  const KEEP = [[138, 607, 806, 108]];
+  // the names knocked out of all three inks are paper, the colour of a pinhole, so no pinhole opens beside them.
+  // Box [x, y, w, h]: the names' ink (x 150–931, y 619–702), padded 12 px above and below and 24 px at the line's
+  // ends, as on the wedding card. Re-measure it if the names or the discs move.
+  const KEEP = [[126, 607, 830, 108]];
   document.getElementById('vermilion').innerHTML = TI.discLayer('v', V, TI.INK.vermilion, 61, null, KEEP);
   document.getElementById('indigo').innerHTML = TI.discLayer('i', I, TI.INK.indigo, 29, TI.REG, KEEP);
   document.getElementById('lens').innerHTML = TI.lensLayer('l', V, I, TI.INK.plum, 31, KEEP);

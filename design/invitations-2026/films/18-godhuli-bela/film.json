@@ -31,17 +31,12 @@
  "timeline": [
   {
    "scene": "open",
-   "bars": 3
-  },
-  {
-   "scene": "card",
-   "card": "wedding",
-   "bars": 4
+   "bars": 5
   },
   {
    "scene": "close",
    "bars": 2
   }
  ],
- "duration": 31.421
+ "duration": 25.105
 }

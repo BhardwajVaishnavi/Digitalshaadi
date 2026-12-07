@@ -762,7 +762,7 @@
   // lengths, frayed. Two mango leaves and a doob sprig are tucked under the wraps and rise past the lip.
   // Crossing table: the fifth wrap over both ends. Returns {frame, knot}.
   KK.kalashWind = (o = {}) => {
-    const cx = o.cx ?? 540, base = o.base ?? 1750, fn = o.fn || 'haldi', prefix = o.prefix || 'h', pitch = 18;
+    const cx = o.cx ?? 540, base = o.base ?? 1756, fn = o.fn || 'haldi', prefix = o.prefix || 'h', pitch = 18;
     const K = KK.kalash(cx, base, { id: prefix + '-kalash' });
     const { y0, r } = K.neck;
     const wind = KK.wind({ x: cx, y: y0, r, turns: 5, pitch, first: 'behind', id: 'k', z: 16 });
@@ -773,7 +773,7 @@
     const lv = o.leaves || {};
     const art = K.svg +
       KK.leaf(cx + 8, y0 + 50, -69, { length: 352, width: 90, seed: 23, ...(lv.right || {}) }) +
-      KK.leaf(cx - 6, y0 + 58, -112, { length: 386, width: 98, seed: 19, ...(lv.left || {}) }) +
+      KK.leaf(cx - 6, y0 + 58, -112, { length: 374, width: 96, seed: 19, ...(lv.left || {}) }) +
       KK.doob(cx + 1, y0 + 42, -95, { length: 168, bend: 9, seed: 5, ...(lv.doob || {}) });
     const strands = [
       KK.border(),
