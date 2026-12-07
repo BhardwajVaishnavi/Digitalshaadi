@@ -204,6 +204,8 @@ untouched. Scratch files are in the scratchpad `work/D11/ad/` (outside the repos
   - `wedding.art.png` (the website's art) and `engagement.full.png` are identical.
 - Site-pack dry run (`make-site-pack.cjs` for D11 alone, to scratch, then `npm run templates:import -- <pack>
   --dry-run`): 1 added, 0 skipped with errors, 0 imported with warnings. Nothing was written to `public/` or `src/`.
+  `make-site-pack.cjs` changed centrally a few minutes after that run (the optional `site_main` and `site.functions`
+  keys, which this design does not use). Re-run with the new version, the result is the same.
 - Film contact sheet: `"warnings": []` (details below).
 
 ### AD1 · wedding, the address line: applied
@@ -214,8 +216,8 @@ untouched. Scratch files are in the scratchpad `work/D11/ad/` (outside the repos
 - **design.json.** `events[0].address` is now the same text. `people`, `events`, `script_lines` and `hashtag` are again
   identical to the slate (compared in code), and every line on both cards matches the slate character for character.
 - **Measured.**
-  - The address ink is x 336–744 (409 px wide; it was 329–751, 423 px). It is still centred on x 540, on the same rows
-    (y 1223–1262).
+  - The address ink is x 336–744 (409 px wide; it was 329–751, 423 px). It is still centred on x 540, on the same
+    rows (y 1223–1262).
   - Its nearest point to the thaal is 107.9 px away (it was 106.5; the slate asks 96). Contrast is 7.58:1.
   - The PDF proof carries the new spelling as vector text.
   - The film's `T9-address` layer reads "Chhatarpur, New Delhi", with 22–33 px of padding round its ink.
@@ -256,8 +258,8 @@ untouched. Scratch files are in the scratchpad `work/D11/ad/` (outside the repos
   as before.
 - Frame 0 is the poster: "Mehak with Sahil" and "Sunday, 9 May 2027" over the tray.
 - Compared tile by tile with the contact sheet made before the rulings:
-  - only the frames that show the address differ (4–6 s in the open, 18–25 s in the wedding and its fade), and only in
-    the address line's band;
+  - only the frames that show the address differ (4–6 s in the open, 18–25 s in the wedding and its fade), and only
+    in the address line's band;
   - frame 0, the Roka scene and the close are identical.
 - At 6 s and 22 s "Chhatarpur, New Delhi" reads once, whole, and centred. Nothing is doubled or cut off.
 - C2's ghost at 25 s is unchanged (central film pass).
@@ -269,7 +271,9 @@ untouched. Scratch files are in the scratchpad `work/D11/ad/` (outside the repos
   engagement consensus.
 - **W1** is closed by AD1.
 - **Still open, unchanged by this round:**
-  - W2: the Roka is still filed as ENGAGEMENT;
+  - W2: the Roka is still filed as ENGAGEMENT. The site pack's new `site.functions` key would let this card's site block
+    offer the shagun scene for both ROKA and ENGAGEMENT without renaming the file (the verifier's alternative). It is
+    not set here, because no ruling asks for it;
   - the craft and film text updates listed above;
   - the departures in `D11-design.md` (a slid stack for each chooda set, two kalire where the slate says three);
   - the slate's concept still breaks the groom's parents as "son of Mrs. Monika & / Mr. Ashwani Bhatia". The card breaks

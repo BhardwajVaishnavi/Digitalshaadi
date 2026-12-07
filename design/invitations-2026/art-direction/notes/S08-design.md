@@ -372,7 +372,7 @@ Krishna Nagar, Mathura" 677 px, "Kesar Kunj Banquets, Pitampura, Delhi" 699 px) 
   scalloped and notched, so it can never be mistaken for the kadamb's ball-and-ray head; buds are small closed heads.
   The leaves are the marigold's own: pinnate, a feather of narrow pointed leaflets either side of a paper midrib, on
   slit stalks. Heads at staggered heights, nothing mirrored, one cut family.
-- **Hierarchy.** हल्दी / HALDI / *Turmeric and blessings for* / Vrinda & Keshav / Thursday, 22 April 2027 /
+- **Hierarchy.** हल्दी / HALDI / *Turmeric and blessings to celebrate* / Vrinda & Keshav / Thursday, 22 April 2027 /
   At 10:30 in the morning / Brunch to follow / Goyal Niwas / Krishna Nagar, Mathura / *Wear yellow*.
 - **Optional line:** "Wear yellow" (the slate's note).
 
@@ -388,7 +388,7 @@ Krishna Nagar, Mathura" 677 px, "Kesar Kunj Banquets, Pitampura, Delhi" 699 px) 
   held by a bridge to the beak line (a keyhole cut, so it is no island). They are not mirrored: the male sits
   upright and has the neck ring (the bridge between head and breast is his ring), the female leans toward him and
   has no ring (her head and breast are one cell), and their sizes and tails differ.
-- **Hierarchy.** मेहंदी / MEHENDI / *An afternoon of henna and songs for* / Vrinda & Keshav / Wednesday, 21 April 2027
+- **Hierarchy.** मेहंदी / MEHENDI / *Henna and songs to celebrate* / Vrinda & Keshav / Wednesday, 21 April 2027
   / From 3 in the afternoon · Hi-tea / Goyal Niwas, the garden / Krishna Nagar, Mathura / #VrindaWedsKeshav.
 - **Optional line:** the hashtag (the slate gives no mehendi note).
 
@@ -414,7 +414,7 @@ Krishna Nagar, Mathura" 677 px, "Kesar Kunj Banquets, Pitampura, Delhi" 699 px) 
   dark, so each flame is an outline slit around a paper core, open at the wick: a white flame drawn in aubergine.
   The diyas are cut one by one from one pattern (seeded ±3% size, ±2° lean): five lamps lit at the threshold for the
   bride's welcome, the reception's own object.
-- **Hierarchy.** प्रीतिभोज / PRITIBHOJ / *The Bansal family invite you to bless* / Keshav & Vrinda / Saturday,
+- **Hierarchy.** प्रीतिभोज / PRITIBHOJ / *The Bansals invite you to bless* / Keshav & Vrinda / Saturday,
   24 April 2027 / From 7:30 in the evening / Kesar Kunj Banquets / Pitampura, Delhi / #VrindaWedsKeshav.
 - **Names.** The reception is hosted by the Bansal family (the slate's note), and brief §3.0 has the hosting
   family list its own child first, so this card reads "Keshav & Vrinda" (reported as a slate issue: the slate's
@@ -566,9 +566,10 @@ Looked at:
 - **A15** Pass. No arch, no frame.
 - **A16** Pass. Weekdays computed: Wednesday 21, Thursday 22, Friday 23 and Saturday 24 April 2027. Every date is
   spelled out; no "onwards".
-- **A17** Pass. The invitation lines are written for these cards ("Turmeric and blessings for", "An afternoon of henna
-  and songs for", "Music and dance to celebrate", "The Bansal family invite you to bless"). No listed phrase, no
-  exclamation mark.
+- **A17** Pass. The invitation lines are written for these cards ("Turmeric and blessings to celebrate", "Henna and
+  songs to celebrate", "Music and dance to celebrate", "The Bansals invite you to bless"). No listed phrase, no
+  exclamation mark. (As built after S08-fixes.md W2 and the art director's AD1 of 7 December: the haldi and mehendi
+  lines invite guests to celebrate the couple without placing the groom at the bride's family rites.)
 - **A18** Pass.
 - **A19** Pass. Flat live type; the shadow belongs to the sheet.
 - **A20** Pass. Three families and four sizes on every card (140, 96, 44, 40); no script face.
@@ -640,9 +641,9 @@ Looked at:
   - the dress codes the slate gives (haldi "Wear yellow", sangeet "Dress code: Indo-western");
   - at most 10 lines a card, and long places split venue over address.
 
-  Two invitation lines run over about 34 characters: the mehendi's (35) and the reception's (37, 662 px, inside the
-  680 px measure). Both are kept on one line at 40 px, because shorter wording ("The Bansals invite…") loses the formal
-  register.
+  One invitation line runs over about 34 characters: the haldi's "Turmeric and blessings to celebrate" (35, 620 px,
+  inside the 680 px measure), kept on one line at 40 px. The reception's line is now "The Bansals invite you to bless"
+  (31 characters, 539 px; S08-fixes.md W2).
 - **P20** Yes.
   - One grid for the four function cards, with the same baselines down to the date.
   - One type system, date line, cut hand and grove across all five.

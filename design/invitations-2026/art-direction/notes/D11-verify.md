@@ -200,3 +200,113 @@ the D12 verifier's V2 in a stronger form.
 - **Central film pass.** Promote `films-next/` (removes C2), apply VP4 in the same step, then render D11's film.
 - **Canva import.** DM Serif Display and Yatra One are outside brief §4.1's approved list (the slate's own note):
   confirm both, or upload the OFL files to the Brand Kit.
+
+## Art director's rulings (7 December 2026)
+
+I verified the three rulings independently of the finisher. I rendered both cards and the film contact sheet again
+myself, rebuilt the site pack with the current `make-site-pack.cjs`, simulated the website's own text on the wedding
+art, and judged the changed card with fresh eyes. I changed nothing in the design or film folders: the two film stills
+I made for this check were moved to scratch and their folder removed.
+
+### Verdict
+
+**Ships.** All three rulings are in the source and in the render, as worded, and done well. No must remains in the
+design.
+
+- **AD1** closes W1. "Chhatarpur, New Delhi" is on the card, in its PDF, in `design.json` and in the film, code point
+  for code point the slate's. Nothing else on the card moved.
+- **AD2** closes V1. The wedding's website zone ends 97 px above the thaal. The website's own text, simulated over the
+  art, now ends 121–126 px from the rim (44–49 px with the measured zone).
+- **AD3** closes V2. Both site blocks carry the thaal's silver `#c7c9cc` as `accent2`.
+
+Only the wedding card's render changed. The Roka changed only in its site block; its render is pixel-identical. The
+items still open from round 1 belong to other roles and are unchanged (listed at the end).
+
+### What I ran and looked at
+
+- `render-design.cjs designs/11-shagun-thaal` (with PDFs): **0 problems**, 6 warnings. They are round 1's six empty-box
+  "text boxes overlap" warnings (wedding 485 × 7, 356 × 9 and 413 × 9 px; Roka 497 × 9, 514 × 9 and 292 × 9 px). The
+  wedding's venue/address overlap is 413 px wide now because the address is one letter shorter.
+- Pixel diffs against the finisher's copies from before the rulings: `wedding.full.png` differs only in the address
+  line's band; `wedding.art.png` (the website's art) and `engagement.full.png` are identical.
+- `make-film.cjs … --contact-only`: 33.0 s, 13 bars at 104 bpm (open 3, Roka 4, wedding 4, close 2),
+  `"warnings": []`. Then `render.cjs --at` for full-size stills at 6 s (the open) and 22 s (the wedding).
+- `tools/make-site-pack.cjs` for D11 alone, to scratch, with the current version (it has the new optional `site_main`
+  and `site.functions` keys, which D11 does not use), then `npm run templates:import -- <pack> --dry-run`:
+  **1 added, 0 updated, 0 skipped with errors, 0 imported with warnings**. Nothing was written to `public/` or `src/`.
+- A simulation of the website's names layout (`artwork.tsx`, serif lettering, its own `z()` sizes, fonts and Maps
+  pill) drawn over `wedding.art.png`, in the ruled zone and in the measured one, with three contents: the gallery's
+  Hindu sample; a heavy Hindu card with this design's facts and a dress code; and the longest sample (the Christian
+  card, both families hosting, a long venue).
+- Looked at: `wedding.full.png`, `wedding.phone.png` and `sheet.png` once each; crops of the venue and address at 2×,
+  the Devanagari at 2× and the names at 1:1; the three site simulations; the film contact sheet; the address in both
+  stills at 2×.
+- Measured with sharp: the address line's ink from the row profile (so no neighbour's descenders), its distance to
+  the tray and its centring, on the card and in the stills; every line on both cards against `slate.json`, code point
+  by code point.
+- Scratch: `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/D11/av/`.
+
+### The rulings, checked in the source and in the render
+
+| id | ruling | finisher | verified |
+|---|---|---|---|
+| AD1 | the wedding's address line and `events[0].address` to "Chhatarpur, New Delhi"; same face, size, colour and centring | applied | **Yes.** `wedding.html` `data-role="address"` (top 1210.5 px) reads "Chhatarpur, New Delhi"; the element, class and style are unchanged (Spectral 400 at 40 px, ivory `#f6e9d6`, centred). Its code points, `0043 0068 0068 0061 0074 0061 0072 0070 0075 0072 002c 0020 004e 0065 0077 0020 0044 0065 006c 0068 0069`, are identical to `slate.json` and to `design.json` `events[0].address`. In the render the ink is on the same rows as before (y 1223–1262), x 336–744, centred on x 540.0, 108 px from the tray (the slate asks 96), at 7.58:1. At 2× the line sets evenly under the venue. The PDF carries the new spelling as text. The film's `T9-address` layer reads the same, and the stills at 6 s and 22 s show it once, whole and centred. The old spelling is left only in the notes, as history. |
+| AD2 | the wedding's `site.textZone` {11, 7, 77, 58}; zone ends at about y 1248, about 97 px above the thaal, above the 55 × 45 minimum | applied | **Yes.** `cards[0].site.textZone` is `{"x": 11, "y": 7, "w": 77, "h": 58}`. The pack reports "text zone set by design.json: 77x58% at 11,7 (the render measured 77x62% at 11,7)" and does not widen it: 77 × 58 is above the names minimum of 55 × 45. Cut as the importer cuts it, the zone is x 119–951, y 134–1248, and it ends **97 px** above the thaal's top (y 1345 at x 848). In the simulation nothing overflows the zone with any of the three contents. The last box is the hashtag at y 1205–1248, and the nearest box to the tray is 125.5 px (Hindu sample), 120.6 px (heavy) and 122.7 px (longest); with the measured zone they were 49.4, 44.2 and 46.8 px. The Roka scene keeps its measured zone {22, 13, 56, 48}. |
+| AD3 | the site `accent2` `#c7c9cc` on both cards | applied | **Yes.** Both `site.palette` blocks and the pack's manifest (main entry and Roka scene) carry `#c7c9cc`. Imported templates always use the artwork layout, where `accent2` is only the couple-photo placeholder's fill (`artwork.tsx`), drawn only when a scene has a `photoZone`. The pack sets `photoZone: null`, so nothing shows it today. If a photo zone is added, the silver panel is 5.40:1 on the bridal red and 3.82:1 on the rose, inside its gold border, and its label resolves to `#22160c` (10.65:1 on the silver). It is the thaal's own colour: quiet, and taken from both cards' art. |
+
+### Independent hunt for musts on the changed card: none found
+
+- **Facts and script lines.** Every line on both cards matches the slate code point by code point; nothing is added
+  or missing. `design.json` `people`, `events`, `script_lines` and `hashtag` are identical to the slate. The four
+  Devanagari lines are unchanged and identical to `script_lines`.
+- **Shaping and fallback.** Yatra One sets the invocation and शुभ विवाह with no dotted circle or fallback glyph at 2×;
+  the address is Latin in Spectral. QA: every font loaded, nothing clipped.
+- **Small text.** The smallest line is still 40 px (14 px on a 390 px phone). The phone render reads top to bottom.
+- **Cut off.** Nothing; text ink stays 146 px or more from either side.
+- **The text-free art.** `wedding.art.png` is pixel-identical to the one before the rulings, and complete: one flat
+  ground, the tray in its corner, the text area clear.
+- **AI look and one hand.** One letter changed in one line. The card and the pair read exactly as in round 1.
+
+### Film
+
+- The contact sheet reads and make-film printed no warnings. It is identical to the finisher's.
+- Tile by tile against the contact sheet made before the rulings, only the frames that show the address differ (4–6 s
+  in the open, 18–25 s in the wedding and its fade), and only in the address line's band. Frame 0, the Roka scene and
+  the close are identical.
+- In the stills at 6 s and 22 s the four detail lines are centred within half a pixel of x 540, and the address reads
+  once, whole, under the venue.
+- C2's ghost at 25 s is unchanged (the central film pass, as in round 1).
+
+### Brief 6.4 on the changed card
+
+| check | brief | wedding |
+|---|---|---|
+| Latin details | 40 px or more | 40 px |
+| Devanagari | 44 px or more | 44 px (invocation), 96 px (title) |
+| Names | 96–160 px | 130 px |
+| Essential text | x 72–1008, y 144–1700 | x 146–933, y 170–1262 |
+| Names and date | y 600–1300 | names y 681–774, date y 1053–1092 |
+
+The Roka is unchanged: x 259–821, y 298–1126; names y 768–837, date y 918–957.
+
+### Observations (no action in this design)
+
+- The ruled zone's centre is x 534.6, 5.4 px left of the card's axis (11% + 77% leaves 12% on the right). The ground
+  is flat and the tray is in the corner, so nothing shows the offset. The ruling and the render's measured zone have
+  the same x.
+- `make-site-pack.cjs` now supports `site.functions`. W2 could be solved without renaming the file by adding
+  `"functions": ["ROKA", "ENGAGEMENT"]` to `cards[1].site`, if the art director chooses it.
+- The website sets every artwork template's invocation with `letterSpacing: '0.04em'` (`artwork.tsx` line 146).
+  `STUDIO.md` says never to letter-space Devanagari, because tracking breaks the headline bar. This is site code, not
+  D11's.
+
+### Still open (unchanged by this round)
+
+- **C2 · the central film pass.** Promote `films-next/`, which removes the ghost.
+- **VP4 · should · the film block.** In the same step as the promotion, and not before: `film.bars.open` 2 and
+  `film.bars.wedding` 5.
+- **W2 · should · the art director.** The Roka is filed as ENGAGEMENT. Either follow W2's steps (rename to
+  `roka.html`, ROKA) or set `cards[1].site.functions` as above, then rebuild the pack and dry-run it.
+- **The Canva import.** DM Serif Display and Yatra One are outside brief §4.1's approved list: confirm both, or upload
+  the OFL files to the Brand Kit.
+- **Central, site code.** Drop the invocation's `letterSpacing` in `artwork.tsx` (or set it to `normal`).

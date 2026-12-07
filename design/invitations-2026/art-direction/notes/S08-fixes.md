@@ -399,3 +399,218 @@ seed 61, with no warnings.
    - The slate's "a row of cut diyas" is now five diyas on two steps of a ghat, three and two, beside a chhatri. This
      is C2's alternative.
    - The invitation line is "The Bansals invite you to bless" (W2), for the slate's note "Hosted by the Bansal family".
+
+## Art director's rulings (7 December 2026)
+
+Inputs: the art director's rulings AD1 and AD2.
+- AD1 decides W1: point 3 of "For the art director" above, and W1 in `S08-verify.md`.
+- AD2 turns the verifier's could V2 (`S08-verify.md`) into a decision.
+
+Outcome:
+- Both rulings are applied as written. None is declined, and neither needed a closer version: neither breaks a fact,
+  a script line or a brief rule.
+- The S08 entry in `slate.json`, and its section in `SLATE.md`, did not change with these rulings. No change was
+  needed:
+  - The slate gives no invitation wording. It asks for "one invitation line" over "Vrinda & Keshav at 96 px", which
+    still holds.
+  - It does not describe the moon's seas.
+- Point 3 of the list above is decided. Points 1, 2 and 4–9 stay open (see the end of this section).
+
+Files changed, all in the design folder:
+- `haldi.html` and `mehendi.html`: the invitation line (AD1), one line in each.
+- `assets/sanjhi.js`: Mare Crisium in `SJ.moon` (AD2), with the seas' comment and the header's sentence on the sangeet.
+
+`design.json` is unchanged. `git diff 7a3d90a 7e62006` over the design folder shows these three files and nothing
+else (16 lines in, 10 out):
+- 7a3d90a holds the verified sources, byte for byte the copies I took before changing anything.
+- The central snapshot 7e62006 (05:21 UTC) already carries the changed files.
+- I ran no git command that writes.
+
+### AD1 · `haldi.html`, `mehendi.html` · the invitation lines: applied
+
+| Card | Before | After |
+|---|---|---|
+| Haldi | "Turmeric and blessings for" (26 characters) | "Turmeric and blessings to celebrate" (35 characters) |
+| Mehendi | "An afternoon of henna and songs for" (35 characters) | "Henna and songs to celebrate" (28 characters) |
+
+- **Only the words changed.** The element is still `<div class="tx it" data-role="invite" data-group="2"
+  style="top:558px">`: Tiro Devanagari Sanskrit italic at 40 px, in the card's ink, centred on the card.
+- **The names are untouched.** The names line, "Vrinda & Keshav" (`data-role="names"`, top 672), is as it was.
+- **Measured** as ink (`<card>.full.png` minus `<card>.art.png`, with `ad/ink.cjs`):
+
+  | | Haldi before | Haldi after | Mehendi before | Mehendi after |
+  |---|---|---|---|---|
+  | Ink x | 308–776 (469 px) | 233–849 (617 px) | 214–864 (651 px) | 280–798 (519 px) |
+  | Ink centre | 542.0 | 541.0 | 539.0 | 539.0 |
+  | Ink y | 565–606 | 566–606 | 565–606 | 566–606 |
+  | Names' ink | x 231–848, y 683–754 | the same | x 231–848, y 683–754 | the same |
+
+- **One line, no break needed.** The ruling's fallback, a break before "to celebrate", applied only if the haldi's 35
+  characters did not fit. They fit:
+  - 617 px of ink, inside the column x 72–1008;
+  - inside the card's own measure (lines within x 200–880, the 680 px measure in `S08-design.md`), with 33 px to spare
+    on the left and 31 px on the right.
+
+  The mehendi's line is 132 px shorter than before.
+- **The group's spacing is unchanged.** Both lines still end their ink at y 606, and the names' ink still starts at
+  y 683 (77 px). The names, date, time and place did not move.
+- **The haldi's line now spans the names.** Its ink (x 233–849) is within 2 px of the names' (x 231–848): the
+  invitation and the names are now the same width.
+- **About 34 characters.** The haldi's line is 35 characters, one over the handbook's "about 34". The ruling names this
+  wording and its length.
+  - The suite still has two lines over 34, both inside the 680 px measure: the wedding's "request the honour of your
+    presence" (35, 626 px of ink) and now the haldi's (35, 617 px).
+  - The mehendi's line, 35 characters before, is now 28.
+  - `S08-design.md` still counts the reception's first line (37 characters). Since W2 it is "The Bansals invite you
+    to bless", 31 characters.
+- **The cards now read:**
+  - Haldi: हल्दी / HALDI / Turmeric and blessings to celebrate / Vrinda & Keshav / Thursday, 22 April 2027 / At 10:30 in
+    the morning / Brunch to follow / Goyal Niwas / Krishna Nagar, Mathura / Wear yellow.
+  - Mehendi: मेहंदी / MEHENDI / Henna and songs to celebrate / Vrinda & Keshav / Wednesday, 21 April 2027 / From 3 in
+    the afternoon · Hi-tea / Goyal Niwas, the garden / Krishna Nagar, Mathura / #VrindaWedsKeshav.
+
+  Both now celebrate the couple without placing the groom at the bride's rites at Goyal Niwas, as the ruling intends.
+- **One note across the suite (not a defect; for the art director).** The sangeet already reads "Music and dance to
+  celebrate".
+  - Three of the four function cards now read "[x] and [y] to celebrate".
+  - The film shows them back to back: the mehendi at 9–18 s, the haldi at 18–27 s and the sangeet at 27–36 s.
+  - Within each card nothing repeats.
+
+  The words are the ruling's. If you want the set to vary, the sangeet's line is the one to change. That is not part
+  of these rulings, so it is left as it is.
+- **Phone and PDF.**
+  - On the 390 px phone renders, both lines read whole, on one line.
+  - `haldi.pdf` extracts "Turmeric and blessings to celebrate" as text, and `mehendi.pdf` extracts "Henna and songs to
+    celebrate".
+- **The film's text layers.** `T2-invite.png` and `layers.json` carry the new words:
+  - the haldi's: x 216, 648 × 68 (was x 291, 498 × 68), holding the ink x 233–849;
+  - the mehendi's: x 267, 546 × 68 (was x 203, 673 × 68), holding the ink x 280–798.
+- **The grove did not move.** No hole changed on either card (checked hole by hole, with `ad/cmp.cjs`). The nearest cut
+  to any text on both is still 75.95 px, to the names, against the 40 px rule.
+
+### AD2 · `assets/sanjhi.js` · `SJ.moon` · Mare Crisium: applied
+
+- **Before.** The `seas` list held two seas: 'Procellarum, Imbrium and Nubium' and 'Serenitatis and Tranquillitatis'.
+  A loop cut each, before the river, as `SJ.putAll(G, [rough(loop(…, 1.5))], name + '-sea', [name + '-sea', name],
+  rng)`.
+- **After.** A third entry, `['Crisium', […]]`: a 12-point oval about C + (82, −30), 17 px wide and 25 px tall (offsets
+  x 73.6 to 90.6, y −42.6 to −17.4).
+  - It is roughened by the same `rough(loop(…, 1.5))`.
+  - It is cut by the same `SJ.putAll` call as the other two seas, with the same kin. The loop is now one function,
+    `cutSea`.
+  - The two existing seas keep their points and their cuts.
+- **Cut last.** Each object draws its cuts from one random stream. A third sea cut before the river would have taken
+  draws that the river's slits use, and recut the whole river.
+  - So Crisium is cut at the end of `SJ.moon`, after the river: `cutSea(seas[2])`, just before `G.forbid = null`.
+  - The sangeet's other 403 holes are identical and in the same order (checked with `ad/cmp.cjs`).
+  - Every hole on the other four cards is identical too.
+- **As cut** (final geometry):
+
+  | | Ruling | As cut |
+  |---|---|---|
+  | Size | about 17 × 25 px | 18.9 × 26.4 px (the roughening widens it) |
+  | Centre | C + (82, −30) | C + (82.3, −30.1), that is (872.3, 1474.9) |
+  | Paper to the ring's inner edge (r 106) | at least 4 px | 8.41 px |
+  | Paper to Serenitatis and Tranquillitatis | at least 4 px | 12.41 px |
+
+- **The face.** The seas now cover 30.7% of it (10,835 px²), against 29.8% (10,507 px²) before.
+  - The sangeet's cut share is 5.01% (5.00% before).
+  - The moon is 1.22% of the card (1.20% before).
+- **Comments.** The seas' comment and the header's description of the sangeet now name Crisium: "apart from them near
+  the east limb, the small oval of Mare Crisium".
+- **What I looked at** (`ad/moon-crops.png`: the moon before and after, enlarged from 1:1; Crisium at 4.8×; the phone
+  render at 4×):
+  - **At 1:1.** Crisium is a small, separate sea near the east limb, in the upper right of the face. It has its own
+    ragged shore and paper all round it. It reads as the full moon's third sea, where the real one is.
+  - **At 4.8×.** Its edge has the same scissor roughness as the other shores. The paper to the ring and to
+    Tranquillitatis is clear and even.
+  - **On the 390 px phone render.** It is a distinct dark oval about 7 × 10 px, clear of the ring and of
+    Tranquillitatis. The face now shows three seas, not two blots: the western mass, Serenitatis with Tranquillitatis,
+    and Crisium. Crisium is small at that size; the two large maria still carry the face.
+- **Compared pixel by pixel** with the verified render, on the sangeet only the moon changed:
+  - 365 px inside Crisium's box (x 855–900, y 1450–1500);
+  - 19 more on the same rows (y 1462–1477), by at most 6 levels of 255: the anti-aliasing of the one sheet path;
+  - on the phone render, 134 px in the box and 13 more at 1 level.
+
+### Checks
+
+- **Render.** `render-design.cjs` with PDFs (05:15 UTC): **0 problems, 0 warnings** on all five cards, and no design
+  problems or warnings.
+- **Compared** with the verified renders (kept in `ad/before/out/`):
+  - **Wedding and reception:** the full, art and phone renders are identical. Their PDFs are re-written at the same
+    size.
+  - **Haldi and mehendi:**
+    - Only the invitation line changed: x 232–849 and x 214–864, both y 565–606. The phone renders changed in the same
+      place.
+    - `haldi.art.png` and `mehendi.art.png` are identical, so the website's art did not change.
+  - **Sangeet:** only Crisium changed (above), on the full, art and phone renders.
+- **`SJ_CHECK`** (in the browser, on the final source):
+
+  | Card | Holes | Cut share | Min bridge | Min margin | Min clearance to text | Islands | Strands | Self-crossings | Overlaps | Dropped |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | Wedding | 374 | 5.24% | 4.11 px | 44.1 px | 43.68 px (venue) | 0 | 0 | 0 | 0 | 0 |
+  | Haldi | 470 | 5.25% | 4.11 px | 44.1 px | 75.95 px (names) | 0 | 0 | 0 | 0 | 0 |
+  | Mehendi | 457 | 5.38% | 4.11 px | 44.1 px | 75.95 px (names) | 0 | 0 | 0 | 0 | 0 |
+  | Sangeet | 404 (was 403) | 5.01% (was 5.00%) | 4.11 px | 44.1 px | 69.59 px (title) | 0 | 0 | 0 | 0 | 0 |
+  | Reception | 374 | 5.63% | 4.11 px | 44.1 px | 78.87 px (names) | 0 | 0 | 0 | 0 | 0 |
+
+  `missed` is the same 14 kadamb leaves on every card, as the verifier found. No piece of any object is missed,
+  Crisium included.
+- **Text zones.** The QA zones (`check.json`, x / y / w / h in %) moved only on the two changed cards:
+  - the haldi's is 19/11/61/53 (it was 20/11/61/53);
+  - the mehendi's is 20/11/61/50 (it was 18/11/64/50, when the old line, 651 px, was the card's widest);
+  - the wedding's, the sangeet's and the reception's are unchanged.
+- **The site block stands.** `design.json` is unchanged:
+  - Both moved zones lie inside the function cards' declared `site.textZone` (19/7/62/60).
+  - `zone.cjs` finds 0 cut pixels inside every card's declared zone. Crisium is at y 1462–1488, below the sangeet's
+    zone, which ends at y 1286.
+  - A dry run of `make-site-pack.cjs` into scratch (`ad/pack/`) gives the same manifest as the verifier's.
+- **Film.** `make-film.cjs --contact-only` (05:18 UTC) prints `"warnings": []`.
+  - It runs 63.0 s: 20 bars of bhupali-santoor at 80 bpm.
+  - The timeline is the same: open 3, mehendi 3, haldi 3, sangeet 3, wedding 3, reception 3 and close 2 bars. Each
+    function card still holds 6 s.
+  - `film.json`, `beats.json` and the music are unchanged.
+  - Only seven film files changed:
+    - the haldi's and the mehendi's `T2-invite.png` and `layers.json`;
+    - the sangeet's `L1-shadow.png` and `L2-sheet.png`;
+    - `out/contact.png`.
+  - Frame 0 is the wedding poster, with the names and the date.
+  - The mehendi (9–18 s) and the haldi (18–27 s) show their new lines whole and on one line, in every contact-sheet
+    frame where the line appears. Nothing is doubled or cut off.
+  - The faint stroke at 10, 19, 28 and 46 s is the names inking in, as before.
+  - The sangeet's sheet and shadow layers carry Crisium.
+- **What I looked at.** Everything is in
+  `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/S08/ad/`:
+  - `after-full3.png` and `after-phone3.png`: the three changed cards whole, and their phone renders;
+  - `text-crops.png`: the invitation lines before and after, at 1:1 and 2×, with the names under them;
+  - `moon-crops.png` (AD2);
+  - `p-sangeet-before.png`, `p-sangeet-cand1.png` and `cmp-moon-cand1.png`: the candidate cut, made outside the
+    browser;
+  - `t2-layers.png` and `contact-cells.png`: the film's new text layers, and its contact-sheet cells.
+
+  The scripts are also there:
+  - `cmp.cjs` (hole by hole);
+  - `mkcand.cjs` and `h.cjs` (the harness);
+  - `measure.cjs` (the lines in the card's own CSS);
+  - `ink.cjs`;
+  - `seas-before.cjs`.
+
+  The verified state is in `before/`.
+
+### Still open for the art director
+
+- Points 1, 2 and 4–9 of the list above.
+- V1 in `S08-verify.md`: the wedding invocation is 40 px, where the slate says 44 px.
+- The "to celebrate" refrain across the mehendi, haldi and sangeet (AD1, above).
+- `S08-design.md` still quotes the invitation lines as first built: the haldi's and the mehendi's hierarchy, A17, and
+  the note on lines over 34 characters. This section supersedes it.
+
+The slate entry still describes the cards as first built. It still differs from them on:
+- the wedding invocation's size: 44 px in the slate, 40 px on the card (V1);
+- the date's face: Libre Caslon Display in the slate, Tiro Devanagari Sanskrit at 44 px on the cards (C8, point 1);
+- the parents' break: the slate breaks after the "&", the card before it (C17, point 2);
+- the reception's names: "Keshav & Vrinda" on the card, against "Vrinda & Keshav" on every function card in the
+  slate (point 7);
+- the parrots: "two small parrots" in the slate, about 196 px and 161 px on the card (point 8);
+- the reception's object: "a row of cut diyas" in the slate; on the card, five diyas on two steps of a ghat, three
+  and two, beside a chhatri (point 9).

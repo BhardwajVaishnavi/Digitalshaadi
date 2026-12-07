@@ -1029,11 +1029,19 @@
   // ---- Haldi: the kalash wind
   // The cord wound five times round the kalash's neck (five "\" wraps, the wedding's handedness); both its ends
   // come out together from under the fifth wrap, right of centre, and hang over the shoulder to different
-  // lengths, frayed. The kalash is dressed as it is for a puja: two mango leaves stand in its mouth, their stalks
-  // in the water, fanned about 50 degrees either side of upright with their tips falling a little, and a short doob
-  // sprig (75 px) leans in among the base of the left leaf, 28 degrees off upright. Nothing stands straight up
-  // between the leaves: a lone central stem as tall as the leaf tips reads as a seedling's shoot in a pot (V2). The
-  // lip's front rim is drawn again over the stalks, so they come out of the mouth. Nothing is under the cord.
+  // lengths, frayed. The kalash is dressed as it is for a puja, with pancha pallava: five mango leaves stand in its
+  // mouth, the middle one near upright (4 degrees right of it) and two to each side fanned at increasing angles
+  // (31-35 and 56-63 degrees off upright), tips up and outward and falling a little, overlapping at their bases;
+  // a short doob sprig (66 px, 14 degrees off upright) stands among the bases, lower than every leaf (V2: a lone
+  // stem as tall as the leaves reads as a seedling's shoot in a pot). Each leaf rises from the mouth's far rim and
+  // its stem runs on down into the water: everything under the mouth's front edge is clipped and the lip's front
+  // band is drawn again over the stems, so no stem or cut end shows outside the mouth. Drawn back to front (the
+  // middle leaf, the doob, the inner pair, the outer pair), so the front leaves overlap the back ones at the base.
+  // No two alike and no mirror: each leaf its own length, width, angle and droop, and its own seed (its bow, waves
+  // and veins); the inner left and the outer right turn their undersides out. The middle leaf's height is held by
+  // the dress line above it (the fan's top is y 1184, 217 px from the line's ink, as against the two-leaf fan's
+  // 212), so the leaves grow longer outward (144 to 200 px above the rim) and the fan, inside x 333-725, carries
+  // a little more green than the two-leaf fan did. Nothing is under the cord.
   // Crossing table: the fifth wrap over both ends. Returns {frame, knot}.
   KK.kalashWind = (o = {}) => {
     const cx = o.cx ?? 540, base = o.base ?? 1756, fn = o.fn || 'haldi', prefix = o.prefix || 'h', pitch = 16.2;
@@ -1044,12 +1052,32 @@
     const end = (x, pts) => P.cubic(...pts.map((p, i) => [x + p[0], y5(x) + p[1], 8]));
     const e1 = end(cx + 26, [[0, -4], [3, 22], [30, 44], [37, 96]]);
     const e2 = end(cx + 8, [[0, -4], [2, 24], [15, 52], [17, 74]]);
-    const lv = o.leaves || {}, ys = K.mouthY + 7;   // the stalks' foot: under the lip's front rim, in the water
-    const art = K.svg +
-      KK.leaf(cx - 12, ys, -37, { length: 300, width: 62, droop: 24, under: true, seed: 23, ...(lv.right || {}) }) +
-      KK.leaf(cx + 14, ys, -141, { length: 316, width: 66, droop: -22, seed: 19, ...(lv.left || {}) }) +
-      KK.doob(cx - 1, ys, -118, { length: 75, bend: 8, seed: 5, ...(lv.doob || {}) }) +
-      K.lip;
+    // the fan, back to front. `at`: the root's offset from the axis along the far rim; `deg`: the leaf's direction
+    // (-90 is upright); `blade`: its length above the rim; its stem (30 px) runs back from the root into the water.
+    const FAN = [
+      { at: 3, deg: -86, blade: 144, width: 42, droop: 5, seed: 29 },                    // the middle leaf
+      { doob: true, at: -8, deg: -104, length: 66, bend: 6, seed: 5 },                    // the doob
+      { at: -10, deg: -125, blade: 170, width: 47, droop: -10, seed: 31, under: true },   // inner left
+      { at: 12, deg: -59, blade: 163, width: 45, droop: 12, seed: 37 },                   // inner right
+      { at: -22, deg: -153, blade: 200, width: 51, droop: -16, seed: 19 },                // outer left
+      { at: 21, deg: -34, blade: 193, width: 49, droop: 11, seed: 23, under: true },      // outer right
+    ];
+    const lv = o.leaves || {}, my = K.mouthY, stem = 30;
+    // the mouth (90 x 6 at the kalash's scale 1): its far rim at x, and a clip that keeps everything above the
+    // mouth's front edge (the card above the lip's line, and the mouth's opening)
+    const rim = (x) => { const u = (x - cx) / 90; return my - 6 * Math.sqrt(Math.max(0, 1 - u * u)); };
+    const clipId = `${prefix}-kalash-mouth`;
+    const clip = `<defs><clipPath id="${clipId}"><path d="M0 0H${W}V${f2(my)}H${f2(cx + 90)}C${f2(cx + 90)} ${f2(my + 8)} ` +
+      `${f2(cx - 90)} ${f2(my + 8)} ${f2(cx - 90)} ${f2(my)}H0Z"/></clipPath></defs>`;
+    let leaves = '';
+    for (const f of lv.fan || FAN) {
+      const rx = cx + f.at;
+      if (f.doob) { leaves += KK.doob(rx, rim(rx) + (f.dy ?? 4), f.deg, { length: f.length, bend: f.bend, seed: f.seed }); continue; }
+      const a = f.deg * D2R, ry = rim(rx) + (f.dy ?? 2);
+      leaves += KK.leaf(rx - stem * Math.cos(a), ry - stem * Math.sin(a), f.deg, { length: stem + f.blade, width: f.width,
+        droop: f.droop, petiole: stem / (stem + f.blade), under: f.under, seed: f.seed, bow: f.bow });
+    }
+    const art = K.svg + clip + `<g clip-path="url(#${clipId})">${leaves}</g>` + K.lip;
     const strands = [
       KK.border(),
       ...wind.wraps.map((w, i) => ({ ...w, layer: 'knot', seed: 61 + i, phase: i % 2 })),
