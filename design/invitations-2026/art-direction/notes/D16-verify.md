@@ -303,3 +303,218 @@ This does not hold back the cards or the cut.
     |---|---|---|
     | 80 | 15.0 s | 27.0 s |
     | 84 | 14.4 s | 25.9 s |
+
+## Round 2 (7 December 2026)
+
+I am the verifier, as in round 1. I changed nothing in the design or film folders except the outputs that my render
+and my two contact-sheet runs rewrite, and my render came out byte for byte as the finisher's: git shows no change in
+either folder. Crops, measurements and my scripts are in the scratch folder `work/D16/verify2/`, outside the
+repository.
+
+### Verdict
+
+**Ships. No must and no should remains in the design.**
+
+- **V1, the must, is fixed, and fixed right.** Each card now sets four sizes, spans included: the wedding card
+  120 / 60 / 40 / 36 px and the save-the-date 120 / 100 / 60 / 40 px. The strip's small lettering is one size, and the
+  save-the-date's cancel is back at the slate's 40 px.
+- **The three coulds that were taken (V4, V5, V6) are fixed, and each is better.**
+- **The three declines hold.** V2 (should) and V3 (could) live in the shared film engine. V7 (could) is the art
+  director's tempo.
+- **My own hunt found nothing new in the cards, at any severity.** The render has 0 problems and 0 warnings, both
+  films print no warnings, the 6.4 sizes and safe areas pass, and `design.json` is complete.
+- **What remains is central, or the art director's** (see "Remaining"). One should is new (V8). The film block's
+  `bars` will not fit the staged engine when `films-next/` is promoted, and at 76 BPM no `bars` fits it cleanly. With
+  the art director's nod, `"bpm": 84` and no `bars` fits both engines and also closes V7.
+
+### What I ran and looked at
+
+The sources last changed at 03:11:05 (`wedding.html` and `assets/postmark.js`), 03:10:33 (`save-the-date.html`) and
+02:27:55 (`design.json`). Every run below came after that.
+
+| Run | Time | Result |
+|---|---|---|
+| `render-design.cjs` | 03:22 | **0 problems, 0 warnings.** Every output has the same md5 as the finisher's 03:15 render. |
+| `make-film.cjs --contact-only` | 03:26 | **28.263 s** at 76 BPM: open 3, wedding 3 and close 2 bars. No warnings. |
+| `make-film.cjs --cut save-the-date --contact-only` | 03:26 | **15.632 s**: open 2 and close 2 bars. No warnings. |
+| The staged `films-next/make-film.cjs` timing, read-only | 03:27 | Its own `planFilm`, fed the card layers that the live runs exported. It writes nothing. See V8. |
+| The live `make-film.cjs` timing rules (lines 80–120), replayed in scratch | 03:42 | Reproduces both live runs to the millisecond, then tries other `bpm` and `bars`. See V8. |
+| `make-site-pack.cjs` into scratch, then `scripts/import-templates.mts --dry-run` | 03:29 | 1 template added, 0 errors, 0 warnings. |
+
+**Looked at**, each image once:
+
+- `sheet.png`, `sheet-phone.png` and both contact sheets;
+- crops from the wedding card: the strip at 1×, the phone render's strip at 3×, the Mehendi khejri at 3× beside the
+  Wedding stamp at 2×, and the text column at 1×;
+- the save-the-date's stamp at 1×;
+- both `.art.png` files side by side.
+
+**Measured**
+
+- the sizes, from both `.qa.json` files, with the save-the-date's 120 px span;
+- the ink of the labels and of both cancels, from `full.png` against `art.png`;
+- the contrast, the weekdays, the Sangeet night's moon and every code point;
+- the site palettes on each text zone.
+
+### The round-1 findings, checked
+
+| ID | sev. | claimed | in the source | in the render | judgement |
+|---|---|---|---|---|---|
+| V1 | must | fixed | Wedding: `.label` is 36 px and the four label tops 385; the cancel stays 36 px. Save-the-date: `.cancel` is 40 px, JAISALMER's top 621 and 2028's 670. The engraving's clear box is `cancel.cx ∓ 112`, and its foot `cancel.cy + 68`. | The sizes are 120 / 60 / 40 / 36 and 120 / 100 / 60 / 40. "Wedding" (ink x 585–727, y 394–427) sits 9 px under the ring's foot, 15 / 18 px inside its side rules and 6–7 px over the bottom rule. The save-the-date's JAISALMER (x 310–523, y 627–656) is 14.5 px inside the inner ring. The worst contrast is 10.21:1 on the labels and 10.91:1 on the save-the-date's cancel. | **Holds.** At 1× and on the phone the labels read as lettering on stamps, one size with the cancel, and the save-the-date's 40 px words still read as a strike. The wider clear box redrew the slope's ripple marks (32 where there were 40), and the slope still reads as sunlit dunes. |
+| V2 | should (central) | declined: central | `films/_engine/invite.js` is unchanged since 6 December, 17:56. Line 402 still pushes the incoming fade in from `lerp(1.04, 1, e)`, and `make-film.cjs` line 129 still writes `close_full` only for `--cut`. | The sheet still shows the strip double-exposed at 9 s, the card rebuilding at 9–11 s and the strip bare at 19 s. | **The reason holds.** No `design.json` field reaches the push or the scene plan. D18's route (`"order": []`) bends `order`, which PRODUCTION.md keeps for a community's function order, and on the live engine it would still leave the strip bare at 19 s. D19's verifier ruled the same decline sound. |
+| V3 | could (central) | declined: central | The cancel's words stay live text with the role `note`. No `data-poster` key was added, which no engine reads. | Frame 0 of both films still shows the ring without its words. They land at about 4 s in the main film and 2 s in the cut. | **The reason holds.** Only the engine's poster filter can put them on frame 0, and the staged engine's `POSTER_ROLES` (line 71) still leave out `note`. |
+| V4 | could | fixed | `brink: [[258, 206], [257, 214], [255, 223], [252, 232]]` | The far range's small dune now drops its slip face toward the viewer. Nothing curls. | **Holds.** |
+| V5 | could | fixed | In `tuft()` the lobes take `0.94 + 0.16 * rnd()` and the notches `0.72 + 0.16 * rnd()`. The inner vertices shift by up to a third of a step, and the end vertices stay. It is still seeded. | At 3× the seven tufts have lobes of different depths and no common scallop. At 1× it is the same lopped khejri. | **Holds.** |
+| V6 | could | fixed | The "and" is `class="tx"`: Outfit 400 at 40 px, top 753, on the hosts' 48 px pitch. | The three host lines read as one group. | **Holds.** It takes back C7's Gloock connective, and the finisher records the one-class way back for the art director. |
+| V7 | could (central) | declined: the art director's tempo | The film block keeps the preset's 76 BPM. | The cut runs 15.632 s. | **The reason holds.** The slate leaves the tempo to the preset. V8's tempo would close it. |
+
+Round 1's C1–C12, W1 and W2 still hold. Nothing they rest on changed except V1's sizes and V4's and V5's lines.
+
+### My own hunt: nothing new
+
+- **AI look, clip-art, generic: none.** At 1× and on the phone the wedding card is still a strip of four se-tenant
+  stamps cancelled at Jaisalmer, in flat tints of one blue under a starved ring. The save-the-date is still one
+  line-engraved stamp. Nothing glows, and no type carries an effect.
+- **Facts: correct.**
+  - All 26 text nodes are ASCII and match the slate word for word. The slate gives no script lines.
+  - 3–6 February 2028 run Thursday to Sunday, and 5 February 2028 is a Saturday.
+  - The Sangeet night's moon is about 64 % lit and waxing. The art draws it 63 % lit on the right.
+- **Shaping and fallback: none.** The cards are in Latin only, in Gloock and Outfit, and every node reports
+  `fontLoaded`.
+- **Small text: readable.**
+  - The smallest size is 36 px (the labels and the wedding cancel), about 13 px on a 390 px phone. Every line reads on
+    `sheet-phone.png`.
+  - The lowest contrast is still 7.17:1, the wedding cancel on the 25 % tint.
+- **Type: two families and four sizes per card.** The only tracking is `.12em`, on SAVE THE DATE.
+- **Culture: no error.** Nothing that bears on it changed since round 1.
+- **Cut off: nothing.** The QA clips nothing. The boxes are in the 6.4 table.
+- **Text-free art: complete.** Both `.art.png` files are whole pieces.
+- **One hand: yes.** One script draws both cards, with one die (272 / 248), one ring ink, one blue and one vermilion.
+  The two cancels letter at 36 and 40 px, the most each stamp holds, as two handstamps of one office would.
+
+### Brief 6.4, on both cards
+
+| Check | Rule | Wedding | Save-the-date |
+|---|---|---|---|
+| Latin date, time and venue | 40 px or more | weekend line 40, date 60, time and venue 40 | "Saturday" 60, date 120, venue 40 |
+| Names | 96–160 px | 120 | 100 |
+| Labels and notes | 30 px or more | labels 36, cancel 36, hosts and request 40 | SAVE THE DATE 40, note 40, cancel 40 |
+| Sizes per card (A20) | four or fewer | 120 / 60 / 40 / 36 | 120 / 100 / 60 / 40 |
+| Essential text | x 72–1008, y 144–1700 | boxes x 80–949, y 224–1581 | boxes x 80–955, y 616–1570 |
+| Names and date | y 600–1300 | ink 1052–1148 and 1236–1297 | ink 877–957 and 1098–1298 |
+| Canva | lone short lines 34 px or more; tracking .16em or less | 36 px; no tracking | 40 px; .12em |
+
+### The films
+
+- **Main film** (`films/16-postmark-edition/out/contact.png`, 28.263 s). It reads.
+  - Frame 0 is the strip with its pictures and the ring, then the names and the date.
+  - The cancel's words land at about 4 s, and the open shows the whole card by about 6 s.
+  - Then comes the live engine's V2: the double exposure at 9 s, the rebuild at 9–11 s and the bare strip at 19 s.
+  - It ends on the whole card.
+- **The save-the-date cut** (`films/16-postmark-edition-save-the-date/out/contact.png`, 15.632 s). Frame 0 is the
+  stamp, the names and "Saturday / 5 February 2028". The cancel's words and the small print arrive by about 3 s, and
+  it ends on the whole card.
+- **Neither run prints a warning.** The film block is as in round 1.
+
+### The staged engine (`films-next/`)
+
+I replayed D16's timing on the staged make-film, read-only, as D17's verifier did. Three things change for D16 when it
+is promoted.
+
+- **The fade's push goes.** The staged `transition` draws `fade` as a plain cross-fade at zoom 1 (line 544), so the
+  double exposure at 9 s goes.
+- **The rebuild and the re-strike stay (V2).** The staged card scene still re-reveals every line from `card_start`,
+  and the close re-fades its group-3 lines from `close_start`. Only a one-card cut's close carries the card over.
+- **The `bars` no longer fit (V8).** The staged open is the poster alone, in two bars. Then the make-film checks each
+  card's still time against its hold. With the block as it is, it warns: "wedding: 3 bars leave 4.51 s of still,
+  complete text, 3.49 s short of its 8.0 s hold (bars set in design.json)".
+
+| `film.bpm` | `film.bars` | Main film (open, wedding, close) | Wedding still / hold | Cut | Staged warnings |
+|---|---|---|---|---|---|
+| (76) | {wedding: 3}, as now | 25.13 s (2, 3, 2) | 4.51 / 8.0 s | 15.63 s | hold short; cut over 15 s |
+| (76) | none | 31.43 s (2, 5, 2) | 10.83 / 8.0 s | 15.63 s | main over 30 s; cut over 15 s |
+| (76) | {wedding: 4} | 28.27 s (2, 4, 2) | 7.67 / 8.0 s | 15.63 s | hold 0.33 s short; cut over 15 s |
+| 80 | none | 30.00 s (2, 5, 2) | 10.04 / 8.0 s | 15.00 s | none |
+| 84 | none | 28.73 s (2, 5, 2) | 9.33 / 8.0 s | 14.43 s | none |
+
+On the live engine the same settings give: 84 BPM with no `bars`, 28.714 s (open 3, wedding 4, close 2) and a
+14.429 s cut; 80 BPM with no `bars`, 30.000 s and 15.000 s; 76 BPM with no `bars`, 31.421 s.
+
+### design.json
+
+**It is unchanged since round 1, and complete.**
+
+- **Website pack.** Both cards carry a `site` block, and my scratch pack imports with 0 errors and 0 warnings. These
+  are the palettes on each text zone, measured on the rendered art. Each cell gives the zone mean (the importer's own
+  measure), then the 1st-percentile pixel:
+
+  | Card | Ink | Soft | Accent |
+  |---|---|---|---|
+  | Wedding | 12.48 / 12.30 | 8.53 / 8.40 | 6.01 / 5.92 |
+  | Save-the-date | 9.16 / 8.53 | 5.16 / 4.81 | 5.09 / 4.74 |
+
+  Round 1's save-the-date figures (9.61, 5.42, 5.34) were measured against the flat stone colour, `#efe9dd`. The
+  rendered paper is a little darker. Every figure still clears 4.5:1.
+- **Film.** The block carries the preset, tonic, seed, bars, transition, arch, particles, parallax, vignette, shimmer
+  and grain. V8 asks the art director for a `bpm`.
+- **Credits** is `[]`, which is right for all-vector art. `fonts` lists Gloock and Outfit.
+
+### Remaining (all central, or the art director's)
+
+None of these holds back the cards, or the films' design side. They are listed in the order the central film pass
+meets them.
+
+**1. V2 · should (central) · main film · the fade's push, the rebuild and the bare strip.**
+
+- **The problem.** This is C10's remainder. On the live engine (`films/_engine/invite.js`):
+  - at 9 s the fade pushes the incoming copy in from 1.04 (line 402), so the strip double-exposes at two scales;
+  - the card scene then rebuilds the card the open has just built, from an empty ring and unlabelled stamps (9–11 s);
+  - at 19 s the strip shows bare before the close re-strikes the cancel's words and the labels.
+- **The fix.**
+  1. Render D16's master film only on the promoted `films-next/` engine. Its `fade` (line 544) is a plain cross-fade
+     at zoom 1, which removes the double exposure. This is the same gate as D17's C2.
+  2. The rebuild and the re-strike stay on the staged engine. In the engine that renders the master, take either
+     route from V1 in `D19-verify.md`:
+     - drop the card scene of a one-card main film, give its bars to the open, and write `close_full`;
+     - or, when two consecutive scenes show the same card, skip the transition and plan every line as poster.
+- **The check.** On the master at 100 %, no frame of either transition shows the strip twice. Once struck, the
+  cancel's words and the four labels stay on screen to the end.
+
+**2. V8 · should (the art director, then central) · both films · `bars` and the tempo (`design.json`, film block).**
+
+- **The problem.** This is new in round 2, and it comes from the staged engine (see "The staged engine").
+  - With the block as it is, the promoted make-film warns that the wedding holds 4.51 s of its 8.0 s.
+  - Deleting `bars` alone, as D17's V2 does, gives 31.43 s, over brief 6.3's 30 s, and that warns too.
+  - At 76 BPM no `bars` fits the staged engine without a warning, and its cut warns at 15.6 s (V7).
+- **The fix.**
+  - **With the art director's nod (preferred).** In the film block, add `"bpm": 84` and delete `"bars"`, as one
+    change. It fits both engines, so it can go in now or with the promotion:
+    - on the live engine: main film 28.714 s (open 3, wedding 4, close 2 bars), cut 14.429 s;
+    - on the staged engine: main film 28.73 s (open 2, wedding 5, close 2 bars), the wedding still for 9.33 s of its
+      8.0 s hold, cut 14.43 s, and no warnings.
+
+    `"bpm": 80` also fits, but it sits on both limits: 30.00 s and 15.00 s on both engines.
+  - **Without the nod.** Leave the block until the promotion. In the same step, set `"bars": {"wedding": 4}`. That
+    gives 28.27 s on the staged engine, which still warns 0.33 s short of the hold, and the cut still warns at 15.6 s.
+  - **Do not delete `bars` at 76 BPM on either engine.** The main film would run 31.4 s.
+- **The check.** Run `make-film.cjs --contact-only` for both films, on the engine in use. Expect about 28.7 s and
+  14.4 s, and no warnings.
+
+**3. V3 · could (central) · both films · the ring without its words on frame 0.**
+
+- **The problem.** This is W1's remainder. Frame 0 of both films, which is the WhatsApp preview, shows the cancel's ring
+  without JAISALMER and 2028. The words land at about 4 s in the main film and 2 s in the cut. The staged engine's
+  `POSTER_ROLES` (line 71) leave out `note`, so the promotion does not cure it.
+- **The fix.** In the engine that renders the master, either:
+  - honour a poster flag on a line (for example `data-poster`, read by the open's poster filter), then mark the
+    cancel's two words on both cards (and the wedding card's four labels, if the art director wants the preview's
+    stamps labelled); or
+  - keep `#postmark` hidden until its words arrive, and land all three together.
+- **The check.** Frame 0 of both films shows JAISALMER and 2028 inside the ring.
+
+**4. V7 · could (the art director) · the save-the-date cut · 15.632 s.**
+
+- **The problem.** The cut runs 0.6 s over brief 6.3's 10–15 s, the engine's floor at 76 BPM. On the staged engine it
+  becomes a warning.
+- **The fix.** V8's preferred fix (`"bpm": 84`) brings the cut to 14.43 s on both engines. Without it, the cut goes
+  with D17's VP9 (central).

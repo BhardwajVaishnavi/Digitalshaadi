@@ -753,31 +753,169 @@
   };
 
   // ------------------------------------------------------------------ the wedding's object: a lotus pond
-  // The kamal talai of Braj painting, cut: one open lotus of seven petals (each split by its midrib) and two buds on
-  // slit stems, three floating pads with their veins and notches, and four staggered rows of water slits that run
-  // left under the kadamb to its roots (the Yamuna bank).
+  // Shapes that lie behind others: a shape grown outward by b (each corner pushed out along its bisector, sharp
+  // corners bevelled), and the part of a polygon outside another, which is how a back petal is cut so that only its
+  // tip shows, a bridge clear of the petals in front of it.
+  function grow(P, b) {
+    const n = P.length, s = Math.sign(area(P)) || 1, out = [];
+    for (let i = 0; i < n; i++) {
+      const a = P[(i - 1 + n) % n], v = P[i], c = P[(i + 1) % n];
+      const e1 = unit(sub(v, a)), e2 = unit(sub(c, v));
+      const n1 = mul([e1[1], -e1[0]], s), n2 = mul([e2[1], -e2[0]], s);   // outward normals
+      const m = add(n1, n2), ml = len(m), cosh = ml / 2;
+      if (cosh < 0.5) { out.push(add(v, mul(n1, b)), add(v, mul(n2, b))); continue; }   // a sharp corner: bevel it
+      out.push(add(v, mul(m, b / (ml * cosh))));
+    }
+    return out;
+  }
+  // P minus Q (simple polygons, Q's outline met by P's at most a few times): the pieces of P outside Q, largest first
+  function minus(P, Q) {
+    if (area(P) < 0) P = P.slice().reverse();
+    if (area(Q) < 0) Q = Q.slice().reverse();
+    const X = [];   // crossings: position along P (i + t), along Q (j + u), point
+    for (let i = 0, n = P.length; i < n; i++) {
+      const a = P[i], e = sub(P[(i + 1) % n], a);
+      for (let j = 0, m = Q.length; j < m; j++) {
+        const c = Q[j], f = sub(Q[(j + 1) % m], c), den = crs(e, f);
+        if (Math.abs(den) < 1e-12) continue;
+        const w = sub(c, a), t = crs(w, f) / den, u = crs(w, e) / den;
+        if (t >= 0 && t < 1 && u >= 0 && u < 1) X.push({ p: i + t, q: j + u, pt: add(a, mul(e, t)) });
+      }
+    }
+    if (!X.length) return inside(P[0], Q) ? [] : [P];
+    const n = P.length, m = Q.length, at = (A, k) => A[((k % A.length) + A.length) % A.length];
+    const byP = X.slice().sort((x, y) => x.p - y.p), byQ = X.slice().sort((x, y) => x.q - y.q);
+    byP.forEach((x, k) => { x.kp = k; });
+    byQ.forEach((x, k) => { x.kq = k; });
+    // a crossing is an exit when P runs on outside Q after it
+    for (const x of byP) {
+      const nx = byP[(x.kp + 1) % byP.length], pe = nx.p > x.p ? nx.p : nx.p + n, mid = (x.p + pe) / 2;
+      const i = Math.floor(mid), t = mid - i;
+      x.exit = !inside(lerp(at(P, i), at(P, i + 1), t), Q);
+    }
+    const pieces = [];
+    for (const s0 of byP) {
+      if (!s0.exit || s0.used) continue;
+      const out = [];
+      let x = s0, guard = 0;
+      do {
+        x.used = true;
+        out.push(x.pt);
+        // along P, forward, to the next crossing (an entry)
+        const e = byP[(x.kp + 1) % byP.length];
+        const pe = e.p > x.p ? e.p : e.p + n;
+        for (let k = Math.floor(x.p) + 1; k <= Math.floor(pe - 1e-9) && k < x.p + n; k++) out.push(at(P, k));
+        out.push(e.pt);
+        e.used = true;
+        // along Q, backward, to the crossing before it (an exit)
+        const y = byQ[(e.kq - 1 + byQ.length) % byQ.length];
+        const qe = y.q < e.q ? y.q : y.q - m;
+        for (let k = Math.ceil(e.q) - 1; k > qe; k--) out.push(at(Q, k));
+        x = y;
+      } while (x !== s0 && ++guard < 50);
+      const c = dedupe(out);
+      if (c.length >= 3 && Math.abs(area(c)) > 1) pieces.push(c);
+    }
+    return pieces.sort((a, b) => Math.abs(area(b)) - Math.abs(area(a)));
+  }
+  SJ.grow = grow; SJ.minus = minus;
+
+  // a lotus petal: pointed at both ends, widest at about 0.56 of its length (skew), its axis bent sideways by `bend`
+  // px at the tip; from its base `at` along `angle` (deg)
+  function petal(at, angle, L, wd, o = {}) {
+    const skew = o.skew ?? 1.15, pw = o.round ?? 0.75, bend = o.bend || 0, N = Math.max(40, Math.round(L / 1.5));
+    const up = [], dn = [];
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, h = (wd / 2) * Math.pow(Math.sin(Math.PI * Math.pow(t, skew)), pw), y = bend * t * t;
+      up.push([t * L, y + h]); dn.push([t * L, y - h]);
+    }
+    const th = angle * D;
+    return up.concat(dn.reverse().slice(1, -1)).map((p) => add(at, rot(p, th)));
+  }
+  // A lotus seen from the side, as the painters of Braj draw it: a cup of broad pointed petals in two tiers. The
+  // front tier (a centre petal and one each side, leaning out and curving back up) is cut whole; the back tier shows
+  // only its tips, cut a bridge clear of the front; two short outer petals open wide below; all of them rise out of
+  // a small cup (the receptacle), a bridge above it. `s` scales it; `B` is the receptacle's centre.
+  SJ.lotusCup = function (B, s, rng) {
+    const b = SJ.CUT.bridge + 0.6, j = () => (rng() - 0.5) * 3;   // a bridge, and the scissors' wobble
+    const L = (p) => add(B, mul(p, s));
+    const cup = [];
+    for (let i = 0; i <= 24; i++) { const a = (Math.PI * i) / 24; cup.push(L([17 * Math.cos(a), 3 + 12 * Math.sin(a)])); }
+    const cupOff = grow(cup, b);
+    const F0 = petal(L([0, 8]), -90 + j(), 92 * s, 46 * s);
+    const F1 = petal(L([-10, 6]), -127 + j(), 84 * s, 42 * s, { bend: 16 * s });
+    const F2 = petal(L([10, 6]), -53 + j(), 84 * s, 42 * s, { bend: -16 * s });
+    const O1 = petal(L([-16, 6]), -170 + j(), 54 * s, 24 * s, { bend: 9 * s, skew: 1 });
+    const O2 = petal(L([16, 6]), -10 + j(), 54 * s, 24 * s, { bend: -9 * s, skew: 1 });
+    const K1 = petal(L([-4, 4]), -106 + j(), 100 * s, 40 * s);
+    const K2 = petal(L([4, 4]), -74 + j(), 100 * s, 40 * s);
+    const cut = (P, ...front) => { let pcs = [P]; for (const Q of front) pcs = pcs.flatMap((x) => minus(x, Q)); return pcs.sort((a, b2) => Math.abs(area(b2)) - Math.abs(area(a)))[0]; };
+    const f0 = cut(F0, cupOff), f1 = cut(F1, cupOff, grow(f0, b)), f2 = cut(F2, cupOff, grow(f0, b));
+    const o1 = cut(O1, cupOff, grow(f1, b)), o2 = cut(O2, cupOff, grow(f2, b));
+    const k1 = cut(K1, cupOff, grow(f0, b), grow(f1, b)), k2 = cut(K2, cupOff, grow(f0, b), grow(f2, b));
+    return [cup, f0, f1, f2, o1, o2, k1, k2].filter((c) => sound(c, 60)).map((c) => densify(c, 3));
+  };
+  // A closed lotus bud: a pointed ovoid, its front petal cut whole and the two petals wrapped round it showing
+  // either side, a bridge clear of it.
+  SJ.lotusBud = function (base, angle, L, wd, rng) {
+    const b = SJ.CUT.bridge + 0.6;
+    const outer = petal(base, angle, L, wd, { skew: 0.95, round: 0.7 });
+    const front = petal(add(base, mul(dirOf(angle), 3)), angle + (rng() - 0.5) * 3, L * 0.97, wd * 0.5, { skew: 1.05, round: 0.8 });
+    const sides = minus(outer, grow(front, b));
+    return [front, ...sides].filter((c) => sound(c, 60)).map((c) => densify(c, 3));
+  };
+  // A lotus pad: a near-circle (rx, ry, turned `tilt` degrees) cut as one piece, with its notch a narrow V of paper
+  // (`notch` degrees wide, at angle `at`) and its veins paper fingers from the paper hub that stop short of the rim,
+  // so the colour runs unbroken round the rim and the pad never reads as a pie. o: { c, rx, ry, tilt, at, notch,
+  // veins (fingers), hub }
+  SJ.lily = function (o) {
+    const C = o.c, th = (o.tilt || 0) * D, rx = o.rx, ry = o.ry, hub = o.hub ?? 9.5, fw = 5.4;
+    const rr = (a) => 1 / Math.hypot(Math.cos(a) / rx, Math.sin(a) / ry);   // the rim's radius at polar angle a
+    const pt = (a, r) => add(C, rot([r * Math.cos(a), r * Math.sin(a)], th));
+    const at = (o.at ?? 90) * D, half = ((o.notch ?? 24) / 2) * D;
+    const hh = Math.asin(Math.min(0.95, 3.25 / hub)), fh = Math.asin(Math.min(0.95, fw / 2 / hub));
+    // round the rim from one lip of the notch to the other
+    const P = [], rimN = Math.ceil((TAU * Math.max(rx, ry)) / 2.5);
+    for (let i = 0; i <= rimN; i++) { const a = at + half + ((TAU - 2 * half) * i) / rimN; P.push(pt(a, rr(a))); }
+    // in along the notch's far edge to the hub (the notch is still 6.5 px wide there), back round the hub past every
+    // vein finger, and out along the notch's near edge
+    const vs = o.veins ?? 6, fingers = [], lo = at + hh + fh + 4 * D, hi = at + TAU - hh - fh - 4 * D;
+    for (let k = 0; k < vs; k++) fingers.push(lo + ((hi - lo) * k) / (vs - 1));
+    let prev = at + TAU - hh;
+    const arcTo = (a1) => { const n = Math.max(1, Math.ceil(((prev - a1) * hub) / 1.5)); for (let i = 0; i <= n; i++) P.push(pt(prev - ((prev - a1) * i) / n, hub)); prev = a1; };
+    for (const fa of fingers.slice().reverse()) {
+      arcTo(fa + fh);
+      const tip = rr(fa) * (o.reach ?? 0.74), u = rot([Math.cos(fa), Math.sin(fa)], th), nrm = perp(u);
+      P.push(add(pt(fa, tip), mul(nrm, 1.9)), pt(fa, tip + 1.6), add(pt(fa, tip), mul(nrm, -1.9)));
+      prev = fa - fh;
+    }
+    arcTo(at + hh);
+    const out = dedupe(P);
+    out.noNick = true;
+    return out;
+  };
+
+  // The kamal talai of Braj painting, cut: a lotus open in a cup on its stem, a closed bud on a second stem, lotus
+  // pads (one raised on its stalk, two floating), and staggered rows of water slits that run left under the kadamb
+  // to its roots (the Yamuna bank). It keeps below y 1440, under the wedding's longer text.
   SJ.lotusPond = function (G, rng) {
     const name = 'pond';
     G.forbid = [SJ.FIELD];
     const miss = (what) => (G.missed = G.missed || []).push(`${what} (${G.why})`);
-    const put = (holes, what, kin) => SJ.put(G, holes, name, kin || [], rng) || miss(what);
-    // the open lotus
-    const B = [806, 1690];
-    const petals = [[-72, 62, 30], [-48, 84, 40], [-24, 100, 44], [0, 108, 44], [24, 98, 44], [48, 82, 40], [72, 60, 30]]
-      .map(([a, l, w], i) => ({ a: a + (rng() - 0.5) * 4, len: l + (rng() - 0.5) * 5, wid: w, asym: 0.9 + rng() * 0.1, skew: 1.1 + (i % 2) * 0.08 }));
-    put(SJ.petalFan({ base: B, up: -90, d0: 16, petals, midrib: true }), 'lotus');
-    put([SJ.slit([[806, 1710], [809, 1736], [812, 1760]], { w: 4.6 })], 'lotus stem', [name]);
-    // two buds, the taller one leaning in toward the flower
-    put(SJ.leaf({ at: [668, 1694], angle: -86, len: 72, wid: 34, veins: [0, 0], skew: 1.25, round: 0.8, bend: -5 }, rng), 'bud');
-    put([SJ.slit([[668, 1702], [664, 1730], [667, 1758]], { w: 4.2 })], 'bud stem', [name]);
-    put(SJ.leaf({ at: [952, 1686], angle: -97, len: 56, wid: 27, veins: [0, 0], skew: 1.25, round: 0.8, bend: 4 }, rng), 'bud 2');
-    put([SJ.slit([[952, 1694], [956, 1722], [953, 1750]], { w: 4 })], 'bud 2 stem', [name]);
-    // the floating pads
-    put(SJ.pad({ c: [704, 1806], rx: 72, ry: 25, tilt: 3, veins: 9, notch: 100, notchWidth: 18, hub: 0.32 }), 'pad 1');
-    put(SJ.pad({ c: [930, 1786], rx: 58, ry: 20, tilt: -4, veins: 8, notch: 76, notchWidth: 20, hub: 0.32 }), 'pad 2');
-    put(SJ.pad({ c: [556, 1836], rx: 40, ry: 14, tilt: 2, veins: 7, notch: 96, notchWidth: 22, hub: 0.3 }), 'pad 3');
-    // water: four staggered rows of slits, gently waved, left out wherever anything else is cut
-    const rows = [[1724, 590, 1030], [1770, 380, 1030], [1816, 290, 1030], [1858, 256, 1030]];
+    const put = (holes, what, kin, motif) => SJ.putAll(G, holes, motif || name, kin || [], rng) || miss(what);
+    // the lotus, its stem, the bud and its stem
+    const B = [806, 1642];
+    put(SJ.lotusCup(B, 1.16, rng), 'lotus', [], name + '-lotus');
+    put([SJ.slit([[806, 1670], [809, 1712], [812, 1758]], { w: 4.6 })], 'lotus stem', [name + '-lotus']);
+    put(SJ.lotusBud([672, 1660], -93, 78, 48, rng), 'bud', [], name + '-bud');
+    put([SJ.slit([[672, 1668], [667, 1712], [669, 1758]], { w: 4.2 })], 'bud stem', [name + '-bud']);
+    // a pad raised on its stalk at the right, and two floating on the water
+    put([SJ.lily({ c: [952, 1648], rx: 52, ry: 38, tilt: -8, at: 100, notch: 24, veins: 6 })], 'raised pad', [], name + '-pad');
+    put([SJ.slit([[950, 1696], [953, 1730], [951, 1760]], { w: 4.2 })], 'pad stalk', [name + '-pad']);
+    put([SJ.lily({ c: [704, 1810], rx: 64, ry: 30, tilt: 3, at: 96, notch: 26, veins: 7 })], 'pad 1', [], name + '-pad');
+    put([SJ.lily({ c: [918, 1828], rx: 52, ry: 24, tilt: -4, at: 70, notch: 26, veins: 6 })], 'pad 2', [], name + '-pad');
+    // water: staggered rows of slits, gently waved, left out wherever anything else is cut
+    const rows = [[1772, 560, 1030], [1804, 330, 1030], [1836, 270, 1030], [1864, 250, 1030]];
     rows.forEach(([y, x0, x1], ri) => {
       let x = x0 + (ri % 2 ? 26 : 0) + rng() * 20;
       while (x < x1 - 24) {
