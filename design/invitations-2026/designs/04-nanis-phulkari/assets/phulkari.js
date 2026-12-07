@@ -103,103 +103,182 @@
   };
 
   // ---------------------------------------------------------------- the running stitch
-  // One run of tacking stitch from a to b, 10–14 px inside a panel edge (the inset is already in a and b; it then
-  // wanders slowly inside 10–14 px between knots, except at fixed ends). Dashes 9–12 px and gaps 7–9 px (visible
-  // lengths, round ends included) from the card’s rng; each dash is a 3 px thread with a 1 px darker twist line and a
-  // 1 px shadow; at every gap the thread is under the cloth, so nothing is drawn there.
-  //   opts: {rnd, inset: [startInset, endInset] (the a and b insets), fixA, fixB (ends that are corners: start or end
-  //          exactly there), thread (colour)}
+  // One run of tacking stitch from a to b, about 12 px inside a panel edge (the inset is already in a and b). Finisher
+  // round 1 (review C2; the slate's 9–12 / 7–9 / 3 px read as a coupon's dashed line at 2× and vanished on the phone):
+  // the track's inset wanders ±3 px between knots about 120 px apart (fixed ends stay on their corner holes); stitches
+  // 14–22 px with gaps of 8–14 px from the card's rng; each stitch is a 4 px thread laid from hole to hole, turned
+  // ±3–5° off the track, bowed 0.5–1 px at its middle and pinched to 2.4 px where it enters the cloth; 2–3 short 1 px
+  // ply lines cross it (the twist, one handedness for the whole thread); its shadow is the same thread 1.5 px down and
+  // right at 40%. At every gap the thread is under the cloth, so nothing is drawn there.
+  //   opts: {rnd, fixA, fixB (ends that are corners: start or end exactly there), thread (colour)}
+  NP.ST = { dash: [14, 22], gap: [8, 14], w: 4, end: 0.6, turn: [3, 5], sag: [0.5, 1], wander: 3, knot: 120,
+            shadow: [0.9, 1.2, 0.4] };
+  // one stitch as a filled outline: a quadratic from A to B bowed by `sag` px, half-width hw at the middle, pinched to
+  // hw * end at both holes, with small round tips
+  const threadPath = (A, B, sag, hw, end) => {
+    const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+    const C1 = [(A[0] + B[0]) / 2 + nx * sag * 2, (A[1] + B[1]) / 2 + ny * sag * 2];
+    const pt = (t) => { const v = 1 - t; return [v * v * A[0] + 2 * v * t * C1[0] + t * t * B[0], v * v * A[1] + 2 * v * t * C1[1] + t * t * B[1]]; };
+    const tg = (t) => { const gx = 2 * (1 - t) * (C1[0] - A[0]) + 2 * t * (B[0] - C1[0]), gy = 2 * (1 - t) * (C1[1] - A[1]) + 2 * t * (B[1] - C1[1]); const l = Math.hypot(gx, gy) || 1; return [gx / l, gy / l]; };
+    const N = 10, left = [], right = [];
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, c = pt(t), g = tg(t), k = hw * (end + (1 - end) * (1 - Math.abs(2 * t - 1) ** 2.2));
+      left.push([c[0] - g[1] * k, c[1] + g[0] * k]); right.push([c[0] + g[1] * k, c[1] - g[0] * k]);
+    }
+    const r = hw * end, g1 = tg(1), g0 = tg(0), B1 = pt(1), A0 = pt(0);
+    let d = `M${f(left[0][0])} ${f(left[0][1])}`;
+    for (let i = 1; i <= N; i++) d += ` L${f(left[i][0])} ${f(left[i][1])}`;
+    d += ` Q${f(B1[0] + g1[0] * r * 1.3)} ${f(B1[1] + g1[1] * r * 1.3)} ${f(right[N][0])} ${f(right[N][1])}`;
+    for (let i = N - 1; i >= 0; i--) d += ` L${f(right[i][0])} ${f(right[i][1])}`;
+    d += ` Q${f(A0[0] - g0[0] * r * 1.3)} ${f(A0[1] - g0[1] * r * 1.3)} ${f(left[0][0])} ${f(left[0][1])} Z`;
+    return { d, pt, tg };
+  };
   NP.stitchRun = function (a, b, n, o) {
-    const rnd = o.rnd;
+    const rnd = o.rnd, S = NP.ST;
     const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
-    // the inset profile, relative to the straight line a–b (which sits at the start inset): knots every ~150 px
+    // the inset profile, relative to the straight line a–b: knots about 120 px apart, ±3 px
+    const nk = Math.max(1, Math.round(L / S.knot));
     const knots = [];
-    const nk = Math.max(1, Math.round(L / 150));
-    for (let i = 0; i <= nk; i++) knots.push(i === 0 ? 0 : i === nk ? (o.fixB ? 0 : (rnd() - 0.5) * 3.2) : (rnd() - 0.5) * 3.2);
-    if (!o.fixA) knots[0] = (rnd() - 0.5) * 3.2;
-    const off = (s) => {   // smooth (cosine) interpolation between knots, kept inside ±1.9 px of the 12 px line
+    for (let i = 0; i <= nk; i++) knots.push((rnd() - 0.5) * 2 * S.wander);
+    if (o.fixA) knots[0] = 0;
+    if (o.fixB) knots[nk] = 0;
+    const off = (s) => {   // smooth (cosine) interpolation between knots
       const t = Math.max(0, Math.min(1, s / L)) * nk, i = Math.min(nk - 1, Math.floor(t)), fr = t - i;
       const w = (1 - Math.cos(Math.PI * fr)) / 2;
       return knots[i] + (knots[i + 1] - knots[i]) * w;
     };
-    // stitch lengths: visible dash 9–12, gap 7–9
+    // stitch lengths (hole to hole): 14–22, gaps 8–14
+    const rr = (r) => r[0] + rnd() * (r[1] - r[0]);
     const segs = [];
-    let s = o.fixA ? 0 : -rnd() * 17;
+    let s = o.fixA ? 0 : -rnd() * (S.dash[1] + S.gap[1]);
     for (;;) {
-      const dash = 9 + rnd() * 3, gap = 7 + rnd() * 2;
+      const dash = rr(S.dash), gap = rr(S.gap);
       segs.push([s, s + dash]);
       s += dash + gap;
       if (s >= L) break;
     }
-    if (o.fixB) {   // end exactly on the corner hole: stretch or shrink the run by under 6%, which keeps the ranges
-      const last = segs[segs.length - 1];
-      const target = L, end = last[1];
-      if (end > target + 4 || end < target - 4) {
-        // drop the last stitch if it overshoots by more than a gap, then scale the rest to land on the corner
-        if (end > target && segs.length > 1 && last[0] > target - 4) segs.pop();
-      }
-      const e2 = segs[segs.length - 1][1], k = target / e2;
+    if (o.fixB) {   // end exactly on the corner hole: keep or drop the last stitch, whichever needs less stretch
+      const kKeep = L / segs[segs.length - 1][1];
+      const kDrop = segs.length > 1 ? L / segs[segs.length - 2][1] : Infinity;
+      if (Math.abs(kDrop - 1) < Math.abs(kKeep - 1)) segs.pop();
+      const k = L / segs[segs.length - 1][1];
       for (const sg of segs) { sg[0] *= k; sg[1] *= k; }
     }
-    const P = (sv, extra) => { const d = off(sv) + extra; return [a[0] + u[0] * sv + n[0] * d, a[1] + u[1] * sv + n[1] * d]; };
+    const P = (sv) => { const d = off(sv); return [a[0] + u[0] * sv + n[0] * d, a[1] + u[1] * sv + n[1] * d]; };
     const col = o.thread || NP.C.kesri;
-    const twistCol = mix(col, '#5a2a08', 0.38);
+    const twistCol = mix(col, '#5a2a08', 0.42);
+    const [sdx, sdy, sa] = S.shadow;
     let sh = '', th = '', tw = '';
     for (const [s0, s1] of segs) {
-      if (s1 < -20 || s0 > L + 20) continue;
-      const j0 = (rnd() - 0.5) * 1.2, j1 = (rnd() - 0.5) * 1.2;            // a hand is never perfectly level (±0.6 px)
-      const A = P(s0 + 1.5, j0), B = P(s1 - 1.5, j1);                       // round caps carry the last 1.5 px
-      sh += `<line x1="${f(A[0] + 0.8)}" y1="${f(A[1] + 1)}" x2="${f(B[0] + 0.8)}" y2="${f(B[1] + 1)}"/>`;
-      th += `<line x1="${f(A[0])}" y1="${f(A[1])}" x2="${f(B[0])}" y2="${f(B[1])}"/>`;
-      // the twist: one ply crossing the other, a 1 px darker line running diagonally across the thread
-      const ln = s1 - s0, q0 = s0 + ln * (0.22 + rnd() * 0.08), q1 = s1 - ln * (0.22 + rnd() * 0.08);
-      const T0 = P(q0, j0 - 0.95), T1 = P(q1, j1 + 0.95);
-      tw += `<line x1="${f(T0[0])}" y1="${f(T0[1])}" x2="${f(T1[0])}" y2="${f(T1[1])}"/>`;
+      if (s1 < -30 || s0 > L + 30) continue;
+      const H0 = P(s0), H1 = P(s1);                                   // the two holes
+      const m = [(H0[0] + H1[0]) / 2, (H0[1] + H1[1]) / 2], half = Math.hypot(H1[0] - H0[0], H1[1] - H0[1]) / 2;
+      const ang = Math.atan2(H1[1] - H0[1], H1[0] - H0[0]) + (rnd() < 0.5 ? -1 : 1) * rr(S.turn) * Math.PI / 180;
+      const A = [m[0] - Math.cos(ang) * half, m[1] - Math.sin(ang) * half], B = [m[0] + Math.cos(ang) * half, m[1] + Math.sin(ang) * half];
+      const sag = (rnd() < 0.5 ? -1 : 1) * rr(S.sag);
+      const tone = mix(col, rnd() < 0.5 ? '#fff6dc' : '#5a2a08', rnd() * 0.05);   // one thread, lit a little differently per stitch
+      const T = threadPath(A, B, sag, S.w / 2, S.end);
+      sh += `<path transform="translate(${sdx} ${sdy})" d="${T.d}"/>`;
+      th += `<path fill="${tone}" d="${T.d}"/>`;
+      // the twist: 2–3 ply lines across the thread, all leaning the same way
+      const nT = half * 2 > 18 ? 3 : 2;
+      for (let k = 0; k < nT; k++) {
+        const t = nT === 3 ? 0.24 + k * 0.26 : 0.3 + k * 0.4, c = T.pt(t), g = T.tg(t);
+        const e = S.w / 2 - 0.55, ax = (g[0] - g[1]) * 0.72 * e, ay = (g[1] + g[0]) * 0.72 * e;
+        tw += `<line x1="${f(c[0] - ax)}" y1="${f(c[1] - ay)}" x2="${f(c[0] + ax)}" y2="${f(c[1] + ay)}"/>`;
+      }
     }
-    return `<g stroke-linecap="round" fill="none">` +
-      `<g stroke="rgba(28,14,4,0.5)" stroke-width="${NP.LW.thread}">${sh}</g>` +
-      `<g stroke="${col}" stroke-width="${NP.LW.thread}">${th}</g>` +
-      `<g stroke="${twistCol}" stroke-width="${NP.LW.hair}" stroke-linecap="butt">${tw}</g></g>`;
+    return `<g fill="rgba(28,14,4,${sa})">${sh}</g><g>${th}</g>` +
+      `<g stroke="${twistCol}" stroke-width="${NP.LW.hair}" stroke-linecap="butt" fill="none" opacity="0.85">${tw}</g>`;
   };
 
   // ---------------------------------------------------------------- a tacked panel
+  // The crop, cut straight (or, on the Jaggo strip, ending in the shawl's own hem), run off the trim on its off-card
+  // edges and tacked along its on-card edges. Finisher round 1 (reviews C6 and C14) gives every on-card cut edge a
+  // thickness: the edge wanders 0–1 px inward from Craft.rng (no straight digital cut), a turned-hem crest runs along
+  // it (the cloth's own pixels lightened, 1 px, or 2 px at 18% on the Reception, review C6), a 1 px fold line lies
+  // 5 px inside (the turned-under allowance, 12%), and the cloth casts a soft contact shadow on the card all round
+  // (CSS drop-shadow on the cut-out cloth, 1–2 px, 25–35%: a shadow, never a glow). A panel spec may give `ends`:
+  // the shawl's real hem lines as {top: [yAtLeft, yAtRight], bottom: [...]} in card px; those ends keep their own
+  // edge (no wobble, crest or fold) and their stitch follows the hem's slope.
   const EDGES = ['top', 'right', 'bottom', 'left'];   // clockwise
+  const hit = (p1, d1, p2, d2) => {   // where two lines meet
+    const den = d1[0] * d2[1] - d1[1] * d2[0];
+    if (Math.abs(den) < 1e-9) return p2;
+    const t = ((p2[0] - p1[0]) * d2[1] - (p2[1] - p1[1]) * d2[0]) / den;
+    return [p1[0] + d1[0] * t, p1[1] + d1[1] * t];
+  };
   NP.panel = function (div, which, o = {}) {
     const p = typeof which === 'string' ? NP.PANELS[which] : which;
     const F = typeof which === 'string' ? NP.FN[which] : (o.fn ? NP.FN[o.fn] : NP.FN.wedding);
     const thread = o.thread || F.thread;
     const rnd = C.rng(o.seed ?? NP.SEED);
+    const erng = C.rng((o.seed ?? NP.SEED) + 5);   // the edges' own stream, so the stitch keeps its draw
     const { x, y, w, h } = p;
+    const E = p.edge || {};                        // {crest, crestA, fold, foldA, shadow: [ambient, cast]}
+    const crestW = E.crest ?? 1, crestA = E.crestA ?? 0.15, foldA = E.foldA ?? 0.12, fold = E.fold ?? 5;
+    const [shA, shB] = E.shadow ?? [0.25, 0.28];
     const ext = 24;   // runs that leave the card start or end this far past the trim
     const IN = 12;    // the corner inset, where two tacked runs meet
-    const corner = {
-      top: [[x, y], [x + w, y], [0, 1]], right: [[x + w, y], [x + w, y + h], [-1, 0]],
-      bottom: [[x + w, y + h], [x, y + h], [0, -1]], left: [[x, y + h], [x, y], [1, 0]],
-    };
-    let shadow = '', runs = '';
+    const ends = p.ends || {};
+    // the four edge lines, clockwise, with their inward normals
+    const TL = [x, ends.top ? ends.top[0] : y], TR = [x + w, ends.top ? ends.top[1] : y];
+    const BR = [x + w, ends.bottom ? ends.bottom[1] : y + h], BL = [x, ends.bottom ? ends.bottom[0] : y + h];
+    const line = { top: [TL, TR], right: [TR, BR], bottom: [BR, BL], left: [BL, TL] };
+    const unit = (s, t) => { const l = Math.hypot(t[0] - s[0], t[1] - s[1]); return [(t[0] - s[0]) / l, (t[1] - s[1]) / l]; };
+    const onCard = (e) => (e === 'top' && Math.min(TL[1], TR[1]) > 0) || (e === 'bottom' && Math.max(BL[1], BR[1]) < NP.H) ||
+      (e === 'left' && x > 0) || (e === 'right' && x + w < NP.W);
+    // the cut-out: on-card straight edges wander 0–1 px inward (seeded), off-card edges and real hems are left alone
+    const local = [];   // clip polygon in the image's own px
+    const crest = [], folds = [];
     for (const e of EDGES) {
-      const [s, t, n] = corner[e];
-      const onCard = (e === 'top' && y > 0) || (e === 'bottom' && y + h < NP.H) || (e === 'left' && x > 0) || (e === 'right' && x + w < NP.W);
-      if (onCard) {   // contact shadow: 1 px at 20% just outside the cloth
-        if (e === 'top') shadow += `<rect x="${x}" y="${y - 1}" width="${w}" height="1"/>`;
-        if (e === 'bottom') shadow += `<rect x="${x}" y="${y + h}" width="${w}" height="1"/>`;
-        if (e === 'left') shadow += `<rect x="${x - 1}" y="${y}" width="1" height="${h}"/>`;
-        if (e === 'right') shadow += `<rect x="${x + w}" y="${y}" width="1" height="${h}"/>`;
+      const [s, t] = line[e], u = unit(s, t), nrm = [-u[1], u[0]];
+      const cut = onCard(e) && !ends[e];
+      const L = Math.hypot(t[0] - s[0], t[1] - s[1]), step = 7;
+      const pts = [];
+      if (!cut) pts.push(s);
+      else for (let d = 0; d < L; d += step) {
+        const q = erng() * 1.0;
+        pts.push([s[0] + u[0] * d + nrm[0] * q, s[1] + u[1] * d + nrm[1] * q]);
       }
+      for (const q of pts) local.push([q[0] - x, q[1] - y]);
+      if (cut) {
+        crest.push(pts.concat([t]).map((q, i) => (i === pts.length ? [q[0] + nrm[0] * 0.5, q[1] + nrm[1] * 0.5] : q))
+          .map((q) => [q[0] + nrm[0] * crestW / 2, q[1] + nrm[1] * crestW / 2]));
+        folds.push([[s[0] + nrm[0] * (fold + 0.5) - u[0] * 30, s[1] + nrm[1] * (fold + 0.5) - u[1] * 30],
+                    [t[0] + nrm[0] * (fold + 0.5) + u[0] * 30, t[1] + nrm[1] * (fold + 0.5) + u[1] * 30]]);
+      }
+    }
+    const clipD = 'M' + local.map((q) => `${f(q[0])} ${f(q[1])}`).join(' L') + ' Z';
+    const cardD = 'M' + local.map((q) => `${f(q[0] + x)} ${f(q[1] + y)}`).join(' L') + ' Z';
+    // the stitch runs, 12 px inside each tacked edge; corners meet on one hole
+    const inset = (e) => { const [s, t] = line[e], u = unit(s, t), nrm = [-u[1], u[0]]; return { s, t, u, nrm, p: [s[0] + nrm[0] * IN, s[1] + nrm[1] * IN] }; };
+    let runs = '';
+    for (const e of EDGES) {
       if (!p.tack.includes(e)) continue;
       const i = EDGES.indexOf(e), prev = EDGES[(i + 3) % 4], next = EDGES[(i + 1) % 4];
-      const u = [(t[0] - s[0]) / Math.hypot(t[0] - s[0], t[1] - s[1]), (t[1] - s[1]) / Math.hypot(t[0] - s[0], t[1] - s[1])];
       const fixA = p.tack.includes(prev), fixB = p.tack.includes(next);
-      const a = [s[0] + n[0] * IN + u[0] * (fixA ? IN : -ext), s[1] + n[1] * IN + u[1] * (fixA ? IN : -ext)];
-      const b = [t[0] + n[0] * IN - u[0] * (fixB ? IN : -ext), t[1] + n[1] * IN - u[1] * (fixB ? IN : -ext)];
-      runs += NP.stitchRun(a, b, n, { rnd, fixA, fixB, thread });
+      const me = inset(e);
+      const a = fixA ? (() => { const q = inset(prev); return hit(me.p, me.u, q.p, q.u); })()
+        : [me.s[0] + me.nrm[0] * IN - me.u[0] * ext, me.s[1] + me.nrm[1] * IN - me.u[1] * ext];
+      const b = fixB ? (() => { const q = inset(next); return hit(me.p, me.u, q.p, q.u); })()
+        : [me.t[0] + me.nrm[0] * IN + me.u[0] * ext, me.t[1] + me.nrm[1] * IN + me.u[1] * ext];
+      runs += NP.stitchRun(a, b, unit(a, b).reverse().map((v, k) => (k === 0 ? -v : v)), { rnd, fixA, fixB, thread });
     }
+    const id = 'np-' + (p.id || (typeof which === 'string' ? which : 'panel'));
+    const crestSvg = crest.map((pl) => `<polyline points="${pl.map((q) => `${f(q[0])},${f(q[1])}`).join(' ')}"/>`).join('');
+    const foldSvg = folds.map(([q0, q1]) => `<line x1="${f(q0[0])}" y1="${f(q0[1])}" x2="${f(q1[0])}" y2="${f(q1[1])}"/>`).join('');
+    const shadow = `drop-shadow(0 0 ${E.blur ?? 1}px rgba(16,8,4,${shA})) drop-shadow(1px 1px ${E.blur ?? 1}px rgba(16,8,4,${shB}))`;
     div.innerHTML =
+      `<div style="position:absolute;left:0;top:0;width:${NP.W}px;height:${NP.H}px;filter:${shadow}">` +
+      `<img src="${p.src}" alt="" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:block;clip-path:path('${clipD}')"></div>` +
       `<svg width="${NP.W}" height="${NP.H}" viewBox="0 0 ${NP.W} ${NP.H}" style="position:absolute;left:0;top:0">` +
-      `<g fill="rgba(0,0,0,0.2)">${shadow}</g></svg>` +
-      `<img src="${p.src}" alt="" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:block">` +
-      `<svg width="${NP.W}" height="${NP.H}" viewBox="0 0 ${NP.W} ${NP.H}" style="position:absolute;left:0;top:0">${runs}</svg>`;
+      `<defs><clipPath id="${id}-cloth"><path d="${cardD}"/></clipPath></defs>` +
+      `<g clip-path="url(#${id}-cloth)" fill="none">` +
+      `<g stroke="#fffaf0" stroke-opacity="${foldA}" stroke-width="1">${foldSvg}</g>` +
+      `<g stroke="#fffaf0" stroke-opacity="${crestA}" stroke-width="${crestW}" stroke-linejoin="round">${crestSvg}</g></g>` +
+      `${runs}</svg>`;
     const img = div.querySelector('img');
     return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
   };

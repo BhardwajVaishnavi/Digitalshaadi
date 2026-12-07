@@ -9,14 +9,16 @@ the finisher's 01:31 render, so the design is deterministic.
 
 ### Verdict
 
-**Not yet: one should remains. V1: paper pinholes touch the knocked-out type on both cards. The fix is a keep-out in
+**Not yet: one should remains in the design. V1: paper pinholes touch the knocked-out type on both cards. The fix is a keep-out in
 `TI.riso` plus one line per card. I built and measured it in scratch, and once it is in, the design ships.**
 
 - No must remains in the design.
 - Every reviewer finding marked fixed is in the source and in the render, and each fix is right.
 - Every decline holds.
 - C2 (the zoom inside the engine's `fade`) is a must of the shared film engine, not of this design. It is handed on to
-  the central film pass, and nothing in the design folder can fix it (see "Central steps").
+  the central film pass, and nothing in the design folder can fix it. The staged engine in `films-next/` already draws
+  `fade` without the zoom (see "The staged engine").
+- One more should is central (V2): when `films-next/` is promoted, C12's `bars` must go in the same step.
 
 V1 is new. It is a side effect of C1's fix, which is right in itself: the voids are now 2–7 px clumps instead of single
 pixels, so the few that land beside a letter now read as marks. On the wedding card's hero, at phone width, the lens
@@ -32,6 +34,9 @@ date reads "November. 2027.".
 - **Films.**
   - `make-film.cjs … --contact-only`: 29.667 s (open 3 bars, wedding 3, close 2, at 72 bpm), `"warnings": []`.
   - `--cut save-the-date --contact-only`: 16.333 s (open 2, close 2), `"warnings": []`.
+  - A read-only replay of the staged `films-next/make-film.cjs` timing for D17: its own `planFilm`, with the staged
+    engine's `planScene`, `readingOrder` and `inkBox`, on the layers the live make-film exported. I did not run the
+    staged make-film, because it writes to `films-next/`.
 - **Website pack.** I built D17's pack alone into scratch with `tools/make-site-pack.cjs`, then ran
   `npm run templates:import -- <pack> --dry-run`: **1 added, 0 skipped with errors, 0 imported with warnings**.
 - **Proof fonts.** `pdffonts` on both proofs lists Anek Devanagari only. It is embedded as Type 3, as Chromium embeds
@@ -59,7 +64,7 @@ date reads "November. 2027.".
 | id | sev | finisher | verified |
 |---|---|---|---|
 | C1 | must | fixed | **Yes.** `TI.riso` is as recorded: fine noise 0.09 with 2 octaves, step 0.78–0.82, coupling 0.8, `TI.SHUT`, tooth. The reviewer's `pins.cjs` on my renders: bare paper 0.13 / 0.21 / 0.12% on the wedding (vermilion, indigo, lens) and 0.16 / 0.09 / 0.08% on the save-the-date; half-lifted 0.12–0.22%; single-pixel clumps 13–26%; median clump 3–5 px. The same ink is within 0.12 points on both cards. At 1:1 the solids read as riso ink: a soft mottle and a few irregular voids. At phone width they read as a light speckle, not a starfield. The plum lens now matches the plum type. Every target is met; V1 is the one side effect. |
-| C2 | must (central) | declined here, for the central film pass | **The reason holds.** `films/_engine/invite.js` line 402 still draws the incoming frame at `lerp(1.04, 1, e)`. The slate fixes `fade`, and no `design.json` field reaches the zoom. The two fades now fall at 9.1–10.0 s and 19.1–20.0 s. It stays a must for the master film: see "Central steps". |
+| C2 | must (central) | declined here, for the central film pass | **The reason holds.** `films/_engine/invite.js` line 402 still draws the incoming frame at `lerp(1.04, 1, e)`. The slate fixes `fade`, and no `design.json` field reaches the zoom. The two fades now fall at 9.1–10.0 s and 19.1–20.0 s. It stays a must for the master film until the staged engine, whose `fade` has no zoom, is promoted: see "The staged engine" and "Central steps". |
 | C3 | should | fixed | **Yes.** "Lucknow" top 1598 (ink 1601–1631) sits over "Invitation to follow" (ink 1654–1684), 22 px apart, as a two-line foot. The date unit stands alone, with 327 px of air under it. |
 | C4 | should | fixed | **Yes.** SAVE THE DATE top 956, ink 960–989. It is 44 px under the indigo disc's lowest point (y 916; printed 917) and 23 px over "Saturday" (1013). |
 | C5 | should | fixed; 40 px tier declined | **Yes, and the decline holds.** The discs are at (436, 700) and (694, 780). Ink rows: names 1134–1216, with 82 px clear above (the indigo's lowest ink is at 1051) and 82 px below; families 1390–1526; time from 1601. The details gap is 74 px (3.9%). The reviewer offered the 40 px tier only "if the size ladder may change". The slate fixes 200/120/56/44 and forbids resizing the lens words without re-fitting them. |
@@ -215,6 +220,25 @@ On both sheets nothing is cut off, and there are no particles and no glow.
 **Engine hooks.** `#vermilion`, `#indigo` and `#lens` are top-level `.layer` SVGs on both cards. They export as
 `L1-vermilion`, `L2-indigo` and `L3-lens`, and the date is `.tx` with role `date`. The designer's notes list them (§5).
 
+### The staged engine (`films-next/`)
+
+I replayed D17's timing on the staged make-film, read-only (above). Three things change for D17 when it is promoted.
+
+- **C2 goes away.** `films-next/_engine/invite.js` (`transition`, line 537) draws `fade` as a plain cross-fade, with the
+  incoming card at zoom 1, and every layer stays locked to the card. The two discs stay in register through both fades.
+- **V2 · should · central · the C12 bars no longer fit.** The staged open is the poster alone (the names, the lens date
+  and the venue line; nothing arrives in it) and defaults to 2 bars, so the wedding scene is now where the details are
+  read. With `"bars": {"wedding": 3}` the staged make-film warns: "wedding: 3 bars leave 5.89 s of still, complete
+  text, 2.11 s short of its 8.0 s hold (bars set in design.json)".
+  - Fix: delete `"bars"` from the film block, in the same step that promotes `films-next/`. Replayed without it: open 2
+    bars (poster 5.77 s), wedding 4 (9.22 s of still, complete text), close 2 (7.82 s of still); 29.67 s; no warnings.
+  - Do not apply it before the promotion. On the live engine the open is 3 bars and builds the whole card, and without
+    `bars` the film runs 33 s (C12).
+- **The cut's length (VP9 · could · central).** The staged make-film warns that the save-the-date cut runs 16.3 s, over
+  brief 6.3's 10–15 s. At 72 bpm, the 2-bar floors of the open and the close plus the 3 s ring-out make 16.33 s the
+  shortest cut the engine can make, so nothing in the design can bring it in: only a faster tempo or a shorter floor in
+  the engine. The craft review accepted it (13.3 s of music). It is VP9 in `engine-verify-picture.md`.
+
 ### design.json
 
 It is complete for the website pack and for the film:
@@ -230,11 +254,11 @@ indigo's lowest ink is at 1051), and the save-the-date's at y 941 (its disc ends
 ### Central steps (handed on; they do not hold the cards)
 
 1. **C2, the film engine: a must for the master film.**
-   - In `films/_engine/invite.js` line 402, make the fade's zoom a style option: `fade_zoom`, default 1.04, passed
-     through by `make-film.cjs` as `transition_s` is. D17 would set 1, a pure cross-dissolve. Alternatively, hold the
-     shared art layers still across the cut and fade only the text.
-   - Then add `"fade_zoom": 1` to D17's film block.
-   - Check the master at 100% from 9 to 10 s and from 19 to 20 s: no frame may show a doubled rim.
+   - Promote `films-next/`. Its `fade` is a plain cross-fade, which removes C2. Render D17's master only on the
+     promoted engine: on the live one, both fades double the discs' rims.
+   - In the same step, delete `"bars"` from D17's film block (V2).
+   - Check the master at 100% through both fades (about 5.8–6.7 s and 19.1–20.0 s on the staged plan): no frame may
+     show a doubled rim.
    - The committed disc slide must start from a single, still pair.
 2. **C6, the site pack.** `make-site-pack.cjs` line 75 always takes the wedding card as the main scene.
    - To lead D17's pack with the names-led save-the-date (C6 option (a)), add a design-level option, for example
@@ -243,3 +267,5 @@ indigo's lowest ink is at 1051), and the save-the-date's at y 941 (its disc ends
 3. **Canva** (from the designer's handover).
    - Confirm Anek Devanagari in Canva's font menu; the slate's fallback is Mukta.
    - Add a space after each "·" by hand.
+4. **VP9, the cut's length (could).** Only a faster tempo or a shorter floor in the engine brings D17's cut under
+   15 s (see "The staged engine").

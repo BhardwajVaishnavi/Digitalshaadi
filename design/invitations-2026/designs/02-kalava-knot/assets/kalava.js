@@ -238,10 +238,12 @@
 
   // ---------------------------------------------------------------- the outline of an open strand (its clip)
   // 'cut' ends are square at the end point; 'round' ends turn away round a half disc (a wrap going behind);
-  // 'open' ends run on 30 px so nothing is clipped there.
+  // 'open' ends run on 30 px so nothing is clipped there; 'split' ends run on the same way, but the chain stops
+  // with the last whole segment before the end point (KK.scene), where the cord opens into its two plies.
   const outline = (st) => {
     const G = KK.G, hw = G.cord / 2 + 1.2, capR = G.cord / 2 - 0.3, caps = st.caps || ['cut', 'cut'];
-    const s0 = caps[0] === 'open' ? -30 : 0, s1 = caps[1] === 'open' ? st.L + 30 : st.L;
+    const runOn = (cp) => cp === 'open' || cp === 'split';
+    const s0 = runOn(caps[0]) ? -30 : 0, s1 = runOn(caps[1]) ? st.L + 30 : st.L;
     const wAt = (s) => {
       let w = hw;
       if (caps[0] === 'round') w = Math.min(w, capR + (hw - capR) * smooth(s / 7));
@@ -306,8 +308,8 @@
 
   // ---------------------------------------------------------------- a scene of strands
   // Optional art per layer name: `under` is drawn before the cord and casts no shadow (the printed kalash and
-  // its leaves); `beneath` lies under the cord but inside its shadow (thread loops that run under it); `extras`
-  // lies on top, inside the shadow (tassels, latkan caps, ghungroo). Without them the output is unchanged.
+  // its leaves); `beneath` lies under the cord, inside its shadow and grain (the opened plies of a split cord);
+  // `extras` lies on top, inside the shadow (tassels, latkan caps, ghungroo). Without them the output is unchanged.
   KK.scene = ({ prefix = 'kk', fn = 'wedding', strands, cross = [], grain = 0.12, under = {}, beneath = {}, extras = {} }) => {
     const G = KK.G, hw = G.cord / 2, gap = G.gap;
     strands.forEach(prep);
@@ -344,7 +346,9 @@
     for (const st of strands) {
       const runs = [];
       let cur = null;
+      const caps = st.caps || [];
       for (const q of st.segs) {
+        if ((caps[0] === 'split' && q.s < 0) || (caps[1] === 'split' && q.s > st.L)) continue;
         const ms = st.unders.filter((u) => sdist(st, q.s, u.s) <= u.h).map((u) => u.id);
         const zc = q.z < -4 ? 0 : q.z > 4 ? 2 : 1, key = zc + '|' + ms.join(',');
         if (!cur || cur.key !== key) { cur = { key, zc, ms, body: '' }; runs.push(cur); }
@@ -376,7 +380,7 @@
       }).join('');
       out[name] = `<defs>${C.defs({ prefix: pre, grain: { seed: 31 + 10 * li++, strength: grain } })}` +
         `${shadowFilter(pre + 'shadow', fn)}${(defs[name] || []).join('')}</defs>${under[name] || ''}` +
-        `<g filter="url(#${pre}shadow)">${beneath[name] || ''}<g filter="url(#${pre}grain)">${body}</g>${L.ends}${extras[name] || ''}</g>`;
+        `<g filter="url(#${pre}shadow)"><g filter="url(#${pre}grain)">${beneath[name] || ''}${body}</g>${L.ends}${extras[name] || ''}</g>`;
     }
     return out;
   };
