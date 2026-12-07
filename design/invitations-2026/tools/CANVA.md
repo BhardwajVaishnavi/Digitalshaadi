@@ -44,6 +44,19 @@ Malayalam are not read: see "Limits").
   Run imports one at a time, never in parallel. On 7 December 2026 the allowance ran out: cards then went
   through after 1 to 16 cooldowns of 90 s each, so allow up to half an hour a card, and do not retry a
   separation for anything this file says retrying cannot fix.
+- **The cooldown grows.** Later the same day the gap between successful separations doubled with each one:
+  about 4 minutes for eight imports (02:59 to 03:31 UTC), then 10, 17, 33 and 61 minutes, and then more than
+  an hour and a half with none (63 refusals in a row at 90 s intervals). Calling every 90 s does not get a card
+  through sooner. Once the gaps start to grow, make one call about when the next window is due and then one
+  every 20 to 30 minutes, spend each success on the card that matters most (a design's wedding card before its
+  other cards), and keep an import that drops a line instead of spending a second separation on it (record the
+  line under `fix_in_canva`).
+- **No other route without AI.** `create-upload-url` also takes a PDF, but the upload answers with a
+  `fileId` (not a `mediaId`) and makes no design; the only tool that takes that id is `create-design`, which
+  redraws with AI and is not used. `import-design-from-url` needs a public URL, and generated files are never
+  put on public hosting to get one. A person can still import a card's PDF (`out/<fn>.pdf`, live text with
+  the fonts embedded) by hand in the Canva app, which makes an editable design without the AI allowance; that
+  route is untested here.
 - **Wide tracking.** Short lines tracked wider than about 0.16em are read letter by letter
   ("U d a i p u r", once with a dotless "ı"), which leaves stray spaces in the editable text. Keep
   tracking at 0.16em or less on lines that must import as text.

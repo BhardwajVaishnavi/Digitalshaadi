@@ -40,8 +40,35 @@ keeps 174.
   its place between the plate and the names. It is now as heavy as the time and address lines and still lighter than
   the medium date. At phone size it reads cleanly and stays well under the names.
 
+**Import outcome.** The changed card has not been imported. Its render of 05:33 was uploaded as MAHdBZwzsb0, and all 25
+separation calls with that upload met Canva's quota cooldown. The calls ran from 05:34 to 06:15, with a 90 s wait before
+each. The first import, DAHdBUBMXNs, is left in the account root, outside the Haldi folder, because it lacks the
+invitation. `canva.json` logs it with `text_ok: false`. To finish:
+- Separate MAHdBZwzsb0 when the AI allowance resets. `out/haldi.full.png` of 05:33 is still current.
+- Run the text check. If it passes, move the new design into the Haldi folder and DAHdBUBMXNs into the Replaced folder.
+- Log the new design in `canva.json` in place of DAHdBUBMXNs, with DAHdBUBMXNs under `replaced`.
+
 **Left open.**
-- `out/haldi.pdf` is still the 02:16 render, with the Light line, because the import renders without PDFs. Re-render
-  the PDF before it is delivered.
+- The PDF is up to date. The import renders ran without PDFs, so `out/haldi.pdf` was re-rendered at 06:21 with
+  `--only haldi`: 0 problems, 0 warnings. The new full, art and phone PNGs are byte-identical to the 05:33 render that
+  was uploaded. The PDF's invitation is in Regular, matching the PNG.
+- `out/check.json` holds only the Haldi, because both renders used `--only`. A full render of the design restores it.
 - On the other four cards the invitation is still Jost Light, so the Haldi is now the one card whose invitation is
   Regular. The art director may want to match them: either all Regular, or a different way of keeping the Haldi line.
+
+## Art director, 7 December 2026 (after the import run was stopped)
+
+**Ruling: the Haldi goes back to Jost Light, and the first import stays.** Canva allowed only one separation in the
+hour and a half after the Haldi's first import, and the gaps between successful separations across the day doubled
+each time (about 10, 17, 33 and 61 minutes). A second Haldi import would cost one of the few separations left today,
+which the cards not yet in Canva need more. So:
+- `haldi.html`'s invitation is `tx light` again (Jost 300), the same as the other four cards' invitations. The
+  design was re-rendered whole at 06:3x with PDFs: 0 problems, 0 warnings on all five cards, and `out/check.json`
+  holds all five again. The Haldi's line box is back to x 417, w 247.
+- DAHdBUBMXNs is the Haldi's Canva design. It is now in the Haldi folder. `canva.json` keeps `text_ok: false` and
+  lists the missing line under `fix_in_canva`, to be added in Canva with the user's approval, as for the Tamil, Malayalam
+  and Telugu lines of S06, D15 and D14.
+- The Jost 400 upload MAHdBZwzsb0 is not used.
+
+The other four cards also set their invitations in Jost Light, so their separations may drop those lines in the same
+way. If that happens, record each one under `fix_in_canva` in the same way; do not change the cards.

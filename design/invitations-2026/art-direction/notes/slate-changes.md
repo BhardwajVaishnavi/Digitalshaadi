@@ -809,3 +809,22 @@ The verifier passed the slate with three coulds open (slate-verify.md, round 3).
   the 3 × 3 panel carries "Saturday" and "January 2028" in italic 400 at 64 px round a cobalt "8" at 200 px. The pair
   now has two ladders (140 / 56 / 40 and 200 / 150 / 64 / 40) instead of one. PRODUCTION.md's save-the-date order
   now allows "Save the date" before the names, as brief §3.1 gives it.
+
+## Slate as built (7 December 2026)
+
+Each final design's slate entry brought in line with its cards, from the issues its reviews recorded; one patch per
+design, adversarially verified (work notes outside the repository). Card facts that differ from the slate were ruled on
+by the art director and are listed with each design.
+
+### S08 Sanjhi Cutwork
+
+- S08 Sanjhi Cutwork, slate as built (S08-verify.md V1, confirmed by the art director): the wedding’s invocation is Tiro Devanagari Sanskrit at 40 px, not 44 px, in `concept` and `fonts.notes`; the ladder stays 140 / 96 / 44 / 40.
+- S08, the date (C8, approved): on all five cards the date is Tiro Devanagari Sanskrit at 44 px with lining figures, not Libre Caslon Display, whose hairlines made it the faintest line; `concept` and `fonts.notes` say so.
+- S08, the groom’s parents (C17, approved): the `concept` breaks the line before the ampersand, “son of Smt. Seema / & Shri Vinod Bansal”, as the art director ruled for S03; the words are unchanged.
+- S08, the Pritibhoj (approved): its names read “Keshav & Vrinda”, the hosts’ son first, in `concept` and `fonts.notes`; its cut object is five diyas, three and two, on two steps of a ghat beside a chhatri (C2), not a row of diyas, in `concept`, `craft_system`, `art_source.notes` and its mood.
+- S08, the Mehendi’s parrots (approved): `craft_system` gives them as built, two small parrots on a henna shrub, about 196 and 161 px tall from crown to tail tip; `art_source.notes` adds the shrub.
+- S08, the Sangeet’s moon: `craft_system` says it is a paper disc held inside a cut ring by six bridges (both edges 22-sided near-circles, radius 118 and 106 px, ±1.5 px), so it reads as a full moon, not a dark disc; `art_source.notes` adds the Yamuna under it.
+- S08, the function cards’ last line: the `concept` now lists it, the dress code on the Haldi and the Sangeet and #VrindaWedsKeshav on the Mehendi and the Pritibhoj (the slate gives the Mehendi no dress code).
+- S08, the Haldi’s time: its event note gives the two built lines, “At 10:30 in the morning” over “Brunch to follow”, the middle dot dropped at the break; the time itself is unchanged.
+- S08, the Sangeet’s place (art director, 7 December 2026): the card prints “Yamuna Pulin Lawns, Vrindavan” on one line, as the wedding card at the same venue does, and Mathura-Vrindavan Marg goes in the WhatsApp message; `events[3].notes` says so. No card changes.
+- S08, slate verifier’s coulds (SV1–SV4): the Haldi time note names the 680 px measure; `fonts.notes` drops the superseded face; `palette.notes` adds शुभ विवाह in sindoor and the मेहंदी title in henna; `craft_system` gives the nicks’ seed as built, Craft.rng(69).

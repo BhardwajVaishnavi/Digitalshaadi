@@ -1,0 +1,15 @@
+{
+ "haldi": {
+  "design_id": "DAHdBUBMXNs",
+  "edit_url": "https://canva.link/0cr0p4blotmhf8o",
+  "asset_id": "MAHdBVFP6_s",
+  "folder": "HALDI",
+  "title": "S10 Marine Drive Deco · Haldi",
+  "text_ok": false,
+  "notes": "Imported on 7 December 2026 from upload MAHdBVFP6_s of the 02:16 render, which is the card as delivered: the invitation 'Join us to bless' is set in Jost Light 300 at 40 px, ink #1d1b1e on the lemon wall #f2e2a0 (13.1:1). The separation went through at the seventh call. It erased the invitation from the art and made no text box for it, so its place on the design is plain wall; every other line came through as text: Haldi, Zenobia & Neil, the date, the time with its middle dot U+00B7, Sea Breeze Court, the address and Wear yellow. A Jost 400 version of the card was rendered and uploaded (MAHdBZwzsb0) so the line would import, but Canva refused every separation after this one for over an hour and the gap between separations was doubling, so the art director kept this import, filed it in the Haldi folder and set the card back to Jost 300 to match the other four cards (S10-canva.md, 'Art director'). The missing line is under fix_in_canva; MAHdBZwzsb0 is unused and safe to delete from Uploads. What the import shows: Canva has Limelight, so the plate and the names come back in Limelight itself. Canva set every text box flush left at about x 110 px, where the card centres each line on x 540. The venue is stored as 'Sea Breeze Court' under the uppercase setting, without the card's 0.12em tracking, so it is about 18% narrower than on the card. Re-centring and re-tracking are edits in Canva and need the user's approval. The art is unchanged: the brass ship-rail, the noon sun, the grooves and the terrazzo plinth with its brass strips.",
+  "replaced": [],
+  "fix_in_canva": [
+   "Join us to bless (the invitation, between the plate and the names: Jost Light 300, 40 px, ink #1d1b1e, centred on x 540, line box x 417-664 and y 707-765): the separation erased it and Canva has no text box for it; add it as a new text box in Jost Light."
+  ]
+ }
+}

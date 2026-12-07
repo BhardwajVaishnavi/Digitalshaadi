@@ -611,24 +611,42 @@ last 50 ms left out. A "stop shape" is a fall that held for 30 ms and did not co
 |---|---|---|
 | Live engine, `01-rajwada-dusk`, 192k | 295 (5) | 738 (53); FV1 11.24 dB at 5.505 s |
 | Main film, round 1, 192k | 47 (0); 5.68 dB at 57.455 s | 202 (28); 12.03 dB at 57.645 s |
-| Main film, round 2, 192k | 11 (0); 4.57 dB at 47.33 s | 104 (1); 7.23 dB at 57.73 s |
-| Main film, round 2, 128k | 10 (0); 4.73 dB at 47.33 s | 97 (2); 6.85 dB at 57.73 s |
+| Main film, round 2, 24-bar score (not the film that ships), 192k | 11 (0); 4.57 dB at 47.33 s | 104 (1); 7.23 dB at 57.73 s |
+| Main film, round 2, 24-bar score (not the film that ships), 128k | 10 (0); 4.73 dB at 47.33 s | 97 (2); 6.85 dB at 57.73 s |
+| **Main film as it ships** (25 bars), round 2, 192k | 43 (0); 5.45 dB at 59.945 s | 213 (13); 13.35 dB at 60.11 s |
+| **Main film as it ships** (25 bars), round 2, 128k | 39 (0); 5.47 dB at 60.19 s | 225 (10); 13.46 dB at 60.11 s |
 | Pilot, round 1, 192k / 128k | 31 (1) / 29 (1) | 169 (4) / 166 (9) |
 | Pilot, round 2, 192k / 128k | 12 (0) / 11 (0); 4.38 / 4.39 dB at 46.615 s | 147 (11) / 153 (11); 9.94 / 9.62 dB at 51.295 s |
 
 The main film's round-1 file is its score as the verifier rebuilt it (byte-identical to the delivered one), encoded
-by render.cjs's own `encodeSound()`; it gives the verifier's counts exactly. Its round-2 files are the same film
-scored on the final code and encoded the same way. The pilot's round-1 counts and the live engine's are the
+by render.cjs's own `encodeSound()`; it gives the verifier's counts exactly. Its round-2 "24-bar score" rows are a
+24-bar score on round 2's final code, encoded the same way. The pilot's round-1 counts and the live engine's are the
 verifier's own measurements (its `enc_tests.py`).
 
+*Corrected in round 3 (V2):* the 24-bar rows are not the film that ships. `films-next/01-rajwada-dusk` has 25 bars
+(final sam at 59.381 s); its sound was scored at 03:38 and encoded at 03:40 on round 2's final code. Its own files,
+measured by the verifier (and again in round 3, the same counts), are the "as it ships" rows. The stop test is signed
+off on them:
+
+- In the full band it has no stop shape; the worst fall is 5.45 dB at 59.945 s (5.47 at 60.19 s at 128k).
+- Below 300 Hz its 13 stop shapes (10 at 128k) all lie at 46.225–46.795 s, 22.9–34.4 dB under the band's loudest,
+  the worst 7.16 dB at 46.775 s. The stop test calls every one of them sounds meeting: no stem stops at any of them,
+  and the stems' sum falls with the mix (at 46.775 s the lead falls 4.6 dB, the room 2.4, the dayan 2.1, the stems'
+  sum 7.1). They are deep: the band goes 17.03 dB under its level at 46.475 s and stays 6 dB or more under for
+  70 ms (14.86 dB and 80 ms at 46.77 s, 12.67 dB and 60 ms at 46.625 s), the kind of meeting SQ10 asked to remove.
+  On round 3's code the same timeline has none (round 3, SQ10).
+- Its worst fall below 300 Hz is 13.35 dB at 60.11 s (13.46 dB at 128k), 0.73 s after the final sam: the 27 ms wave
+  of the drone's Sa and Pa (73 and 110 Hz) under the final notes, falling and coming back. It is not a stop shape.
+
 - At 0.45–0.85 s after the main film's final sam (57.36–57.76 s), where the verifier's worst sat: in the full band,
-  13 falls become 0. Below 300 Hz, 37 become 24, the worst 12.03 dB becomes 7.23, and none is a stop shape. In round
+  13 falls become 0. Below 300 Hz, 37 become 24, the worst 12.03 dB becomes 7.23 (in the 24-bar score; in the film
+  that ships the worst is 13.35 dB, the drone's wave above), and none is a stop shape. In round
   1 the bayan's last ring, at 121 Hz (Dha −40 cents), was the strongest low partial there, 26 Hz from the bell's Sa
   (147 Hz), and the two roughened the sum. On Pa (110 Hz) it joins the drone's Sa and Pa, and what is left is their
   27 ms wave.
-- The main film's low stop shapes go from 28 to 1. The verifier traced the 28 to the closed strokes at 1.02 × Sa
-  beating with the ringing Sa. The one left (51.22 s, 4.65 dB, 28 dB under the band's loudest) is sounds meeting, by
-  the stems.
+- The main film's low stop shapes go from 28 to 1 in the 24-bar score (to 13 and 10 in the film that ships, above).
+  The verifier traced the 28 to the closed strokes at 1.02 × Sa beating with the ringing Sa. The one left (51.22 s,
+  4.65 dB, 28 dB under the band's loudest) is sounds meeting, by the stems.
 - The pilot's low stop shapes go the other way, from 4 and 9 to 11 and 11: at 16.73 s and 26.77–26.96 s (and 11.65
   s on the WhatsApp copy), falls of 4.0–6.1 dB, 22–29 dB under the band's loudest. The score has the same 11. Each is
   the dayan's Sa, now in tune, ringing down through a held Sa in opposite phase (the sitar's at 16.73 s, the drone's
@@ -814,8 +832,9 @@ The five pairs R1 asked for, and ten more. Between them, the three runs cover ev
 
 - The live `films/` has the bansuri's release fault and the rolls on the beat grid. The swap carries the fixes.
 - Every film scored before the end of this round should be scored and rendered again after the swap, the main film
-  `films-next/01-rajwada-dusk` included. The picture fixer rendered it at 01:51 from the sound as it stood mid-round
-  (its music.wav is from 01:41, before most of this round's changes).
+  `films-next/01-rajwada-dusk` included. *Corrected in round 3 (V2):* its music.wav was scored at 03:38 and encoded
+  at 03:40, on this round's final code; only its `out/stills` (01:47) were from before. (Written here at first: "the
+  picture fixer rendered it at 01:51 from the sound as it stood mid-round, its music.wav from 01:41".)
 - The brief's 6.1 sentence on the audio is in this round's doc_updates again; it has not been changed yet.
 
 ### Open questions for the art director (round 2)
