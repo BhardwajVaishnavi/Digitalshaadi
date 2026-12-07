@@ -125,8 +125,8 @@ Malayalam, Telugu and Gujarati are not read: see "Limits").
   line, once, after an unrelated change at the top of the card). That is why every import is checked.
   The visarga came through correctly on the S01 wedding's 6 December import, so it is not a fixed rule.
   Nor is a light weight the cause by itself: the S10 Haldi's invitation (Jost Light 300, 40 px, 13.1:1 on
-  its lemon wall) was erased with no text box, while the same setting came through on the S10 Wedding and
-  Mehendi (7 December 2026).
+  its lemon wall) was erased with no text box, while the same setting came through on the S10 Wedding,
+  Mehendi and Sangeet, the last in cream on a navy wall (7 December 2026).
 - **Marks kept in the art.** A lone mark can stay in the art instead of becoming text: the S04 wedding's
   invocation ੴ (Tiro Gurmukhi 56 px, saffron), and the plum middle dot between शुभ विवाह and Wedding in the
   D17 wedding's title (Anek Devanagari 56 px), whose line came back as two text boxes, one on each side of
