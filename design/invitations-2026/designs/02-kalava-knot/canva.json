@@ -1,0 +1,17 @@
+{
+  "wedding": {
+    "design_id": "DAHdFOp7RpQ",
+    "edit_url": "https://canva.link/xj9iryc970a36br",
+    "asset_id": "MAHdEzUbkKo",
+    "folder": "WEDDING",
+    "title": "S02 Kalava Knot · Wedding",
+    "text_ok": false,
+    "notes": "The wedding. Imported 7 December 2026 at 20:53 UTC from the upload of 19:56 (render of 05:57, re-rendered identical at 19:52). Every line came through as text, but the text check fails on three lines, recorded under fix_in_canva: the invocation's visarga came back as an ASCII colon (नम:), the time line's middle dot as a bullet (U+2022), and the venue's Lawns as 'Laws'. Everything else matches the card: both double dandas of the invocation are U+0965 (Tiro Devanagari Sanskrit 44 px), Pragya, Saurabh and every host and parent are spelt as on the card, and the date and times keep their digits (U+0031 in 21 and 11:15). On the card the invocation's inner span carries the margins 0 -.1978em 0 .0625em to close the gap before the closing ॥; Canva holds the line as plain text without them, about 1 per cent wider and centred about 11 px left of the card: check that gap in Canva. Text boxes: the hosts' line and the two invitation lines come back as one three-line box; the two parents' lines as one box, its ampersand plain; Pragya and Saurabh as one box each; the date and the time as one box each; the venue and the address as one two-line box. Typography is Canva's nearest match: the Bodoni Moda italic lines (the hosts, the invitation, both names at 140 px and the parents) come back in an upright roman didone, not in italic, within about 4 per cent of the card's widths; the roman date, time and address lines are within 1 per cent. The maroon ink is kept. Every line sits within about 10 px of the card's position (the hosts' and invitation lines up to 10 px higher, most centres about 6 px to the left), and the names sit exactly in place. At thumbnail size the figure 1 in 21 and 11:15 reads like an l on the card and the import alike; check the figures in Canva. The art is intact: the kalava cord border keeps its twist and its four rounded corners, and the cross cord with its knot, tails and side loops is exactly in place, with no smudge, halo or cut where the names were lifted (the grey shadow under the knot is the card's own). If Canva lacks Bodoni Moda or Tiro Devanagari Sanskrit, add them to the Brand Kit; setting the italic lines back in Bodoni Moda Italic means editing the design, which needs the user's approval. The card was not changed.",
+    "replaced": [],
+    "fix_in_canva": [
+      "॥ श्री गणेशाय नमः ॥, the invocation at the top (Tiro Devanagari Sanskrit 44 px, ink #5e1a1d, centred at y 251-295): Canva has an ASCII colon U+003A for the visarga ('नम:'); retype it as the visarga ः U+0903 so the line reads नमः, as on the card, with the user's approval.",
+      "Baraat 7:30 pm · Pheras at 11:15 pm, the time line (Bodoni Moda 40 px roman, ink #5e1a1d, centred at y 1286-1347): Canva has a bullet U+2022 between the two times; retype it as the middle dot · U+00B7, as on the card, with the user's approval.",
+      "Kesariya Vatika Marriage Lawns, the venue, first line of the venue-and-address box (Bodoni Moda 40 px roman, ink #5e1a1d, centred at y 1392-1453): Canva has 'Laws'; retype the word as Lawns, as on the card, with the user's approval."
+    ]
+  }
+}

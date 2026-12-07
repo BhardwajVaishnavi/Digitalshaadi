@@ -63,7 +63,9 @@ Malayalam, Telugu and Gujarati are not read: see "Limits").
 - **Visarga.** The visarga in नमः (U+0903) can come back as an ASCII colon (नम:). The text check reports
   it as missing. Retrying gives the same result, and small changes to the line only shuffle which
   characters are misread. Keep the import if every other line is right, and record the character in
-  canva.json under `fix_in_canva`: it is put right in Canva only with the user's approval.
+  canva.json under `fix_in_canva`: it is put right in Canva only with the user's approval. On the S02 wedding
+  (7 December 2026) it happened in Tiro Devanagari Sanskrit at 44 px, whose ॥ came through as U+0965, while
+  the same face at 40 px read the S08 wedding's visarga right, so the face alone does not decide it.
 - **Scripts the separation cannot read.** It reads Latin, Devanagari, Gurmukhi, Bengali and Urdu, but not Tamil,
   Malayalam, Telugu or Gujarati (7 December 2026: S06 and D15 for Tamil and Malayalam, D14 for Telugu, S07 for
   Gujarati, whose five lines all came back as Devanagari look-alikes, શુભ લગ્ન as ‘शुद्ध पृभ्त’). Such a line is
@@ -95,10 +97,15 @@ Malayalam, Telugu and Gujarati are not read: see "Limits").
   straight U+0027, on some cards and not others (S05). The text check reports the line; record the
   character under `fix_in_canva`. A retry can fix it but has also misread other lines (a name lost a
   letter), so keep the first import unless a retry is right in every line.
-- **Names can lose a letter.** The S05 host's name Mujtaba (Amiri italic 34 px) came back as ‘Mujaba’ on
+- **Words can lose a letter.** The S05 host's name Mujtaba (Amiri italic 34 px) came back as ‘Mujaba’ on
   two retries of the black Nikah and on the first import of the green patina Nikah, so it is not only a
-  retry's fault. The text check reports the line; read every name letter by letter and record a misread
-  one under `fix_in_canva`.
+  retry's fault, and the S02 wedding's venue Lawns (Bodoni Moda 40 px roman) came back as ‘Laws’. The text
+  check reports the line; read every name and place letter by letter and record a misread word under
+  `fix_in_canva`.
+- **A middle dot read as a bullet.** The S02 wedding's time line Baraat 7:30 pm · Pheras at 11:15 pm
+  (Bodoni Moda 40 px roman) came back with a bullet U+2022 for the middle dot U+00B7, while the S08
+  wedding's middle dot came through. The text check reports the line; record the character under
+  `fix_in_canva`.
 - **Small capitals read as digits.** In a small-caps cut the capital-height I and L can be read as the
   digit 1: the S04 wedding's label Milni (Alegreya SC 400, 40 px, tracked .06em) came back as ‘M11N1’,
   while Anand Karaj on the same line and the 96 px names in the same family came through. The text check
@@ -127,7 +134,9 @@ Malayalam, Telugu and Gujarati are not read: see "Limits").
   kept their smaller size. The other way round, a line with a word set in another size (D12's names line
   Aleena with Abin, ‘with’ smaller) comes back as one text box per run, placed as on the card. Upright
   cursives such as Cormorant Upright come back as an upright roman: the single-storey a becomes double-storey
-  and the f no longer drops below the line. None of this fails the text check. Write it in the
+  and the f no longer drops below the line. A true italic can come back upright too: every Bodoni Moda
+  italic line on the S02 wedding (the hosts, the invitation, the 140 px names, the parents) came back in an
+  upright roman didone, while the S08 wedding's italics stayed italic. None of this fails the text check. Write it in the
   card's canva.json `notes` (not `fix_in_canva`, which is for misread characters); a family editing the
   template sees correct words in a slightly plainer setting. Changing it means editing the Canva design,
   which needs the user's approval.
