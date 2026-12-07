@@ -51,7 +51,8 @@ You write the English lines; the facts come from the slate.
 - **Order** (most cards): blessing or invocation (if the tradition uses one) → hosts or invite line →
   the hero (the couple's names on the wedding card; the function's name on function cards) → parents
   (wedding card) → date → time → venue and city → one optional line (dress code, hashtag, a note).
-  Save-the-date: the names, "Save the date", the date as the hero, the city, "Invitation to follow".
+  Save-the-date: "Save the date" and the names (in either order; brief §3.1 puts "Save the date" first), the date
+  as the hero, the city, "Invitation to follow".
 - **Tone**: warm, natural Indian English, short. One invitation sentence per function card, no more.
   Avoid cliches ("two souls, one heart", "tying the knot", "happily ever after", "join us as we
   begin our forever"), exclamation marks, and anything that sounds translated. Follow the conventions in

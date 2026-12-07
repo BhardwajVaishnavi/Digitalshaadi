@@ -799,3 +799,13 @@ The verifier passed the slate with three coulds open (slate-verify.md, round 3).
 - Kept as built after review (no card change): S06's "Janani / & Aravind" on the Muhurtham (the parentage line under it
   resolves the "&"; the Varaverpu, which has no such line, now reads "Janani with Aravind"); D15's two honorific systems
   (each family in its own convention) and the Nischayathartham card without the groom's parents; D19's 13 June 2027.
+
+- S10 Marine Drive Deco, the Sangeet's invitation line: with the time line now "From 8 in the evening", the culture
+  fix "An evening of music and dance for" said "evening" twice in three lines, so the line goes back to the designer's
+  first "A night of music and dance for" (S10 verify V4). Card copy only; the slate gives no invitation line.
+- D20 Goan Azulejo, slate as built (S1 of the D20 fixes): the concept, `fonts.notes`, `palette.notes` and the
+  save-the-date's mood now describe the cards as built. The wedding's names are 140 px and its date SemiBold 56 px;
+  "son of" sits in italic over the groom's parents' line; the save-the-date sets "Save the date" above the names, and
+  the 3 × 3 panel carries "Saturday" and "January 2028" in italic 400 at 64 px round a cobalt "8" at 200 px. The pair
+  now has two ladders (140 / 56 / 40 and 200 / 150 / 64 / 40) instead of one. PRODUCTION.md's save-the-date order
+  now allows "Save the date" before the names, as brief §3.1 gives it.

@@ -532,3 +532,181 @@ The final render (`render-design.cjs`, with PDFs) has **0 problems and 0 warning
   - the save-the-date "ground" #f4f3ee equals the tile glaze.
 
 Memory: none was used.
+
+## Art director's rulings (7 December 2026), round 2
+
+V3 is applied as ruled: the day and the month are now Crimson Pro italic 400 at 64 px, and the panel's joints run through
+them. S1, I1 and E1 change nothing in this design's folders:
+- S1 is the art director's edit of the slate;
+- I1's three checks need the site registry and Canva, at import;
+- E1 is central engine code.
+
+Each is recorded below with what it still needs.
+
+Files changed: `designs/20-goan-azulejo/save-the-date.html` only (the `.stack` size, the `.d56` rule and its two spans,
+the `dateInk` boxes and the font list). The outputs that `render-design.cjs` and the two contact-sheet runs write were
+regenerated.
+
+The wedding card is untouched: its full and art renders are pixel-identical to those before this round (maximum
+difference 0). On the save-the-date only the panel changed.
+
+No slate fact or script line changed. The save-the-date's lines are word for word as before: "Save the date",
+"Leanne & Craig", "Saturday", "8", "January 2028", "Siolim, Goa" and "Invitation to follow". The date guard passes:
+8 January 2028 is a Saturday.
+
+The final render (`render-design.cjs`, with PDFs) has **0 problems and 0 warnings**.
+
+### V3 · should · save-the-date · the day and the month across the joints: applied as ruled
+- **The code, before → after.**
+  - `.d56{font-size:56px;line-height:70px}` → `.d64{font-size:64px;line-height:80px}`, and the day's and the month's
+    spans `d56 it` → `d64 it`.
+  - `.stack{font-size:56px}` → `64px`. It moves nothing: the "8" is still ink x 499–579, y 1039–1157. The QA now
+    reports the date at 64 px (it said 56).
+  - The font list: `'italic 400 56px "Crimson Pro"'` → `'italic 400 64px "Crimson Pro"'`.
+  - `dateInk`: `[[439, 908, 640, 970], [493, 1033, 585, 1163], [378, 1241, 690, 1298]]` →
+    `[[426, 903, 653, 971], [493, 1033, 585, 1163], [356, 1237, 711, 1299]]`, the new ink plus about 6 px.
+  - Kept: the baselines 952, 1156 and 1280; the "8" (Crimson Pro 400, 200 px, cobalt);
+    `AZ.groutCut(date, [[446, 450], [630, 634]], [])`; the guard.
+- **Measured on the render** (the full render against the text-free art):
+  - "Saturday": x 445–634 (190 px), y 914–964 → **x 432–647 (216 px), y 909–966**. 14 px of the word now lies
+    beyond the left joint (x 446–450) and 13 px beyond the right one (x 630–634), the ruling's "14 px inside each end".
+    - The left joint crosses the "S" three times: its top terminal, its spine and its foot.
+    - The right joint crosses the "y" where its two arms meet, above the tail.
+  - "January 2028": x 384–684, y 1247–1292 → **x 362–705, y 1242–1294**.
+    - The left joint crosses the arch of the "n", between its stems. It used to fall in the gap after the "a".
+    - The right joint crosses the top and the foot of the "0", just inside its right side. It used to fall between the
+      "0" and the "2".
+  - **The glaze round the lettering.** The inner rules are at y 858–860 and 1335–1337, and x 300–302 and 777–779.
+    - The day has 48 px of glaze above its ink and 37 px below it, to the grout (before: 53 and 39).
+    - The month has 50 px above and 40 px below (before: 55 and 42), and is 59 and 71 px from the side rules.
+  - **Brief 6.4.** The date's ink is at y 909–1294, inside y 600–1300, and at x 362–705.
+- **Where a joint meets a stroke at a shallow angle**, a 1 px edge of the stroke shows beside the joint:
+  - at the "n", a 1 × 2 px point at x 450, y 1273–1274;
+  - at the "y", the right joint runs down the stroke for about 12 px and leaves 1 px of it on each side (x 629,
+    y 930–939; x 634, y 938–949).
+
+  The nameplate's crossings leave 1 px points of the same kind, beside the joint at x 538–542 in "Leanne" and "Craig".
+  - At 4× the "y" reads as the nameplate's "Leanne" does: the stroke goes under the grout and comes out the other side.
+  - At 1:1 it is a hairline. On the phone it does not show.
+
+  So I kept the ruled geometry and did not nudge the word.
+- **The glaze pools (C3 kept).** The wider month box clears two pools in the bottom row:
+  - the bottom-left tile's pool, the brightest in the panel (245.4 against the field's 242.9). At 56 px it sat about
+    55 px left of the "J", and the "J" now starts 22 px further left;
+  - one of the bottom-right tile's two pools.
+
+  Every pool is still drawn from the generator, so nothing else moved.
+  - The text-free art differs from the one before this round only in those two tiles (x 274–812, y 1242–1338), and by
+    at most 4 levels.
+  - Within 12 px of the date's ink, every 12 px cell of glaze reads 242.9, the field's median.
+  - At 1:1 the panel's glaze looks as before. Only a luminance stretch (236–248) shows the change.
+- **By eye**, on the whole card and on the phone render.
+  - At 56 px, "Saturday" read as boxed into the top-centre tile, its "S" and "y" kissing the joints. The month's
+    joints sat in the gaps between letters.
+  - At 64 px the day reads as painted across the top row, from the left tile to the right one, the way the names are
+    painted across the nameplate. The month is cut through its letters, not between them.
+  - The date still reads at a glance on the phone: "Saturday / 8 / January 2028".
+  - The hierarchy holds: the names at 150 px, the "8" at 200 px, the day and the month at 64 px, the rest at 40 px.
+- **design.json.** The concept keeps ", the joints running through the day and the month": at 64 px it is true. The
+  ruling's other branch (cutting the clause) was only for keeping 56 px.
+- **The site block.** The card's measured text zone is {18, 23, 63, 58} before and after, and `check.json` is
+  identical. The textZone {22.5, 28.5, 55, 60} was fitted against the cross tile, the panel and the plinth. None of them
+  moved, so it stands.
+- **The ladder.** The save-the-date now sets 200 / 150 / 64 / 40.
+  - The wedding is unchanged at 140 / 56 / 40.
+  - So the pair no longer shares the 56 px date size that C4 matched. The styles already differed: SemiBold roman on
+    the wedding, italic on the save-the-date.
+  - The rulings change nothing else on the cards, so the wedding's date stays 56 px, as the verifier assumed. See S1.
+
+### S1 · could · slate: not done here (the art director's)
+`art-direction/slate.json` is shared, and a finisher may not edit it; `SLATE.md` is generated from it. For the art
+director, with V3 applied, the parts that still describe the old card would read:
+- **The concept's last sentence.** The cross tile, then "Save the date" (Crimson Pro italic 400, 40 px, cobalt) above
+  "Leanne & Craig" (Corinthia 150 px, 652 px of ink, y 600–744). Then the 3 × 3 panel of 180 px tiles (x 262–818,
+  y 820–1376): "Saturday" and "January 2028" in Crimson Pro italic 400 at 64 px, painted across the joints round a cobalt
+  "8" (Crimson Pro 400, 200 px) alone on the centre tile. Then "Siolim, Goa" and "Invitation to follow".
+  - Today the sentence puts the names before "Save the date", and has "one 480 px tile (y 820–1300)" and "Crimson Pro
+    SemiBold".
+- **fonts.notes.**
+  - "on the save-the-date tile “Saturday” and “January 2028” in SemiBold at 56 px around an “8” at 200 px" → the panel,
+    italic 400 at 64 px, the "8" cobalt 400.
+  - The ladder "200 / 150 / 56 / 40" → 200 / 150 / 64 / 40 for the save-the-date.
+  - The wedding's sizes are off that ladder too. The same notes still say the nameplate's names are 150 px (they are
+    140, C11) and "the wedding card’s date in SemiBold at 40 px" (it is 56, C4).
+- **cards[1].mood**: "One tile, one date" → nine tiles.
+- **palette.notes**: "the save-the-date tile’s glaze" → the panel's glaze.
+
+### I1 · could · both cards · the import checks: not done (import time)
+- **The site render.** `npm run render:sample -- goan-azulejo` still cannot run here.
+  - "goan-azulejo" is not in `src/lib/templates/registry`: no file under `src/` names it.
+  - `scripts/render-sample.mts` takes its template from `templateOrDefault`, so it would render the default template.
+    It also needs the dev server on localhost:3000, and it writes to `tmp-render/` at the repository root.
+  - Registering the design means editing shared files.
+
+  The wedding's zone stays {22, 20.6, 56, 52}. For the importer: run it with the CHRISTIAN sample. If the invite line
+  sits on the plate's filete, lower that zone's `y` by 0.5–1% and check that the names stay on the glazed field.
+- **Canva and the grout cut (C13).** `canva-textcheck.cjs` compares a card's `qa.json` with the `design_content` that
+  Canva's read-design returns after an import, and finishers never use Canva.
+  - For the importer: the save-the-date's date is now cut by the joints through four letters (the "S", the "y", the "n"
+    and the "0"), as the wedding's names are.
+  - Run the check on both cards, and look at the separated background under the names and the date at 100%.
+  - If the check fails, import a copy rendered with the grout mask off and note it in `canva.json`.
+- **Crimson Pro in Canva.** This is Canva too, so it is for the importer. Upload the Crimson Pro OFL files to the Brand
+  Kit if Canva lacks the font (the slate's fallback is EB Garamond).
+
+### E1 · could · main film and save-the-date cut · the engine: not done (central)
+Both are shared code, and the ruling itself leaves nothing for this design's folders:
+- `films/_engine`: a one-card main film should not rebuild the card per scene;
+- `cutBars()` in `films/make-film.cjs`: a 1-bar close for cuts below 80 BPM.
+
+This round's sheets show both still open. The main film empties the plate and inks the names again at 10 s and 20 s,
+and the cut runs 16.333 s (2 + 2 bars at 72 BPM).
+
+### Render and films
+- **Render.** `render-design.cjs` with PDFs: 0 problems, 0 warnings, no design problems or warnings.
+  - The wedding's full and art renders are pixel-identical to those before this round.
+  - On the save-the-date the text changed only inside the panel (x 295–796, y 908–1317), and the art only in the two
+    bottom tiles' pools.
+  - The QA reports the date element at 64 px, contrast 11.85:1.
+- **Cut.** `make-film.cjs --cut save-the-date --contact-only`: 16.333 s, `warnings: []`.
+  - Frame 0 holds the cross tile, "Leanne & Craig" and the whole panel, with "Saturday" and "January 2028" cut by the
+    joints (checked at 2×).
+  - "Save the date" arrives at 1 s, "Siolim, Goa" at 2 s and "Invitation to follow" at 3 s, and the end is held.
+  - Nothing is doubled or cut off, and the cross and the panel never move.
+- **Main film.** `make-film.cjs --contact-only`: 29.667 s, `warnings: []`. It is unchanged, because the wedding is
+  unchanged.
+  - Frame 0 holds the cross, the names and the date, and the lines arrive in group order.
+  - The close holds the names and the date.
+
+### Looked at in this round
+- The save-the-date once, and its phone render once.
+- Crops:
+  - the panel's top and bottom rows at 1:1, before and after;
+  - the four joint crossings at 3×, with an ink map of each;
+  - the "y" at 4×, beside the nameplate's crossings ("Leanne" at 1:1 and 4×, "Craig" at 4×);
+  - a 236–248 luminance stretch of the panel's glaze, before and after;
+  - the cut's frame 0 at 2×.
+- Both contact sheets, once each.
+- Measured:
+  - every line's ink, and every line's words against the slate;
+  - the 1 px edges beside the joints, on both cards;
+  - the glaze within 12 px of the date;
+  - both cards' pixel differences against the renders before this round;
+  - `check.json` and the QA.
+
+### Slate issues (text kept as the slate gives it)
+- **The save-the-date's type.** `fonts.notes` gives "Saturday" and "January 2028" "in SemiBold at 56 px" and the ladder
+  200 / 150 / 56 / 40. They are now italic 400 at 64 px, and the save-the-date's ladder is 200 / 150 / 64 / 40 (S1).
+- **The pair's sizes.** Across both cards the sizes are 200 / 150 / 140 / 64 / 56 / 40: four on the save-the-date and
+  three on the wedding. "One ladder of four sizes" no longer describes the pair.
+- **S1's other three** (the concept's last sentence, `cards[1].mood`, `palette.notes`) are unchanged in the slate and
+  still describe the single tile.
+- **Still carried:**
+  - the wedding's date is 56 px at baseline 1196 (the slate says 40 px "by y 1160");
+  - the nameplate's names are 140 px (the slate says 150);
+  - the slate breaks the groom's parents "son of Mr. Savio & / Mrs. Conceição Menezes"; the card sets "son of" over the
+    whole line (W1);
+  - the request line is 37 characters;
+  - the save-the-date "ground" #f4f3ee equals the tile glaze.
+
+Memory: none was used (this session's memory holds no notes).

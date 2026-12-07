@@ -192,3 +192,13 @@ The ruling calls the new line five characters longer. It is six (15 → 21), and
   - The Haldi and Mehendi `venue` fields still print over two lines (C5).
 - `S10-design.md` (§6.2 "The four cards" and §6.3 "Words") still quotes "From 8 at night" as the slate's line at the
   time of the plan. It is left as the record of the plan, and this section supersedes it.
+
+## Art director, after the AD verify (7 December 2026)
+
+- **V4 applied.** The Sangeet's invitation line is "A night of music and dance for" again (30 characters, the
+  designer's first line), so the card no longer says "evening" twice above "From 8 in the evening". Same element:
+  class "tx light", data-role invite, data-group 2, top 709 px.
+- **Render.** `render-card.cjs` on the Sangeet: 0 problems, 0 warnings. Looked at the phone render and a 1:1 crop of
+  the text block: the line centres under the plate as before, and the block reads "Sangeet / A night of music and
+  dance for / Zenobia & Neil / Friday, 11 February 2028 / From 8 in the evening".
+- **Film.** Not re-run here: every film is re-rendered on the fixed engine, and the line's only change is its words.
