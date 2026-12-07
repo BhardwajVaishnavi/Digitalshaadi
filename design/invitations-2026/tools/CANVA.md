@@ -113,7 +113,9 @@ Malayalam, Telugu and Gujarati are not read: see "Limits").
 - **The double danda read as Latin letters or bars.** On the S09 wedding the invocation's ॥ (U+0965; Eczar
   500, 34 px) came back on both sides as ‘II’ (two U+0049), with the Devanagari between them right, its
   visarga included; on the D18 wedding (Vesper Libre 40 px) as ‘||’ (two U+007C), and there the visarga of
-  नमः came back as a colon too (7 December 2026). The same marks came through as U+0965 in Tiro Devanagari
+  नमः came back as a colon too (7 December 2026); and on the D11 wedding (Yatra One 44 px) as ‘II’ again, with
+  the visarga as a colon, though Canva's face draws both so like ॥ and ः that the thumbnail does not show it.
+  The same marks came through as U+0965 in Tiro Devanagari
   Hindi at 34 px (S01), in Tiro Devanagari Marathi at 44 px (D13), in Anek Devanagari at 44 px (the end
   of Kabir's line on the D17 wedding) and in Tiro Devanagari Sanskrit at 40 px (the S08 wedding's
   invocation, its visarga U+0903 included), so it depends on the face. The text

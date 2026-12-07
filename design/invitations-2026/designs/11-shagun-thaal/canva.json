@@ -1,0 +1,15 @@
+{
+  "wedding": {
+    "design_id": "DAHdFQSe9vc",
+    "edit_url": "https://canva.link/0cey8osu5idoif6",
+    "asset_id": "MAHdFDBK8IE",
+    "folder": "WEDDING",
+    "title": "D11 Shagun Thaal · Wedding",
+    "text_ok": false,
+    "notes": "The wedding. Imported 7 December 2026 at 21:54 UTC from the upload of 20:58 (render of 05:30, re-rendered identical at 20:53); the separation went through on the first call of the window and completed at the first poll. Every line came through as text with the card's words except the invocation, recorded under fix_in_canva: in Yatra One 44 px both double dandas came back as 'II' (two Latin capital I's, U+0049, for each ॥ U+0965) and the visarga of नमः as an ASCII colon, though Canva's face draws them so like the card's marks that the thumbnail does not show it. The title शुभ विवाह (Yatra One 96 px) matches the card code point for code point; the time line keeps its middle dot (U+00B7); Mehak, Sahil and every host and parent are spelt as on the card; and the address reads Chhatarpur, New Delhi. Text boxes: the hosts' line and the two invitation lines come back as one three-line box; Mehak, with and Sahil as three boxes in the card's order; the two parents' lines as one box, its ampersand plain; the date and the time as one box each; the venue and the address as one two-line box. Typography is Canva's nearest match: the invocation is about 6 per cent narrower than the card's and the title about 4 per cent; the Spectral italic lines come back in a wider italic with a different ampersand, the hosts' line 4 per cent and the two invitation lines 8 to 9 per cent wider; the names are within 1 per cent of the card's width in a display serif close to DM Serif Display; the parents', time, venue and address lines are within 3 per cent; the Spectral SemiBold date is in a bold about 5 per cent narrower. The cream ink is kept. Every line sits within about 6 px of the card's position (up to 6 px higher), with most centres 6 to 11 px to the left. The art is intact: the silver thaal with its lighter rim and fibre, the two red-and-ivory chooda stacks with their gold kangans and kaliras, and the red cloth with its gold border and turned corner are as on the card, and the maroon ground shows no smudge, halo or patch where the text was lifted. If Canva lacks Yatra One, DM Serif Display or Spectral, add their OFL files to the Brand Kit (that needs the user's approval). The card was not changed.",
+    "replaced": [],
+    "fix_in_canva": [
+      "॥ श्री गणेशाय नमः ॥, the invocation at the top (Yatra One 44 px, ink #f6e9d6, centred at y 164-229): Canva has 'II श्री गणेशाय नम: II', with two Latin capital I's (U+0049 U+0049) for each double danda ॥ (U+0965) and an ASCII colon U+003A for the visarga ः (U+0903). Retype both ॥ and the visarga as on the card, with the user's approval."
+    ]
+  }
+}
