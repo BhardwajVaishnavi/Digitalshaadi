@@ -785,3 +785,17 @@ The verifier passed the slate with three coulds open (slate-verify.md, round 3).
 - **S03, fonts.notes.** “Sangeet Sondhya” is now set on two lines, “Sangeet” over “Sondhya” (400 and 445 px at 130 px, breaking at the space), so it centres in the bare floor clear of the alpana instead of needing the floor bare from x 140 to x 1008 for an 867 px line. “Anirban” is 410 px in the named Fraunces 144pt Soft cut (402 px was the cut without SOFT).
 - **D16, craft_system.** The save-the-date's killer bars now have their own spec in the brief, not only in this file's “Left open”: the wedding card's five 3 px wavy bars on an 11 px pitch, waves in step, about 6 px crest to trough on a 40 px wavelength, running out from the postmark ring and cut at the stamp's edge.
 - **D14, fonts.notes.** Sorts Mill Goudy's figures are old-style by default: the details now say lnum, and that with lnum the 4 and the 7 still dip 6–8% below the baseline (about 3 px at 44 px).
+
+## Art director's rulings after production verify (7 December 2026)
+
+- S10 Marine Drive Deco: the Sangeet's and the Reception's time_line "From 8 at night" becomes "From 8 in the evening"
+  (the culture review's note: "at night" reads as a calque of "raat 8 baje se"). Both cards are reset to the new line
+  and re-verified.
+- D20 Goan Azulejo: the save-the-date's single 480 px date tile (about 40 cm on a wall of 15 cm tiles) breaks the tile
+  module, so it becomes a 3 × 3 panel of the wall's own 180 px tiles with the "8" alone on the centre tile and the day
+  and month painted across the grout; "Save the date" moves above the names (brief §3.1's order), and the wedding
+  card's cross tile is added at the top so the pair reads as one wall. The concept, craft_system and the save-the-date
+  event's notes now say so.
+- Kept as built after review (no card change): S06's "Janani / & Aravind" on the Muhurtham (the parentage line under it
+  resolves the "&"; the Varaverpu, which has no such line, now reads "Janani with Aravind"); D15's two honorific systems
+  (each family in its own convention) and the Nischayathartham card without the groom's parents; D19's 13 June 2027.
