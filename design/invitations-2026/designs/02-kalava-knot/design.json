@@ -172,6 +172,7 @@
     "preset": "bhupali-santoor",
     "tonic": "E",
     "seed": 7,
+    "bpm": 84,
     "transition": "fade",
     "arch": null,
     "particles": {

@@ -10,7 +10,7 @@
   "preset": "pahadi-bansuri",
   "tonic": "D",
   "seed": 37,
-  "bpm": 84
+  "bpm": 88
  },
  "style": {
   "transition": "arch",
@@ -26,7 +26,7 @@
   },
   "paper": "#29324a",
   "gold": "#e4a03c",
-  "transition_s": 0.893,
+  "transition_s": 0.852,
   "name_reveal": "main",
   "pace": {
    "line": 0.7,
@@ -87,5 +87,5 @@
    "bars": 2
   }
  ],
- "duration": 65.866667
+ "duration": 63.0
 }

@@ -70,13 +70,16 @@ const length = (file) => {
     // the message a family sends with the WhatsApp copy (written beside the film: films/<folder>/whatsapp-message.txt)
     const msgFile = path.join(IV, 'films', folder, 'whatsapp-message.txt');
     const message = !args.includes('--no-films') && fs.existsSync(msgFile) ? fs.readFileSync(msgFile, 'utf8').trim() : '';
+    // and the save-the-date cut's own message (it goes out months earlier, with the cut)
+    const cutMsgFile = path.join(IV, 'films', `${folder}-save-the-date`, 'whatsapp-message.txt');
+    const cutMessage = !args.includes('--no-films') && fs.existsSync(cutMsgFile) ? fs.readFileSync(cutMsgFile, 'utf8').trim() : '';
     const companion = (meta.cards || []).map((c) => c.function).find((f) => f === 'ENGAGEMENT' || f === 'SAVE_THE_DATE');
     designs.push({
       id: s.id || '', folder, slug: meta.slug, title: meta.title, concept: meta.concept || '',
       community: s.community || meta.region || '', tradition: s.tradition || (Array.isArray(meta.traditions) ? meta.traditions[0] : 'UNIVERSAL'),
       styleLabel: STYLE[meta.style] || '', kindLabel: meta.kind === 'suite' ? KIND.suite : KIND[companion] || '',
       credits: (meta.credits || []).map((k) => `${k.title || 'museum piece'}, ${k.museum || ''} (${/cc0/i.test(String(k.license_value)) || k.license_value === true ? 'CC0' : 'public domain'})`),
-      cards, films, message,
+      cards, films, message, cutMessage,
     });
   }
   const json = JSON.stringify({ designs }).replace(/</g, '\\u003c');

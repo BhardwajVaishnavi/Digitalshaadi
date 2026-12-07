@@ -172,7 +172,8 @@ const designHtml = (d) => {
   const credits = (d.credits || []).map((k) => esc(k)).join('; ');
   const sents = String(d.concept || '').split(/(?<=[.!?])\s+(?=[A-Z“"])/);
   const lead = sents.slice(0, 2).join(' '), more = sents.slice(2).join(' ');
-  const msg = d.message ? `<details class="msgbox"><summary>The WhatsApp message that goes with the film</summary><pre class="msg">${esc(d.message)}</pre><div class="row"><button type="button" class="save" data-copy>Copy the message</button><span class="status" data-copied></span></div></details>` : '';
+  const msgBox = (text, which) => `<details class="msgbox"><summary>The WhatsApp message that goes with the ${which}</summary><pre class="msg">${esc(text)}</pre><div class="row"><button type="button" class="save" data-copy>Copy the message</button><span class="status" data-copied></span></div></details>`;
+  const msg = (d.message ? msgBox(d.message, d.cutMessage ? 'wedding film' : 'film') : '') + (d.cutMessage ? msgBox(d.cutMessage, 'save-the-date film') : '');
   return `<article class="design" id="${esc(d.slug)}"><div class="dhead"><span class="no">${esc(d.id)}</span><h2>${esc(d.title)}</h2></div>
   <p class="meta">${esc([d.community, d.styleLabel, d.kindLabel].filter(Boolean).join(' · '))}</p>
   <div class="spread" style="--n:${d.cards.length + films.length}"><div class="cards">${all.filter((c) => c.d === d).map((c) => tile(c, c.headline)).join('')}</div>${film}</div>

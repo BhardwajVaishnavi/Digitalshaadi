@@ -9,7 +9,8 @@
  "music": {
   "preset": "bhupali-santoor",
   "tonic": "E",
-  "seed": 7
+  "seed": 7,
+  "bpm": 84
  },
  "style": {
   "transition": "fade",
@@ -25,7 +26,7 @@
   },
   "paper": "#f7efe1",
   "gold": "#b8913a",
-  "transition_s": 0.9,
+  "transition_s": 0.893,
   "name_reveal": "main",
   "pace": {
    "line": 0.7,
@@ -86,5 +87,5 @@
    "bars": 2
   }
  ],
- "duration": 66.0
+ "duration": 63.0
 }

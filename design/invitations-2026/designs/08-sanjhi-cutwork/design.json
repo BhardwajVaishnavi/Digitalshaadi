@@ -186,6 +186,7 @@
   "preset": "bhupali-santoor",
   "tonic": "F",
   "seed": 61,
+  "bpm": 84,
   "transition": "fade",
   "arch": null,
   "particles": {

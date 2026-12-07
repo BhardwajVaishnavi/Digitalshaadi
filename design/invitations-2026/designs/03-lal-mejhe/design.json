@@ -174,7 +174,7 @@
  "film": {
   "preset": "khamaj-bansuri",
   "tonic": "G",
-  "bpm": 84,
+  "bpm": 88,
   "seed": 23,
   "transition": "mandala",
   "arch": null,
