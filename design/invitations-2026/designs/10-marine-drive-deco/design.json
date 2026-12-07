@@ -1,0 +1,184 @@
+{
+ "slug": "marine-drive-deco",
+ "title": "Marine Drive Deco",
+ "kind": "suite",
+ "concept": "Marine Drive’s 1930s Art Deco apartment fronts, drawn flat as a measured elevation and printed in flat inks: a pastel lime-plaster wall carries the text, a brass ship-rail crowns it (three 5 px tubes 30 px apart on stanchions every 120 px; the top tube’s ends bend down one module round to the deck as the end posts just past the card’s edges, so the card crops the bends and the rail reads as the roof parapet, and the lower tubes die into the bends), three incised speed-line grooves run along the rail’s deck and again above the plinth, where the brass strip makes the fourth line of the same 12 px rhythm, and a terrazzo plinth with brass divider strips grounds the card. Each function re-times the same façade by repainting the wall for its hour and adding one flat detail: rose plaster for the wedding, a noon sun for the Haldi, palm-frond shadows for the Mehendi, lit portholes on an ink-blue night wall for the Sangeet and a dusk sea line on sea-grey for the Reception. It is a modern Indian language that belongs to no single faith, right for a Parsi and Sindhi city couple, so the cards carry no invocation. The principles it draws on: a city drawn as public architecture rather than a named building, hotel or religious site; construction on a 90 px module, 12 across, with every element measured (rail pitch 30 px, stanchions every 120 px, strips every 360 px at the midpoints of the rail’s bays); flat-ink economy; brass printed as flat ochre with a darker tone along each tube’s lower edge, never foil; and Limelight’s stepped, high-waisted capitals, the lettering of Bombay’s Deco cinemas, for the names and the building’s name plate, with Jost for every figure and detail. It does not read as AI-made because generated ‘art deco’ is black-and-gold Gatsby fans, glowing sunbursts and chrome, while this is an orthographic survey drawing of a real Bombay building type with no gradient, glow, perspective or shading: every line sits on the module, every terrazzo chip is an angular convex stone of 4–7 sides placed by rule (three sieve sizes dropped largest first, each at least 3 px clear of every other chip and of the strips by an exact polygon test, seeded; black only as small pepper), and its only imperfections are those of print and plaster (a fixed plate offset, one grain, a 3 % float texture).",
+ "style": "MODERN",
+ "traditions": [
+  "UNIVERSAL"
+ ],
+ "region": "Mumbai (Marine Drive and Churchgate)",
+ "fonts": [
+  "Limelight",
+  "Jost"
+ ],
+ "palette": {
+  "paper": "#efd3cf",
+  "ink": "#1d1b1e",
+  "accent": "#8a5a26",
+  "others": [
+   "#c9a25a",
+   "#9c8f86",
+   "#e9e4dc",
+   "#b0736a",
+   "#6a4419",
+   "#f2e2a0",
+   "#cfe2d2",
+   "#1d2a48",
+   "#f1e9d8",
+   "#c8d1da"
+  ],
+  "per_function": {
+   "wedding": {
+    "ground": "#efd3cf",
+    "ink": "#1d1b1e",
+    "accent": "#8a5a26"
+   },
+   "haldi": {
+    "ground": "#f2e2a0",
+    "ink": "#1d1b1e",
+    "accent": "#8a5a26"
+   },
+   "mehendi": {
+    "ground": "#cfe2d2",
+    "ink": "#1d1b1e",
+    "accent": "#8a5a26"
+   },
+   "sangeet": {
+    "ground": "#1d2a48",
+    "ink": "#f1e9d8",
+    "accent": "#c9a25a"
+   },
+   "reception": {
+    "ground": "#c8d1da",
+    "ink": "#1d1b1e",
+    "accent": "#8a5a26"
+   }
+  },
+  "notes": "Brass #8a5a26 (4.17:1 on rose) is for the rail, strips, rims and Limelight at 80 px or more only; #6a4419 is its darker lower-edge tone. Terrazzo: grey #9c8f86, dusty rose #b0736a and black #1d1b1e chips (black only as fine pepper: 6 % of the smallest chips, up to 10 px across) on white cement #e9e4dc; the Reception’s white terrazzo uses #f7f4ee, #9c8f86, #c9c2b8 and black. Grooves are the wall at 76 % (#b6a09d on rose; on the night wall the cream mixed in at 16 %, #3f495f). The source of truth for every card's colours is MD.palette() in assets/marine.js, mirrored in assets/marine.css. At night (the Sangeet) the plinth is re-timed with the wall: cement, chips and sand mixed halfway to the night plaster (cement #838792, grey #5d5d67, rose #674f59, black #1d2333), the strips in the night brass #c9a25a. The Reception’s dusk sea line is the dusty rose #b0736a (in brass, low on the wall, it read as one more brass rule)."
+ },
+ "cards": [
+  {
+   "function": "WEDDING",
+   "file": "wedding.html",
+   "headline": "The Wedding",
+   "site": {
+    "lettering": "bold",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#1d1b1e",
+     "soft": "#5b4744",
+     "accent": "#6a4419",
+     "accent2": "#e9e4dc"
+    }
+   }
+  },
+  {
+   "function": "HALDI",
+   "file": "haldi.html",
+   "headline": "Haldi",
+   "site": {
+    "lettering": "bold",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#1d1b1e",
+     "soft": "#5e4a1c",
+     "accent": "#6a4419",
+     "accent2": "#e6d798"
+    }
+   }
+  },
+  {
+   "function": "MEHENDI",
+   "file": "mehendi.html",
+   "headline": "Mehendi",
+   "site": {
+    "lettering": "bold",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#1d1b1e",
+     "soft": "#3e4f42",
+     "accent": "#6a4419",
+     "accent2": "#bed0c1"
+    },
+    "textZone": {
+     "x": 10,
+     "y": 36,
+     "w": 80,
+     "h": 45
+    }
+   }
+  },
+  {
+   "function": "SANGEET",
+   "file": "sangeet.html",
+   "headline": "Sangeet",
+   "site": {
+    "lettering": "bold",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#f1e9d8",
+     "soft": "#b9c2d4",
+     "accent": "#c9a25a",
+     "accent2": "#3f495f"
+    }
+   }
+  },
+  {
+   "function": "RECEPTION",
+   "file": "reception.html",
+   "headline": "Reception",
+   "site": {
+    "lettering": "bold",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#1d1b1e",
+     "soft": "#47505c",
+     "accent": "#6a4419",
+     "accent2": "#f7f4ee"
+    },
+    "textZone": {
+     "x": 12,
+     "y": 24,
+     "w": 76,
+     "h": 52
+    }
+   }
+  }
+ ],
+ "film": {
+  "preset": "charukeshi-santoor",
+  "tonic": "Bb",
+  "seed": 88,
+  "bars": {
+   "wedding": 3
+  },
+  "transition": "fade",
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "haldi": "none",
+   "mehendi": "none",
+   "sangeet": "none",
+   "reception": "none",
+   "close": "none"
+  },
+  "paper": "#efd3cf",
+  "gold": "#8a5a26",
+  "parallax": 0,
+  "vignette": 0,
+  "shimmer": 0,
+  "grain": 0.02
+ },
+ "credits": []
+}

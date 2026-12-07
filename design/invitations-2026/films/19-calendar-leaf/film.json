@@ -1,0 +1,47 @@
+{
+ "title": "Calendar Leaf: e-invitation",
+ "slug": "19-calendar-leaf",
+ "formats": [
+  "9x16"
+ ],
+ "open_card": "wedding",
+ "close_card": "wedding",
+ "music": {
+  "preset": "kafi-dholak",
+  "tonic": "C",
+  "seed": 149
+ },
+ "style": {
+  "transition": "fade",
+  "arch": "pointed",
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "save-the-date": "none",
+   "close": "none"
+  },
+  "paper": "#f3f1eb",
+  "gold": "#8a8985",
+  "transition_s": 0.721,
+  "vignette": 0,
+  "grain": 0.02,
+  "parallax": 0,
+  "shimmer": 0
+ },
+ "timeline": [
+  {
+   "scene": "open",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "wedding",
+   "bars": 5
+  },
+  {
+   "scene": "close",
+   "bars": 3
+  }
+ ],
+ "duration": 28.385
+}

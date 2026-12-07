@@ -1,0 +1,52 @@
+{
+ "title": "Paithani Shot Silk: e-invitation",
+ "slug": "13-paithani-shot-silk",
+ "formats": [
+  "9x16"
+ ],
+ "open_card": "wedding",
+ "close_card": "wedding",
+ "music": {
+  "preset": "charukeshi-santoor",
+  "tonic": "E",
+  "seed": 91
+ },
+ "style": {
+  "transition": "fade",
+  "arch": "pointed",
+  "particles": {
+   "open": "none",
+   "engagement": "none",
+   "wedding": "none",
+   "close": "none"
+  },
+  "paper": "#24502f",
+  "gold": "#e0b04c",
+  "transition_s": 0.9,
+  "vignette": 0,
+  "grain": 0.02,
+  "parallax": 0,
+  "shimmer": 0
+ },
+ "timeline": [
+  {
+   "scene": "open",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "engagement",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "wedding",
+   "bars": 3
+  },
+  {
+   "scene": "close",
+   "bars": 2
+  }
+ ],
+ "duration": 36.846
+}

@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Kalava Knot · Mehendi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Rozha+One&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/kalava.js"></script>
+<style>
+  :root{ --paper:#434e24; --ink:#f6eedc; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--paper)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--ink);
+      font-family:'Bodoni Moda',serif;font-weight:400;font-size:40px;line-height:62px;
+      font-optical-sizing:none;font-kerning:normal;font-variant-ligatures:common-ligatures}
+  .it{font-style:italic}
+  .name{font-size:140px;line-height:154px}
+  .title{font-family:'Rozha One',serif;font-size:150px;line-height:1.55}
+  [data-role="date"],[data-role="time"]{font-variant-numeric:lining-nums}
+</style></head><body>
+<main id="card" data-function="MEHENDI">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="frame" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="knot" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx title" lang="hi" data-role="title" data-group="1" style="top:701px">मेहंदी</div>
+  <div class="tx it" data-role="invite" data-group="2" style="top:935px">An afternoon of henna for Pragya</div>
+  <div class="tx" data-role="date" data-group="4" style="top:1085px">Tuesday, 18 January 2028</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1147px">From 3 pm · Hi-tea</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1253px">Sinha Niwas</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1315px">Patliputra Colony, Patna, Bihar</div>
+  <div class="tx" data-role="dress" data-group="4" style="top:1421px">Dress code: colourful</div>
+</main>
+<script>
+(function () {
+  // Henna-olive cotton: three lengths plaited down from the top border cord, bound, and opened into three tassels.
+  const F = KK.FN.mehendi;
+  document.getElementById('bg').innerHTML = KK.paper(F.ground, 23);
+  const S = KK.braid({ cx: 540, fn: 'mehendi', prefix: 'm' });
+  document.getElementById('frame').innerHTML = S.frame;
+  document.getElementById('knot').innerHTML = S.knot;
+  window.ready = Promise.resolve();
+})();
+</script>
+</body></html>

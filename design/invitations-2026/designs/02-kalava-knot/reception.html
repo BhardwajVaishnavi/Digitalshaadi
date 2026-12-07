@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Kalava Knot · Aashirwad Samaroh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Rozha+One&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/kalava.js"></script>
+<style>
+  :root{ --paper:#1f3b2c; --ink:#f1e3c8; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--paper)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--ink);
+      font-family:'Bodoni Moda',serif;font-weight:400;font-size:40px;line-height:62px;
+      font-optical-sizing:none;font-kerning:normal;font-variant-ligatures:common-ligatures}
+  .it{font-style:italic}
+  .name{font-size:140px;line-height:154px}
+  .title{font-family:'Rozha One',serif;font-size:150px;line-height:1.55}
+  [data-role="date"],[data-role="time"]{font-variant-numeric:lining-nums}
+</style></head><body>
+<main id="card" data-function="RECEPTION">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="frame" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="knot" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx title" lang="hi" data-role="title" data-group="1" style="top:112px">आशीर्वाद<br>समारोह</div>
+  <div class="tx it" data-role="hosts" data-group="2" style="top:577px">Smt. Anita &amp; Shri Pramod Srivastava</div>
+  <div class="tx it" data-role="invite" data-group="2" style="top:639px">request the pleasure of your company<br>at the reception of their son</div>
+  <div class="tx it name" data-role="groom" data-group="3" style="top:817px">Saurabh</div>
+  <div class="tx it name" data-role="bride" data-group="3" style="top:971px">&amp; Pragya</div>
+  <div class="tx" data-role="date" data-group="4" style="top:1170px">Saturday, 22 January 2028</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1232px">7:30 pm onwards</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1338px">Amaltas Banquet Hall</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1400px">Boring Road, Patna, Bihar</div>
+</main>
+<script>
+(function () {
+  // Bottle-green cotton: the wedding's two lengths again, wound on the border at y 1585 and tied in a bow with two latkans.
+  const F = KK.FN.reception;
+  document.getElementById('bg').innerHTML = KK.paper(F.ground, 25);
+  const S = KK.bow({ y: 1585, cx: 540, fn: 'reception', prefix: 'r' });
+  document.getElementById('frame').innerHTML = S.frame;
+  document.getElementById('knot').innerHTML = S.knot;
+  window.ready = Promise.resolve();
+})();
+</script>
+</body></html>

@@ -1,0 +1,172 @@
+{
+  "slug": "kalava-knot",
+  "title": "Kalava Knot",
+  "kind": "suite",
+  "concept": "Kalava Knot takes the one ritual object every Hindu wedding in Bihar and Uttar Pradesh actually handles, the red-and-saffron kalava (mauli) thread, and lets it carry the whole suite: one two-ply cord lies on the card 64 px inside the trim and ties the knot that belongs to each function, so the five cards are one object seen five times rather than five decorated templates. On the wedding card two more lengths are wound twice round the border cord at y 800 and tied in a reef knot, the gathbandhan, between Pragya and Saurabh: the bride's family invites above the cord, the groom's family and the muhurat sit below it. It does not read as generated because the cord is a counted chain of seeded two-ply lenses with real 3 px under-crossing gaps, the knot is built from its six crossings rather than imagined, the ornament stops at the cord (no paisley, florals, mandala or gold), and the type is one kumkum-brown ink: Bodoni Moda italic for the people, roman for the facts, the invocation in Tiro Devanagari Sanskrit.",
+  "style": "TRADITIONAL",
+  "traditions": [
+    "HINDU"
+  ],
+  "region": "Patna, Bihar (works for Lucknow, Kanpur and Delhi NCR families)",
+  "fonts": [
+    "Bodoni Moda",
+    "Rozha One",
+    "Tiro Devanagari Sanskrit"
+  ],
+  "palette": {
+    "paper": "#f7efe1",
+    "ink": "#5e1a1d",
+    "accent": "#e59a2f",
+    "others": [
+      "#b3261e",
+      "#b8913a",
+      "#3f6b2a",
+      "#8a6a2a"
+    ],
+    "per_function": {
+      "haldi": {
+        "ground": "#f2c24f",
+        "ink": "#5a200c",
+        "accent": "#b3261e"
+      },
+      "mehendi": {
+        "ground": "#434e24",
+        "ink": "#f6eedc",
+        "accent": "#e59a2f"
+      },
+      "sangeet": {
+        "ground": "#12454b",
+        "ink": "#f3e9d6",
+        "accent": "#b8913a"
+      },
+      "reception": {
+        "ground": "#1f3b2c",
+        "ink": "#f1e3c8",
+        "accent": "#b8913a"
+      }
+    }
+  },
+  "cards": [
+    {
+      "function": "WEDDING",
+      "file": "wedding.html",
+      "headline": "Shubh Vivah",
+      "site": {
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "palette": {
+          "ink": "#5e1a1d",
+          "soft": "#7d4a3a",
+          "accent": "#b3261e",
+          "accent2": "#ecdfc6"
+        },
+        "textZone": {
+          "x": 12,
+          "y": 46,
+          "w": 76,
+          "h": 47
+        }
+      }
+    },
+    {
+      "function": "HALDI",
+      "file": "haldi.html",
+      "headline": "Haldi",
+      "site": {
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "palette": {
+          "ink": "#5a200c",
+          "soft": "#7a3410",
+          "accent": "#8e2118",
+          "accent2": "#e8b444"
+        }
+      }
+    },
+    {
+      "function": "MEHENDI",
+      "file": "mehendi.html",
+      "headline": "Mehendi",
+      "site": {
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "palette": {
+          "ink": "#f6eedc",
+          "soft": "#e3d6b4",
+          "accent": "#f2b65a",
+          "accent2": "#4d592b"
+        }
+      }
+    },
+    {
+      "function": "SANGEET",
+      "file": "sangeet.html",
+      "headline": "Mahila Sangeet",
+      "site": {
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "palette": {
+          "ink": "#f3e9d6",
+          "soft": "#d8cbb0",
+          "accent": "#e2c37a",
+          "accent2": "#19535a"
+        }
+      }
+    },
+    {
+      "function": "RECEPTION",
+      "file": "reception.html",
+      "headline": "Aashirwad Samaroh",
+      "site": {
+        "lettering": "serif",
+        "emphasis": "event",
+        "align": "center",
+        "backdrop": "none",
+        "palette": {
+          "ink": "#f1e3c8",
+          "soft": "#d3c4a4",
+          "accent": "#e0c68a",
+          "accent2": "#284a37"
+        }
+      }
+    }
+  ],
+  "credits": [],
+  "film": {
+    "preset": "bhupali-santoor",
+    "tonic": "E",
+    "seed": 7,
+    "transition": "fade",
+    "arch": null,
+    "particles": {
+      "open": "none",
+      "wedding": "none",
+      "haldi": "none",
+      "mehendi": "none",
+      "sangeet": "none",
+      "reception": "none",
+      "close": "none"
+    },
+    "order": [
+      "mehendi",
+      "sangeet",
+      "haldi",
+      "wedding",
+      "reception"
+    ],
+    "paper": "#f7efe1",
+    "gold": "#b8913a",
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "grain": 0.03
+  }
+}

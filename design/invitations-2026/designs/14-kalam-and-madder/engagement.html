@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Kalam &amp; Madder · Nischitartham</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon:ital@0;1&family=IM+Fell+French+Canon+SC&family=Sorts+Mill+Goudy:ital@0;1&family=Ramaraja&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/kalam.js"></script>
+<style>
+  :root{ --cotton:#e3c9a0; --cream:#f3e8d2; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--cotton)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--cream);
+      font-family:'Sorts Mill Goudy',serif;font-size:40px;line-height:48px;letter-spacing:0;
+      font-kerning:normal;font-variant-numeric:lining-nums}
+  .te{font-family:'Ramaraja',serif;font-size:44px;line-height:1.65}
+  .it{font-style:italic}
+  .name{font-family:'IM Fell French Canon',serif;font-size:110px;line-height:110px}
+  .conn{font-size:88px}
+  .pair{right:auto}
+  .sc{font-family:'IM Fell French Canon SC',serif;font-style:normal;line-height:40px}
+  .date{font-size:44px;line-height:1.2}
+</style></head><body>
+<main id="card" data-function="ENGAGEMENT">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="mound" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="panel" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx te" lang="te" data-role="invocation" data-group="1" style="top:465.2px">శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు</div>
+  <div class="tx it" data-role="hosts" data-group="2" style="top:555.5px">Sri Kandukuri Ramesh Babu &amp;<br>Smt. Padmavathi</div>
+  <div class="tx it" data-role="invite" data-group="2" style="top:663.5px">invite you to the <span class="sc">Nischitartham</span> of</div>
+  <div class="tx te" lang="te" data-role="bride" data-group="3" style="top:735.2px">చి॥ల॥సౌ॥</div>
+  <div class="tx name" data-role="bride" data-group="3" style="top:784px">Bhavya</div>
+  <div class="tx te" lang="te" data-role="groom" data-group="3" style="top:923.2px">చి॥</div>
+  <div class="tx name it conn pair" data-role="connector" data-group="3" style="top:971px;left:180px">with</div>
+  <div class="tx name pair" data-role="groom" data-group="3" style="top:971px;left:405px">Phanindra</div>
+  <div class="tx date" data-role="date" data-group="4" style="top:1115.15px">Wednesday, 10 February 2027</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1174.5px">At 7 pm · <span class="it">Dinner to follow</span></div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1229.5px">Krishnaveni Function Hall</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1283.5px">Benz Circle, Vijayawada</div>
+</main>
+<script>
+(function () {
+  // The Nischitartham: the wedding card's tree without its crown. The palampore's mound and trunk run off the foot
+  // inside an open double kalam rule; above it an indigo panel inside the closed rule carries the same cream type.
+  // Every channel is madder, and the head is plain cotton. The photograph bleeds 3 px under its inner line.
+  const K = Kalam, P = K.P;
+  document.getElementById('bg').innerHTML = K.cotton();
+  const mound = document.getElementById('mound');
+  mound.innerHTML = K.crop({ x0: 108, x1: 972, y0: 1425, y1: null }, {
+    prefix: 'mo', href: 'assets/palampore-mound.jpg', img: { x: 117, y: 1434.5, w: 846, h: 486.45 },
+    dye: P.madder, poolTint: P.madderDeep, seed: 4,
+  });
+  document.getElementById('panel').innerHTML = K.panel({ x0: 108, x1: 972, y0: 408, y1: 1386 }, {
+    prefix: 'pa', field: P.indigo, dye: P.madder, poolTint: P.madderDeep, seed: 3,
+    fieldCloth: { dark: '#10172a', light: P.cream, fd: 0.06, fl: 0.02, mid: 0.04, coarse: 0.06 },
+  });
+  // The groom's honorific sits over his name, not over "with Phanindra": it takes the name's measured box, moved 3 px
+  // right so the two inks share a centre (the P's left side bearing is wider than the a's right one; measured 633/630).
+  const groom = document.querySelectorAll('[data-role="groom"]');
+  window.ready = Promise.all([
+    K.loaded(mound),
+    K.pair(document.querySelector('[data-role="connector"]'), groom[1]).then(({ x0, wc, sp, wn }) => {
+      const chi = groom[0];
+      chi.style.right = 'auto';
+      chi.style.left = (x0 + wc + sp + 3).toFixed(1) + 'px';
+      chi.style.width = wn.toFixed(1) + 'px';
+    }),
+  ]);
+})();
+</script>
+</body></html>

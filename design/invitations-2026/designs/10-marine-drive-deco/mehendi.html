@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Marine Drive Deco · Mehendi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Limelight&display=block" rel="stylesheet">
+<link href="assets/marine.css" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/marine.js"></script>
+</head><body>
+<!-- Baselines (y): plate 630 (MD.G.plate, the same on every function card) · invitation 750 · names 910 · date 1030 ·
+     time 1084 · venue 1168 · address 1222. Box tops: Limelight 140 = baseline - 112; Limelight 80 = - 64; Jost 40 = - 41. -->
+<main id="card" class="fn-mehendi" data-function="MEHENDI">
+  <svg class="layer" id="wall" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="hour" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="facade" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="plinth" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx deco deco140 brass" data-role="title" data-group="1" style="top:518px">Mehendi</div>
+  <div class="tx light" data-role="invite" data-group="2" style="top:709px">Join us for henna with</div>
+  <div class="tx deco deco80" data-role="names" data-group="3" style="top:846px">Zenobia &amp; Neil</div>
+  <div class="tx medium" data-role="date" data-group="4" style="top:989px">Thursday, 10 February 2028</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1043px">From 3 in the afternoon · Hi-tea</div>
+  <div class="tx medium caps" data-role="venue" data-group="4" style="top:1127px">SEA BREEZE COURT</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1181px">The verandah, Marine Drive, Mumbai</div>
+</main>
+<script>
+  // The same façade in the afternoon: mint plaster, and the shadows of a palm standing just off the card's left edge,
+  // falling on the wall only (clipped below the deck grooves: the rail and the sky above it stay clean).
+  const P = MD.build('mehendi');
+  document.getElementById('hour').innerHTML = MD.hourDefs() + MD.fronds(P);
+  window.ready = Promise.resolve();
+</script>
+</body></html>

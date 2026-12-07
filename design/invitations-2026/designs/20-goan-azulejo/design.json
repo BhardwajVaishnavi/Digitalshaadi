@@ -1,0 +1,100 @@
+{
+ "slug": "goan-azulejo",
+ "title": "Goan Azulejo",
+ "kind": "single",
+ "concept": "A Goan house carries its name on a hand-painted azulejo nameplate set into a lime-washed wall; this card is that wall. A small tile painted with a plain Latin cross sits at the top, with “With the blessings of the Lord” under it; the couple’s names are painted in cobalt across a 4 × 2 nameplate of 180 px tiles with 4 px grout, the joints running through the letters as they run through a painted house name; the Nuptial Mass and the reception are written on the lime wash below, and a course of red laterite with lime-mortar joints is the wall’s foot. The save-the-date is the same wall with one large tile carrying the date. The references are used as principles: the azulejo’s own grammar (a module, grout on every edge, a border that repeats exactly and turns its corners on separately drawn corner tiles, painting in a cobalt wash under a darker brush line), the materials of a Bardez house (lime wash, laterite, tin glaze), white with one accent as a Christian card wants it, and Catholic wording (“request the honour of your presence at the Nuptial Mass”). It does not read as AI-made because every part is constructed: one tile module, one border unit drawn once and set in rotation, one brush (a line that swells from 3 to 6 px with a blob where it lands), flat washes, glaze pools of 2%, one crackled tile, and live type in two families, with no glow, gloss, shine or wallpaper repeat.",
+ "style": "MINIMAL",
+ "traditions": [
+  "CHRISTIAN"
+ ],
+ "region": "Goa (Bardez); Goan Catholic families in Mumbai, the Gulf and the diaspora",
+ "fonts": [
+  "Corinthia",
+  "Crimson Pro"
+ ],
+ "palette": {
+  "paper": "#f1efe9",
+  "ink": "#1b2d5a",
+  "accent": "#2051a3",
+  "others": [
+   "#7f9bcd",
+   "#a0533a",
+   "#d5d1c8",
+   "#f4f3ee"
+  ]
+ },
+ "cards": [
+  {
+   "function": "WEDDING",
+   "file": "wedding.html",
+   "headline": "Nuptial Mass",
+   "site": {
+    "lettering": "script",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#1b2d5a",
+     "soft": "#2051a3",
+     "accent": "#1b2d5a",
+     "accent2": "#d5d1c8"
+    },
+    "textZone": {
+     "x": 22,
+     "y": 20.6,
+     "w": 56,
+     "h": 52
+    }
+   }
+  },
+  {
+   "function": "SAVE_THE_DATE",
+   "file": "save-the-date.html",
+   "headline": "Save the Date",
+   "site": {
+    "lettering": "script",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#1b2d5a",
+     "soft": "#2051a3",
+     "accent": "#1b2d5a",
+     "accent2": "#d5d1c8"
+    },
+    "textZone": {
+     "x": 18,
+     "y": 30.6,
+     "w": 64,
+     "h": 56
+    }
+   }
+  }
+ ],
+ "film": {
+  "preset": "bilawal-chimes",
+  "tonic": "F",
+  "seed": 163,
+  "transition": "arch",
+  "arch": "round",
+  "bars": {
+   "open": 3,
+   "wedding": 3,
+   "close": 2
+  },
+  "paper": "#f1efe9",
+  "gold": "#2051a3",
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "save-the-date": "none",
+   "close": "none"
+  },
+  "parallax": 0,
+  "vignette": 0,
+  "shimmer": 0,
+  "text_blur": 4,
+  "grain": 0.02
+ },
+ "credits": []
+}

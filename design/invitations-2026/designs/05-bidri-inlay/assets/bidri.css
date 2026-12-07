@@ -1,0 +1,35 @@
+/* Bidri Inlay (S05): the suite’s one type system. Three families; four sizes on the formal cards (Nikah, Walima):
+   100 / 52 / 40 / 34 px, the hosts, the invitation and the parents set as the small print at 34 so the names stand at
+   3:1 with air around them (finisher, review C2; the slate's ladder is 100 / 52 / 40); 120 / 52 / 40 on the poster
+   cards (Manjha, Mehndi, Dholki), whose hero is one title word.
+   Marcellus: names (formal cards) at 100, titles (poster cards) at 120, Areeba's name on poster cards at 52; never figures.
+   Amiri: the Bismillah (lang ar, lh 2.0) and every Latin detail at 40 (date in Bold, "with" in italic, "Insha’Allah"
+   roman); hosts, invitation and parents in italic at 34 on the formal cards; lining figures throughout.
+   Noto Nastaliq Urdu: every Urdu line at 52, lh 2.2, lang ur, dir rtl, never tracked.
+   Colours come from BD.card (--ground, --ink, --metal, --display): names, titles and Urdu headlines in --display, which
+   is the ink on every card but the Manjha (its brass title); silver and copper are the inlay only and never set a word
+   (finisher, review C6). */
+:root { --ground: #1e1d21; --ink: #ece8e0; --metal: #c9ccd1; --display: #ece8e0; }
+html, body { margin: 0; width: 1080px; height: 1920px; background: var(--ground); }
+#card { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+.layer { position: absolute; inset: 0; }
+[data-film-only] { display: none; }
+
+.tx { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; color: var(--ink);
+      font-family: 'Amiri', serif; font-weight: 400; font-size: 40px; line-height: 1.2;
+      font-variant-numeric: lining-nums; font-kerning: normal; }
+.it { font-style: italic; }
+.sm { font-size: 34px; }                                      /* the formal cards' small print: hosts, invitation, parents */
+.bd { font-weight: 700; }
+.ar { line-height: 2.0; }                                     /* the Bismillah: Amiri, lang ar, dir rtl */
+.ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 52px; line-height: 2.2; color: var(--display); }
+.hero { font-family: 'Marcellus', serif; font-size: 100px; line-height: 1.0; color: var(--display); }
+.hero .cn { font-family: 'Amiri', serif; font-style: italic; font-size: 40px; color: var(--ink); }
+.name52 { font-family: 'Marcellus', serif; font-size: 52px; line-height: 1.2; color: var(--display); }
+.label { font-family: 'Marcellus', serif; letter-spacing: .12em; }   /* tracked capitals, .12em at most, no figures */
+/* The poster cards' titles (Manjha, Mehndi, Dholki): Marcellus capitals at 120 (3:1 against the 40 px details), tracked
+   .1em; the left padding equals the tracking after the last letter, so the word centres on the axis. */
+.cap { font-size: 120px; letter-spacing: .1em; padding-left: .1em; }
+/* An Urdu detail line (the Walima's بوقت آٹھ بجے شب) is set in the ink, like its Latin twin above it; Urdu headlines
+   stay in --display. */
+.ur.dt { color: var(--ink); }

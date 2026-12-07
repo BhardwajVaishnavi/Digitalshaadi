@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Kasavu &amp; Cross: Manasammatham</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@600&family=Forum&family=Noto+Serif+Malayalam:wght@500&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/kasavu.js"></script>
+<style>
+  :root{--paper:#f4efe2;--ink:#3b3326}
+  html,body{margin:0;width:1080px;height:1920px;background:var(--paper)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--ink);
+      font:400 40px/1.3 'Forum',serif;font-kerning:normal;font-variant-ligatures:common-ligatures}
+  .cu{font-family:'Cormorant Upright',serif;font-weight:600}
+  .names{font-size:96px;line-height:1.1}
+  .ml{font-family:'Noto Serif Malayalam',serif;font-weight:500;font-size:120px;line-height:1.65;letter-spacing:0;color:#8e6a2e}
+  [data-role="date"],[data-role="time"]{font-variant-numeric:lining-nums}
+  [data-role="divider"]{height:3px;line-height:0}
+</style></head><body>
+<main id="card" data-function="ENGAGEMENT">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="kasavu" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="emblem" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx cu" data-role="invocation" data-group="1" style="top:284px">With the blessings of the Lord</div>
+  <div class="tx ml" lang="ml" data-role="title" data-group="2" style="top:402px">മനസ്സമ്മതം</div>
+  <div class="tx" data-role="hosts" data-group="2" style="top:648px">The Kalarickal and<br>Pallathussery families</div>
+  <div class="tx cu" data-role="invite" data-group="2" style="top:793px">invite you to the betrothal of</div>
+  <div class="tx cu names" data-role="names" data-group="3" style="top:942px">Aleena &amp; Abin</div>
+  <div class="tx" data-role="divider" data-group="4" style="top:1112px"></div>
+  <div class="tx" data-role="date" data-group="4" style="top:1192px">Saturday, 11 September 2027</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1264px">Holy Qurbana at 10.30 am<br>Manasammatham to follow</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1394px">Infant Jesus Church, Thiruvathukkal</div>
+</main>
+<script>
+  // the sheet; the kasavu at the foot only, its body sandal (the Manasammatham's touch: a betrothal sari in
+  // sandal with the same plain gold kara); the cross on its lotus at y 150-260; the divider in the text layer
+  document.getElementById('bg').innerHTML = KC.paper();
+  document.getElementById('kasavu').innerHTML = KC.kasavu('kf-', { ty: 1838, from: -179, to: 82, edge: 'top', body: KC.C.sandal });
+  document.getElementById('emblem').innerHTML = KC.emblem('em-', { x: 540, y: 150 });
+  document.querySelector('.tx[data-role="divider"]').innerHTML = KC.divider('dv-');
+  window.ready = Promise.resolve();
+</script>
+</body></html>

@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Shagun Thaal · Roka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Spectral:ital,wght@0,400;0,600;1,400&family=Yatra+One&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/thaal.js"></script>
+<style>
+  :root{ --ground:#8f4a5e; --ink:#f6e9d6; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--ground)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--ink);
+      font-family:'Spectral',serif;font-weight:400;font-size:40px;line-height:62px;
+      font-kerning:normal;font-variant-ligatures:common-ligatures;font-variant-numeric:lining-nums}
+  .it{font-style:italic}
+  .sb{font-weight:600}
+  .deva{font-family:'Yatra One',serif;font-weight:400;line-height:1.5;letter-spacing:0}
+  .names{font-family:'DM Serif Display',serif;font-weight:400;font-size:96px;line-height:1.1}
+  .names .amp{font-family:'Spectral',serif;font-style:italic;font-size:44px}
+</style></head><body>
+<main id="card" data-function="ENGAGEMENT">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="thaal" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="things" data-depth="2" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx deva" lang="sa" data-role="invocation" data-group="1" style="top:291.5px;font-size:44px">॥ श्री गणेशाय नमः ॥</div>
+  <div class="tx deva" lang="hi" data-role="title" data-group="1" style="top:385.5px;font-size:130px">रोका</div>
+  <div class="tx it" data-role="hosts" data-group="2" style="top:591.5px">The Arora and Bhatia families</div>
+  <div class="tx it" data-role="invite" data-group="2" style="top:643.5px">invite you to celebrate the Roka of</div>
+  <div class="tx names" data-role="names" data-group="3" style="top:749.7px">Mehak <span class="amp">&amp;</span> Sahil</div>
+  <div class="tx sb" data-role="date" data-group="4" style="top:905.5px">Wednesday, 3 February 2027</div>
+  <div class="tx" data-role="time" data-group="4" style="top:957.5px">At 11:30 am · Lunch to follow</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1023.5px">The Arora home</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1075.5px">Rajouri Garden, New Delhi</div>
+</main>
+<script>
+(function () {
+  // The shagun thaal, the same tray at the same size, cropped by the lower-left corner this time.
+  const P = { ground: '#8f4a5e', floor: '#c7c9cc', rim: '#dcdddd', red: '#c21e3a', ivory: '#f1e6d2', marigold: '#e9a23b',
+    shell: '#714528', coir: '#93613a', back: '#a5172f', varq: '#dcdddd', coin: '#c7c9cc', coinRim: '#9b9ea4', shadow: '#2a0a14' };
+  const T = { cx: 210, cy: 1745, R: 400 };
+  document.getElementById('bg').innerHTML = ST.ground('bg', P.ground, 5);
+
+  const th = { pre: 'th', shadow: P.shadow };
+  document.getElementById('thaal').innerHTML = `<defs>${ST.defs('th', 29, ST.FIBRE_THAAL)}</defs>` +
+    ST.thaal(th, { ...T, floor: P.floor, rimTone: P.rim, name: 'thaal' });
+
+  // on the thaal, at the wedding tray's scale: the red chunni folded with marigold gota as the bed (on the silver
+  // only: red on rose would vanish), its far corner running off the card, the turned-back corner at the lower right;
+  // the kaju katli piled on it as food, two pieces lying over the others; a silver coin; and the coconut tied with
+  // moli lying across the chunni's top edge, its coir combed to one side on the bare silver
+  const ob = { pre: 'ob', shadow: P.shadow };
+  const pile = [
+    [116, 1756, -32], [189, 1737, -6], [133, 1814, 5], [207, 1799, -23],   // the bottom layer
+    [160, 1781, -51], [233, 1766, 14],                                     // two lying over the others
+  ];
+  const katli = pile.map(([x, y, rot], n) => ST.katli(ob, { x, y, a: 42, b: 24, rot, ivory: P.ivory, varq: P.varq, name: 'katli-' + n })).join('');
+  // chhuhare, the Punjabi Roka's dried dates, three in a loose group on the bare silver beside the coconut
+  const dates = [[58, 1528, 66], [98, 1512, 102], [84, 1562, 24]]
+    .map(([x, y, rot], n) => ST.chhuhara(ob, { x, y, rot, len: 62, wd: 26, body: P.shell, crease: P.coir, name: 'chhuhara-' + n })).join('');
+  document.getElementById('things').innerHTML = `<defs>${ST.defs('ob', 47)}</defs>` +
+    ST.cloth(ob, { x: 200, y: 1735, w: 420, h: 320, rot: -12, fold: 100, border: 13, fx: -1, cloth: P.red, back: P.back, gota: P.marigold, name: 'chunni' }) +
+    katli +
+    ST.coin(ob, { x: 334, y: 1722, r: 33, metal: P.coin, rim: P.coinRim, name: 'coin' }) +
+    dates +
+    ST.coconut(ob, { x: 268, y: 1585, rot: -22, s: 1.5, sweep: 1, tails: -1, shell: P.shell, coir: P.coir, moli: P.red, thread: P.marigold, name: 'coconut' });
+  window.ready = Promise.resolve();
+})();
+</script>
+</body></html>

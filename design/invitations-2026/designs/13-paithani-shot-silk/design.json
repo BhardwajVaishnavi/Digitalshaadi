@@ -1,0 +1,58 @@
+{
+ "slug": "paithani-shot-silk",
+ "title": "Paithani Shot Silk",
+ "kind": "single",
+ "concept": "A Marathi bride’s Paithani as the loom makes it, photographed flat in daylight: a plain shot-silk body whose warp and weft are two colours (hirva green for the Shubhvivah, purple shot with rani for the Sakharpuda, the first sari), and a pallu across the foot woven cell by cell on a 6 px pick grid, joined to the body by a narali edge of counted zari teeth. The pallu is not illustrated: the bangdi mor (the peacock in a bangle, every one facing right: one naksha repeated, never mirrored) and the asawali creeper are weaver’s nakshas typed into the motif script as rows of cells, composed into one grid and woven, each run of one colour in one pick a bar with interlocked ends and a faint pick rib, in rani, peacock blue and the body’s own warp silk (green on the Shubhvivah, purple on the Sakharpuda) on a zari ground between weft stripes. The references are used as principles, not copied: the Paithani loom’s own logic (motifs built from picks and counted warps, a body left plain, a narali edge between body and pallu) and the Marathi card’s conventions (॥ श्री गणेश प्रसन्न ॥, शुभविवाह set as one word, Sau. and Shri. with their full stops, चि. सौ. कां. and चि., the muhurt to the minute). It does not read as AI-made because nothing is painted or glossy: every motif steps on the grid, the peacocks are one naksha repeated cell for cell, as a loom repeats it, the narali’s teeth are counted and whole, the hand shows only where a loom shows it (in the zari’s strength from pick to pick and the slub of the weft), the body is two flat colours, and the type is set by hand in one Marathi family (Tiro Devanagari Marathi, for both scripts) and one fat-face serif for the names and the word Sakharpuda, in cream and zari only, with no glow, gradient, sparkle or figure anywhere.",
+ "style": "ROYAL",
+ "traditions": ["HINDU"],
+ "region": "Pune and Mumbai, Maharashtra (and Nashik)",
+ "fonts": ["Yeseva One", "Tiro Devanagari Marathi"],
+ "palette": {
+  "paper": "#24502f",
+  "ink": "#f6ead1",
+  "accent": "#e0b04c",
+  "others": ["#b0245e", "#1d5a8a", "#2b5730", "#5c1f45", "#6a2149", "#f6e8d0"]
+ },
+ "cards": [
+  {
+   "function": "WEDDING",
+   "file": "wedding.html",
+   "headline": "Shubhvivah",
+   "site": {
+    "lettering": "bold",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": { "ink": "#f6ead1", "soft": "#e3d0a6", "accent": "#e6bc5c", "accent2": "#2b5730" }
+   }
+  },
+  {
+   "function": "ENGAGEMENT",
+   "file": "engagement.html",
+   "headline": "Sakharpuda",
+   "site": {
+    "lettering": "bold",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": { "ink": "#f6e8d0", "soft": "#e4cfae", "accent": "#e0b04c", "accent2": "#6a2149" }
+   }
+  }
+ ],
+ "film": {
+  "preset": "charukeshi-santoor",
+  "bars": { "open": 3, "engagement": 3, "wedding": 3, "close": 2 },
+  "tonic": "E",
+  "seed": 91,
+  "transition": "fade",
+  "arch": null,
+  "paper": "#24502f",
+  "gold": "#e0b04c",
+  "particles": { "open": "none", "engagement": "none", "wedding": "none", "close": "none" },
+  "parallax": 0,
+  "vignette": 0,
+  "shimmer": 0,
+  "grain": 0.02
+ },
+ "credits": []
+}

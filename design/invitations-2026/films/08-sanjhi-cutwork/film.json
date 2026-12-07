@@ -1,0 +1,50 @@
+{
+ "title": "Sanjhi Cutwork: e-invitation",
+ "slug": "08-sanjhi-cutwork",
+ "formats": [
+  "9x16"
+ ],
+ "open_card": "wedding",
+ "close_card": "wedding",
+ "music": {
+  "preset": "bhupali-santoor",
+  "tonic": "F",
+  "seed": 61
+ },
+ "style": {
+  "transition": "fade",
+  "arch": "pointed",
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "haldi": "none",
+   "mehendi": "none",
+   "sangeet": "none",
+   "reception": "none",
+   "close": "none"
+  },
+  "paper": "#f3f1ea",
+  "gold": "#b5281f",
+  "transition_s": 0.9,
+  "vignette": 0,
+  "grain": 0.025,
+  "parallax": 0.2,
+  "shimmer": 0
+ },
+ "timeline": [
+  {
+   "scene": "open",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "wedding",
+   "bars": 4
+  },
+  {
+   "scene": "close",
+   "bars": 2
+  }
+ ],
+ "duration": 30.0
+}

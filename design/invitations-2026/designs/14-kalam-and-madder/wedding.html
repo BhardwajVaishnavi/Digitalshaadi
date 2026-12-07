@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Kalam &amp; Madder · Subhalekha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon:ital@0;1&family=IM+Fell+French+Canon+SC&family=Sorts+Mill+Goudy:ital@0;1&family=Ramaraja&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/kalam.js"></script>
+<style>
+  :root{ --cotton:#e3c9a0; --cream:#f3e8d2; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--cotton)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  /* One column on x 540. Sorts Mill Goudy carries the Latin at 40 px (lining figures), IM Fell French Canon the names
+     at 110 px (the connective "with" in its italic at 88 px, on the name's baseline) and its true SC cut the labels,
+     Ramaraja the Telugu (line-height 1.65, never tracked). All cream. */
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--cream);
+      font-family:'Sorts Mill Goudy',serif;font-size:40px;line-height:48px;letter-spacing:0;
+      font-kerning:normal;font-variant-numeric:lining-nums}
+  .te{font-family:'Ramaraja',serif;font-size:44px;line-height:1.65}
+  .title{font-size:88px}
+  .it{font-style:italic}
+  .name{font-family:'IM Fell French Canon',serif;font-size:110px;line-height:110px}
+  .conn{font-size:88px}
+  .pair{right:auto}
+  .sc{font-family:'IM Fell French Canon SC',serif;font-style:normal;line-height:40px}
+  .date{font-size:44px;line-height:1.2}
+</style></head><body>
+<main id="card" data-function="WEDDING">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="crown" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="panel" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="mound" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx te" lang="te" data-role="invocation" data-group="1" style="top:448.2px">శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు</div>
+  <div class="tx te title" lang="te" data-role="title" data-group="1" style="top:520.9px">శుభలేఖ</div>
+  <div class="tx it" data-role="hosts" data-group="2" style="top:652.5px">Sri Kandukuri Ramesh Babu &amp;<br>Smt. Padmavathi</div>
+  <div class="tx it" data-role="invite" data-group="2" style="top:756.5px">request the honour of your presence<br>at the wedding of their daughter</div>
+  <div class="tx name" data-role="bride" data-group="3" style="top:874px">Bhavya</div>
+  <div class="tx name it conn pair" data-role="connector" data-group="3" style="top:984px;left:180px">with</div>
+  <div class="tx name pair" data-role="groom" data-group="3" style="top:984px;left:405px">Phanindra</div>
+  <div class="tx it" data-role="parents" data-group="3" style="top:1115.5px">son of Sri Vemuri Venkata Rao &amp;<br>Smt. Sujatha</div>
+  <div class="tx date" data-role="date" data-group="4" style="top:1238.15px">Wednesday, 10 March 2027</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1297.5px"><span class="sc">Jeelakarra Bellam</span> at 10.32 am</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1352.5px">Sri Satya Convention, Vijayawada</div>
+</main>
+<script>
+(function () {
+  // The Subhalekha shows the whole tree: the palampore's flowering crown runs off the head of the card inside an open
+  // double kalam rule (madder channel); under it a flat madder panel inside the closed rule (ochre channel) carries
+  // the cream type; under that the same palampore's mound and trunk run off the foot inside an open rule (madder).
+  // The frames share x 108-972 and stand 35.5 px apart. Each photograph bleeds 3 px under its inner line.
+  const K = Kalam, P = K.P;
+  const panel = { x0: 108, x1: 972, y0: 391, y1: 1455 }, gap = 35.5;
+  document.getElementById('bg').innerHTML = K.cotton();
+  const crown = document.getElementById('crown');
+  crown.innerHTML = K.crop({ x0: 108, x1: 972, y0: null, y1: panel.y0 - gap }, {
+    prefix: 'cr', href: 'assets/palampore-crown.jpg', img: { x: 117, y: -28.5, w: 846, h: 374.66 },
+    dye: P.madder, poolTint: P.madderDeep, seed: 2,
+  });
+  document.getElementById('panel').innerHTML = K.panel(panel, {
+    prefix: 'pa', field: P.madder, dye: P.ochre, poolTint: P.brown, seed: 1,
+    fieldCloth: { dark: P.iron, light: P.cream, fd: 0.06, fl: 0.025, mid: 0.04, coarse: 0.05 },
+  });
+  const mound = document.getElementById('mound'), my = panel.y1 + gap;
+  mound.innerHTML = K.crop({ x0: 108, x1: 972, y0: my, y1: null }, {
+    prefix: 'mo', href: 'assets/palampore-mound.jpg', img: { x: 117, y: my + 9.5, w: 846, h: 486.45 },
+    dye: P.madder, poolTint: P.madderDeep, seed: 5,
+  });
+  window.ready = Promise.all([
+    K.loaded(crown), K.loaded(mound),
+    K.pair(document.querySelector('[data-role="connector"]'), document.querySelector('[data-role="groom"]')),
+  ]);
+})();
+</script>
+</body></html>

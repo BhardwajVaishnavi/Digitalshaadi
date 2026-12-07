@@ -1,0 +1,40 @@
+/* Kinkhab Swatchbook: the shared type system of the suite (every card links this file).
+ * Two families: Eczar (display, figures for the date, and every Devanagari line) and EB Garamond (the catalogue voice).
+ * One ladder of four sizes: 104 / 80 / 44 / 34 px (hero to body 104:34, about 3:1); the details people act on (date,
+ * time, place) all sit on the 44 px step, so they meet the brief's film sizes (§6.4: 40 px or more) without a fifth
+ * size. No tracking anywhere (no capitals lines, no small caps: EB Garamond
+ * has no SC cut; Devanagari is never tracked). Everything is ranged left on the page's one axis, x 144 (KS.AXIS).
+ * A card sets its colours on :root (--board, --ink, --accent) and gives each line its baseline in data-base; KS.place()
+ * (assets/swatchbook.js) turns baselines into tops and sets each line's ink, not its box, on the axis.
+ *
+ *   .tx            EB Garamond 400, 34 px, line-height 1.25 (42.5 px): parents, notes, the foot line ("catalogue voice")
+ *   .tx.detail     EB Garamond 400, 44 px, line-height 1.25 (55 px): the time and the place (the details people act on)
+ *   .tx.it / <i>   EB Garamond italic 400: hosts and the invitation line; "son of" inside the parents line
+ *   .deva          Eczar 500, 44 px, line-height 1.55: invocation (lang="sa"), family line (lang="hi")
+ *   .date          Eczar 500, 44 px, line-height 1.3: the date
+ *   .title         Eczar 600 in the accent, line-height 1.55 (lang="hi"): .t80 on the wedding, .t104 on a function card
+ *   .names         Eczar 600, line-height 1.1: .n104 on the wedding, .n80 on a function card
+ */
+html, body { margin: 0; width: 1080px; height: 1920px; background: var(--board); }
+#card { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--board); }
+.layer { position: absolute; left: 0; top: 0; }
+.tx {
+  position: absolute; left: 144px; top: 0; margin: 0; white-space: nowrap; text-align: left;
+  color: var(--ink); letter-spacing: 0;
+  font-family: 'EB Garamond', serif; font-weight: 400; font-style: normal; font-size: 34px; line-height: 1.25;
+  font-kerning: normal; font-variant-ligatures: common-ligatures; font-variant-numeric: lining-nums;
+}
+.tx.it, .tx i { font-style: italic; }
+.tx.deva { font-family: 'Eczar', serif; font-weight: 500; font-size: 44px; line-height: 1.55; }
+.tx.date { font-family: 'Eczar', serif; font-weight: 500; font-size: 44px; line-height: 1.3; }
+.tx.detail { font-size: 44px; }
+.tx.title { font-family: 'Eczar', serif; font-weight: 600; line-height: 1.55; color: var(--accent); }
+.tx.title.t80 { font-size: 80px; }
+.tx.title.t104 { font-size: 104px; }
+.tx.names { font-family: 'Eczar', serif; font-weight: 600; line-height: 1.1; }
+.tx.names.n104 { font-size: 104px; }
+.tx.names.n80 { font-size: 80px; }
+.tx[data-role="divider"] { line-height: 0; font-size: 0; }
+/* a visarga before a closing danda leaves a hole (its dots plus the danda's 9 px bearing): pull the danda in, e.g.
+   <span class="vis">नमः</span> ॥ (the text itself is unchanged) */
+.tx .vis { margin-right: -0.18em; }

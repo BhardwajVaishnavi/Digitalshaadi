@@ -1,0 +1,99 @@
+{
+ "slug": "two-inks",
+ "title": "Two Inks",
+ "kind": "single",
+ "concept": "Two families, two inks: the pair is printed like a two-colour risograph on recycled off-white, and each family is one flat disc in its own ink, the bride’s family vermilion and the groom’s family indigo. Where the two unequal, off-axis discs overlap, a third ink appears that neither family owns, plum: the couple. On the wedding card the date is knocked out of that plum lens in paper, so the day they share sits exactly where the families meet; on the save-the-date the same pair, smaller and overlapping less, carries the couple’s names knocked out across both inks and the lens. Kabir’s line on the two and a half letters of love is the only verse, and there is no religious invocation, as interfaith cards ask (culture-type.md §2.7, §5.4). The principles, not copies: one idea (brief P1), type and script as the hero (pin-wedding.md §8.4), the date as one typographic unit (P13), bilingual balance in one superfamily, Anek Devanagari, whose Devanagari headline and Latin capitals share a height (P15), and flat-ink economy (P3). It does not look AI-made because nothing in it is an image: two exact circles and a lens computed from them, printed in flat inks that behave like riso inks (a fixed 1 px indigo plate offset, ink density varying ±3%, a sparse pinhole stipple, paper fibre flecks), with correctly shaped live Devanagari ending in its double danda, and nothing decorating the overlap: no hearts, rings, gradients, glow or pattern, because the overlap is the idea.",
+ "style": "MODERN",
+ "traditions": [
+  "UNIVERSAL"
+ ],
+ "region": "Lucknow (the wedding) and Mangaluru",
+ "fonts": [
+  "Anek Devanagari"
+ ],
+ "palette": {
+  "paper": "#f3f0e8",
+  "ink": "#2b3a8c",
+  "accent": "#5b2a55",
+  "others": [
+   "#e0452b"
+  ],
+  "per_function": {
+   "save-the-date": {
+    "ground": "#f3f0e8",
+    "ink": "#2b3a8c",
+    "accent": "#e0452b"
+   }
+  }
+ },
+ "cards": [
+  {
+   "function": "WEDDING",
+   "file": "wedding.html",
+   "headline": "Shubh Vivah · Wedding",
+   "site": {
+    "lettering": "bold",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#2b3a8c",
+     "soft": "#5b2a55",
+     "accent": "#5b2a55",
+     "accent2": "#e4ddcf"
+    },
+    "textZone": {
+     "x": 8,
+     "y": 56,
+     "w": 84,
+     "h": 41
+    }
+   }
+  },
+  {
+   "function": "SAVE_THE_DATE",
+   "file": "save-the-date.html",
+   "headline": "Save the Date",
+   "site": {
+    "lettering": "bold",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#2b3a8c",
+     "soft": "#5b2a55",
+     "accent": "#5b2a55",
+     "accent2": "#e4ddcf"
+    },
+    "textZone": {
+     "x": 8,
+     "y": 49,
+     "w": 84,
+     "h": 46
+    }
+   }
+  }
+ ],
+ "credits": [],
+ "film": {
+  "preset": "khamaj-bansuri",
+  "tonic": "G",
+  "seed": 143,
+  "transition": "fade",
+  "arch": null,
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "save-the-date": "none",
+   "close": "none"
+  },
+  "paper": "#f3f0e8",
+  "parallax": 0,
+  "vignette": 0,
+  "shimmer": 0,
+  "grain": 0.015,
+  "bars": {
+   "wedding": 3
+  }
+ }
+}

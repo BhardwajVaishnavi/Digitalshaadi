@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Marine Drive Deco · Haldi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Limelight&display=block" rel="stylesheet">
+<link href="assets/marine.css" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/marine.js"></script>
+</head><body>
+<!-- Baselines (y): plate 630 (MD.G.plate, the same on every function card) · invitation 750 · names 910 · date 1030 ·
+     time 1084 · venue 1168 · address 1222 · dress 1306. Box tops: Limelight 140 = baseline - 112; Limelight 80 = - 64;
+     Jost 40 = - 41. -->
+<main id="card" class="fn-haldi" data-function="HALDI">
+  <svg class="layer" id="wall" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="hour" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="facade" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="plinth" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx deco deco140 brass" data-role="title" data-group="1" style="top:518px">Haldi</div>
+  <div class="tx light" data-role="invite" data-group="2" style="top:709px">Join us to bless</div>
+  <div class="tx deco deco80" data-role="names" data-group="3" style="top:846px">Zenobia &amp; Neil</div>
+  <div class="tx medium" data-role="date" data-group="4" style="top:989px">Wednesday, 9 February 2028</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1043px">At 11 in the morning · Brunch to follow</div>
+  <div class="tx medium caps" data-role="venue" data-group="4" style="top:1127px">SEA BREEZE COURT</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1181px">The terrace, Marine Drive, Mumbai</div>
+  <div class="tx" data-role="dress" data-group="4" style="top:1265px">Wear yellow</div>
+</main>
+<script>
+  // The same façade at high noon: lemon plaster, and the sun overhead behind the ship-rail, cropped by the top edge.
+  const P = MD.build('haldi');
+  document.getElementById('hour').innerHTML = MD.hourDefs() + MD.sun(P);
+  window.ready = Promise.resolve();
+</script>
+</body></html>

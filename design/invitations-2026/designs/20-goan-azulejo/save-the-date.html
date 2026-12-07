@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Goan Azulejo · Save the Date</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Corinthia&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/azulejo.js"></script>
+<style>
+  :root{ --wall:#f1efe9; --ink:#1b2d5a; --cobalt:#2051a3; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--wall)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;top:0;text-align:center;white-space:nowrap;color:var(--ink);
+      font-family:'Crimson Pro',serif;font-weight:400;font-size:40px;line-height:52px;
+      font-kerning:normal;font-variant-ligatures:common-ligatures;font-variant-numeric:lining-nums}
+  .it{font-style:italic}
+  .cobalt{color:var(--cobalt)}
+  .name{font-family:'Corinthia',cursive;font-weight:400;font-size:150px;line-height:180px;font-variant-numeric:normal}
+  .amp{margin:0 -8px 0 9px}   /* Corinthia: the ink gaps either side of the ampersand are 12 and 29 px; this evens them at 21 */
+  .stack{font-size:56px}   /* the date painted on the tile: the day and month in the line ink, italic; the figure in cobalt */
+  .stack>span{display:block;width:fit-content;margin-left:auto;margin-right:auto}
+  .d56{font-size:56px;line-height:70px}
+  .d200{font-size:200px;line-height:220px}
+</style></head><body>
+<main id="card" data-function="SAVE_THE_DATE">
+  <svg class="layer" id="wall" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="plinth" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="tiles" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx name" data-role="names" data-group="3" data-base="684">Leanne <span class="amp">&amp;</span> Craig</div>
+  <div class="tx it cobalt" data-role="title" data-group="3" data-base="780">Save the date</div>
+  <div class="tx stack" data-role="date" data-group="4"><span class="d56 it" data-base="957">Saturday</span> <span class="d200 cobalt" data-base="1116">8</span> <span class="d56 it" data-base="1191">January 2028</span></div>
+  <div class="tx" data-role="venue" data-group="4" data-base="1378">Siolim, Goa</div>
+  <div class="tx it" data-role="note" data-group="4" data-base="1430">Invitation to follow</div>
+</main>
+<script>
+window.ready = (async function () {
+  // the same wall and laterite foot as the wedding card; one large tile set into it carries the date
+  document.getElementById('wall').innerHTML = AZ.wall('w-', 163);
+  document.getElementById('plinth').innerHTML = AZ.plinth('p-', 163);
+  document.getElementById('tiles').innerHTML = `<defs>${AZ.tileDefs('t-', 163)}</defs>` +
+    AZ.bigTile('t-', { x: 300, y: 820, seed: 163 });
+  await Promise.all(['400 150px Corinthia', '400 40px "Crimson Pro"', 'italic 400 40px "Crimson Pro"', 'italic 400 56px "Crimson Pro"', '400 200px "Crimson Pro"']
+    .map((fnt) => document.fonts.load(fnt)));
+  await document.fonts.ready;
+  AZ.setBaselines();
+  // the date is one element, the day, the figure and the month stacked as one typographic unit
+  AZ.stackBaselines(document.querySelector('.tx[data-role="date"]'));
+})();
+</script>
+</body></html>

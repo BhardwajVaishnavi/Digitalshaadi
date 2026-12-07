@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Sanjhi Cutwork · Reception</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Rozha+One&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/sanjhi.js"></script>
+<style>
+  /* The function cards' grid, shared by all four: the wedding's ladder (140 / 96 / 44 / 40) in its three families,
+     every line centred on x 540 on the uncut sheet, its baseline in the comment beside it. The Devanagari name
+     leads at 140 px over its Latin name in tracked capitals; the names drop to 96 px. */
+  :root{ --sheet:#f3f1ea; --ink:#4a2340; --title:#4a2340; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--sheet)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--ink);
+      font-family:'Tiro Devanagari Sanskrit',serif;font-weight:400;font-size:40px;line-height:56px;
+      font-kerning:normal;font-variant-ligatures:common-ligatures;font-variant-numeric:lining-nums}
+  .it{font-style:italic}
+  .deva{line-height:1.55}
+  .title{font-family:'Rozha One',serif;font-size:140px;color:var(--title)}
+  .cas{font-family:'Libre Caslon Display',serif;font-variant-numeric:lining-nums}
+  .sub{font-size:44px;letter-spacing:.14em;text-indent:.14em}
+  .names{font-size:96px;line-height:96px}
+  .date{font-size:44px}
+</style></head><body>
+<main id="card" data-function="RECEPTION">
+  <svg class="layer" id="underlay" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="shadow" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="sheet" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx deva title" lang="hi" data-role="title" data-group="1" style="top:205px">प्रीतिभोज</div><!-- 352 -->
+  <div class="tx cas sub" data-role="subtitle" data-group="1" style="top:401px">PRITIBHOJ</div><!-- 444 -->
+  <div class="tx it" data-role="invite" data-group="2" style="top:518px">The Bansal family invite you to bless</div><!-- 556 -->
+  <div class="tx cas names" data-role="names" data-group="3" style="top:632px">Keshav &amp; Vrinda</div><!-- 714; the hosts' son first -->
+  <div class="tx cas date" data-role="date" data-group="4" style="top:775px">Saturday, 24 April 2027</div><!-- 818 -->
+  <div class="tx" data-role="time" data-group="4" style="top:840px">From 7:30 in the evening</div><!-- 878 -->
+  <div class="tx" data-role="venue" data-group="4" style="top:912px">Kesar Kunj Banquets</div><!-- 950 -->
+  <div class="tx" data-role="address" data-group="4" style="top:968px">Pitampura, Delhi</div><!-- 1006 -->
+  <div class="tx" data-role="hashtag" data-group="4" style="top:1044px">#VrindaWedsKeshav</div><!-- 1082 -->
+</main>
+<script>
+  // The reception (pritibhoj): the aubergine underlay, the shared grove, and the card's one cut object, a row of diyas.
+  SJ.render({ fn: 'reception', object: SJ.diyas });
+</script>
+</body></html>

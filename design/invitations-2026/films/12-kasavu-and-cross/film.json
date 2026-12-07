@@ -1,0 +1,53 @@
+{
+ "title": "Kasavu & Cross: e-invitation",
+ "slug": "12-kasavu-and-cross",
+ "formats": [
+  "9x16"
+ ],
+ "open_card": "wedding",
+ "close_card": "wedding",
+ "music": {
+  "preset": "bilawal-chimes",
+  "tonic": "D",
+  "seed": 127,
+  "bpm": 84
+ },
+ "style": {
+  "transition": "fade",
+  "arch": "pointed",
+  "particles": {
+   "open": "none",
+   "engagement": "none",
+   "wedding": "none",
+   "close": "none"
+  },
+  "paper": "#f4efe2",
+  "gold": "#b8913a",
+  "transition_s": 0.893,
+  "vignette": 0,
+  "grain": 0.015,
+  "parallax": 0,
+  "shimmer": 0
+ },
+ "timeline": [
+  {
+   "scene": "open",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "engagement",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "wedding",
+   "bars": 3
+  },
+  {
+   "scene": "close",
+   "bars": 2
+  }
+ ],
+ "duration": 34.429
+}

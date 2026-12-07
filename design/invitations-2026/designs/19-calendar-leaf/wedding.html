@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Calendar Leaf · Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hind:wght@400;600&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/leaf.js"></script>
+<style>
+  :root{ --paper:#f3f1eb; --ink:#151515; --red:#c71f1c; }
+  html,body{margin:0;width:1080px;height:1920px;background:#8a8985}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--ink);
+      font-family:'Hind',sans-serif;font-weight:400;font-size:40px;line-height:1.3;
+      font-kerning:normal;font-variant-numeric:lining-nums}
+  .bs{font-family:'Big Shoulders Display',sans-serif}
+  .deva{font-family:'Hind',sans-serif;font-weight:600;line-height:1.5;letter-spacing:0}
+  .semi{font-weight:600}
+  /* the red plate, printed 1 px out of register with the black: fixed, never jittering */
+  .red{color:var(--red);transform:translate(1px,1px)}
+  /* the month band: newsprint knocked out of the blue; the left padding balances the tracking after the last letter.
+     The blue plate prints 2 px right of the trim (assets/leaf.js), and a knockout moves with its plate */
+  .band{color:var(--paper);font-weight:700;font-size:64px;line-height:1;letter-spacing:.12em;padding-left:.12em;transform:translate(2px,0)}
+  .day{font-size:64px;line-height:1.5}
+  .day .en{font-family:'Big Shoulders Display',sans-serif;font-weight:700;letter-spacing:.08em;margin-right:-.08em}
+  .day .dot{font-family:'Big Shoulders Display',sans-serif;font-weight:900}
+  .numeral{font-weight:900;font-size:460px;line-height:1}
+  .names{font-weight:800;font-size:120px;line-height:1}
+  .title{font-size:64px}
+</style></head><body>
+<main id="card" data-function="WEDDING" data-date="2027-06-13">
+  <svg class="layer" id="board" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="pad" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="stubs" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx bs band" data-role="date" data-group="3" data-part="month" style="top:605px">JUNE 2027</div>
+  <div class="tx day red" data-role="day" data-group="3" style="top:679px;padding-right:9px"><span class="en" data-part="weekday-en">SUNDAY</span> <span class="dot">•</span> <span class="deva" lang="hi" data-part="weekday-hi">रविवार</span></div>
+  <div class="tx bs numeral red" data-role="date" data-group="3" data-part="numeral" style="top:734px">13</div>
+  <div class="tx bs names" data-role="names" data-group="3" style="top:1173px">Tanvi &amp; Gaurav</div>
+  <div class="tx deva title" lang="hi" data-role="title" data-group="3" style="top:1317px">शुभ विवाह</div>
+  <div class="tx" data-role="hosts" data-group="3" style="top:1422px">Smt. Sangeeta &amp; Shri Ashok Gupta</div>
+  <div class="tx" data-role="hosts" data-group="3" style="top:1474px">and Smt. Mamta &amp; Shri Satish Dubey</div>
+  <div class="tx" data-role="invite" data-group="3" style="top:1526px">request the honour of your presence</div>
+  <div class="tx semi" data-role="time" data-group="3" style="top:1600px">Baraat at 8 pm · Pheras at 11 pm</div>
+  <div class="tx semi" data-role="venue" data-group="3" style="top:1652px">Aamrai Lawns, Civil Lines, Kanpur</div>
+</main>
+<script>window.ready = Leaf.draw();</script>
+</body></html>

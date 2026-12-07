@@ -1,0 +1,74 @@
+{
+ "title": "Bidri Inlay: e-invitation",
+ "slug": "05-bidri-inlay",
+ "formats": [
+  "9x16"
+ ],
+ "open_card": "wedding",
+ "close_card": "wedding",
+ "music": {
+  "preset": "hijaz-qanun",
+  "tonic": "D",
+  "seed": 47
+ },
+ "style": {
+  "transition": "arch",
+  "arch": "pointed",
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "haldi": "none",
+   "mehendi": "none",
+   "sangeet": "none",
+   "reception": "none",
+   "close": "none"
+  },
+  "paper": "#1e1d21",
+  "gold": "#c9ccd1",
+  "transition_s": 0.893,
+  "vignette": 0,
+  "grain": 0.02,
+  "parallax": 0,
+  "shimmer": 0
+ },
+ "beds": [
+  "daf",
+  "ambient"
+ ],
+ "timeline": [
+  {
+   "scene": "open",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "sangeet",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "haldi",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "mehendi",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "wedding",
+   "bars": 4
+  },
+  {
+   "scene": "card",
+   "card": "reception",
+   "bars": 3
+  },
+  {
+   "scene": "close",
+   "bars": 2
+  }
+ ],
+ "duration": 63.0
+}

@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Sanjhi Cutwork · Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Rozha+One&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/sanjhi.js"></script>
+<style>
+  /* One ladder of four sizes (140 / 96 / 44 / 40) in three families. Every line is centred on x 540 and sits on
+     the uncut sheet; its baseline is given in the comment beside it. */
+  :root{ --sheet:#f3f1ea; --ink:#3a120e; --sindoor:#b5281f; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--sheet)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--ink);
+      font-family:'Tiro Devanagari Sanskrit',serif;font-weight:400;font-size:40px;line-height:56px;
+      font-kerning:normal;font-variant-ligatures:common-ligatures;font-variant-numeric:lining-nums}
+  .it{font-style:italic}
+  .deva{line-height:1.55}
+  .inv{color:var(--sindoor)}
+  .title{font-family:'Rozha One',serif;font-size:96px;color:var(--sindoor)}
+  .cas{font-family:'Libre Caslon Display',serif;font-variant-numeric:lining-nums}
+  .names{font-size:140px;line-height:140px}
+  .with{font-size:44px}
+  .date{font-size:44px}
+</style></head><body>
+<main id="card" data-function="WEDDING">
+  <svg class="layer" id="underlay" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="shadow" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="sheet" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx deva inv" lang="sa" data-role="invocation" data-group="1" style="top:116px">॥ श्री गणेशाय <span style="margin-right:-.27em">नमः</span> ॥</div><!-- baseline 157; the span closes the visarga's wide side bearing so both dandas sit as far from the words -->
+  <div class="tx deva title" lang="hi" data-role="title" data-group="1" style="top:187px">शुभ विवाह</div><!-- 288 -->
+  <div class="tx it" data-role="hosts" data-group="2" style="top:361px">Smt. Rashmi &amp; Shri Manoj Goyal</div><!-- 399 -->
+  <div class="tx it" data-role="invite" data-group="2" style="top:417px">request the honour of your presence</div><!-- 455 -->
+  <div class="tx it" data-role="invite" data-group="2" style="top:473px">at the wedding of their daughter</div><!-- 511 -->
+  <div class="tx cas names" data-role="bride" data-group="3" style="top:605px">Vrinda</div><!-- 724 -->
+  <div class="tx it with" data-role="connector" data-group="3" style="top:755px">with</div><!-- 794 -->
+  <div class="tx cas names" data-role="groom" data-group="3" style="top:811px">Keshav</div><!-- 930 -->
+  <div class="tx it" data-role="parents" data-group="3" style="top:1026px">son of Smt. Seema &amp;<br>Shri Vinod Bansal</div><!-- 1064, 1120 -->
+  <div class="tx cas date" data-role="date" data-group="4" style="top:1169px">Friday, 23 April 2027</div><!-- 1212 -->
+  <div class="tx" data-role="time" data-group="4" style="top:1232px">Baraat at 9 pm · Pheras at 4:30 am</div><!-- 1270 -->
+  <div class="tx" data-role="venue" data-group="4" style="top:1288px">Yamuna Pulin Lawns, Vrindavan</div><!-- 1326 -->
+</main>
+<script>
+  // The wedding: the sindoor underlay, the shared grove, and the card's one cut object, the lotus pond.
+  SJ.render({ fn: 'wedding', object: SJ.lotusPond });
+</script>
+</body></html>

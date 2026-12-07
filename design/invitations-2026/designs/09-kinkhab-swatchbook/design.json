@@ -1,0 +1,248 @@
+{
+ "slug": "kinkhab-swatchbook",
+ "title": "Kinkhab Swatchbook",
+ "kind": "suite",
+ "concept": "Before a Banarasi trousseau is bought, the family turns the pages of a weaver’s sample book. Each card is one page of that book: a pinked swatch of real eighteenth- or nineteenth-century brocade from the Cleveland Museum of Art and the Met (CC0), tipped onto a plain board with two linen hinge tapes and set just off square, with the text set beneath it as the page’s label, ranged left on the swatch’s edge. The cloth is the only ornament and it is never redrawn: each swatch is a square crop from inside the museum’s photograph, shown below its native size with levels only, so its slubs, floats and broken threads stay sharp. Everything drawn is paper logic: pinking whose teeth shift a pixel where the shears took a new bite, two tapes laid by hand at four degrees, a 2 px contact shadow, one 3 px label rule, and a flat board with a 2 % pulp grain. The principles come from museum practice and premium stationery (a heritage textile beside one serif, restraint as luxury, empty board, one label hierarchy across five cloths), not from any one card. It does not read as AI-made because nothing is generated, glossy or gradient: the brocade is a photograph of a real silk, the provenance is quoted as the museums write it, the Devanagari is live Eczar, and nothing on the page glows, floats or moves in the cloth.",
+ "style": "ROYAL",
+ "traditions": [
+  "HINDU"
+ ],
+ "region": "Varanasi and Purvanchal, Uttar Pradesh",
+ "fonts": [
+  "Eczar",
+  "EB Garamond"
+ ],
+ "palette": {
+  "paper": "#e3e0d8",
+  "ink": "#2b1416",
+  "accent": "#8a1832",
+  "others": [
+   "#e9e2d0",
+   "#efe9dd",
+   "#dfe3c6",
+   "#a8234f",
+   "#ecd6d0",
+   "#2b2224",
+   "#2f5a3b",
+   "#262629",
+   "#efe6d6",
+   "#6c9fbf",
+   "#3a1420",
+   "#a0275e"
+  ],
+  "per_function": {
+   "wedding": { "ground": "#e3e0d8", "ink": "#2b1416", "accent": "#8a1832" },
+   "haldi": { "ground": "#dfe3c6", "ink": "#2b1416", "accent": "#a8234f" },
+   "mehendi": { "ground": "#ecd6d0", "ink": "#2b2224", "accent": "#2f5a3b" },
+   "sangeet": { "ground": "#262629", "ink": "#efe6d6", "accent": "#6c9fbf", "mount": "#efe9dd" },
+   "reception": { "ground": "#efe9dd", "ink": "#3a1420", "accent": "#a0275e" }
+  },
+  "notes": "Boards: stone grey (wedding), pale leaf green (haldi), blush (mehendi), charcoal (sangeet, the swatch on an ivory #efe9dd mount), ivory (reception). The swatch supplies the colour; the accent sets the Devanagari headline and the one label rule. Hinge tapes are linen #e9e2d0 on every card. Wedding: ink #2b1416 on #e3e0d8 13.11:1, crimson #8a1832 7.05:1."
+ },
+ "cards": [
+  {
+   "function": "WEDDING",
+   "file": "wedding.html",
+   "headline": "Shubh Vivah",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "names",
+    "align": "left",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#2b1416",
+     "soft": "#664240",
+     "accent": "#8a1832",
+     "accent2": "#790825"
+    },
+    "textZone": {
+     "x": 13,
+     "y": 36,
+     "w": 80,
+     "h": 53
+    }
+   }
+  },
+  {
+   "function": "HALDI",
+   "file": "haldi.html",
+   "headline": "Haldi",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "event",
+    "align": "left",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#2b1416",
+     "soft": "#664240",
+     "accent": "#a8234f",
+     "accent2": "#c05125"
+    },
+    "textZone": { "x": 13, "y": 41, "w": 80, "h": 48 }
+   }
+  },
+  {
+   "function": "MEHENDI",
+   "file": "mehendi.html",
+   "headline": "Mehendi",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "event",
+    "align": "left",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#2b2224",
+     "soft": "#5e4a4c",
+     "accent": "#2f5a3b",
+     "accent2": "#223233"
+    },
+    "textZone": { "x": 13, "y": 41, "w": 80, "h": 48 }
+   }
+  },
+  {
+   "function": "SANGEET",
+   "file": "sangeet.html",
+   "headline": "Sangeet Sandhya",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "event",
+    "align": "left",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#efe6d6",
+     "soft": "#bdb4a6",
+     "accent": "#6c9fbf",
+     "accent2": "#1d405e"
+    },
+    "textZone": { "x": 13, "y": 41, "w": 80, "h": 48 }
+   }
+  },
+  {
+   "function": "RECEPTION",
+   "file": "reception.html",
+   "headline": "Swagat Samaroh",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "event",
+    "align": "left",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#3a1420",
+     "soft": "#6e4650",
+     "accent": "#a0275e",
+     "accent2": "#961332"
+    },
+    "textZone": { "x": 13, "y": 41, "w": 80, "h": 48 }
+   }
+  }
+ ],
+ "film": {
+  "preset": "yaman-sitar",
+  "tonic": "E",
+  "seed": 79,
+  "transition": "fade",
+  "arch": null,
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "haldi": "none",
+   "mehendi": "none",
+   "sangeet": "none",
+   "reception": "none",
+   "close": "none"
+  },
+  "order": [
+   "mehendi",
+   "sangeet",
+   "haldi",
+   "wedding",
+   "reception"
+  ],
+  "parallax": 0,
+  "vignette": 0,
+  "shimmer": 0,
+  "grain": 0.02
+ },
+ "credits": [
+  {
+   "asset": "assets/brocade-cma-107863.jpg",
+   "card": "wedding",
+   "museum": "Cleveland Museum of Art",
+   "id": "1925.492",
+   "catalog_id": "cleveland:107863",
+   "title": "Brocade",
+   "culture": "India, Benares ?, 18th-19th century",
+   "date": "1700s - 1800s",
+   "medium": "brocade, Kimkhwab; silk and gold",
+   "license_field": "share_license_status",
+   "license_value": "CC0",
+   "url": "https://clevelandart.org/art/1925.492",
+   "credit_line": "The Cleveland Museum of Art, Open Access (CC0)",
+   "use": "Square crop (1288,700)-(2328,1740) of the museum’s 3400 x 1861 photograph, inside the cloth; levels only (black 10, white 225, gamma 1.0, the same on every channel); stored at 920 px and shown at 460 px (0.44 of native), turned 0.8 degrees, clipped to a pinked edge. Never redrawn, recoloured, mirrored or extended."
+  },
+  {
+   "asset": "assets/brocade-cma-108090.jpg",
+   "card": "haldi",
+   "museum": "Cleveland Museum of Art",
+   "id": "1925.708",
+   "catalog_id": "cleveland:108090",
+   "title": "Brocade",
+   "culture": "India, Benares ?, 19th century",
+   "date": "1800s",
+   "medium": "brocade, \"kimkhwab\"; silk and gold",
+   "license_field": "share_license_status",
+   "license_value": "CC0",
+   "url": "https://clevelandart.org/art/1925.708",
+   "credit_line": "The Cleveland Museum of Art, Open Access (CC0)",
+   "use": "Square crop (770,176)-(2370,1776) of the museum’s 3400 x 1972 photograph, inside the cloth below its frayed upper edge and clear of the black backdrop; levels only (black 8, white 250, gamma 1.0, the same on every channel); stored at 1200 px and shown at 600 px (0.375 of native), turned −1.0 degrees, clipped to a pinked edge. Never redrawn, recoloured, mirrored or extended."
+  },
+  {
+   "asset": "assets/brocade-met-698602.jpg",
+   "card": "mehendi",
+   "museum": "The Metropolitan Museum of Art",
+   "id": "2015.796.11",
+   "catalog_id": "met:698602",
+   "title": "Textile Fragment",
+   "culture": "India",
+   "date": "18th century",
+   "medium": "Silk and metal wrapped thread; brocaded",
+   "license_field": "isPublicDomain",
+   "license_value": true,
+   "url": "https://www.metmuseum.org/art/collection/search/698602",
+   "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)",
+   "use": "Square crop (1130,1305)-(2570,2745) of the museum’s 3376 x 4000 photograph, inside the cloth: one whole bouquet alone on the silk; levels only (black 8, white 235, gamma 1.10, the same on every channel); stored at 1200 px and shown at 600 px (0.42 of native), turned 0.6 degrees, clipped to a pinked edge. Never redrawn, recoloured, mirrored or extended."
+  },
+  {
+   "asset": "assets/brocade-cma-108099.jpg",
+   "card": "sangeet",
+   "museum": "Cleveland Museum of Art",
+   "id": "1925.716",
+   "catalog_id": "cleveland:108099",
+   "title": "Brocade",
+   "culture": "India, Benares ?, 19th century",
+   "date": "1800s",
+   "medium": "brocade, \"kimkhwab\"; silk and gold",
+   "license_field": "share_license_status",
+   "license_value": "CC0",
+   "url": "https://clevelandart.org/art/1925.716",
+   "credit_line": "The Cleveland Museum of Art, Open Access (CC0)",
+   "use": "Square crop (300,800)-(1700,2200) of the museum’s 2537 x 3400 photograph, inside the cloth (no backdrop), the cloth’s fold kept as it is; levels only (black 20, white 253, gamma 0.95, the same on every channel); stored at 1200 px and shown at 600 px (0.43 of native), turned 1.1 degrees, clipped to a pinked edge and tipped onto an ivory mount. Never redrawn, recoloured, mirrored or extended."
+  },
+  {
+   "asset": "assets/brocade-cma-108171.jpg",
+   "card": "reception",
+   "museum": "Cleveland Museum of Art",
+   "id": "1925.793",
+   "catalog_id": "cleveland:108171",
+   "title": "Brocade",
+   "culture": "India, Surat or Benares ?, 18th or 19th century",
+   "date": "1700s or 1800s",
+   "medium": "brocade, \"kimkhwab\"; silk with gold and silver",
+   "license_field": "share_license_status",
+   "license_value": "CC0",
+   "url": "https://clevelandart.org/art/1925.793",
+   "credit_line": "The Cleveland Museum of Art, Open Access (CC0)",
+   "use": "Square crop (530,1000)-(1930,2400) of the museum’s 2660 x 3400 photograph, inside the cloth: about five half-drop rows of fans, cut by the swatch’s edges; levels only (black 12, white 225, gamma 1.0, the same on every channel); stored at 1200 px and shown at 600 px (0.43 of native), turned −0.7 degrees, clipped to a pinked edge. Never redrawn, recoloured, mirrored or extended."
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Panetar &amp; Gharchola · Mehndi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rasa:ital,wght@0,400;0,500;0,600;1,400&family=Shrikhand&display=block" rel="stylesheet">
+<link href="assets/panetar.css" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/gharchola.js"></script>
+<style>
+  /* the Mehndi: a henna-green Gharchola tied in white and turmeric, under a Panetar washed faint green */
+  :root { --ink: #1f3a22; --red: #b21f1f; }
+</style></head><body>
+<main id="card" data-function="MEHENDI">
+  <svg class="layer" id="cloth" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="ties" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="zari" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="panetar" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx s120 shri red" data-role="title" data-group="1" style="top:550px">Mehndi</div>
+  <div class="tx it" data-role="invite" data-group="2" style="top:759px">Songs and henna for</div>
+  <div class="tx s96 semi" data-role="names" data-group="3" style="top:855px">Nirali &amp; Maulik</div>
+  <div class="tx s44 semi" data-role="date" data-group="4" style="top:1001px">Wednesday, 27 January 2027</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1063px">From 3 in the afternoon</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1138px">The Desai home</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1190px">Satellite, Ahmedabad</div>
+</main>
+<script>
+  // two dyes by tie, never at random: along the diagonals the ekdali and chaubundi stay undyed (a pale henna-leaf
+  // cotton, not snow white), the trikunti and satbundi take turmeric
+  const WHITE = { dot: '#dfe6c8', centre: '#99b58d' }, HALDI = { dot: '#d9921c', centre: '#9c7f27' };
+  window.ready = GH.build({
+    ground: '#2f6b35',                   // henna-leaf green Gharchola
+    ...WHITE,
+    colourOf: (tie) => (tie === 'trikunti' || tie === 'satbundi' ? HALDI : WHITE),
+    zari: '#c9a23f',
+    silk: '#eef0e2', band: '#b21f1f', bandDot: '#eef0e2',
+  });
+</script>
+</body></html>

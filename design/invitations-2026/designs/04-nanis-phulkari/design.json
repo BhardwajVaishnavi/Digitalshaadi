@@ -1,0 +1,240 @@
+{
+ "slug": "nanis-phulkari",
+ "title": "Nani’s Phulkari",
+ "kind": "suite",
+ "concept": "The family’s own nineteenth-century phulkari, photographed, cut to a straight panel and tacked onto plain card stock with a kesri running stitch along its inner edges only. The cloth is two real Punjabi head shawls in the Cleveland Museum of Art (1940.595 and 1925.475, CC0), shown at their own tones with every stain, mend and pieced seam left in: the madder lattice, the ivory bagh diamonds and the one plain diamond left as a nazar break are the embroiderer’s, not ours. Each card tacks a different part of the cloth to a different ground (surmai for the Anand Karaj, khaddar for the Maiyan, deep green for the Mehndi, night for the Jaggo, madder for the Reception), always running off the trim and stitched only where it meets the card, the way a textile is mounted for keeping rather than framed. The only drawn things are the stitch (irregular 9–12 px dashes with a twist line and a shadow, wandering slowly in its inset), one bagh diamond darned in nine 3 px rows at the foot of the wedding card, and the brass gaagar of the Jaggo. The type takes its manner from a gurdwara notice: Alegreya in its true small-caps cut for the names, Alegreya italic and roman at one size for everything else, lining figures, and Tiro Gurmukhi for ੴ and the function names, never tracked. It does not look AI-made because the ornament is a documented textile at native resolution, not an invented one; because the drawn work is measured and sparse (one 3 px thread, one 1 px hairline); and because the cards keep wide plain stock around a compact, ordered text block, with no glow, gradient, gold foil, figures, Khanda pattern or Golden Temple.",
+ "style": "TRADITIONAL",
+ "traditions": [
+  "SIKH"
+ ],
+ "region": "Ludhiana and Jalandhar, Punjab (and Delhi and the diaspora)",
+ "fonts": [
+  "Alegreya SC",
+  "Alegreya",
+  "Tiro Gurmukhi"
+ ],
+ "palette": {
+  "paper": "#29324a",
+  "ink": "#f3ead7",
+  "accent": "#e4a03c",
+  "others": [
+   "#b5432a",
+   "#ebe2cc",
+   "#e3a73a",
+   "#f2c46b",
+   "#c98a1f",
+   "#2d4630",
+   "#f2e9d6",
+   "#1b1e2b",
+   "#efe5d1",
+   "#6b1b1a",
+   "#f6ecda"
+  ]
+ },
+ "cards": [
+  {
+   "function": "WEDDING",
+   "file": "wedding.html",
+   "headline": "Anand Karaj",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#f3ead7",
+     "soft": "#cdbfa6",
+     "accent": "#e4a03c",
+     "accent2": "#77302b"
+    },
+    "textZone": {
+     "x": 12,
+     "y": 19,
+     "w": 76,
+     "h": 59
+    }
+   }
+  },
+  {
+   "function": "HALDI",
+   "file": "haldi.html",
+   "headline": "Maiyan",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#29324a",
+     "soft": "#575d70",
+     "accent": "#8f3322",
+     "accent2": "#b07a3e"
+    },
+    "textZone": {
+     "x": 36,
+     "y": 40,
+     "w": 57,
+     "h": 34
+    }
+   }
+  },
+  {
+   "function": "MEHENDI",
+   "file": "mehendi.html",
+   "headline": "Mehndi",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#f2e9d6",
+     "soft": "#cdd3bd",
+     "accent": "#e4a03c",
+     "accent2": "#8c3c34"
+    },
+    "textZone": {
+     "x": 10,
+     "y": 40,
+     "w": 80,
+     "h": 34
+    }
+   }
+  },
+  {
+   "function": "SANGEET",
+   "file": "sangeet.html",
+   "headline": "Jaggo",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#efe5d1",
+     "soft": "#c9c0ad",
+     "accent": "#e4a03c",
+     "accent2": "#7c462f"
+    },
+    "textZone": {
+     "x": 17,
+     "y": 41,
+     "w": 76,
+     "h": 33
+    }
+   }
+  },
+  {
+   "function": "RECEPTION",
+   "file": "reception.html",
+   "headline": "Reception",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#f6ecda",
+     "soft": "#e6d2bd",
+     "accent": "#e4a03c",
+     "accent2": "#8f4431"
+    },
+    "textZone": {
+     "x": 10,
+     "y": 18,
+     "w": 80,
+     "h": 54
+    }
+   }
+  }
+ ],
+ "film": {
+  "preset": "pahadi-bansuri",
+  "tonic": "D",
+  "seed": 37,
+  "transition": "arch",
+  "arch": "cusped",
+  "particles": {
+   "open": "none",
+   "haldi": "none",
+   "mehendi": "none",
+   "sangeet": "none",
+   "wedding": "none",
+   "reception": "none",
+   "close": "none"
+  },
+  "parallax": 0,
+  "vignette": 0,
+  "shimmer": 0,
+  "grain": 0.03,
+  "gold": "#e4a03c",
+  "paper": "#29324a"
+ },
+ "credits": [
+  {
+   "asset": "assets/ak-band.jpg",
+   "museum": "Cleveland Museum of Art",
+   "id": "1940.595",
+   "title": "Head Shawl (\"Phulkari\")",
+   "date": "1800s",
+   "place": "India, Punjab",
+   "license_field": "share_license_status",
+   "license_value": "CC0",
+   "url": "https://clevelandart.org/art/1940.595",
+   "crop": "(392,420)-(2552,1100) of the museum image, levels only; shown at 0.5× (Anand Karaj)",
+   "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+  },
+  {
+   "asset": "assets/maiyan-panel.jpg",
+   "museum": "Cleveland Museum of Art",
+   "id": "1940.595",
+   "title": "Head Shawl (\"Phulkari\")",
+   "date": "1800s",
+   "place": "India, Punjab",
+   "license_field": "share_license_status",
+   "license_value": "CC0",
+   "url": "https://clevelandart.org/art/1940.595",
+   "crop": "(52,450)-(388,1250) of the museum image, levels only; shown at 1.0× (Maiyan)",
+   "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+  },
+  {
+   "asset": "assets/jaggo-strip.jpg",
+   "museum": "Cleveland Museum of Art",
+   "id": "1940.595",
+   "title": "Head Shawl (\"Phulkari\")",
+   "date": "1800s",
+   "place": "India, Punjab",
+   "license_field": "share_license_status",
+   "license_value": "CC0",
+   "url": "https://clevelandart.org/art/1940.595",
+   "crop": "(392,40)-(512,1905) of the museum image, levels only; shown at 1.0× (Jaggo)",
+   "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+  },
+  {
+   "asset": "assets/mehndi-panel.jpg",
+   "museum": "Cleveland Museum of Art",
+   "id": "1925.475",
+   "title": "Head Shawl (Phulkari)",
+   "date": "1800s",
+   "place": "India, Punjab",
+   "license_field": "share_license_status",
+   "license_value": "CC0",
+   "url": "https://clevelandart.org/art/1925.475",
+   "crop": "(1000,900)-(2000,1500) of the museum image, levels only; shown at 0.86× (Mehndi)",
+   "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+  },
+  {
+   "asset": "assets/reception-band.jpg",
+   "museum": "Cleveland Museum of Art",
+   "id": "1925.475",
+   "title": "Head Shawl (Phulkari)",
+   "date": "1800s",
+   "place": "India, Punjab",
+   "license_field": "share_license_status",
+   "license_value": "CC0",
+   "url": "https://clevelandart.org/art/1925.475",
+   "crop": "(600,1350)-(2800,1800) of the museum image, levels only, stored at 2160 × 442; shown at 1080 × 221 (Reception)",
+   "credit_line": "The Cleveland Museum of Art, Open Access (CC0)"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "title": "Two Inks: e-invitation",
+ "slug": "17-two-inks",
+ "formats": [
+  "9x16"
+ ],
+ "open_card": "wedding",
+ "close_card": "wedding",
+ "music": {
+  "preset": "khamaj-bansuri",
+  "tonic": "G",
+  "seed": 143
+ },
+ "style": {
+  "transition": "fade",
+  "arch": "pointed",
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "save-the-date": "none",
+   "close": "none"
+  },
+  "paper": "#f3f0e8",
+  "gold": "#5b2a55",
+  "transition_s": 0.9,
+  "vignette": 0,
+  "grain": 0.015,
+  "parallax": 0,
+  "shimmer": 0
+ },
+ "timeline": [
+  {
+   "scene": "open",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "wedding",
+   "bars": 3
+  },
+  {
+   "scene": "close",
+   "bars": 2
+  }
+ ],
+ "duration": 29.667
+}

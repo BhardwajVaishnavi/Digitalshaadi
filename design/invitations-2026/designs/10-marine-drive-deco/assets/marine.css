@@ -1,0 +1,27 @@
+/* Marine Drive Deco (S10): the one type system of the suite. Every card links this file and sets its function on
+   <main id="card" class="fn-…">. The colours below must match MD.palette() in marine.js (MD.build checks them).
+   Ladder: Limelight 140 / 80 (never smaller, never figures), Jost 40 for every detail and every figure. */
+#card.fn-wedding   { --wall: #efd3cf; --ink: #1d1b1e; --brass: #8a5a26; }
+#card.fn-haldi     { --wall: #f2e2a0; --ink: #1d1b1e; --brass: #8a5a26; }
+#card.fn-mehendi   { --wall: #cfe2d2; --ink: #1d1b1e; --brass: #8a5a26; }
+#card.fn-sangeet   { --wall: #1d2a48; --ink: #f1e9d8; --brass: #c9a25a; }
+#card.fn-reception { --wall: #c8d1da; --ink: #1d1b1e; --brass: #8a5a26; }
+
+html, body { margin: 0; width: 1080px; height: 1920px; }
+#card { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--wall); }
+.layer { position: absolute; inset: 0; }
+
+/* every line: centred on x 540, one line per element (or <br>-separated), Jost 40 px with lining figures */
+.tx { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; color: var(--ink);
+      font-family: 'Jost', sans-serif; font-weight: 400; font-size: 40px; line-height: 54px;
+      font-kerning: normal; font-variant-numeric: lining-nums; font-feature-settings: "kern" 1; }
+.tx.light  { font-weight: 300; }
+.tx.medium { font-weight: 500; }
+/* capitals tracked 0.12em (Canva keeps a line as text up to 0.16em); the left padding re-centres the trailing space */
+.tx.caps   { letter-spacing: .12em; padding-left: .12em; }
+
+/* Limelight: the building's lettering */
+.tx.deco    { font-family: 'Limelight', serif; font-weight: 400; letter-spacing: 0; font-variant-numeric: normal; }
+.tx.deco140 { font-size: 140px; line-height: 140px; }
+.tx.deco80  { font-size: 80px; line-height: 80px; }
+.tx.brass   { color: var(--brass); }

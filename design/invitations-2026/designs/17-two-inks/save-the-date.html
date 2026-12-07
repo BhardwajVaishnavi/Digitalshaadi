@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Two Inks · Save the Date</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/twoinks.js"></script>
+<style>
+  :root{ --paper:#f3f0e8; --vermilion:#e0452b; --indigo:#2b3a8c; --plum:#5b2a55; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--paper)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--indigo);
+      font-family:'Anek Devanagari',sans-serif;font-weight:400;font-size:44px;line-height:1.2;
+      font-kerning:normal;font-variant-numeric:lining-nums}
+  .kabir{color:var(--plum);line-height:1.55}
+  /* the names knocked out of the two inks and their lens, in paper, in SemiBold (the date's weight): paper on the
+     mid-value vermilion needs the heavier stroke, so "Shruti" holds as firmly as "Melvin" on the plum and indigo.
+     The line sits 2 px right of centre (left:4px) so that the S stays 25 px inside the vermilion edge and the n 29 px
+     inside the indigo; the lens's left edge falls in the gap between "Shruti" and "&", and its right edge runs
+     behind the M's right stem */
+  .names{left:4px;color:var(--paper);font-size:120px;font-weight:600;line-height:1}
+  /* capitals tracked 0.1em; the left padding balances the tracking after the last letter */
+  .std{font-weight:600;letter-spacing:.1em;padding-left:.1em}
+  /* the wedding card's date unit, out of the lens and in plum */
+  .sdate{color:var(--plum);font-weight:600}
+  .sdate span{display:block;width:max-content;margin-left:auto;margin-right:auto;font-size:56px;line-height:56px}
+  .sdate .num{font-size:200px;line-height:200px;margin-top:8px}
+  .sdate .my{margin-top:-41px}
+</style></head><body>
+<main id="card" data-function="SAVE_THE_DATE">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="vermilion" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="indigo" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="lens" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx kabir" lang="hi" data-role="subtitle" data-group="1" style="top:194px">ढाई आखर प्रेम का, पढ़े सो पंडित होय ॥</div>
+  <div class="tx names" data-role="names" data-group="3" style="top:622px">Shruti &amp; Melvin</div>
+  <div class="tx std" data-role="title" data-group="3" style="top:956px">SAVE THE DATE</div>
+  <div class="tx sdate" data-role="date" data-group="4" style="top:1013px"><span>Saturday</span><span class="num">20</span><span class="my">November 2027</span></div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1598px">Lucknow</div>
+  <div class="tx" data-role="note" data-group="4" style="top:1651px">Invitation to follow</div>
+</main>
+<script>
+(function () {
+  // The same two inks at 90%, overlapping by a third of the larger diameter rather than a half: the two families
+  // coming together. Vermilion 576 px at (396, 600); indigo 486 px at (718, 672), on its plate 1 px right and down.
+  const V = { cx: 396, cy: 600, r: 288 }, I = { cx: 718, cy: 672, r: 243 };
+  document.getElementById('bg').innerHTML = TI.paper(17);
+  // seeds: one ink recipe, the seeds chosen so that no disc is lighter at its centre than at its rim (within 1 L*) and
+  // the vermilion runs full behind "Shruti"
+  document.getElementById('vermilion').innerHTML = TI.discLayer('v', V, TI.INK.vermilion, 61, null);
+  document.getElementById('indigo').innerHTML = TI.discLayer('i', I, TI.INK.indigo, 29, TI.REG);
+  document.getElementById('lens').innerHTML = TI.lensLayer('l', V, I, TI.INK.plum, 31);
+  window.ready = Promise.resolve();
+})();
+</script>
+</body></html>

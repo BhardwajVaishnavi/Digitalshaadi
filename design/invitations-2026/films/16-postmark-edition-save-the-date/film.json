@@ -1,0 +1,44 @@
+{
+ "title": "Postmark Edition: save the date",
+ "slug": "16-postmark-edition-save-the-date",
+ "formats": [
+  "9x16"
+ ],
+ "open_card": "save-the-date",
+ "close_card": "save-the-date",
+ "open_full": true,
+ "close_full": true,
+ "music": {
+  "preset": "pahadi-bansuri",
+  "tonic": "Bb",
+  "seed": 139
+ },
+ "style": {
+  "transition": "fade",
+  "arch": "pointed",
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "save-the-date": "none",
+   "close": "none"
+  },
+  "paper": "#2e2440",
+  "gold": "#c2452d",
+  "transition_s": 0.9,
+  "vignette": 0,
+  "grain": 0.02,
+  "parallax": 0,
+  "shimmer": 0
+ },
+ "timeline": [
+  {
+   "scene": "open",
+   "bars": 2
+  },
+  {
+   "scene": "close",
+   "bars": 2
+  }
+ ],
+ "duration": 15.632
+}

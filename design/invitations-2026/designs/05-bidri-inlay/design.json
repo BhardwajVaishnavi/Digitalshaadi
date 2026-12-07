@@ -1,0 +1,179 @@
+{
+ "slug": "bidri-inlay",
+ "title": "Bidri Inlay",
+ "kind": "suite",
+ "concept": "Deccani Bidri, the craft of Bidar and Hyderabad in which silver wire and sheet are hammered into channels cut in blackened alloy, turned into a Nikah suite for Urdu-reading Hyderabadi families. Each card is one inlaid object: a twelve-point girih rosette constructed on a twelve-fold compass-and-straightedge division (twelve tips on the circle, the notches and inner points where the {12/5} chords cross and meet), each band a strap of two silver wires, the straps closing into two loops that pass over and under each other in turn at the twelve notches, above a chamfered cartouche ruled in a 6 px silver strip and a 3.2 px wire with a leaf-and-tendril vine running in the band between them, mirrored from small lozenge nodes. The cartouche holds every line but the Bismillah, which is typed in Amiri above the rosette on the formal cards, never drawn and never ornament; the invitation hangs from the cartouche's top and the time and venue stand on its foot; the Urdu headline is set in Noto Nastaliq Urdu and the names in Marcellus. One hand serves the suite: one stroke family (6 px rule, 3.2 px wire, 1.5 px channel), one box, one type ladder (100/52/40, the formal cards' hosts, invitation and parents at 34), and each function changes one variable: brass wire for the Manjha, a green patina ground for the Mehndi, a copper sheet for the Dholki and, for the Walima, one silver sheet with its interlace cut back to the black, a negative of the Nikah. The references are principles, not copies: Bidri's own materials (matte black alloy, flat polished inlay, channels darker than the ground), girih construction as Timurid and Deccani tile-makers practised it, and letterpress restraint. It does not read as AI-made because the geometry is computed, not drawn (every vertex on the construction, interlace that alternates, mitred joins), the metal is flat with grain and a half-pixel plate offset rather than a gradient or sheen, the imperfections are a smith's (wire width varying by a fifth of a pixel per leg, one deliberate break where a wire ran out), and there are no lanterns, crescents, domes, glows or figures anywhere.",
+ "style": "ROYAL",
+ "traditions": [
+  "MUSLIM"
+ ],
+ "region": "Hyderabad, Telangana (Deccan; adaptable for Bidar and Lucknow families)",
+ "fonts": [
+  "Marcellus",
+  "Amiri",
+  "Noto Nastaliq Urdu"
+ ],
+ "palette": {
+  "paper": "#1e1d21",
+  "ink": "#ece8e0",
+  "accent": "#c9ccd1",
+  "others": [
+   "#c9a45c",
+   "#b87333",
+   "#173a2e",
+   "#231e1d",
+   "#26242a",
+   "#f3e6bf",
+   "#f1e4d8",
+   "#f2eee6",
+   "#111113"
+  ]
+ },
+ "cards": [
+  {
+   "function": "WEDDING",
+   "file": "wedding.html",
+   "headline": "Nikah",
+   "site": {
+    "lettering": "royal",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#ece8e0",
+     "soft": "#c9ccd1",
+     "accent": "#ece8e0",
+     "accent2": "#2a292e"
+    },
+    "textZone": {
+     "x": 14,
+     "y": 33,
+     "w": 72,
+     "h": 46
+    }
+   }
+  },
+  {
+   "function": "HALDI",
+   "file": "haldi.html",
+   "headline": "Manjha",
+   "site": {
+    "lettering": "royal",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#f3e6bf",
+     "soft": "#d9c49a",
+     "accent": "#c9a45c",
+     "accent2": "#2a292e"
+    },
+    "textZone": {
+     "x": 14,
+     "y": 29,
+     "w": 72,
+     "h": 50
+    }
+   }
+  },
+  {
+   "function": "MEHENDI",
+   "file": "mehendi.html",
+   "headline": "Mehndi",
+   "site": {
+    "lettering": "royal",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#ece8e0",
+     "soft": "#c9ccd1",
+     "accent": "#ece8e0",
+     "accent2": "#1f4436"
+    },
+    "textZone": {
+     "x": 14,
+     "y": 29,
+     "w": 72,
+     "h": 50
+    }
+   }
+  },
+  {
+   "function": "SANGEET",
+   "file": "sangeet.html",
+   "headline": "Dholki",
+   "site": {
+    "lettering": "royal",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#f1e4d8",
+     "soft": "#d9c8b9",
+     "accent": "#f1e4d8",
+     "accent2": "#312a28"
+    },
+    "textZone": {
+     "x": 14,
+     "y": 29,
+     "w": 72,
+     "h": 50
+    }
+   }
+  },
+  {
+   "function": "RECEPTION",
+   "file": "reception.html",
+   "headline": "Dawat-e-Walima",
+   "site": {
+    "lettering": "royal",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#f2eee6",
+     "soft": "#c9ccd1",
+     "accent": "#f2eee6",
+     "accent2": "#322f37"
+    },
+    "textZone": {
+     "x": 14,
+     "y": 33,
+     "w": 72,
+     "h": 46
+    }
+   }
+  }
+ ],
+ "film": {
+  "preset": "hijaz-qanun",
+  "tonic": "D",
+  "seed": 47,
+  "transition": "arch",
+  "arch": "pointed",
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "haldi": "none",
+   "mehendi": "none",
+   "sangeet": "none",
+   "reception": "none",
+   "close": "none"
+  },
+  "order": [
+   "sangeet",
+   "haldi",
+   "mehendi",
+   "wedding",
+   "reception"
+  ],
+  "parallax": 0,
+  "vignette": 0,
+  "shimmer": 0,
+  "grain": 0.02,
+  "gold": "#c9ccd1",
+  "paper": "#1e1d21"
+ },
+ "credits": []
+}

@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Lal Mejhe · Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Galada&family=Tiro+Bangla&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/lalmejhe.js"></script>
+<style>
+  :root{ --floor:#8b2a1e; --paste:#f7efe2; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--floor)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  /* the text is centred in the bare floor: x 228–1008, axis 618 */
+  .tx{position:absolute;left:156px;right:0;text-align:center;white-space:nowrap;color:var(--paste);
+      font-family:'Fraunces',serif;font-weight:400;font-size:40px;line-height:1.2;
+      font-optical-sizing:none;font-variation-settings:'opsz' 9,'SOFT' 50,'WONK' 1;
+      font-kerning:normal;font-variant-ligatures:common-ligatures}
+  .it{font-style:italic}
+  .bn{font-family:'Tiro Bangla',serif;font-size:44px;line-height:1.6;font-variation-settings:normal}
+  .galada{font-family:'Galada',cursive;font-size:100px;line-height:1.6;font-variation-settings:normal}
+  .name{font-size:130px;line-height:1;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1}
+  .date{font-size:44px;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1}
+  [data-role="date"],[data-role="time"]{font-variant-numeric:lining-nums}
+  [data-role="connector"]{height:210px}
+</style></head><body>
+<main id="card" data-function="WEDDING">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="alpana" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx bn" lang="bn" data-role="invocation" data-group="1" style="top:190px">ওঁ প্রজাপতয়ে নমঃ</div>
+  <div class="tx galada" lang="bn" data-role="title" data-group="1" style="top:267px">শুভ বিবাহ</div>
+  <div class="tx it" data-role="hosts" data-group="2" style="top:435px">Smt. Mitali &amp; Sri Prabir Basu</div>
+  <div class="tx it" data-role="invite" data-group="2" style="top:483px">request the honour of your presence<br>at the wedding of their daughter</div>
+  <div class="tx name" data-role="bride" data-group="3" style="top:600px">Srijita</div>
+  <div class="tx" data-role="connector" data-group="3" style="top:750px"></div>
+  <div class="tx name" data-role="groom" data-group="3" style="top:966px">Anirban</div>
+  <div class="tx it" data-role="parents" data-group="3" style="top:1098px">son of Smt. Sharmila &amp;<br>Sri Tapas Ghosh</div>
+  <div class="tx date" data-role="date" data-group="4" style="top:1226px">Friday, 12 February 2027</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1287px">Lagna at 8:42 in the evening</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1335px">Kadambini Banquets, Kolkata</div>
+</main>
+<script>
+(function () {
+  // The morning after the alpana: a red-oxide floor, one rice-paste line that comes in at the top edge and runs down
+  // the left side with paddy ears and curls, and the full prajapati between the names.
+  const P = LM.PAL.wedding;
+  document.getElementById('bg').innerHTML = LM.floor({ ground: P.ground, seed: 23, fillet: P.paste });
+
+  const dr = LM.drawing({ seed: 23 });
+  LM.vine(dr, {
+    enter: true,
+    points: [[392, -24], [376, 40], [330, 104], [256, 152], [186, 206], [140, 280], [116, 380], [114, 480], [128, 600],
+      [134, 720], [120, 840], [108, 960], [114, 1080], [130, 1200], [132, 1320], [120, 1440], [122, 1530], [150, 1608],
+      [226, 1656], [350, 1682], [500, 1688], [640, 1674], [740, 1640], [792, 1594], [794, 1550], [770, 1524],
+      [738, 1528], [724, 1554], [738, 1578], [762, 1574]],
+    breaks: [560, 1060, 1560, 2080],
+    branches: [
+      { y: 64, kind: 'ear', deg: -28, side: -1, droop: 70, len: 168 },
+      { y: 360, kind: 'ear', side: -1, len: 164, droop: 60 },
+      { y: 490, kind: 'curl', side: 1, r0: 48, turn: 410 },
+      { y: 690, kind: 'ear', side: -1, len: 156, droop: 66 },
+      { y: 830, kind: 'curl', side: 1, r0: 44, turn: 430 },
+      { y: 1010, kind: 'ear', side: -1, len: 162, droop: 58 },
+      { y: 1160, kind: 'curl', side: 1, r0: 47, turn: 400 },
+      { y: 1340, kind: 'ear', side: -1, len: 154, droop: 64 },
+      { s: 1900, kind: 'ear', side: -1, deg: -72, len: 152 },
+      { s: 2040, kind: 'curl', side: 1, r0: 50, turn: 420 },
+      { s: 2190, kind: 'ear', side: -1, deg: -68, len: 146 },
+    ],
+  });
+  document.getElementById('alpana').innerHTML =
+    `<defs>${LM.defs('al', { seed: 23 })}</defs><g filter="url(#al-grit)">${dr.svg({ fill: P.paste })}</g>`;
+
+  // the prajapati: the connector between the names, so it stays with the text (and out of the website's art)
+  document.querySelector('.tx[data-role="connector"]').innerHTML = LM.prajapatiSVG({ fill: 'paddy', paste: P.paste, prefix: 'pj', seed: 23 });
+  window.ready = Promise.resolve();
+})();
+</script>
+</body></html>

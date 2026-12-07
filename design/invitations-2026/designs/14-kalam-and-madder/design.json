@@ -1,0 +1,146 @@
+{
+  "slug": "kalam-and-madder",
+  "title": "Kalam & Madder",
+  "kind": "single",
+  "concept": "A Telugu Subhalekha drawn the way kalamkari is made on the Coromandel coast: every rule on the card is two iron-black kalam lines drawn by hand, with the dye flooded between them, and those rules frame only two things, straight-edged crops of a real eighteenth-century palampore painted in Madras (the Met, CC0) and a flat dyed panel that carries the type. The wedding card shows the whole tree, the flowering crown at its head and the mound at its foot, with a madder panel between; the Nischitartham card keeps only the mound and trunk, at its foot under an indigo panel. The frame is the craft, so there is no other ornament: the pen lines wobble as a steady hand does, thin as the ink runs out, blot where the kalam came down and cross at every corner, where the pen lifted and came down again; the madder pools unevenly in the channel and here and there runs past a line or stops short of it; the cotton has its threads. The Telugu is set as Telugu families print it, శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు and శుభలేఖ in Ramaraja, the honorifics చి॥ల॥సౌ॥ and చి॥ above the names on the Nischitartham, and the muhurtham is given to the minute at the Jeelakarra Bellam. Nothing generated: the tree is a photograph of the painted cloth with its own hand and stains, the rules are drawn, not filtered, and nothing falls or glows over a textile that stays still.",
+  "style": "FLORAL",
+  "traditions": [
+    "HINDU"
+  ],
+  "community": "Telugu Hindu",
+  "region": "Coastal Andhra Pradesh (Vijayawada) and Hyderabad",
+  "fonts": [
+    "IM Fell French Canon",
+    "IM Fell French Canon SC",
+    "Sorts Mill Goudy",
+    "Ramaraja"
+  ],
+  "palette": {
+    "paper": "#93362a",
+    "ink": "#f3e8d2",
+    "accent": "#c9963f",
+    "others": [
+      "#e3c9a0",
+      "#2a1f1a",
+      "#2d3b5a",
+      "#6b4a2b"
+    ],
+    "per_function": {
+      "wedding": {
+        "ground": "#93362a",
+        "sheet": "#e3c9a0",
+        "ink": "#f3e8d2",
+        "accent": "#c9963f"
+      },
+      "engagement": {
+        "ground": "#2d3b5a",
+        "sheet": "#e3c9a0",
+        "ink": "#f3e8d2",
+        "accent": "#93362a"
+      }
+    },
+    "notes": "The sheet is cotton #e3c9a0: the palampore crops are levelled (per channel, levels only) so their own ground lands on it exactly (the photograph's ground was #ddae7d at the crown and #ddac78 at the mound). Type is cream #f3e8d2 on a flat madder #93362a panel (6.17:1) on the wedding card and on a flat indigo #2d3b5a panel (9.17:1) on the Nischitartham. Iron black #2a1f1a is the kalam lines. The double rule's channel is ochre #c9963f round the madder panel and madder everywhere else, dye at 85% with brown #6b4a2b (ochre) or deep madder #5f1d14 pooling. Brown is a dye, never text."
+  },
+  "cards": [
+    {
+      "function": "WEDDING",
+      "file": "wedding.html",
+      "headline": "Subhalekha",
+      "site": {
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "palette": {
+          "ink": "#f3e8d2",
+          "soft": "#ead6b6",
+          "accent": "#f1dcae",
+          "accent2": "#e3c9a0"
+        },
+        "textZone": {
+          "x": 14,
+          "y": 23,
+          "w": 72,
+          "h": 50
+        }
+      }
+    },
+    {
+      "function": "ENGAGEMENT",
+      "file": "engagement.html",
+      "headline": "Nischitartham",
+      "site": {
+        "lettering": "serif",
+        "emphasis": "names",
+        "align": "center",
+        "backdrop": "none",
+        "palette": {
+          "ink": "#f3e8d2",
+          "soft": "#ead6b6",
+          "accent": "#f1dcae",
+          "accent2": "#e3c9a0"
+        },
+        "textZone": {
+          "x": 14,
+          "y": 24,
+          "w": 72,
+          "h": 46
+        }
+      }
+    }
+  ],
+  "film": {
+    "preset": "hamsadhwani-veena",
+    "tonic": "G",
+    "seed": 103,
+    "transition": "fade",
+    "arch": null,
+    "particles": {
+      "open": "none",
+      "wedding": "none",
+      "engagement": "none",
+      "close": "none"
+    },
+    "parallax": 0,
+    "vignette": 0,
+    "shimmer": 0,
+    "text_blur": 4,
+    "grain": 0.025,
+    "paper": "#e3c9a0",
+    "gold": "#c9963f",
+    "bars": {
+      "open": 3,
+      "wedding": 3
+    }
+  },
+  "credits": [
+    {
+      "asset": "assets/palampore-crown.jpg",
+      "museum": "The Metropolitan Museum of Art",
+      "id": "446817",
+      "accession": "15.101",
+      "title": "Bed Cover (Palampore)",
+      "date": "early 18th century",
+      "place": "India, Chennai (Madras)",
+      "license_field": "isPublicDomain",
+      "license_value": true,
+      "url": "https://www.metmuseum.org/art/collection/search/446817",
+      "crop": "(500,564)-(2410,1410) of the museum image (2902 x 4000), scaled to 1680 x 744 and shown at 846 x 375 (0.44x), set 28.5 px above the card's head so that about 840 x 343 shows inside the kalam rule; per-channel levels only (white point and gamma: R 247.5/0.975, G 215.6/0.90, B 184.2/0.83). Wedding card, the flowering crown.",
+      "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+    },
+    {
+      "asset": "assets/palampore-mound.jpg",
+      "museum": "The Metropolitan Museum of Art",
+      "id": "446817",
+      "accession": "15.101",
+      "title": "Bed Cover (Palampore)",
+      "date": "early 18th century",
+      "place": "India, Chennai (Madras)",
+      "license_field": "isPublicDomain",
+      "license_value": true,
+      "url": "https://www.metmuseum.org/art/collection/search/446817",
+      "crop": "(500,2402)-(2410,3500) of the museum image (2902 x 4000), scaled to 1680 x 966 and shown at 846 x 486 (0.44x; about 840 x 483 inside the kalam rule); per-channel levels only (white point and gamma: R 247.5/0.975, G 215.6/0.949, B 184.2/0.919). Nischitartham card, the mound and trunk; wedding card, the same file at its foot, shown at 840 x 417.",
+      "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)"
+    }
+  ]
+}

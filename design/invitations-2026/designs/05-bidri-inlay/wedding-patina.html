@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Bidri Inlay · Nikah (patina)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Marcellus&family=Noto+Nastaliq+Urdu:wght@400&display=block" rel="stylesheet">
+<link rel="stylesheet" href="assets/bidri.css">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/bidri.js"></script>
+</head><body>
+<main id="card" data-function="WEDDING">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="construction" data-depth="1" data-film-only width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="frame" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="star" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx ar" lang="ar" dir="rtl" data-role="invocation" data-group="1" style="top:152px">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+  <div class="tx ur" lang="ur" dir="rtl" data-role="subtitle" data-group="2" style="top:629.2px">دعوتِ نکاح</div>
+  <div class="tx it sm" data-role="hosts" data-group="2" style="top:751.6px">Janab Syed Mujtaba Hussaini &amp;<br>Mohtarma Shabana Hussaini</div>
+  <div class="tx it sm" data-role="invite" data-group="2" style="top:841.2px">request the honour of your presence<br>at the Nikah of their daughter</div>
+  <div class="tx hero" data-role="names" data-group="3" style="top:967.6px">Areeba <span class="cn">with</span> Adnan</div>
+  <div class="tx it sm" data-role="parents" data-group="3" style="top:1105.6px">son of Janab Syed Iqbal Quadri &amp;<br>Mohtarma Farhana Quadri</div>
+  <div class="tx" data-role="date" data-group="4" style="top:1195.2px">Insha’Allah<br><span class="bd">Saturday, 18 December 2027</span></div>
+  <div class="tx" data-role="divider" data-group="4" style="top:1310px"></div>
+  <div class="tx" data-role="time" data-group="4" style="top:1358.2px">Nikah after Asr prayers, 4:30 pm</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1406.2px">Gulshan-e-Deccan Hall, Hyderabad</div>
+</main>
+<script>
+  // The Nikah on the green patina (slate S05, palette notes): the same card as wedding.html, its ground the Mehndi's
+  // patina #173a2e for a family that keeps black away from a wedding (ink #ece8e0, 10.2:1). Not in design.json's
+  // cards: an alternate the family chooses, imported to Canva beside the Nikah.
+  window.ready = BD.card({ fn: 'wedding', ground: BD.PATINA });
+</script>
+</body></html>

@@ -1,0 +1,95 @@
+{
+ "slug": "postmark-edition",
+ "title": "Postmark Edition",
+ "kind": "single",
+ "concept": "A destination wedding announced as a commemorative stamp issue. The wedding card is a strip of four se-tenant event stamps torn from a sheet (Mehendi, Sangeet, Wedding, Brunch), each a vignette of Jaisalmer in three flat tints of engraving blue inside a vermilion frame, the Wedding stamp cancelled by a postmark whose city and year are live type; under the strip the weekend reads as an itinerary, ranged left. The save-the-date is one large stamp of the same issue on stone paper: the dunes at Sam, line-engraved on a 10 px pitch, cancelled by the same postmark with five wavy killer bars cut off by the torn edge. It draws on cd-a-12 as principles, not pictures: one idea (brief P1), construction logic in the perforation and the engraving (P5), flat-ink economy on stamp paper (P3), the place drawn as public landscape rather than a hotel or a temple (pin-other-functions §11.5) and the save-the-date reduced to names, date, place and “Invitation to follow” (brief §3.1). It does not look AI-made because nothing in it is generic: the holes are a true row on a measured pitch with torn teeth, the engraving is variable-width line work whose tone follows the slope of each dune, the small vignettes are flat tints drawn for this place (a khejri, a bastion under the real moon of 4 February 2028, the camp at sunset, a couched camel), the postmark ink starves from a seeded mask, nothing shines, and nothing imitates a real postal issue (no emblem, no “India”, no face value).",
+ "style": "MINIMAL",
+ "traditions": [
+  "UNIVERSAL"
+ ],
+ "region": "Jaisalmer, Rajasthan (the vignette and postmark change per destination)",
+ "fonts": [
+  "Gloock",
+  "Outfit"
+ ],
+ "palette": {
+  "paper": "#2e2440",
+  "ink": "#f3ebdd",
+  "accent": "#c2452d",
+  "others": [
+   "#f8f4ea",
+   "#3b2f4a",
+   "#3e7c74",
+   "#efe9dd",
+   "#23395b",
+   "#838d9b",
+   "#c3c5c6"
+  ]
+ },
+ "cards": [
+  {
+   "function": "WEDDING",
+   "file": "wedding.html",
+   "headline": "The Wedding Weekend",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "names",
+    "align": "left",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#f3ebdd",
+     "soft": "#c3c5c6",
+     "accent": "#da9482",
+     "accent2": "#3b2f4a"
+    },
+    "textZone": {
+     "x": 7,
+     "y": 26,
+     "w": 86,
+     "h": 68
+    }
+   }
+  },
+  {
+   "function": "SAVE_THE_DATE",
+   "file": "save-the-date.html",
+   "headline": "Save the Date",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "names",
+    "align": "left",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#23395b",
+     "soft": "#4f5e78",
+     "accent": "#a63a24",
+     "accent2": "#c3c5c6"
+    },
+    "textZone": {
+     "x": 22,
+     "y": 45,
+     "w": 70,
+     "h": 50
+    }
+   }
+  }
+ ],
+ "film": {
+  "preset": "pahadi-bansuri",
+  "tonic": "Bb",
+  "seed": 139,
+  "transition": "fade",
+  "arch": null,
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "save-the-date": "none",
+   "close": "none"
+  },
+  "parallax": 0,
+  "vignette": 0,
+  "shimmer": 0,
+  "grain": 0.02
+ },
+ "credits": []
+}

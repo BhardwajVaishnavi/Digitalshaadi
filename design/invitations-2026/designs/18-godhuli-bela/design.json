@@ -1,0 +1,131 @@
+{
+ "slug": "godhuli-bela",
+ "title": "Godhuli Bela",
+ "kind": "single",
+ "concept": "Godhuli bela, the cow-dust hour at dusk, is the evening muhurat many Marwari and Rajasthani Vaishnav families take for the pheras, and the card is that hour: a herd of gold-leaf and silver cows walking home across a deep pichhwai-indigo ground, cropped from a real late-eighteenth-century pichhwai painted for the festival of cows (The Metropolitan Museum of Art, 2003.177, CC0; India, Deccan, Aurangabad (?)), under the painting’s own vine border and twelve quiet lines that end on the pheras time at godhuli (cd-b-12; brief AD12). The principles, not copies: museum art used faithfully (P9: shown below its native size, one measured levels move, extended only with ground sampled beside each cut), no figures (A11: every herder and gopi of the painting stays outside both crops, checked at 100%), the gold is the painting’s own leaf and never foil (P10), and the empty indigo ground carries the evening (P2). The save-the-date is the same sheet reduced to its promise: no border and no invocation, the herd lifted to centre-low, the date set large. It does not look AI-made because nothing in it is generated or redrawn: every cow is a painter’s, whole, with its bead collar and its own wavering outline; cows cut by the crop were removed whole rather than shown halved; the herd’s top is a line traced round real backs and horns; the one drawn stroke is a flat 3 px gold rule; the type is live, with correctly shaped Devanagari; and there is no haze, glow, sparkle or floating speck, because the dusk is in the painting’s indigo and in the time line.",
+ "style": "ILLUSTRATED",
+ "traditions": [
+  "HINDU"
+ ],
+ "region": "Bikaner, Jodhpur and Nathdwara, Rajasthan",
+ "fonts": [
+  "Gilda Display",
+  "Vesper Libre"
+ ],
+ "palette": {
+  "paper": "#1f2a44",
+  "ink": "#f0e4c7",
+  "accent": "#c99b4f",
+  "others": [
+   "#8e9095",
+   "#b58a55",
+   "#e8e1d0"
+  ],
+  "per_function": {
+   "save-the-date": {
+    "ground": "#1f2a44",
+    "ink": "#f0e4c7",
+    "accent": "#b58a55"
+   }
+  }
+ },
+ "cards": [
+  {
+   "function": "WEDDING",
+   "file": "wedding.html",
+   "headline": "Shubh Vivah",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#f0e4c7",
+     "soft": "#e8e1d0",
+     "accent": "#c99b4f",
+     "accent2": "#8e9095"
+    },
+    "textZone": {
+     "x": 7,
+     "y": 8,
+     "w": 86,
+     "h": 64
+    }
+   }
+  },
+  {
+   "function": "SAVE_THE_DATE",
+   "file": "save-the-date.html",
+   "headline": "Save the Date",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#f0e4c7",
+     "soft": "#e8e1d0",
+     "accent": "#b58a55",
+     "accent2": "#8e9095"
+    },
+    "textZone": {
+     "x": 7,
+     "y": 13,
+     "w": 86,
+     "h": 50
+    }
+   }
+  }
+ ],
+ "credits": [
+  {
+   "asset": "assets/herd-met-65576.webp",
+   "museum": "The Metropolitan Museum of Art",
+   "id": "65576",
+   "accession": "2003.177",
+   "title": "Pichhwai for the Festival of Cows",
+   "date": "late 18th century",
+   "culture": "India, Deccan, Aurangabad (?)",
+   "medium": "Painted and printed gold and silver leaf and opaque watercolor on indigo-dyed cotton",
+   "license_field": "isPublicDomain",
+   "license_value": true,
+   "url": "https://www.metmuseum.org/art/collection/search/65576",
+   "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)",
+   "use": "The herd: x 1000–2840, y 2079 to the painting’s own line above the pond band (y 2814–2826), 1840 × 745 px of source shown at 0.587×; cows cut by the crop, and the rosettes the pond band cuts at the foot, removed whole and filled with ground sampled beside each cut; one levels move (R ×1.032 −8, G ×0.968 +8, B ×0.763 +40.5)."
+  },
+  {
+   "asset": "assets/vine-met-65576.webp",
+   "museum": "The Metropolitan Museum of Art",
+   "id": "65576",
+   "accession": "2003.177",
+   "title": "Pichhwai for the Festival of Cows",
+   "date": "late 18th century",
+   "culture": "India, Deccan, Aurangabad (?)",
+   "medium": "Painted and printed gold and silver leaf and opaque watercolor on indigo-dyed cotton",
+   "license_field": "isPublicDomain",
+   "license_value": true,
+   "url": "https://www.metmuseum.org/art/collection/search/65576",
+   "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)",
+   "use": "The vine border: x 600–3250, y 270 to the lower gold rule’s own bottom edge (y 487–499), shown at 0.4075× across the top of the wedding card; the same levels move."
+  }
+ ],
+ "film": {
+  "preset": "pahadi-bansuri",
+  "tonic": "A",
+  "seed": 131,
+  "transition": "fade",
+  "arch": null,
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "save-the-date": "none",
+   "close": "none"
+  },
+  "parallax": 0,
+  "vignette": 0,
+  "shimmer": 0,
+  "grain": 0.02,
+  "paper": "#1f2a44",
+  "gold": "#c99b4f"
+ }
+}

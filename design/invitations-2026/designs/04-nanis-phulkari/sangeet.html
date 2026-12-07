@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Nani’s Phulkari · Jaggo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;1,400&family=Alegreya+SC:wght@400;500&family=Tiro+Gurmukhi&display=block" rel="stylesheet">
+<link href="assets/phulkari.css" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/phulkari.js"></script>
+<style>
+  :root { --np-ground: #1b1e2b; --np-ink: #efe5d1; --np-accent: #e4a03c; }
+  /* the column moves right of the triangle-border strip (x 0–120): centred in x 176–1008 (axis x 592) */
+  .np-col { left: 176px; right: 72px; top: 787px; }   /* y 787: the poster cards’ shared headline line */
+</style></head><body>
+<main id="card" data-function="SANGEET">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <!-- the Jaggo strip: cleveland:119762, the triangle border, off the left edge, tacked on its right edge and both ends -->
+  <div class="layer" id="cloth" data-depth="1"></div>
+  <!-- the gaagar of five diyas, standing on the column's axis 48 px above the headline's line (its foot at y 739);
+       film: each g.diya holds its path.flame and path.core (the flicker is a central decision) -->
+  <svg class="layer" id="gaagar" data-depth="2" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="np-col">
+    <div class="tx np-pa np-120" lang="pa" data-role="title" data-group="1">ਜਾਗੋ</div>
+    <div class="tx np-it np-g16" data-role="invite" data-group="2">Come out for Gurleen’s Jaggo</div>
+    <div class="tx np-date np-g32" data-role="date" data-group="4">Saturday, 20 November 2027</div>
+    <div class="tx np-g8" data-role="time" data-group="4">From 9 at night</div>
+    <div class="tx np-g8" data-role="venue" data-group="4">The Dhillon home</div>
+    <div class="tx np-g8" data-role="address" data-group="4">Model Town, Ludhiana</div>
+    <div class="tx np-it np-g32" data-role="note" data-group="4">With the gaagar through the lanes</div>
+  </div>
+</main>
+<script>
+(function () {
+  NP.ground(document.getElementById('bg'), 'sangeet');
+  document.getElementById('gaagar').innerHTML = NP.gaagar(592, 739, { h: 220 });
+  window.ready = NP.panel(document.getElementById('cloth'), 'sangeet');
+})();
+</script>
+</body></html>

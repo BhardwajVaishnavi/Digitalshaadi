@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Nani’s Phulkari · Maiyan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;1,400&family=Alegreya+SC:wght@400;500&family=Tiro+Gurmukhi&display=block" rel="stylesheet">
+<link href="assets/phulkari.css" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/phulkari.js"></script>
+<style>
+  :root { --np-ground: #ebe2cc; --np-ink: #29324a; --np-accent: #c98a1f; }
+  /* the column moves right of the gold end panel (x 0–336): centred in x 384–1008. It hangs from y 787, the poster
+     cards’ shared headline line, which puts the headline’s top bar (y 837–845) on the cloth’s madder seam (y 836–847)
+     and the date’s baseline (y 1106) on the lower run of tacking stitch (y 1108): the type steps down from the cloth */
+  .np-col { left: 384px; right: 72px; top: 787px; }
+</style></head><body>
+<main id="card" data-function="HALDI">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <!-- the Maiyan panel: cleveland:119762, the gold end panel, upright off the left edge, tacked on its three card edges -->
+  <div class="layer" id="cloth" data-depth="1"></div>
+
+  <div class="np-col">
+    <div class="tx np-pa np-120" lang="pa" data-role="title" data-group="1">ਮਾਈਆਂ</div>
+    <div class="tx np-it np-g16" data-role="invite" data-group="2">Join us for Gurleen’s Maiyan</div>
+    <div class="tx np-date np-g32" data-role="date" data-group="4">Thursday, 18 November 2027</div>
+    <div class="tx np-g8" data-role="time" data-group="4">At 11 in the morning</div>
+    <div class="tx np-g8" data-role="venue" data-group="4">The Dhillon home</div>
+    <div class="tx np-g8" data-role="address" data-group="4">Model Town, Ludhiana</div>
+    <div class="tx np-it np-g32" data-role="dress" data-group="4">Wear yellow</div>
+  </div>
+</main>
+<script>
+(function () {
+  NP.ground(document.getElementById('bg'), 'haldi');
+  window.ready = NP.panel(document.getElementById('cloth'), 'haldi');
+})();
+</script>
+</body></html>

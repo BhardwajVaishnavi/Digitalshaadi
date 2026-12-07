@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Godhuli Bela · Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Vesper+Libre:wght@400;500&display=block" rel="stylesheet">
+<script src="assets/godhuli.js"></script>
+<style>
+  /* Godhuli Bela, the wedding card. Pichhwai indigo ground; the painting's vine band across the top; twelve lines
+     centred on x 540 (column x 72-1008); one gold rule; the herd across the foot. Every line is placed by its
+     baseline: Vesper Libre's line box puts the baseline at LH/2 + 0.1875 em, Gilda Display's at LH/2 + 0.304 em. */
+  :root{ --ground:#1f2a44; --cream:#f0e4c7; --soft:#e8e1d0; --gold:#c99b4f; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--ground)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ground)}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--cream);
+      font-family:'Vesper Libre',serif;font-weight:400;font-size:40px;line-height:54px;letter-spacing:0;
+      font-kerning:normal;font-variant-numeric:lining-nums;font-variant-ligatures:common-ligatures}
+  .soft{color:var(--soft)}
+  .s44{font-size:44px;line-height:60px}
+  .deva{line-height:1.55}
+  .inv{font-size:44px;color:var(--gold)}
+  .dd{margin-left:-6px}   /* the visarga's two light dots leave an optical hole: close the space before the closing double danda */
+  .title{font-size:88px;font-weight:500}
+  .names{font-family:'Gilda Display',serif;font-size:120px;line-height:140px}
+</style></head><body>
+<main id="card" data-function="WEDDING">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <div class="layer" id="vine" data-depth="1"></div>
+  <div class="layer" id="herd" data-depth="1"></div>
+
+  <div class="tx deva inv" lang="sa" data-role="invocation" data-group="1" style="top:180px">॥ श्री गणेशाय नमः<span class="dd"> ॥</span></div>
+  <div class="tx deva title" lang="hi" data-role="title" data-group="1" style="top:269px">शुभ विवाह</div>
+  <div class="tx soft" data-role="hosts" data-group="2" style="top:436px">Smt. Sarita &amp; Shri Pawan Rathi</div>
+  <div class="tx soft" data-role="invite" data-group="2" style="top:490px">request the honour of your presence<br>at the wedding of their daughter</div>
+  <div class="tx names" data-role="names" data-group="3" style="top:662px">Megha &amp; Ankit</div>
+  <div class="tx soft" data-role="parents" data-group="3" style="top:855px">son of Smt. Manju &amp; Shri Suresh Daga</div>
+  <div class="tx s44" data-role="date" data-group="4" style="top:973px">Sunday, 23 May 2027</div>
+  <div class="tx s44" data-role="time" data-group="4" style="top:1033px">Pheras at godhuli, 7:15 pm<br>Dinner to follow</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1175px">Ratan Bagh Haveli, Jaipur Road</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1229px">Bikaner, Rajasthan</div>
+  <div class="tx" data-role="divider" data-group="4" style="top:1333px"></div>
+</main>
+<script>
+(function () {
+  GB.ground(document.getElementById('bg'), { seed: 131 });
+  // the painting's vine band between its two gold rules: the upper rule bleeds off the top edge (crop from y 270)
+  GB.plate(document.getElementById('vine'), { src: 'assets/vine-met-65576.webp', top: 0 });
+  // the herd: 1840 x 745 px of source at 0.587x (1080 x 437); it bleeds 22 px past the foot, so the card's edge
+  // trims its last row of rosettes like a printed sheet
+  GB.plate(document.getElementById('herd'), { src: 'assets/herd-met-65576.webp', top: 1505 });
+  GB.rule(document.querySelector('.tx[data-role="divider"]'));
+  window.ready = GB.ready();
+})();
+</script>
+</body></html>

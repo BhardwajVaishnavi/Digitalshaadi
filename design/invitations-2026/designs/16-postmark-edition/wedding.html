@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Postmark Edition · Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Outfit:wght@300;400;600&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/postmark.js"></script>
+<style>
+  :root{ --ground:#2e2440; --ink:#f3ebdd; --blue:#23395b; --cancel:#463c55; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--ground)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:80px;white-space:nowrap;color:var(--ink);
+      font-family:'Outfit',sans-serif;font-weight:400;font-size:40px;line-height:1.2;
+      font-kerning:normal;font-variant-ligatures:common-ligatures}
+  .semi{font-weight:600}
+  .light{font-weight:300}
+  .gl{font-family:'Gloock',serif;font-weight:400}
+  .title{font-size:60px}
+  .names{font-size:120px;line-height:1}
+  .label{width:234px;text-align:center;color:var(--blue);font-weight:600}
+  .cancel{width:260px;text-align:center;color:var(--cancel);font-weight:600;line-height:1}
+  .bars{width:240px;height:53px;line-height:0}
+  .bars svg{display:block}
+  [data-role="date"],[data-role="time"],[data-role="day"],.cancel{font-variant-numeric:lining-nums}
+</style></head><body>
+<main id="card" data-function="WEDDING">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="stamps" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="postmark" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx cancel" data-role="note" data-group="3" style="left:527px;top:233px">JAISALMER</div>
+  <div class="tx cancel" data-role="note" data-group="3" style="left:527px;top:282px">2028</div>
+  <div class="tx label" data-role="note" data-group="3" style="left:72px;top:382px">Mehendi</div>
+  <div class="tx label" data-role="note" data-group="3" style="left:306px;top:382px">Sangeet</div>
+  <div class="tx label" data-role="note" data-group="3" style="left:540px;top:382px">Wedding</div>
+  <div class="tx label" data-role="note" data-group="3" style="left:774px;top:382px">Brunch</div>
+
+  <div class="tx semi" data-role="day" data-group="1" style="top:494px">Thursday 3 to Sunday 6 February 2028</div>
+  <div class="tx bars" data-role="divider" data-group="1" style="top:558px"></div>
+  <div class="tx gl title" data-role="title" data-group="1" style="top:617px">The Wedding Weekend</div>
+  <div class="tx" data-role="hosts" data-group="2" style="top:732px">Mrs. Shalini &amp; Mr. Rajiv Sachdev</div>
+  <div class="tx light" data-role="hosts" data-group="2" style="top:780px">and</div>
+  <div class="tx" data-role="hosts" data-group="2" style="top:828px">Mrs. Poonam &amp; Mr. Deepak Grover</div>
+  <div class="tx light" data-role="invite" data-group="2" style="top:876px">request the honour of your presence</div>
+  <div class="tx light" data-role="invite" data-group="2" style="top:924px">at the wedding of their children</div>
+  <div class="tx gl names" data-role="names" data-group="3" style="top:1054px">Rhea &amp; Aman</div>
+  <div class="tx gl" data-role="date" data-group="4" style="top:1247px">Saturday, 5 February 2028</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1311px">Pheras at sunset, 6:30 pm</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1359px">Dinner under the stars</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1423px">Sonar Dunes Camp, Jaisalmer</div>
+</main>
+<script>
+(function () {
+  // A strip of four se-tenant event stamps, torn from a sheet: one row of whole holes between the stamps, the outer
+  // edge torn through its holes. The blue plate (the four vignettes) and the vermilion plate (the frames) are printed
+  // separately and sit a pixel apart; the Wedding stamp is cancelled by the Jaisalmer postmark.
+  const C = Craft, K = PE.col;
+  const G = { x: 72, y: 110, cw: 234, ch: 354 };          // the strip, perforation line to perforation line
+  const perf = PE.perforated({ x: G.x, y: G.y, cols: 4, rows: 1, cw: G.cw, ch: G.ch, seed: PE.SEED });
+  const FR = { inset: 18, lw: PE.LW.frame }, VG = { dx: 28, y: 145 };   // frame 18 px inside the paper; picture 6 px inside it
+
+  document.getElementById('bg').innerHTML = PE.paper('bg-paper', K.violet, { seed: 21, tint: '#120c1a', strength: 0.12 });
+
+  const order = ['mehendi', 'sangeet', 'wedding', 'brunch'];
+  let clips = '', blue = '', red = '';
+  perf.boxes.forEach((b, i) => {
+    clips += `<clipPath id="st-v${i}"><rect x="0" y="0" width="${PE.VW}" height="${PE.VH}"/></clipPath>`;
+    blue += `<g transform="translate(${b.x + VG.dx} ${VG.y})" clip-path="url(#st-v${i})">${PE.vignette[order[i]]()}</g>`;
+    const o = FR.inset + FR.lw / 2;
+    red += `<rect x="${b.x + o}" y="${b.y + o}" width="${b.w - 2 * o}" height="${b.h - 2 * o}" fill="none" stroke="${K.vermilion}" stroke-width="${FR.lw}"/>`;
+  });
+  document.getElementById('stamps').innerHTML =
+    `<defs>${clips}${PE.grain('st-bgrain', 31, 0.10)}${PE.grain('st-rgrain', 37, 0.14)}</defs>` +
+    PE.stamp(perf, { id: 'st', shadow: '#1a1324' }) +
+    `<g filter="url(#st-bgrain)">${blue}</g>` +
+    `<g filter="url(#st-rgrain)">${C.misregister(red, 0.8, -0.6)}</g>`;
+
+  // the cancel: centred on the Wedding stamp's width (JAISALMER is 214 px of its 220 px paper), high on the stamp
+  document.getElementById('postmark').innerHTML = PE.postmark({ cx: 657, cy: 253, id: 'pm', clip: perf.d });
+
+  // the divider: five killer bars, 240 px, waves in step
+  const bars = PE.killerBars({ x: 0, y: 26.5, len: 240 });
+  document.querySelector('.tx[data-role="divider"]').innerHTML =
+    `<svg width="240" height="53" viewBox="0 0 240 53">` +
+    bars.map((d) => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${PE.LW.bar}"/>`).join('') + `</svg>`;
+  window.ready = Promise.resolve();
+})();
+</script>
+</body></html>

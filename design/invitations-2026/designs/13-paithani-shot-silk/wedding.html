@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Paithani Shot Silk · Shubhvivah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Tiro+Devanagari+Marathi:ital@0;1&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/paithani.js"></script>
+<style>
+  :root{ --silk:#24502f; --ink:#f6ead1; --zari:#e0b04c; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--silk)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--ink);
+      font-family:'Tiro Devanagari Marathi',serif;font-weight:400;font-size:40px;line-height:1.3;
+      font-kerning:normal;font-variant-numeric:lining-nums}
+  .it{font-style:italic;font-size:36px}
+  .s44{font-size:44px}
+  .mr{line-height:1.55}
+  .inv{left:-12px}
+  .title{font-size:80px;color:var(--zari)}
+  .names{font-family:'Yeseva One',serif;font-size:108px;line-height:1.1}
+</style></head><body>
+<main id="card" data-function="WEDDING">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="pallu" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx mr s44 inv" lang="mr" data-role="invocation" data-group="1" style="top:203px">॥ श्री गणेश <span style="margin-right:-.16em">प्रसन्न</span> ॥</div>
+  <div class="tx mr title" lang="mr" data-role="title" data-group="1" style="top:275px">शुभविवाह</div>
+  <div class="tx it" data-role="hosts" data-group="2" style="top:444px">Sau. Vaishali &amp; Shri. Sunil <span style="margin-left:.08em">Joshi</span></div>
+  <div class="tx it" data-role="invite" data-group="2" style="top:491px">request the honour of your presence</div>
+  <div class="tx it" data-role="invite" data-group="2" style="top:538px">at the wedding of their daughter</div>
+  <div class="tx names" data-role="names" data-group="3" style="top:649px">Ketaki &amp; <span style="margin-right:-.04em">O</span>mkar</div>
+  <div class="tx it" data-role="parents" data-group="3" style="top:824px">son of Sau. Manisha</div>
+  <div class="tx it" data-role="parents" data-group="3" style="top:871px">&amp; Shri. Shrikant Patwardhan</div>
+  <div class="tx s44" data-role="date" data-group="4" style="top:980px">Saturday, 22 May 2027</div>
+  <div class="tx s44" data-role="time" data-group="5" style="top:1037px">Shubhmuhurt at 11:35 am</div>
+  <div class="tx s44" data-role="venue" data-group="4" style="top:1094px">Shubhada Mangal Karyalaya, Pune</div>
+</main>
+<script>
+(function () {
+  // Hirva shot silk: a bottle-green warp shot with a yellower weft, and a pallu woven on the pick grid below it.
+  const Y0 = 1344;                     // the pallu's top line: 96 picks to the foot of the card
+  const S1 = [{ pick: 'zari' }, { pick: 'blue' }, { pick: 'zari' }];
+  const S2 = [{ pick: 'zari' }, { pick: 'rani' }, { pick: 'zari' }, { pick: 'blue' }, { pick: 'zari' }];
+  document.getElementById('bg').innerHTML =
+    PS.silk({ warp: '#24502f', weft: '#2b5730', seed: 91 }) +
+    PS.zariLine(540, Y0 - 4 * PS.CELL - 32 - 3);
+  document.getElementById('pallu').innerHTML =
+    PS.narali(Y0) +
+    PS.pallu({ y0: Y0, seed: 91, warp: '#24502f', bands: [{ pick: 'rani' }, ...S1, { asawali: true }, ...S2, { mor: true }, ...S2,
+      { asawali: true }, ...S2, { pick: 'zari' }, { pick: 'rani' }] });
+  window.ready = document.fonts.ready;
+})();
+</script>
+</body></html>

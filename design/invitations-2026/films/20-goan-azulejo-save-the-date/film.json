@@ -1,0 +1,45 @@
+{
+ "title": "Goan Azulejo: save the date",
+ "slug": "20-goan-azulejo-save-the-date",
+ "formats": [
+  "9x16"
+ ],
+ "open_card": "save-the-date",
+ "close_card": "save-the-date",
+ "open_full": true,
+ "close_full": true,
+ "music": {
+  "preset": "bilawal-chimes",
+  "tonic": "F",
+  "seed": 163
+ },
+ "style": {
+  "transition": "arch",
+  "arch": "round",
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "save-the-date": "none",
+   "close": "none"
+  },
+  "paper": "#f1efe9",
+  "gold": "#2051a3",
+  "transition_s": 0.9,
+  "vignette": 0,
+  "grain": 0.02,
+  "parallax": 0,
+  "shimmer": 0,
+  "text_blur": 4
+ },
+ "timeline": [
+  {
+   "scene": "open",
+   "bars": 2
+  },
+  {
+   "scene": "close",
+   "bars": 2
+  }
+ ],
+ "duration": 16.333
+}

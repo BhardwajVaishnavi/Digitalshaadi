@@ -1,0 +1,205 @@
+{
+ "slug": "panetar-gharchola",
+ "title": "Panetar & Gharchola",
+ "kind": "suite",
+ "concept": "At a Gujarati wedding the bride wears the white Panetar with its red border, given by her mama, and at the hast melap the red Gharchola with its zari grid, given by her new family, is laid over her. Every card of the suite is that moment: one plain silk panel with a red, dotted border carries all the words, laid over a Gharchola cloth whose colour changes with the function (sindoor for the Shubh Lagna, turmeric for the Pithi, henna green for the Mehndi, indigo with mirror discs for the Garba, maroon with zari dots for the Sneh Milan). The cloth is built by rule, as the craft is: a grid of paired 3 px zari lines on a 120 px module, and in every square a counted bandhani tie (ekdali, trikunti, chaubundi or satbundi) on a 7 × 7 lattice of 15 px, repeating in a fixed diagonal order. The wedding card is set like a kankotri: the Gujarati invocation and શુભ લગ્ન at its head, the families and the couple, the date, and the ritual programme as a small table of Gujarati rite names beside their times, set off by space alone. References are used as principles only: the Panetar and Gharchola themselves, counted Kutch and Jamnagar bandhani, and the information order of the Gujarati kankotri. It does not read as AI-made because nothing in it is scattered or painted: the grid is exact and plate-printed a fixed pixel off register, each tie is a named, counted pattern whose dots vary only within a seeded ±12%, the only texture is a 2% grain on the dyed cloth, there are no figures, glows, gradients or Ganesha clip-art, and every word, Gujarati included, is live text in two families (Shrikhand for the one headline, Rasa for the rest), shaped and checked at 400%.",
+ "style": "TRADITIONAL",
+ "traditions": [
+  "HINDU"
+ ],
+ "region": "Gujarat (Ahmedabad and Vadodara), with Mumbai and the diaspora",
+ "fonts": [
+  "Shrikhand",
+  "Rasa"
+ ],
+ "palette": {
+  "paper": "#f3eee3",
+  "ink": "#3b0e0f",
+  "accent": "#b21f1f",
+  "others": [
+   "#8a1418",
+   "#c9a23f",
+   "#f6f1e6",
+   "#c98a80"
+  ],
+  "per_function": {
+   "wedding": {
+    "ground": "#f3eee3",
+    "ink": "#3b0e0f",
+    "accent": "#8a1418"
+   },
+   "haldi": {
+    "ground": "#f3eee3",
+    "ink": "#3b1d0b",
+    "accent": "#d9921c"
+   },
+   "mehendi": {
+    "ground": "#eef0e2",
+    "ink": "#1f3a22",
+    "accent": "#2f6b35"
+   },
+   "sangeet": {
+    "ground": "#f3eee3",
+    "ink": "#1f2c55",
+    "accent": "#26346b"
+   },
+   "reception": {
+    "ground": "#f3eee3",
+    "ink": "#4a1028",
+    "accent": "#6b1b2e"
+   }
+  },
+  "notes": "paper is the Panetar panel (silk) and the sheet; ink the text; accent the Panetar border band #b21f1f, on every card, and every card’s head: the wedding’s invocation and headline, each function card’s title and its transliteration. per_function: ground = the panel, accent = the Gharchola cloth (its grid ground) for that function. Zari is grid lines and rims only, never text: #c9a23f on four cards; on the Pithi #7d5a12, an old, darkened zari at 2.42:1 on the turmeric, because the slate’s #c9a23f is 1.08:1 there and the grid vanished (finisher, review C3: a departure from the slate’s zari, for the art director’s nod). #f6f1e6 and #c98a80 are the wedding’s undyed ties and their tinted tie points. Every tie point is mixed between its tie and the ground, as a tied tip takes some of the dye. The function cards’ ties: Pithi kumkum #b21f1f with #c5581e points, the midpoint of the tie and the turmeric (review C4; was a pale #eec27a, which read as hollow rings); Mehndi undyed ties in a pale henna-leaf cotton #dfe6c8 with #99b58d points (review C8; was #f6f1e6 and #a7bf98) and turmeric #d9921c with #9c7f27 points, dyed by tie; Garba flat mirror discs, r 5, cool glass grey #cfd3d6 in a 2 px zari rim, no glint and no gradient (review C7: the slate’s paper-white read as pearls; the art director to confirm); Sneh Milan zari #c9a23f with #9a5e36 points."
+ },
+ "cards": [
+  {
+   "function": "WEDDING",
+   "file": "wedding.html",
+   "headline": "Shubh Lagna",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#3b0e0f",
+     "soft": "#8a1418",
+     "accent": "#b21f1f",
+     "accent2": "#8a1418"
+    },
+    "textZone": {
+     "x": 19,
+     "y": 15,
+     "w": 62,
+     "h": 66
+    }
+   }
+  },
+  {
+   "function": "HALDI",
+   "file": "haldi.html",
+   "headline": "Pithi",
+   "site": {
+    "lettering": "bold",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#3b1d0b",
+     "soft": "#865214",
+     "accent": "#b21f1f",
+     "accent2": "#d9921c"
+    },
+    "textZone": {
+     "x": 19,
+     "y": 15,
+     "w": 62,
+     "h": 66
+    }
+   }
+  },
+  {
+   "function": "MEHENDI",
+   "file": "mehendi.html",
+   "headline": "Mehndi",
+   "site": {
+    "lettering": "bold",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#1f3a22",
+     "soft": "#2f6b35",
+     "accent": "#b21f1f",
+     "accent2": "#2f6b35"
+    },
+    "textZone": {
+     "x": 19,
+     "y": 15,
+     "w": 62,
+     "h": 66
+    }
+   }
+  },
+  {
+   "function": "SANGEET",
+   "file": "sangeet.html",
+   "headline": "Garba",
+   "site": {
+    "lettering": "bold",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#1f2c55",
+     "soft": "#26346b",
+     "accent": "#b21f1f",
+     "accent2": "#26346b"
+    },
+    "textZone": {
+     "x": 19,
+     "y": 15,
+     "w": 62,
+     "h": 66
+    }
+   }
+  },
+  {
+   "function": "RECEPTION",
+   "file": "reception.html",
+   "headline": "Sneh Milan",
+   "site": {
+    "lettering": "bold",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#4a1028",
+     "soft": "#6b1b2e",
+     "accent": "#b21f1f",
+     "accent2": "#6b1b2e"
+    },
+    "textZone": {
+     "x": 19,
+     "y": 15,
+     "w": 62,
+     "h": 66
+    }
+   }
+  }
+ ],
+ "film": {
+  "preset": "kafi-dholak",
+  "tonic": "A",
+  "seed": 52,
+  "transition": "mandala",
+  "arch": null,
+  "particles": {
+   "open": "none",
+   "mehendi": "none",
+   "haldi": "none",
+   "sangeet": "none",
+   "wedding": "none",
+   "reception": "none",
+   "close": "none"
+  },
+  "order": [
+   "mehendi",
+   "haldi",
+   "sangeet",
+   "wedding",
+   "reception"
+  ],
+  "bars": {
+   "wedding": 4,
+   "close": 2
+  },
+  "parallax": 0,
+  "vignette": 0,
+  "shimmer": 0,
+  "grain": 0.02,
+  "gold": "#c9a23f",
+  "paper": "#f3eee3"
+ },
+ "credits": []
+}

@@ -1,0 +1,104 @@
+{
+ "slug": "calendar-leaf",
+ "title": "Calendar Leaf",
+ "kind": "single",
+ "concept": "The tear-off day calendar that hangs in every Indian kitchen and shop, with the wedding as its red-letter day. The card is one leaf of the pad, still on its grey chipboard back: the stubs of the days already torn off stand above it under two flat metal staples, then the perforation, the blue month band, the weekday in English and Devanagari in holiday red, one giant red numeral and, directly under it, the couple’s names, so the names are read with the date rather than as its caption; the festival line (Shubh Vivah), the hosts, the request, the times and the venue follow as the leaf’s small print. The save-the-date is the same leaf with the small print taken away: “Save the date” stands where the festival line stood, then the city, over a long calm foot. The references are used as principles, not copied: the print logic of the everyday Indian day calendar (two flat inks and a blue band on thin newsprint, the blue plate printed a fixed 2 px off the trim and the red a fixed pixel out of register), the date as one typographic unit in one condensed lining family, checked against the calendar rather than typed by hand, and the practical completeness of a leaf that tells you the day, the time and the place. It does not read as AI-made because everything in it is constructed: exact 6 by 3 px perforation slots on a 12 px pitch, staples as flat 3 px metal shapes, darker only where their legs bite and with no highlight, stubs torn along their own slot rows with a small tab at every bridge, one hurried rip from a staple and one hanging tongue, each stub a flat tone with a fibre margin, four type sizes (460, 120, 64 and 40 px) in two families, flat inks carrying only the stock’s own grain, and no publisher, logo, almanac, tithi or festival data invented for the leaf. Its only imperfections are those of everyday print and torn paper, never painterly noise, and there are no glows, gradients, people or deities.",
+ "style": "MODERN",
+ "traditions": [
+  "UNIVERSAL"
+ ],
+ "region": "Kanpur, Uttar Pradesh (works anywhere)",
+ "fonts": [
+  "Big Shoulders Display",
+  "Hind"
+ ],
+ "palette": {
+  "paper": "#f3f1eb",
+  "ink": "#151515",
+  "accent": "#c71f1c",
+  "others": [
+   "#8a8985",
+   "#5e5d5a",
+   "#c9c6bd",
+   "#1f3f8a",
+   "#e4e1d8",
+   "#dbd8ce",
+   "#dcd6c8",
+   "#e4dfd4",
+   "#e9e5db",
+   "#eeebe3",
+   "#fcfbf7"
+  ]
+ },
+ "cards": [
+  {
+   "function": "WEDDING",
+   "file": "wedding.html",
+   "headline": "13 · Shubh Vivah",
+   "site": {
+    "lettering": "bold",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#151515",
+     "soft": "#1f3f8a",
+     "accent": "#c71f1c",
+     "accent2": "#c9c6bd"
+    },
+    "textZone": {
+     "x": 13,
+     "y": 36,
+     "w": 74,
+     "h": 55
+    }
+   }
+  },
+  {
+   "function": "SAVE_THE_DATE",
+   "file": "save-the-date.html",
+   "headline": "13 · Save the Date",
+   "site": {
+    "lettering": "bold",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#151515",
+     "soft": "#1f3f8a",
+     "accent": "#c71f1c",
+     "accent2": "#c9c6bd"
+    },
+    "textZone": {
+     "x": 13,
+     "y": 36,
+     "w": 74,
+     "h": 55
+    }
+   }
+  }
+ ],
+ "film": {
+  "preset": "kafi-dholak",
+  "tonic": "C",
+  "seed": 149,
+  "bars": {
+   "open": 3
+  },
+  "transition": "fade",
+  "arch": null,
+  "paper": "#f3f1eb",
+  "gold": "#8a8985",
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "save-the-date": "none",
+   "close": "none"
+  },
+  "parallax": 0,
+  "vignette": 0,
+  "shimmer": 0,
+  "grain": 0.02
+ },
+ "credits": []
+}

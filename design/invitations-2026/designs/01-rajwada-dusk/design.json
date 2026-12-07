@@ -143,7 +143,7 @@
    "haldi": 4,
    "mehendi": 4,
    "sangeet": 4,
-   "wedding": 4,
+   "wedding": 5,
    "reception": 4,
    "close": 2
   },
@@ -160,7 +160,6 @@
    "reception": "none",
    "close": "none"
   },
-  "parallax": 0,
   "vignette": 0
  },
  "credits": []

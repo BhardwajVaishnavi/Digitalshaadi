@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Nani’s Phulkari · Reception</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;1,400&family=Alegreya+SC:wght@400;500&family=Tiro+Gurmukhi&display=block" rel="stylesheet">
+<link href="assets/phulkari.css" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/phulkari.js"></script>
+<style>
+  :root { --np-ground: #6b1b1a; --np-ink: #f6ecda; --np-accent: #e4a03c; }
+  .np-col { top: 380px; }
+</style></head><body>
+<main id="card" data-function="RECEPTION">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <!-- the Reception band: cleveland:107844, the wide lattice with its saw-tooth end on the trim, tacked along its top edge -->
+  <div class="layer" id="cloth" data-depth="1"></div>
+
+  <div class="np-col">
+    <div class="tx np-head np-kesri" data-role="title" data-group="1">Reception</div>
+    <div class="tx np-it np-g16" data-role="hosts" data-group="2">Sardarni Paramjit Kaur &amp;<br>Sardar Kulwinder Singh Bajwa</div>
+    <div class="tx np-it np-g8" data-role="invite" data-group="2">request the pleasure <span class="np-f">of</span> your company<br>at the reception <span class="np-f">of</span> their son</div>
+    <div class="tx np-hero np-air" data-role="groom" data-group="3">Harkirat Singh</div>
+    <div class="tx np-and" data-role="connector" data-group="3">and</div>
+    <div class="tx np-hero" data-role="bride" data-group="3">Gurleen Kaur</div>
+    <div class="tx np-date np-air" data-role="date" data-group="4">Monday, 22 November 2027</div>
+    <div class="tx np-g8" data-role="time" data-group="4">From 7:30 in the evening</div>
+    <div class="tx np-g8" data-role="venue" data-group="4">Bagh-e-Punjab Banquet Lawns</div>
+    <div class="tx np-g8" data-role="address" data-group="4">GT Road, Jalandhar</div>
+  </div>
+</main>
+<script>
+(function () {
+  NP.ground(document.getElementById('bg'), 'reception');
+  window.ready = NP.panel(document.getElementById('cloth'), 'reception');
+})();
+</script>
+</body></html>

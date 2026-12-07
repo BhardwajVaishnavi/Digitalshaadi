@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Lal Mejhe · Bou Bhaat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Galada&family=Tiro+Bangla&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/lalmejhe.js"></script>
+<style>
+  :root{ --floor:#f1eee8; --ink:#3a1512; --accent:#a3271c; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--floor)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  /* the text is centred in the bare floor: x 228–1008, axis 618 */
+  .tx{position:absolute;left:156px;right:0;text-align:center;white-space:nowrap;color:var(--ink);
+      font-family:'Fraunces',serif;font-weight:400;font-size:40px;line-height:1.2;
+      font-optical-sizing:none;font-variation-settings:'opsz' 9,'SOFT' 50,'WONK' 1;
+      font-kerning:normal;font-variant-ligatures:common-ligatures}
+  .it{font-style:italic}
+  .bn{font-family:'Tiro Bangla',serif;font-size:44px;line-height:1.6;font-variation-settings:normal}
+  .galada{font-family:'Galada',cursive;font-size:130px;line-height:1.6;font-variation-settings:normal;color:var(--accent)}
+  .name{font-size:100px;line-height:1;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1}
+  .date{font-size:44px;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1}
+  [data-role="date"],[data-role="time"]{font-variant-numeric:lining-nums}
+  [data-role="connector"]{height:210px}
+</style></head><body>
+<main id="card" data-function="RECEPTION">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="alpana" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx galada" lang="bn" data-role="title" data-group="1" style="top:196px">বৌভাত</div>
+  <div class="tx it" data-role="hosts" data-group="2" style="top:415px">Smt. Sharmila &amp; Sri Tapas Ghosh</div>
+  <div class="tx it" data-role="invite" data-group="2" style="top:463px">request the pleasure of your company<br>to celebrate the wedding of their son</div>
+  <div class="tx name" data-role="groom" data-group="3" style="top:621px">Anirban</div>
+  <div class="tx" data-role="connector" data-group="3" style="top:749px"></div>
+  <div class="tx name" data-role="bride" data-group="3" style="top:987px">Srijita</div>
+  <div class="tx bn" lang="bn" data-role="subtitle" data-group="4" style="top:1150px">প্রীতিভোজ</div>
+  <div class="tx date" data-role="date" data-group="4" style="top:1228px">Sunday, 14 February 2027</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1289px">7:30 in the evening onwards</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1337px">Sudhamoyee Smriti Bhavan</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1385px">Behala, Kolkata</div>
+  <div class="tx bn" lang="bn" data-role="note" data-group="4" style="top:1464px">পত্র দ্বারা নিমন্ত্রণের ত্রুটি মার্জনীয়।</div>
+</main>
+<script>
+(function () {
+  // The new bride at home, the formal register again: the wedding card inverted. White marble with its grey veins,
+  // one slow alta line from the top edge down the left side with open curls only, and at the foot, under the text,
+  // a pair of fish nose to nose (constructed mirrored, like the prajapati). The Ghosh family speaks; their son first.
+  const P = LM.PAL.reception;
+  document.getElementById('bg').innerHTML = LM.floor({ ground: P.ground, seed: 23, veins: true, vein: P.vein, fillet: P.paste });
+
+  const dr = LM.drawing({ seed: 23 });
+  LM.vine(dr, {
+    enter: true,
+    points: [[150, -24], [146, 50], [128, 150], [100, 270], [86, 400], [96, 540], [124, 680], [140, 820], [130, 960],
+      [106, 1100], [96, 1240], [110, 1380], [138, 1500], [170, 1600], [204, 1660]],
+    breaks: [620, 1220],
+    branches: [
+      { y: 280, kind: 'curl', side: 1, r0: 52, r1: 14, turn: 420 },
+      { y: 630, kind: 'curl', side: -1, r0: 40, r1: 13, turn: 380 },
+      { y: 900, kind: 'curl', side: 1, r0: 48, r1: 14, turn: 400 },
+      { y: 1300, kind: 'curl', side: -1, r0: 44, r1: 13, turn: 390 },
+    ],
+  });
+  // the line lifts at the foot in a last open curl
+  LM.tendril(dr, { x: 204, y: 1660, deg: 40, r0: 52, r1: 14, turn: 400, dir: -1 });
+  // the fish pair: the left fish drawn, the right one its exact mirror about the text's axis (x 618), nose to nose
+  const fx = 618, gap = 12, len = 200, k = len / 90;
+  LM.machh(dr, { x: fx - gap - 44 * k, y: 1704, len, deg: 0 });
+  LM.machh(dr, { x: fx + gap + 44 * k, y: 1704, len, deg: 180, flip: -1 });
+
+  document.getElementById('alpana').innerHTML =
+    `<defs>${LM.defs('al', { seed: 23 })}</defs><g filter="url(#al-grit)">${dr.svg({ fill: P.paste })}</g>`;
+
+  // the prajapati between the names: alta wings, a fish pair in the forewings
+  document.querySelector('.tx[data-role="connector"]').innerHTML =
+    LM.prajapatiSVG({ fill: 'fishPair', paste: P.paste, prefix: 'pj', seed: 23 });
+  window.ready = Promise.resolve();
+})();
+</script>
+</body></html>

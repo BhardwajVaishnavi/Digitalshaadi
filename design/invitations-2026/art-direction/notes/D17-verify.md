@@ -1,0 +1,245 @@
+# D17 Two Inks: verification
+
+## Round 1 (7 December 2026)
+
+I verified this design independently of the designer, both reviewers and the finisher. I rendered both cards and both
+film contact sheets again myself, judged them with fresh eyes and measured them on the renders. I changed nothing in
+the design folder. The tools rewrote `out/` and the films' generated files. The re-render has the same byte sizes as
+the finisher's 01:31 render, so the design is deterministic.
+
+### Verdict
+
+**Not yet: one should remains. V1: paper pinholes touch the knocked-out type on both cards. The fix is a keep-out in
+`TI.riso` plus one line per card. I built and measured it in scratch, and once it is in, the design ships.**
+
+- No must remains in the design.
+- Every reviewer finding marked fixed is in the source and in the render, and each fix is right.
+- Every decline holds.
+- C2 (the zoom inside the engine's `fade`) is a must of the shared film engine, not of this design. It is handed on to
+  the central film pass, and nothing in the design folder can fix it (see "Central steps").
+
+V1 is new. It is a side effect of C1's fix, which is right in itself: the voids are now 2–7 px clumps instead of single
+pixels, so the few that land beside a letter now read as marks. On the wedding card's hero, at phone width, the lens
+date reads "November. 2027.".
+
+### What I ran and looked at
+
+- **Cards.** `render-design.cjs designs/17-two-inks` (with PDFs): **0 problems**, 4 warnings.
+  - All four warnings are text-box overlaps from Anek's tall line boxes. Checked as ink: names to invite 82 px, time
+    to venue 15 px, SAVE THE DATE to "Saturday" 23 px, "Lucknow" to "Invitation to follow" 22 px.
+  - Every text element reports `fontLoaded: true`. Nothing is clipped, nothing Devanagari is tracked, and every
+    Devanagari run carries its `lang`.
+- **Films.**
+  - `make-film.cjs … --contact-only`: 29.667 s (open 3 bars, wedding 3, close 2, at 72 bpm), `"warnings": []`.
+  - `--cut save-the-date --contact-only`: 16.333 s (open 2, close 2), `"warnings": []`.
+- **Website pack.** I built D17's pack alone into scratch with `tools/make-site-pack.cjs`, then ran
+  `npm run templates:import -- <pack> --dry-run`: **1 added, 0 skipped with errors, 0 imported with warnings**.
+- **Proof fonts.** `pdffonts` on both proofs lists Anek Devanagari only. It is embedded as Type 3, as Chromium embeds
+  variable Google fonts. No glyph fell back to another face.
+- **Looked at:**
+  - `out/sheet.png`, `out/sheet-phone.png`, both `.art.png` and both contact sheets;
+  - the lens date at 2× and 3×, and its phone render at 5×;
+  - the save-the-date names at 2×, and their phone render at 2.7×;
+  - the solids at 1:1, and the phone render at 1.8×;
+  - the lockup at 2× and both Kabir lines at 1.6×;
+  - the wedding's lower block at 1:1 and the rule's join at 6×;
+  - the four lens tips at 6×;
+  - the paper fibres beside आखर and पढ़े at 4×.
+- **Measured on the renders:**
+  - every line against `slate.json`, with code points for the Devanagari, and the weekday;
+  - ink rows and gaps;
+  - the lens date's clearance to the lens edge, and the save-the-date names' clearance inside their discs;
+  - the craft reviewer's own `pins.cjs` and `radial.cjs`;
+  - bare-paper voids near type (`voids.cjs`) and paper flecks near type (`flecks.cjs`).
+- **Scratch:** `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/D17/v/`.
+  It holds the crops `m1`–`m9`, the scripts, the site pack, and `proto/`, the tested V1 fix.
+
+### The reviewers' findings, checked in the source and in the render
+
+| id | sev | finisher | verified |
+|---|---|---|---|
+| C1 | must | fixed | **Yes.** `TI.riso` is as recorded: fine noise 0.09 with 2 octaves, step 0.78–0.82, coupling 0.8, `TI.SHUT`, tooth. The reviewer's `pins.cjs` on my renders: bare paper 0.13 / 0.21 / 0.12% on the wedding (vermilion, indigo, lens) and 0.16 / 0.09 / 0.08% on the save-the-date; half-lifted 0.12–0.22%; single-pixel clumps 13–26%; median clump 3–5 px. The same ink is within 0.12 points on both cards. At 1:1 the solids read as riso ink: a soft mottle and a few irregular voids. At phone width they read as a light speckle, not a starfield. The plum lens now matches the plum type. Every target is met; V1 is the one side effect. |
+| C2 | must (central) | declined here, for the central film pass | **The reason holds.** `films/_engine/invite.js` line 402 still draws the incoming frame at `lerp(1.04, 1, e)`. The slate fixes `fade`, and no `design.json` field reaches the zoom. The two fades now fall at 9.1–10.0 s and 19.1–20.0 s. It stays a must for the master film: see "Central steps". |
+| C3 | should | fixed | **Yes.** "Lucknow" top 1598 (ink 1601–1631) sits over "Invitation to follow" (ink 1654–1684), 22 px apart, as a two-line foot. The date unit stands alone, with 327 px of air under it. |
+| C4 | should | fixed | **Yes.** SAVE THE DATE top 956, ink 960–989. It is 44 px under the indigo disc's lowest point (y 916; printed 917) and 23 px over "Saturday" (1013). |
+| C5 | should | fixed; 40 px tier declined | **Yes, and the decline holds.** The discs are at (436, 700) and (694, 780). Ink rows: names 1134–1216, with 82 px clear above (the indigo's lowest ink is at 1051) and 82 px below; families 1390–1526; time from 1601. The details gap is 74 px (3.9%). The reviewer offered the 40 px tier only "if the size ladder may change". The slate fixes 200/120/56/44 and forbids resizing the lens words without re-fitting them. |
+| C6 | should | resolved by option (a) | **The reason holds.** `textZone` {8, 56, 84, 41} starts 24 px under the indigo's lowest ink and is clear, so `event` is honest on this art. Option (b) changes the signature geometry and the size ladder, which is the art director's call. `make-site-pack.cjs` line 75 always makes the wedding card the main scene, so leading with the save-the-date is a central step (below). |
+| C7 | could | applied | **Yes.** `radial.cjs` on my renders, centre to rim in L*: wedding vermilion 53.95 → 53.63, indigo 31.76 → 31.48; save-the-date vermilion 52.95 → 53.73, indigo 31.03 → 31.61. All are within 1 L*. There is no dome and no streak in the lens. |
+| C8 | could | applied | **Yes.** शुभ विवाह is Bold 700, and 700 is in the font request; "Wedding" stays SemiBold. At 2× the ु under श stays clear of भ. |
+| C9 | could | applied | **Yes.** The names are SemiBold 600 (in the request), with `left: 4px` and no word spacing. The S is 25.4 px inside the vermilion edge and the n 29.3 px inside the printed indigo edge; the floor is 24 px. |
+| C10 | could | applied | **Yes.** The left column sets flush right to x 492 and the right column flush left from x 588. The block's ink runs x 208–937, and the columns read down, not across. |
+| C11 | could | declined | **The reason holds.** "invite you to their wedding" is the slate's line, and the culture review declines the change on the words. |
+| C12 | could | applied | **Yes.** `"bars": {"wedding": 3}` gives 29.667 s, inside brief §6.3's 20–30 s. The wedding scene holds its finished card from about 13 s to 19 s. |
+
+**The culture review** has no findings. I re-checked its claims (below) and agree with them.
+
+**The finisher's departures from the slate's craft text** are all reasoned, and none touches a fact or a script line. I
+accept them:
+- the stipple recipe;
+- the 20 px lift of the wedding pair;
+- the parents' columns;
+- two weights (Bold for शुभ विवाह, SemiBold for the save-the-date names);
+- `bars`.
+
+### Independent hunt for musts: none found
+
+- **Facts.** Every line on both cards equals the slate, compared in code:
+  - the names and both parents' lines, with the slate's line breaks;
+  - "Ceremony at 6:30 pm · Dinner to follow" and "Neelkamal Lawns, Lucknow";
+  - "Lucknow", "Invitation to follow" and SAVE THE DATE.
+
+  20 November 2027 is a Saturday (computed). It falls after Chaturmas (which ends 9–10 November) and before Advent
+  (from 28 November), as `calendar-2027.md` records. D’Souza takes U+2019.
+- **Script lines.** शुभ विवाह and Kabir's line (on both cards) equal `script_lines` code point for code point:
+  0936 0941 092D 0020 0935 093F 0935 093E 0939, and 0922 093E 0908 … 0939 094B 092F 0020 0965.
+  - पढ़े is U+0922 U+093C.
+  - The line ends in a space and ॥ U+0965.
+  - There is no other non-Latin text. The second शुभ विवाह in `wedding.html` is in a CSS comment.
+- **Shaping and fonts.** At 1.6–2× every conjunct and mark is well formed: शु, वि, वा, प्र, ढ़े with its nukta, पं, डि, हो and ॥.
+  There is no dotted circle. Anek Devanagari is the only face loaded and the only one embedded in the proofs. Every
+  Devanagari run has `lang="hi"`, no tracking, and line-height 1.5 or 1.55.
+- **Paper flecks beside type.** Twenty flecks sit within 24 px of type on the wedding card and ten on the
+  save-the-date. All are 1–6 px and 8–22 L* darker than the paper, while the type is L* 26–30. The two nearest the
+  Devanagari (inside आखर on the save-the-date, beside पढ़े's े on the wedding) are faint grey fibres at 4×. They read
+  as paper, not as an anusvara or a nukta.
+- **Phone legibility.** Every line is 44 px or more; the "20" is 200 px and the names 120 px. Every indigo and plum
+  line reads at 7.7:1 or more (the worst is the paper date on the plum lens, 7.73:1). Two lines are lower, and both
+  are large text: शुभ विवाह in vermilion is 3.65:1 at 56 px Bold, and the save-the-date's knocked-out names are 3.45:1
+  at worst, at 120 px. Both cards read at 390 px.
+- **Nothing is cut off.** No text comes within 143 px of a side, and the discs keep 108 px or more.
+- **Art.** Both `.art.png` files are complete, calm pieces: two discs and an empty plum lens on paper, with a clear
+  field below. On both cards the lens tips meet cleanly at 6×.
+- **One hand.** Both cards share one family, one size ladder (200/120/56/44), one paper (`TI.paper(17)`), one ink
+  recipe, one plate offset and one axis.
+- **Culture.**
+  - There is no invocation, and nothing faith-bound is drawn.
+  - Kabir's second line stands alone and ends in ॥.
+  - Vermilion belongs to the bride's Hindu family and indigo to the groom's Catholic family.
+  - One honorific system is used throughout.
+
+  Nothing would read wrongly to a Hindu family in Lucknow or a Mangalorean Catholic family.
+- **AI look.** None. The art is two exact circles, a lens computed from them, flat inks with a fixed plate offset, and
+  live type. Nothing decorates the overlap.
+
+### V1 · should · both cards · pinholes touching the knocked-out type
+
+**Where.**
+- The wedding card's lens date: paper knocked out of plum.
+- The save-the-date's names: paper knocked out of vermilion, plum and indigo.
+
+**Problem.** The riso voids are bare paper, the same colour as the knocked-out type, and some land against the
+letters' edges. I measured them with `voids.cjs`: voids of 3 px or more within 22 L* of the paper, against the text ink
+of `full.png` minus `art.png`.
+
+- **Wedding.** Eleven voids lie within 16 px of the date, five of them within 4 px. See `m9-nov.png`, top, at 3×, and
+  `m1-lens.png`, right, at phone width.
+  - A 4 × 3 px void sits on the baseline at the foot of the r of "November" (659, 874).
+  - A 4 × 5 px void sits just after the 7 of "2027" (626, 917).
+  - Both read as full stops, so at phone width the hero date reads "November. 2027.".
+  - Others touch the N's foot (484, 875), the baseline under the v (559, 873) and the "2" of "20" (493, 804).
+- **Save-the-date.** Ten voids lie within 10 px of the names, seven of them within 4.4 px. At 2× the names look
+  chipped and spattered (`m2-stdnames.png`).
+  - Three touch the S: at its top left (149, 636; 6 × 5 px), on its lower bowl (205, 669) and at its foot (171, 702).
+  - Two touch the r and the u (328, 639; 347, 650).
+  - One sits in the "&" (549, 658) and one just under it (569, 704).
+- **Why it is a should.** A printer retouches exactly this on a proof, and this design draws its voids digitally, so it
+  can keep them off the type. C1's fix made each void 2–7 px across (right in itself), so a void beside a letter is
+  now the size of a full stop at 44 px.
+
+**Fix.** Add a keep-out to `TI.riso`. Inside boxes padded 12 px around the knocked-out type it closes the pinholes
+only; the density mottle and the tooth stay.
+
+1. **`assets/twoinks.js`.**
+   - Change the signature to `TI.riso = (id, seed, shut = 0, keep = [])`.
+   - When `keep` is not empty, name the pins table's result `pins0`, then add, in this order:
+     - one `<feFlood x y width height flood-color="#000" flood-opacity="1" result="k{i}"/>` per box;
+     - a `<feMerge result="keep">` of those floods;
+     - `<feComposite in="pins0" in2="keep" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="pins"/>`.
+   - Give `TI.discLayer(p, c, ink, seed, reg, keep = [])` and `TI.lensLayer(p, A, B, ink, seed, keep = [])` a `keep`
+     argument, pass it on to `TI.riso`, and document it in the header comment.
+2. **`wedding.html`.** Pass the four date lines' ink boxes, padded 12 px:
+   `TI.lensLayer('l', V, I, TI.INK.plum, 31, [[482, 622, 195, 61], [466, 675, 224, 158], [472, 831, 217, 54], [524, 884, 111, 54]])`.
+3. **`save-the-date.html`.** Add `const KEEP = [[138, 607, 805, 108]]` (the names' ink box, padded 12 px) and pass it
+   to all three layers: vermilion, indigo and lens.
+4. If the type or the discs ever move, re-measure the boxes from the ink rows.
+
+**Tested in scratch.** I rendered `proto/` with `render-card.cjs`:
+- 0 problems.
+- The nearest void to any type is now 15.8 px on the wedding and 21.7 px on the save-the-date.
+- Only the voids change: 401 and 735 bytes differ from the current renders, so no box shows. `m9-nov.png`, bottom,
+  shows the clean date.
+- `pins.cjs` stays inside C1's targets: lens bare paper 0.07% and 0.06%, and every ink's median clump 3–6 px.
+
+After the change, re-render, re-run both contact sheets, and record the fix in `D17-fixes.md`.
+
+### The film (brief §6.3–6.5)
+
+**Sizes (§6.4), on every card.**
+
+| element | wedding | save-the-date |
+|---|---|---|
+| date | words 44 px, "20" 200 px | words 56 px, "20" 200 px |
+| time, venue and foot (Latin) | 44 px | 44 px ("Lucknow", "Invitation to follow") |
+| Devanagari | 56 px (lockup), 44 px (Kabir) | 44 px (Kabir) |
+| names | 120 px | 120 px |
+| rule | 3 px | none |
+
+**Safe areas.**
+- All text runs x 150–937, inside x 72–1008.
+- Vertically it runs y 178–1689 on the wedding and 195–1684 on the save-the-date, inside y 144–1700.
+- Names and date sit inside y 600–1300 on both cards: wedding names 1134–1216 and date 634–925; save-the-date names
+  619–702 and date 1013–1273.
+
+**Film block.** It is the slate's, plus C12's `bars`, and make-film prints no warnings:
+- khamaj-bansuri in G, seed 143;
+- `fade`, `arch` null;
+- particles `none` on open, wedding, save-the-date and close;
+- vignette 0, parallax 0, shimmer 0, grain 0.015;
+- `bars` {wedding: 3}.
+
+**Main contact sheet.**
+- Frame 0 is the poster: the names and the lens date.
+- By 5 s the lockup and Kabir (each line whole), the rule, the invite line, the families, the time and the venue have
+  arrived.
+- The wedding scene opens on the discs alone at 10 s and rebuilds the card by 13 s.
+- The close brings the names in with one wipe at 21 s and holds the names, the date and "invite you to their wedding"
+  to the end, on a held frame.
+
+**Save-the-date cut.**
+- Frame 0 is the pair with the names, and the date.
+- Kabir, SAVE THE DATE, "Lucknow" and the foot line arrive in turn.
+- The close holds the whole card.
+
+On both sheets nothing is cut off, and there are no particles and no glow.
+
+**Engine hooks.** `#vermilion`, `#indigo` and `#lens` are top-level `.layer` SVGs on both cards. They export as
+`L1-vermilion`, `L2-indigo` and `L3-lens`, and the date is `.tx` with role `date`. The designer's notes list them (§5).
+
+### design.json
+
+It is complete for the website pack and for the film:
+- **Design fields.** slug, title, kind, concept, style MODERN, traditions, region, fonts and palette are all present.
+- **Cards.** Both cards carry function, headline and a full `site` block: lettering, emphasis, align, backdrop,
+  palette (ink, soft, accent, accent2) and textZone.
+- **Film block.** As above.
+- **Credits.** `credits: []`, which is right for a design with no museum art.
+
+The site pack's dry run passes (above). Both text zones are clear of the discs: the wedding's starts at y 1075 (the
+indigo's lowest ink is at 1051), and the save-the-date's at y 941 (its disc ends at 916).
+
+### Central steps (handed on; they do not hold the cards)
+
+1. **C2, the film engine: a must for the master film.**
+   - In `films/_engine/invite.js` line 402, make the fade's zoom a style option: `fade_zoom`, default 1.04, passed
+     through by `make-film.cjs` as `transition_s` is. D17 would set 1, a pure cross-dissolve. Alternatively, hold the
+     shared art layers still across the cut and fade only the text.
+   - Then add `"fade_zoom": 1` to D17's film block.
+   - Check the master at 100% from 9 to 10 s and from 19 to 20 s: no frame may show a doubled rim.
+   - The committed disc slide must start from a single, still pair.
+2. **C6, the site pack.** `make-site-pack.cjs` line 75 always takes the wedding card as the main scene.
+   - To lead D17's pack with the names-led save-the-date (C6 option (a)), add a design-level option, for example
+     `"site_main": "save-the-date"` read at line 75, or set it by hand in the pack.
+   - Otherwise the wedding template stays event-led, and the couple's names are its second line.
+3. **Canva** (from the designer's handover).
+   - Confirm Anek Devanagari in Canva's font menu; the slate's fallback is Mukta.
+   - Add a space after each "·" by hand.

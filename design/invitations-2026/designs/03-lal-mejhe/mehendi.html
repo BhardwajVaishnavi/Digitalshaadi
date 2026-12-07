@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Lal Mejhe · Mehendi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Galada&family=Tiro+Bangla&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/lalmejhe.js"></script>
+<style>
+  :root{ --floor:#34523c; --ink:#f5eedf; --accent:#f0cf7a; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--floor)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  /* the text is centred in the bare floor: x 228–1008, axis 618 */
+  .tx{position:absolute;left:156px;right:0;text-align:center;white-space:nowrap;color:var(--ink);
+      font-family:'Fraunces',serif;font-weight:400;font-size:40px;line-height:1.2;
+      font-optical-sizing:none;font-variation-settings:'opsz' 9,'SOFT' 50,'WONK' 1;
+      font-kerning:normal;font-variant-ligatures:common-ligatures}
+  .it{font-style:italic}
+  .hero{font-size:130px;line-height:1;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1;color:var(--accent)}
+  .name{font-size:100px;line-height:1;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1}
+  .date{font-size:44px;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1}
+  [data-role="date"],[data-role="time"]{font-variant-numeric:lining-nums}
+  [data-role="connector"]{height:210px}
+</style></head><body>
+<main id="card" data-function="MEHENDI">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="alpana" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx hero" data-role="title" data-group="3" style="top:272px">Mehendi</div>
+  <div class="tx" data-role="connector" data-group="3" style="top:470px"></div>
+  <div class="tx name" data-role="bride" data-group="3" style="top:760px">Srijita</div>
+  <div class="tx date" data-role="date" data-group="4" style="top:950px">Wednesday, 10 February 2027</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1010px">From 4 in the afternoon</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1088px">Basu Bari</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1136px">Ballygunge Place, Kolkata</div>
+  <div class="tx it" data-role="note" data-group="4" style="top:1236px">Henna for the bride and her friends</div>
+</main>
+<script>
+(function () {
+  // A relaxed afternoon: a green-oxide floor and one creeper, drawn slowly and wide. It comes in over the skirting at
+  // the bottom-left corner, sends a short runner along the floor, and climbs the left side in lazy bends, with pairs
+  // of henna leaves and open curls, to a last curl near the top. The prajapati under the headline carries curls.
+  const P = LM.PAL.mehendi;
+  document.getElementById('bg').innerHTML = LM.floor({ ground: P.ground, seed: 23, fillet: P.paste, arcs: 0.014 });
+
+  const dr = LM.drawing({ seed: 23 });
+  // leaves grow smaller towards the top (the new growth); pairs, single leaves and open curls at uneven intervals
+  const leaf = (y, side, len) => ({ y, kind: 'leaf', side, len, wid: Math.round(len * 0.48) });
+  const pair = (y, len) => [leaf(y, 1, len), leaf(y + 6, -1, len)];
+  LM.vine(dr, {
+    enter: true,
+    points: [[-40, 1812], [30, 1792], [100, 1748], [150, 1672], [170, 1580], [150, 1470], [100, 1380], [70, 1280],
+      [78, 1170], [120, 1070], [170, 975], [186, 870], [160, 750], [108, 650], [78, 550], [90, 450], [130, 360],
+      [176, 292], [206, 236]],
+    breaks: [440, 900, 1340],
+    branches: [
+      ...pair(1655, 74),
+      { y: 1505, kind: 'curl', side: -1, r0: 50, r1: 14, turn: 380 },
+      leaf(1350, 1, 70),
+      ...pair(1185, 68),
+      { y: 1040, kind: 'curl', side: 1, r0: 40, r1: 13, turn: 330 },
+      leaf(905, -1, 64),
+      ...pair(765, 62),
+      { y: 612, kind: 'curl', side: -1, r0: 44, r1: 13, turn: 360 },
+      leaf(470, 1, 58),
+      ...pair(372, 54),
+    ],
+  });
+  // the last curl at the top, where the finger lifts off the climb
+  LM.tendril(dr, { x: 204, y: 240, deg: -62, r0: 54, r1: 13, turn: 420, dir: 1 });
+  // the runner along the floor, leaving the stem by the corner, with one pair of leaves and a curl at its end
+  LM.vine(dr, {
+    points: [[52, 1782], [150, 1770], [250, 1764], [340, 1748], [404, 1720]],
+    branches: pair(0, 60).map((b, i) => ({ ...b, y: undefined, s: 170 + i * 6 })),
+  });
+  LM.tendril(dr, { x: 404, y: 1720, deg: -28, r0: 44, r1: 12, turn: 380, dir: -1 });
+
+  document.getElementById('alpana').innerHTML =
+    `<defs>${LM.defs('al', { seed: 23 })}</defs><g filter="url(#al-grit)">${dr.svg({ fill: P.paste })}</g>`;
+
+  // the prajapati under the headline: creeper curls in its wings
+  document.querySelector('.tx[data-role="connector"]').innerHTML =
+    LM.prajapatiSVG({ fill: 'creeper', paste: P.paste, prefix: 'pj', seed: 23 });
+  window.ready = Promise.resolve();
+})();
+</script>
+</body></html>

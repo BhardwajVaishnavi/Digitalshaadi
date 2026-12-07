@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Lal Mejhe · Sangeet Sondhya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Galada&family=Tiro+Bangla&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/lalmejhe.js"></script>
+<style>
+  :root{ --floor:#1d2b25; --ink:#efe7d7; --accent:#d9b866; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--floor)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  /* the text is centred in the bare floor: x 228–1008, axis 618 */
+  .tx{position:absolute;left:156px;right:0;text-align:center;white-space:nowrap;color:var(--ink);
+      font-family:'Fraunces',serif;font-weight:400;font-size:40px;line-height:1.2;
+      font-optical-sizing:none;font-variation-settings:'opsz' 9,'SOFT' 50,'WONK' 1;
+      font-kerning:normal;font-variant-ligatures:common-ligatures}
+  .it{font-style:italic}
+  .bn{font-family:'Tiro Bangla',serif;font-size:44px;line-height:1.6;font-variation-settings:normal}
+  .hero{font-size:130px;line-height:1;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1;color:var(--accent)}
+  .name{font-size:100px;line-height:1;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1}
+  .date{font-size:44px;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1}
+  [data-role="date"],[data-role="time"]{font-variant-numeric:lining-nums}
+  [data-role="connector"]{height:210px}
+</style></head><body>
+<main id="card" data-function="SANGEET">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="alpana" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx hero" data-role="title" data-group="3" style="top:196px">Sangeet<br>Sondhya</div>
+  <div class="tx bn" lang="bn" data-role="subtitle" data-group="3" style="top:492px">তুমি রবে নীরবে হৃদয়ে মম</div>
+  <div class="tx" data-role="connector" data-group="3" style="top:612px"></div>
+  <div class="tx name" data-role="bride" data-group="3" style="top:898px">Srijita</div>
+  <div class="tx date" data-role="date" data-group="4" style="top:1088px">Thursday, 11 February 2027</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1148px">7 in the evening · Dinner to follow</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1226px">Basu Bari, the roof</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1274px">Ballygunge Place, Kolkata</div>
+  <div class="tx it" data-role="note" data-group="4" style="top:1358px">Rabindrasangeet and dance</div>
+</main>
+<script>
+(function () {
+  // Songs inside the house, the night card: a green-black oxide floor (never black) and the barest drawing of the
+  // suite: three conches laid on the floor in pale gold, each drawn the way a finger draws it, in at the pointed canal,
+  // round the body and into the whorl. The prajapati under the Tagore line carries a conch in each forewing.
+  const P = LM.PAL.sangeet;
+  document.getElementById('bg').innerHTML = LM.floor({ ground: P.ground, seed: 23, fillet: P.paste, arcs: 0.01 });
+
+  const dr = LM.drawing({ seed: 23 });
+  // each lies on the floor as a shell does, on its side; three sizes, three headings
+  LM.shankha(dr, { x: 118, y: 330, size: 200, deg: -24 });
+  LM.shankha(dr, { x: 116, y: 930, size: 160, deg: 200, flip: -1 });
+  LM.shankha(dr, { x: 232, y: 1690, size: 280, deg: -6 });
+
+  document.getElementById('alpana').innerHTML =
+    `<defs>${LM.defs('al', { seed: 23 })}</defs><g filter="url(#al-grit)">${dr.svg({ fill: P.accent })}</g>`;
+
+  // the prajapati: cream wings, a pale-gold conch in each forewing
+  document.querySelector('.tx[data-role="connector"]').innerHTML =
+    LM.prajapatiSVG({ fill: 'conch', paste: P.paste, accent: P.accent, prefix: 'pj', seed: 23 });
+  window.ready = Promise.resolve();
+})();
+</script>
+</body></html>

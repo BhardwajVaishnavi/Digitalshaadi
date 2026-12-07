@@ -1,0 +1,191 @@
+{
+ "slug": "shagun-thaal",
+ "title": "Shagun Thaal",
+ "kind": "single",
+ "concept": "Shagun Thaal shows a Punjabi family’s two days the way the family actually prepares them: as trays, seen from straight above in layered cut paper and cropped by one corner of the card, like a photograph of the table taken on the day. The object is the ornament: there is no frame, border, mandala or divider, only the things the family lays out. The wedding card is bridal red with one centred ivory column (॥ श्री गणेशाय नमः ॥ and शुभ विवाह in Yatra One, the hosts and the invitation in Spectral italic, “Mehak with Sahil” in DM Serif Display at 130 px on one line, the groom’s parents, then the date, the baraat and pheras times and the farmhouse) above a silver thaal entering from the lower-right corner: a red cloth with a gold gota border, one corner turned back; the chooda as two sets of red and ivory bangles, each lying as a stack that has slid, so the silver shows through and the set reads as many bangles, never as a plate, and each topped by a gold kangan whose edge is cut into gota scallops; and a gold kalira tied to each set, its strings of beads ending in pipal leaves. The Roka card is the same system in a softer key: a rose ground, रोका at 130 px as the hero, nine lines, and the same thaal entering from the lower-left with the shagun on it, cut at the wedding tray’s scale: the red chunni with marigold gota as the bed, its far corner running off the card; six kaju katli with their silver varq piled on it as food; a silver coin with its rim; a coconut tied with moli lying across the chunni’s edge, its coir combed to one side; and three chhuhare, the Punjabi Roka’s dried dates, beside it. The references are used as principles, not copied: Indian cut-paper still lifes (flat coloured sheets, one light, real shadows), the shagun trays families photograph on their phones, and the hand-painted signage behind Yatra One for the Devanagari. It does not look AI-made because every object is cut from a few flat sheets you can count, each edge carries a drawn scissor waver of ±0.6 px, with a slow ±1.4 px wander along the long free-hand cuts, every shadow falls the same way (a thin 2 px edge at 35%, from the top left), the paper has a faint fibre and nothing else (no glow, sparkle, gradient, people or deity), and the type is set as a family notice: three families, one ladder of four sizes, lining figures, and the Roka worded as Punjabi families word it.",
+ "style": "ILLUSTRATED",
+ "traditions": [
+  "HINDU"
+ ],
+ "community": "Punjabi Hindu",
+ "region": "Delhi NCR",
+ "fonts": [
+  "DM Serif Display",
+  "Spectral",
+  "Yatra One"
+ ],
+ "palette": {
+  "paper": "#8e1b2c",
+  "ink": "#f6e9d6",
+  "accent": "#d4af5a",
+  "others": [
+   "#f1e6d2",
+   "#c7c9cc",
+   "#9b9ea4",
+   "#dcdddd",
+   "#c21e3a",
+   "#a5172f",
+   "#8f4a5e",
+   "#e9a23b",
+   "#714528",
+   "#93613a",
+   "#1e0306",
+   "#2a0a14"
+  ],
+  "per_function": {
+   "engagement": {
+    "ground": "#8f4a5e",
+    "ink": "#f6e9d6",
+    "accent": "#e9a23b"
+   }
+  },
+  "notes": "Wedding: bridal red #8e1b2c, all type ivory #f6e9d6 (7.5:1). Objects only: silver #c7c9cc with a lighter rim #dcdddd, red #c21e3a (the cloth and the red bangles; the turned-back corner shows the cloth’s back, a shade deeper, #a5172f), chooda ivory #f1e6d2, gota, the kangan and the kalire gold #d4af5a (4.3:1, never text). Roka: rose #8f4a5e, all type ivory #f6e9d6 (5.3:1). Objects only: silver (the thaal, and the coin with a darker rim #9b9ea4, as brief §3.2’s silver coin), the chunni red #c21e3a (on the silver only: red on rose is 1.07:1), marigold #e9a23b (the gota and the moli’s thread; 2.9:1, never text), kaju katli ivory #f1e6d2 with varq #dcdddd, and the coconut’s brown #714528 with its coir a shade lighter #93613a (the chhuhare are cut from the same two browns). Six colour families on the Roka tray, five on the wedding’s. The slate’s leaf green #7fa36b is not used: the betel leaves that carried it were dropped (review C6). Shadows are #1e0306 (wedding) and #2a0a14 (Roka) at 35% for paper, 30% for the thaal on the ground."
+ },
+ "cards": [
+  {
+   "function": "WEDDING",
+   "file": "wedding.html",
+   "headline": "Shubh Vivah",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#f6e9d6",
+     "soft": "#e2c27a",
+     "accent": "#e2c27a",
+     "accent2": "#8e1b2c"
+    }
+   }
+  },
+  {
+   "function": "ENGAGEMENT",
+   "file": "engagement.html",
+   "headline": "Roka",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#f6e9d6",
+     "soft": "#f5d9a8",
+     "accent": "#f5d9a8",
+     "accent2": "#8f4a5e"
+    }
+   }
+  }
+ ],
+ "film": {
+  "treatment": "Cut paper (brief T4): each tray is complete at frame 0 and lies still, the card one printed object (parallax 0, as brief §6.6 gives T4 and §6.5 gives textiles and geometry), while the text arrives by group, with no divider; the Roka card comes first and then the wedding, with fades. The objects settling onto the thaal one by one is the central engine work.",
+  "preset": "kafi-dholak",
+  "tonic": "G",
+  "seed": 113,
+  "bars": {
+   "open": 3,
+   "engagement": 4,
+   "wedding": 4,
+   "close": 2
+  },
+  "transition": "fade",
+  "arch": null,
+  "particles": {
+   "open": "none",
+   "engagement": "none",
+   "wedding": "none",
+   "close": "none"
+  },
+  "parallax": 0,
+  "vignette": 0,
+  "shimmer": 0,
+  "grain": 0.03,
+  "paper": "#8e1b2c",
+  "gold": "#d4af5a",
+  "engine_work": "Central decision, not for the designer: the objects settling onto the thaal one by one, stepped on twos (the stretch film in cd-a-09)."
+ },
+ "signature_device": "A top-down cut-paper still life of the ritual tray, cropped by one corner of the card: the shagun thaal (mithai, red chunni, coconut, coin) on the Roka card, the chooda and kalire on the wedding card.",
+ "art_source": {
+  "kind": "vector",
+  "museum": [],
+  "notes": "Cut as SVG paper layers in assets/thaal.js (one cutter, one shadow and one paper recipe for both cards), from the objects themselves: the wedding tray with a folded red cloth, two matched chooda sets (one ring per bangle, a scalloped gold kangan on top) and two kalire; the Roka thaal with the red chunni, six kaju katli with torn varq piled on it, a silver coin with its rim and raised centre, a coconut tied with moli with its coir combed to one side, and three chhuhare. No museum art, no photographs, no remote images."
+ },
+ "people": {
+  "bride": {
+   "first": "Mehak",
+   "last": "Arora",
+   "full": "Mehak Arora"
+  },
+  "groom": {
+   "first": "Sahil",
+   "last": "Bhatia",
+   "full": "Sahil Bhatia"
+  },
+  "bride_parents": "Mrs. Rajni & Mr. Vipin Arora",
+  "groom_parents": "Mrs. Monika & Mr. Ashwani Bhatia"
+ },
+ "hashtag": "#MehakWedsSahil",
+ "events": [
+  {
+   "card": "wedding",
+   "iso": "2027-05-09",
+   "date_line": "Sunday, 9 May 2027",
+   "time_line": "Baraat at 5 pm · Pheras at 6:45 pm",
+   "venue": "Kachnar Greens Farmhouse",
+   "address": "Chhattarpur, New Delhi",
+   "notes": "Pheras inside 9 May’s window, which closes at about 7:40 pm (Mrigashira gives way to Ardra at about 8 pm in Delhi). 9 May 2027 is on the north muhurat lists; the time stays the family’s draft until their pandit confirms it."
+  },
+  {
+   "card": "engagement",
+   "iso": "2027-02-03",
+   "date_line": "Wednesday, 3 February 2027",
+   "time_line": "At 11:30 am · Lunch to follow",
+   "venue": "The Arora home",
+   "address": "Rajouri Garden, New Delhi",
+   "notes": "Family only; the families host jointly at the bride’s home. The roka tilak at 11:30 am falls before Wednesday’s Rahu kaal (about 12:39–2:01 pm by Delhi’s sunrise)"
+  }
+ ],
+ "script_lines": [
+  {
+   "card": "wedding",
+   "role": "invocation",
+   "script": "Devanagari",
+   "lang": "sa",
+   "text": "॥ श्री गणेशाय नमः ॥",
+   "transliteration": "Shri Ganeshaya Namah",
+   "meaning": "Salutations to Lord Ganesha",
+   "source": "copy-deck.json invocations[0] (culture-type.md §2.1, hindu-ganesh)"
+  },
+  {
+   "card": "wedding",
+   "role": "title",
+   "script": "Devanagari",
+   "lang": "hi",
+   "text": "शुभ विवाह",
+   "transliteration": "Shubh Vivah",
+   "meaning": "auspicious wedding",
+   "source": "copy-deck.json functions.WEDDING.hi.headline"
+  },
+  {
+   "card": "engagement",
+   "role": "invocation",
+   "script": "Devanagari",
+   "lang": "sa",
+   "text": "॥ श्री गणेशाय नमः ॥",
+   "transliteration": "Shri Ganeshaya Namah",
+   "meaning": "Salutations to Lord Ganesha",
+   "source": "copy-deck.json functions.ROKA.hi.lines[0]"
+  },
+  {
+   "card": "engagement",
+   "role": "title",
+   "script": "Devanagari",
+   "lang": "hi",
+   "text": "रोका",
+   "transliteration": "Roka",
+   "meaning": "the Roka (the families’ first promise)",
+   "source": "copy-deck.json functions.ROKA.hi.headline (culture-type.md §3.3)"
+  }
+ ],
+ "credits": []
+}

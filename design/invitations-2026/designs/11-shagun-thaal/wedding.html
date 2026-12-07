@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Shagun Thaal · Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Spectral:ital,wght@0,400;0,600;1,400&family=Yatra+One&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/thaal.js"></script>
+<style>
+  :root{ --ground:#8e1b2c; --ink:#f6e9d6; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--ground)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--ink);
+      font-family:'Spectral',serif;font-weight:400;font-size:40px;line-height:62px;
+      font-kerning:normal;font-variant-ligatures:common-ligatures;font-variant-numeric:lining-nums}
+  .it{font-style:italic}
+  .sb{font-weight:600}
+  .deva{font-family:'Yatra One',serif;font-weight:400;line-height:1.5;letter-spacing:0}
+  .names{font-family:'DM Serif Display',serif;font-weight:400;font-size:130px;line-height:1.1}
+  .names .w{font-family:'Spectral',serif;font-style:italic;font-size:40px}
+</style></head><body>
+<main id="card" data-function="WEDDING">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="thaal" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="things" data-depth="2" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx deva" lang="sa" data-role="invocation" data-group="1" style="top:163.5px;font-size:44px">॥ श्री गणेशाय नमः ॥</div>
+  <div class="tx deva" lang="hi" data-role="title" data-group="1" style="top:250px;font-size:96px">शुभ विवाह</div>
+  <div class="tx it" data-role="hosts" data-group="2" style="top:428.5px">Mrs. Rajni &amp; Mr. Vipin Arora</div>
+  <div class="tx it" data-role="invite" data-group="2" style="top:487.5px;line-height:52px">request the honour of your presence<br>at the wedding of their daughter</div>
+  <div class="tx names" data-role="names" data-group="3" style="top:655px">Mehak <span class="w">with</span> Sahil</div>
+  <div class="tx it" data-role="parents" data-group="3" style="top:861.5px;line-height:52px">son of Mrs. Monika<br>&amp; Mr. Ashwani Bhatia</div>
+  <div class="tx sb" data-role="date" data-group="4" style="top:1040.5px">Sunday, 9 May 2027</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1092.5px">Baraat at 5 pm · Pheras at 6:45 pm</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1158.5px">Kachnar Greens Farmhouse</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1210.5px">Chhattarpur, New Delhi</div>
+</main>
+<script>
+(function () {
+  // The chooda-and-kalire tray, seen from straight above and cropped by the lower-right corner (about 60% in frame).
+  const P = { ground: '#8e1b2c', floor: '#c7c9cc', rim: '#dcdddd', red: '#c21e3a', ivory: '#f1e6d2', gold: '#d4af5a', back: '#a5172f', shadow: '#1e0306' };
+  const T = { cx: 870, cy: 1745, R: 400 };
+  document.getElementById('bg').innerHTML = ST.ground('bg', P.ground, 3);
+
+  const th = { pre: 'th', shadow: P.shadow };
+  document.getElementById('thaal').innerHTML = `<defs>${ST.defs('th', 23, ST.FIBRE_THAAL)}</defs>` +
+    ST.thaal(th, { ...T, floor: P.floor, rimTone: P.rim, name: 'thaal' });
+
+  // on the thaal: a folded red cloth low on the tray; the chooda, one set per arm, on the bare silver above it (so
+  // the silver shows through the bangles); a kalira tied to each set, both fanning down and to the right across the
+  // cloth toward the card's edge (gold strings on the red read; on the bare silver they would vanish, 1.26:1)
+  const ob = { pre: 'ob', shadow: P.shadow };
+  const L = { x: 690, y: 1585, r: 80, step: 8, dir: -150, pattern: 'riirriirg', red: P.red, ivory: P.ivory, gold: P.gold, name: 'chooda-left' };
+  const R = { x: 880, y: 1515, r: 80, step: 8, dir: -40, pattern: 'riirriirg', red: P.red, ivory: P.ivory, gold: P.gold, name: 'chooda-right' };
+  const [k1x, k1y] = ST.choodaEdge(L, 100), [k2x, k2y] = ST.choodaEdge(R, 85);
+  document.getElementById('things').innerHTML = `<defs>${ST.defs('ob', 41)}</defs>` +
+    ST.cloth(ob, { x: 815, y: 1805, w: 360, h: 280, rot: 9, fold: 84, border: 11, fx: -1, fy: -1, cloth: P.red, back: P.back, gota: P.gold, name: 'cloth' }) +
+    ST.chooda(ob, L) + ST.chooda(ob, R) +
+    ST.kalira(ob, { x: k1x, y: k1y, rot: -15, s: 1.2, gold: P.gold, ivory: P.ivory, name: 'kalira-left' }) +
+    ST.kalira(ob, { x: k2x, y: k2y, rot: 6, s: 1.2, gold: P.gold, ivory: P.ivory, name: 'kalira-right' });
+  window.ready = Promise.resolve();
+})();
+</script>
+</body></html>

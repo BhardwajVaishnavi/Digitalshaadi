@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Panetar &amp; Gharchola · Garba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rasa:ital,wght@0,400;0,500;0,600;1,400&family=Shrikhand&display=block" rel="stylesheet">
+<link href="assets/panetar.css" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/gharchola.js"></script>
+<style>
+  /* the Garba: an indigo Gharchola whose ties are flat mirror discs, under the Panetar */
+  :root { --ink: #1f2c55; --red: #b21f1f; }
+</style></head><body>
+<main id="card" data-function="SANGEET">
+  <svg class="layer" id="cloth" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="ties" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="zari" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="panetar" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx s120 shri red" data-role="title" data-group="1" style="top:477px">Garba</div>
+  <div class="tx it" data-role="invite" data-group="2" style="top:686px">Dance with us to celebrate</div>
+  <div class="tx s96 semi" data-role="names" data-group="3" style="top:782px">Nirali &amp; Maulik</div>
+  <div class="tx s44 semi" data-role="date" data-group="4" style="top:928px">Saturday, 30 January 2027</div>
+  <div class="tx" data-role="time" data-group="4" style="top:990px">Raas-Garba from 8:30 at night · Dinner</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1065px">Kanku Party Plot</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1117px">Sindhu Bhavan Road, Ahmedabad</div>
+  <div class="tx it" data-role="dress" data-group="4" style="top:1227px">Dress code: chaniya choli and kediyu</div>
+  <div class="tx" data-role="hashtag" data-group="4" style="top:1279px">#MaulikNiNirali</div>
+</main>
+<script>
+  window.ready = GH.build({
+    ground: '#26346b',                   // indigo Gharchola
+    mirror: { r: 5, fill: '#cfd3d6' },   // flat abhla mirror discs, cool glass grey in a 2 px zari rim, no glint and no
+                                         // gradient (r 5: the chaubundi's four discs keep 5 px of indigo between them)
+    zari: '#c9a23f',
+    silk: '#f3eee3', band: '#b21f1f', bandDot: '#f3eee3',
+  });
+</script>
+</body></html>

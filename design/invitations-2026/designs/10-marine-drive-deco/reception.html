@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Marine Drive Deco · Reception</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Limelight&display=block" rel="stylesheet">
+<link href="assets/marine.css" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/marine.js"></script>
+</head><body>
+<!-- Baselines (y): plate 630 (MD.G.plate, the same on every function card) · hosts 750 · invitation 804, 858 ·
+     names 1018 · date 1138 · time 1192 · venue 1276 · address 1330 · hashtag 1414; the dusk sea line at y 1530-1533
+     (17 modules), in the free wall between the hashtag and the plinth grooves (1624).
+     Box tops: Limelight 140 = baseline - 112; Limelight 80 = - 64; Jost 40 = - 41. -->
+<main id="card" class="fn-reception" data-function="RECEPTION">
+  <svg class="layer" id="wall" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="hour" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="facade" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="plinth" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx deco deco140 brass" data-role="title" data-group="1" style="top:518px">Reception</div>
+  <div class="tx" data-role="hosts" data-group="2" style="top:709px">The Mistry and Advani families</div>
+  <div class="tx light" data-role="invite" data-group="2" style="top:763px">request the pleasure of your company<br>to celebrate</div>
+  <div class="tx deco deco80" data-role="names" data-group="3" style="top:954px">Zenobia &amp; Neil</div>
+  <div class="tx medium" data-role="date" data-group="4" style="top:1097px">Sunday, 13 February 2028</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1151px">From 8 at night</div>
+  <div class="tx medium caps" data-role="venue" data-group="4" style="top:1235px">THE MOONSTONE ROOM</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1289px">Worli Sea Face, Mumbai</div>
+  <div class="tx" data-role="hashtag" data-group="4" style="top:1373px">#ZenobiaWedsNeil</div>
+</main>
+<script>
+  // The same façade at dusk: sea-grey plaster, the white terrazzo, and the dusk sea line: a 3 px dusty-rose horizon
+  // across the whole wall, low, in the free plaster between the text and the plinth (17 modules down), clear of every
+  // letter.
+  const P = MD.build('reception');
+  document.getElementById('hour').innerHTML = MD.hourDefs() + MD.seaLine(P, { y: 17 * MD.M });
+  window.ready = Promise.resolve();
+</script>
+</body></html>

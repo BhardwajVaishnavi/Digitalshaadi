@@ -1,0 +1,70 @@
+{
+ "title": "Lal Mejhe: e-invitation",
+ "slug": "03-lal-mejhe",
+ "formats": [
+  "9x16"
+ ],
+ "open_card": "wedding",
+ "close_card": "wedding",
+ "music": {
+  "preset": "khamaj-bansuri",
+  "tonic": "G",
+  "seed": 23
+ },
+ "style": {
+  "transition": "mandala",
+  "arch": "pointed",
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "haldi": "none",
+   "mehendi": "none",
+   "sangeet": "none",
+   "reception": "none",
+   "close": "none"
+  },
+  "paper": "#8b2a1e",
+  "gold": "#f7efe2",
+  "transition_s": 0.9,
+  "vignette": 0,
+  "grain": 0.035,
+  "parallax": 0,
+  "shimmer": 0
+ },
+ "timeline": [
+  {
+   "scene": "open",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "mehendi",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "sangeet",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "haldi",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "wedding",
+   "bars": 4
+  },
+  {
+   "scene": "card",
+   "card": "reception",
+   "bars": 3
+  },
+  {
+   "scene": "close",
+   "bars": 2
+  }
+ ],
+ "duration": 73.0
+}

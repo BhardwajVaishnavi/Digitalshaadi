@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Lal Mejhe · Gaye Holud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Galada&family=Tiro+Bangla&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/lalmejhe.js"></script>
+<style>
+  :root{ --floor:#d29a38; --ink:#1f3a22; --accent:#8b2a1e; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--floor)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  /* the text is centred in the bare floor: x 228–1008, axis 618 */
+  .tx{position:absolute;left:156px;right:0;text-align:center;white-space:nowrap;color:var(--ink);
+      font-family:'Fraunces',serif;font-weight:400;font-size:40px;line-height:1.2;
+      font-optical-sizing:none;font-variation-settings:'opsz' 9,'SOFT' 50,'WONK' 1;
+      font-kerning:normal;font-variant-ligatures:common-ligatures}
+  .it{font-style:italic}
+  .galada{font-family:'Galada',cursive;font-size:130px;line-height:1.6;font-variation-settings:normal;color:var(--accent)}
+  .name{font-size:100px;line-height:1;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1}
+  .date{font-size:44px;font-variation-settings:'opsz' 144,'SOFT' 50,'WONK' 1}
+  [data-role="date"],[data-role="time"]{font-variant-numeric:lining-nums}
+  [data-role="connector"]{height:210px;color:var(--ink)}
+</style></head><body>
+<main id="card" data-function="HALDI">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="alpana" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx galada" lang="bn" data-role="title" data-group="3" style="top:250px">গায়ে হলুদ</div>
+  <div class="tx" data-role="connector" data-group="3" style="top:470px"></div>
+  <div class="tx name" data-role="bride" data-group="3" style="top:760px">Srijita</div>
+  <div class="tx date" data-role="date" data-group="4" style="top:950px">Friday, 12 February 2027</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1010px">At 9 in the morning</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1088px">Basu Bari</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1136px">Ballygunge Place, Kolkata</div>
+  <div class="tx it" data-role="note" data-group="4" style="top:1236px">Family and close friends<br>Wear yellow</div>
+</main>
+<script>
+(function () {
+  // The wedding morning: a fresh yellow-oxide floor and paddy flicked on quickly in rice paste, no stem: a handful laid
+  // in from the top edge and a tied sheaf rising from the corner by the skirting. The prajapati under the headline
+  // carries the tattwa: a red-oxide fish in each forewing and a betel leaf in each hindwing.
+  const P = LM.PAL.haldi;
+  document.getElementById('bg').innerHTML = LM.floor({ ground: P.ground, seed: 23, fillet: P.paste });
+
+  const dr = LM.drawing({ seed: 23 });
+  // ripe ears: the stalk stands and the head bows over (ripe 1.6); eight grains packed on the last half of the stalk
+  const ear = (o) => LM.paddyEar(dr, { ripe: 1.6, grains: 8, spread: 27, glen: 26, from: 0.48, ...o });
+  // the handful laid in from the left edge: three stalks fanning from beyond the edge, heads bowing down the floor
+  ear({ x: -40, y: 210, deg: -22, len: 300, bend: 84, side: 1 });
+  ear({ x: -40, y: 210, deg: 0, len: 284, bend: 72, side: -1 });
+  ear({ x: -40, y: 210, deg: 22, len: 270, bend: 60, side: 1 });
+  // the sheaf by the skirting: seven stalks crossing at the tie and fanning out, the heads bowing outwards
+  const T = [172, 1742];
+  const sheaf = [[-130, 282, -112], [-115, 352, -92], [-101, 412, -74], [-89, 444, 64], [-77, 414, 80], [-64, 362, 98], [-50, 300, 116]];
+  sheaf.forEach(([deg, len, bend], i) => {
+    const a = (deg * Math.PI) / 180, back = 46;
+    ear({ x: T[0] - Math.cos(a) * back, y: T[1] - Math.sin(a) * back, deg, len, bend, side: i % 2 ? -1 : 1 });
+  });
+  dr.add(LM.spline([[124, 1758], [172, 1744], [224, 1724]]), { job: 'stalk', tag: 'paddy' });
+
+  document.getElementById('alpana').innerHTML =
+    `<defs>${LM.defs('al', { seed: 23 })}</defs><g filter="url(#al-grit)">${dr.svg({ fill: P.paste })}</g>`;
+
+  // the prajapati under the headline: rice-paste wings, red-oxide fish, betel-green leaves
+  document.querySelector('.tx[data-role="connector"]').innerHTML =
+    LM.prajapatiSVG({ fill: 'fishBetel', paste: P.paste, fish: P.accent, leaf: P.leaf, prefix: 'pj', seed: 23 });
+  window.ready = Promise.resolve();
+})();
+</script>
+</body></html>

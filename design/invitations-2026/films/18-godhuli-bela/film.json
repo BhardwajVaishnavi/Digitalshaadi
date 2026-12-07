@@ -1,0 +1,47 @@
+{
+ "title": "Godhuli Bela: e-invitation",
+ "slug": "18-godhuli-bela",
+ "formats": [
+  "9x16"
+ ],
+ "open_card": "wedding",
+ "close_card": "wedding",
+ "music": {
+  "preset": "pahadi-bansuri",
+  "tonic": "A",
+  "seed": 131
+ },
+ "style": {
+  "transition": "fade",
+  "arch": "pointed",
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "save-the-date": "none",
+   "close": "none"
+  },
+  "paper": "#1f2a44",
+  "gold": "#c99b4f",
+  "transition_s": 0.9,
+  "vignette": 0,
+  "grain": 0.02,
+  "parallax": 0,
+  "shimmer": 0
+ },
+ "timeline": [
+  {
+   "scene": "open",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "wedding",
+   "bars": 4
+  },
+  {
+   "scene": "close",
+   "bars": 2
+  }
+ ],
+ "duration": 31.421
+}

@@ -1,0 +1,53 @@
+{
+ "title": "Kalam & Madder: e-invitation",
+ "slug": "14-kalam-and-madder",
+ "formats": [
+  "9x16"
+ ],
+ "open_card": "wedding",
+ "close_card": "wedding",
+ "music": {
+  "preset": "hamsadhwani-veena",
+  "tonic": "G",
+  "seed": 103
+ },
+ "style": {
+  "transition": "fade",
+  "arch": "pointed",
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "engagement": "none",
+   "close": "none"
+  },
+  "paper": "#e3c9a0",
+  "gold": "#c9963f",
+  "transition_s": 0.815,
+  "vignette": 0,
+  "grain": 0.025,
+  "parallax": 0,
+  "shimmer": 0,
+  "text_blur": 4
+ },
+ "timeline": [
+  {
+   "scene": "open",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "engagement",
+   "bars": 4
+  },
+  {
+   "scene": "card",
+   "card": "wedding",
+   "bars": 3
+  },
+  {
+   "scene": "close",
+   "bars": 2
+  }
+ ],
+ "duration": 34.304
+}

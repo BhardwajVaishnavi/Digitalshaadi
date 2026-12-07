@@ -1,0 +1,52 @@
+{
+ "title": "Shagun Thaal: e-invitation",
+ "slug": "11-shagun-thaal",
+ "formats": [
+  "9x16"
+ ],
+ "open_card": "wedding",
+ "close_card": "wedding",
+ "music": {
+  "preset": "kafi-dholak",
+  "tonic": "G",
+  "seed": 113
+ },
+ "style": {
+  "transition": "fade",
+  "arch": "pointed",
+  "particles": {
+   "open": "none",
+   "engagement": "none",
+   "wedding": "none",
+   "close": "none"
+  },
+  "paper": "#8e1b2c",
+  "gold": "#d4af5a",
+  "transition_s": 0.721,
+  "vignette": 0,
+  "grain": 0.03,
+  "parallax": 0,
+  "shimmer": 0
+ },
+ "timeline": [
+  {
+   "scene": "open",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "engagement",
+   "bars": 4
+  },
+  {
+   "scene": "card",
+   "card": "wedding",
+   "bars": 4
+  },
+  {
+   "scene": "close",
+   "bars": 2
+  }
+ ],
+ "duration": 33.0
+}

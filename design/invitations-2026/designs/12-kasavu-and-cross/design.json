@@ -1,0 +1,101 @@
+{
+ "slug": "kasavu-and-cross",
+ "title": "Kasavu & Cross",
+ "kind": "single",
+ "concept": "The Syro-Malabar Catholic wedding of Kerala’s Syrian Christians as it looks in church: white on white with one gold. A letterpress card on cotton paper with the bride’s kasavu laid across its foot, an off-white handloom cloth with one plain flat zari kara (a 44 px band between two 3 px lines), drawn as it is woven: the slate’s cloth and its shade side woven one thread to two (a tone about 4 L* under the paper, so the strip reads as a second material laid on the card), the weft and warp varying thread by thread at about 2.5% within the slate’s 3% ceiling, a few slub threads through it, the weft running on across the zari, and its straight edge finished as cloth is, a turned hem with its fold line, in place of a drawn shadow. The same cloth, moved up, gives the wedding card a slice at its head: the band running off the top edge, the zari line and 24 px of cloth to its hemmed edge. The only emblem is the community’s St Thomas (Nasrani) cross, drawn in one 4 px zari line, 110 px tall: the shaft and the arms as single strokes, each end a three-lobed loop, standing in an open five-petal lotus (the outer pair turning up at the tips, the inner pair rising beside the cross’s foot, the front petal stopping below it), the petals laid back to front with their hidden lines removed and the front petal drawn last from the lotus foot, where the pen runs on a little past its start. The references are used as principles, not copied: the Persian crosses of the old Kerala churches (budded arms, the lotus), the plain gold kara of a Kerala kasavu sari and mundu, and the restraint of a church notice. The wedding card reads top to bottom under the cross in two alternating voices, the blessing, the invitation and the names in Cormorant Upright and the families and the details in Forum, the house names a step smaller and the date set apart by one short gold rule; the Manasammatham card is lighter: its Malayalam title (മനസ്സമ്മതം) on the paper in the deeper gold, the families named by their houses, and its kasavu in sandal, a betrothal sari with the same plain gold kara. It does not read as AI-made because there is so little on it and every piece is a real material treated plainly: flat paper, flat ink, flat zari, a single drawn line, no glow, dove, lily, ray, sheen or gradient, and generous empty paper.",
+ "style": "MINIMAL",
+ "traditions": [
+  "CHRISTIAN"
+ ],
+ "region": "Kottayam and Changanassery, Kerala (and the Gulf and US diaspora)",
+ "fonts": [
+  "Cormorant Upright",
+  "Forum",
+  "Noto Serif Malayalam"
+ ],
+ "palette": {
+  "paper": "#f4efe2",
+  "ink": "#3b3326",
+  "accent": "#b8913a",
+  "others": [
+   "#8e6a2e",
+   "#e6decb",
+   "#e9d5c3",
+   "#efe8d8"
+  ]
+ },
+ "cards": [
+  {
+   "function": "WEDDING",
+   "file": "wedding.html",
+   "headline": "Holy Matrimony",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#3b3326",
+     "soft": "#625645",
+     "accent": "#70531f",
+     "accent2": "#e9e1cf"
+    },
+    "textZone": {
+     "x": 12,
+     "y": 15,
+     "w": 76,
+     "h": 60
+    }
+   }
+  },
+  {
+   "function": "ENGAGEMENT",
+   "file": "engagement.html",
+   "headline": "Manasammatham",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#3b3326",
+     "soft": "#625645",
+     "accent": "#70531f",
+     "accent2": "#e9d5c3"
+    },
+    "textZone": {
+     "x": 12,
+     "y": 15,
+     "w": 76,
+     "h": 61
+    }
+   }
+  }
+ ],
+ "film": {
+  "preset": "bilawal-chimes",
+  "tonic": "D",
+  "seed": 127,
+  "bpm": 84,
+  "transition": "fade",
+  "arch": null,
+  "paper": "#f4efe2",
+  "gold": "#b8913a",
+  "particles": {
+   "open": "none",
+   "engagement": "none",
+   "wedding": "none",
+   "close": "none"
+  },
+  "parallax": 0,
+  "vignette": 0,
+  "shimmer": 0,
+  "grain": 0.015,
+  "bars": {
+   "open": 3,
+   "engagement": 3,
+   "wedding": 3
+  }
+ },
+ "credits": []
+}

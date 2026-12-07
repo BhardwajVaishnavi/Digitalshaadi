@@ -1,0 +1,48 @@
+{
+ "title": "Goan Azulejo: e-invitation",
+ "slug": "20-goan-azulejo",
+ "formats": [
+  "9x16"
+ ],
+ "open_card": "wedding",
+ "close_card": "wedding",
+ "music": {
+  "preset": "bilawal-chimes",
+  "tonic": "F",
+  "seed": 163
+ },
+ "style": {
+  "transition": "arch",
+  "arch": "round",
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "save-the-date": "none",
+   "close": "none"
+  },
+  "paper": "#f1efe9",
+  "gold": "#2051a3",
+  "transition_s": 0.9,
+  "vignette": 0,
+  "grain": 0.02,
+  "parallax": 0,
+  "shimmer": 0,
+  "text_blur": 4
+ },
+ "timeline": [
+  {
+   "scene": "open",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "wedding",
+   "bars": 3
+  },
+  {
+   "scene": "close",
+   "bars": 2
+  }
+ ],
+ "duration": 29.667
+}

@@ -1,0 +1,39 @@
+/* Panetar & Gharchola (S07): the type system shared by the five cards.
+ * Two families: Shrikhand (one headline per card) and Rasa (everything else, Gujarati and Latin). One ladder of five
+ * sizes, 120 / 96 / 88 / 44 / 40 px, four on any card: the wedding 120 / 88 / 44 / 40 (names 120, શુભ લગ્ન 88), the
+ * function cards 120 / 96 / 44 / 40 (title 120, names 96, the film's floor for names). Each card loads the fonts
+ * itself (Google Fonts, display=block) and sets its own
+ * colours on :root (--ink, --red); the sheet colour --sheet stays #f3eee3 on every card (the film's paper).
+ * Never letter-space Gujarati (or anything else here: every line imports into Canva as text).
+ */
+:root { --sheet: #f3eee3; --ink: #3b0e0f; --red: #b21f1f; }
+html, body { margin: 0; width: 1080px; height: 1920px; background: var(--sheet); }
+#card { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+.layer { position: absolute; inset: 0; }
+
+/* every line: live text, centred on the axis x 540; the text field is x 204-876 */
+.tx { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; color: var(--ink);
+  font-family: 'Rasa', serif; font-weight: 400; font-size: 40px; line-height: 1.3; letter-spacing: 0;
+  font-kerning: normal; font-variant-ligatures: common-ligatures; font-variant-numeric: lining-nums; }
+
+/* the ladder */
+.s120 { font-size: 120px; line-height: 1; }
+.s96  { font-size: 96px; line-height: 1.1; }
+.s88  { font-size: 88px; line-height: 1.1; }
+.s44  { font-size: 44px; }
+.s40  { font-size: 40px; }
+
+/* styles */
+.semi { font-weight: 600; }
+.med  { font-weight: 500; }
+.it   { font-style: italic; }
+.red  { color: var(--red); }
+.shri { font-family: 'Shrikhand', serif; font-weight: 400; }
+/* Gujarati runs (lang gu, or sa for the invocation): their own line-height, never tracked */
+.gu   { line-height: 1.5; letter-spacing: 0; }
+
+/* the kankotri programme: each Gujarati rite name set right against a 28 px gutter on the axis, its time set left
+   from it, so the rows align like a printed programme */
+.prog { display: flex; justify-content: center; align-items: baseline; left: 204px; right: 204px; }
+.prog .rite { flex: 1 1 0; text-align: right; padding-right: 14px; font-size: 44px; font-weight: 500; line-height: 1.55; }
+.prog .when { flex: 1 1 0; text-align: left; padding-left: 14px; font-size: 40px; }

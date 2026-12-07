@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Two Inks · Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;700&display=block" rel="stylesheet">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/twoinks.js"></script>
+<style>
+  :root{ --paper:#f3f0e8; --vermilion:#e0452b; --indigo:#2b3a8c; --plum:#5b2a55; }
+  html,body{margin:0;width:1080px;height:1920px;background:var(--paper)}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--indigo);
+      font-family:'Anek Devanagari',sans-serif;font-weight:400;font-size:44px;line-height:1.2;
+      font-kerning:normal;font-variant-numeric:lining-nums}
+  /* Anek Devanagari's U+00B7 has no advance width: the span gives the dot its space back */
+  .dot{margin-right:.18em}
+  .lockup{font-size:56px;font-weight:600;line-height:1.5}
+  /* शुभ विवाह one weight heavier than "Wedding": the lighter vermilion then carries the same weight as the indigo */
+  .lockup .hi{color:var(--vermilion);font-weight:700} .lockup .dot{color:var(--plum)}
+  .kabir{color:var(--plum);line-height:1.55}
+  .names{color:var(--plum);font-size:120px;font-weight:500;line-height:1}
+  /* the date, knocked out of the plum lens in paper, on the lens's own vertical (x 580) */
+  .lensdate{left:80px;color:var(--paper);font-weight:600}
+  .lensdate span{display:block;width:max-content;margin-left:auto;margin-right:auto;font-size:44px;line-height:44px}
+  .lensdate .num{font-size:200px;line-height:200px;margin-top:8.5px}
+  .lensdate .mon{margin-top:-43.5px}
+  .lensdate .yr{margin-top:9px}
+  .col{width:auto}
+  /* the families' columns either side of a 96 px gutter on the rule's join (x 540) */
+  .col-l{right:auto;width:492px;text-align:right}
+  .col-r{left:588px;text-align:left}
+</style></head><body>
+<main id="card" data-function="WEDDING">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="vermilion" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="indigo" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="lens" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx lockup" data-role="title" data-group="1" style="top:177px"><span class="hi" lang="hi">शुभ विवाह</span> <span class="dot">·</span> Wedding</div>
+  <div class="tx kabir" lang="hi" data-role="note" data-group="1" style="top:288px">ढाई आखर प्रेम का, पढ़े सो पंडित होय ॥</div>
+  <div class="tx lensdate" data-role="date" data-group="4" style="top:633.5px"><span>Saturday</span><span class="num">20</span><span class="mon">November</span><span class="yr">2027</span></div>
+  <div class="tx names" data-role="names" data-group="3" style="top:1136px">Shruti &amp; Melvin</div>
+  <div class="tx" data-role="invite" data-group="3" style="top:1296px">invite you to their wedding</div>
+  <div class="tx" data-role="divider" data-group="2" style="top:1362px"></div>
+  <div class="tx col col-l" data-role="parents" data-group="3" style="top:1387px">daughter of<br>Mrs. Nandini &amp;<br>Mr. Alok Saxena</div>
+  <div class="tx col col-r" data-role="parents" data-group="3" style="top:1387px">son of<br>Mrs. Flavia &amp;<br>Mr. Wilfred D’Souza</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1598px">Ceremony at 6:30 pm <span class="dot">·</span> Dinner to follow</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1651px">Neelkamal Lawns, Lucknow</div>
+</main>
+<script>
+(function () {
+  // Two families, two inks: the bride's family's vermilion disc (640 px at 436, 700), the groom's family's indigo disc
+  // (540 px at 694, 780, its plate printed 1 px right and 1 px down), and the plum lens where they overlap. The pair
+  // sits 20 px above the slate's (436, 720) and (694, 800), with the date, names, invite, rule and families, so that
+  // the time and venue stand 74 px clear of the families as their own group; Kabir's line keeps 44 px above the discs.
+  const V = { cx: 436, cy: 700, r: 320 }, I = { cx: 694, cy: 780, r: 270 };
+  document.getElementById('bg').innerHTML = TI.paper(17);
+  document.getElementById('vermilion').innerHTML = TI.discLayer('v', V, TI.INK.vermilion, 23, null);
+  // seeds: one ink recipe, the seeds chosen so that no disc is lighter at its centre than at its rim (within 1 L*)
+  document.getElementById('indigo').innerHTML = TI.discLayer('i', I, TI.INK.indigo, 73, TI.REG);
+  document.getElementById('lens').innerHTML = TI.lensLayer('l', V, I, TI.INK.plum, 31);
+  document.querySelector('.tx[data-role="divider"]').innerHTML = TI.ruleSVG();
+  window.ready = Promise.resolve();
+})();
+</script>
+</body></html>

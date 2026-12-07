@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Bidri Inlay · Dawat-e-Walima</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Marcellus&family=Noto+Nastaliq+Urdu:wght@400&display=block" rel="stylesheet">
+<link rel="stylesheet" href="assets/bidri.css">
+<script src="../../studio/lib/craft.js"></script>
+<script src="assets/bidri.js"></script>
+</head><body>
+<!-- The Walima: the rosette as one silver sheet with its interlace cut back to the black, a negative of the Nikah;
+     grand and generous. The Nikah's formal plan: the Bismillah above the rosette, the invitation hanging from the
+     cartouche's top, the time (Latin, then Urdu) and the venue standing on its foot, the names and the date sharing
+     the slack between them (48 px gaps); the Urdu time sits 8 px into its Latin twin’s line and 16 px clear of the
+     venue. The date ends at y 1254, above 1300, so "Insha’Allah" stays. -->
+<main id="card" data-function="RECEPTION">
+  <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="construction" data-depth="1" data-film-only width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="frame" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="star" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <div class="tx ar" lang="ar" dir="rtl" data-role="invocation" data-group="1" style="top:152px">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+  <div class="tx ur" lang="ur" dir="rtl" data-role="subtitle" data-group="2" style="top:629.2px">دعوتِ ولیمہ</div>
+  <div class="tx it sm" data-role="hosts" data-group="2" style="top:751.6px">Janab Syed Iqbal Quadri &amp;<br>Mohtarma Farhana Quadri</div>
+  <div class="tx it sm" data-role="invite" data-group="2" style="top:841.2px">request the pleasure of your company<br>at the Walima of their son</div>
+  <div class="tx hero" data-role="names" data-group="3" style="top:979.6px">Adnan <span class="cn">with</span> Areeba</div>
+  <div class="tx" data-role="date" data-group="4" style="top:1130.6px">Insha’Allah<br><span class="bd">Sunday, 19 December 2027</span></div>
+  <div class="tx" data-role="divider" data-group="4" style="top:1245.4px"></div>
+  <div class="tx" data-role="time" data-group="4" style="top:1293.6px">From 8 at night</div>
+  <div class="tx ur dt" lang="ur" dir="rtl" data-role="time" data-group="4" style="top:1333.6px">بوقت آٹھ بجے شب</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1464px">Zafraan Gardens, Hyderabad</div>
+</main>
+<script>
+  window.ready = BD.card({ fn: 'reception' });
+</script>
+</body></html>

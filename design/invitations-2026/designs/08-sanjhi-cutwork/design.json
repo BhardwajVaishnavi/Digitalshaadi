@@ -1,0 +1,216 @@
+{
+ "slug": "sanjhi-cutwork",
+ "title": "Sanjhi Cutwork",
+ "kind": "suite",
+ "concept": "Sanjhi is the Braj craft of cutting stencils from one sheet of paper with scissors. Here one white cut sheet lies a paper’s thickness above a flat coloured underlay that shows only through the cuts, and each card is a grove of Braj cut from it: a kadamb tree of the Yamuna bank rising from the bottom-left corner and a creeper hanging down the right edge, the same grove on every card, with one cut object of the card’s own (the wedding’s lotus pond, the haldi’s marigold bushes, the mehendi’s two parrots on a henna sprig, the sangeet’s full moon over the Yamuna and the reception’s row of diyas), never a deity or a person. The principles are a named craft drawn to its own rules: every cut shape is bridged to the next, as a stencil must be, so the sheet is provably one piece (a flood fill on a 2 px raster and a 4 px bridge floor are checked on every render); one cut width and one hand across the suite (5 px bridges, 4 px slits, scissor runs of 8–14 px with 1–2 px over-cut nicks at sharp corners, nothing mirrored, no true circle); honest planes with a 1.5 px shadow; and suite logic, the sheet staying white while the underlay changes colour. Generated paper-cut art floats unconnected islands, mirrors everything and fakes depth with soft drop shadows; this sheet holds together, is cut asymmetrically in short runs, and carries its Devanagari as live Rozha One and Tiro Devanagari Sanskrit. Nothing glows and nothing falls.",
+ "style": "FLORAL",
+ "traditions": [
+  "HINDU"
+ ],
+ "region": "Mathura and Vrindavan, Uttar Pradesh, and Delhi NCR",
+ "fonts": [
+  "Libre Caslon Display",
+  "Tiro Devanagari Sanskrit",
+  "Rozha One"
+ ],
+ "palette": {
+  "paper": "#f3f1ea",
+  "ink": "#3a120e",
+  "accent": "#b5281f",
+  "others": [
+   "#e0a526",
+   "#5d6b2f",
+   "#1f2a44",
+   "#4a2340",
+   "#4e0f0b",
+   "#62470c",
+   "#272e13",
+   "#0d111d",
+   "#1f0e1b",
+   "#3a1d0a",
+   "#2c3317",
+   "#5e4a33"
+  ],
+  "per_function": {
+   "wedding": {
+    "ground": "#f3f1ea",
+    "ink": "#3a120e",
+    "accent": "#b5281f",
+    "shadow": "#4e0f0b"
+   },
+   "haldi": {
+    "ground": "#f3f1ea",
+    "ink": "#3a1d0a",
+    "accent": "#e0a526",
+    "shadow": "#62470c"
+   },
+   "mehendi": {
+    "ground": "#f3f1ea",
+    "ink": "#2c3317",
+    "accent": "#5d6b2f",
+    "shadow": "#272e13"
+   },
+   "sangeet": {
+    "ground": "#f3f1ea",
+    "ink": "#1f2a44",
+    "accent": "#1f2a44",
+    "shadow": "#0d111d"
+   },
+   "reception": {
+    "ground": "#f3f1ea",
+    "ink": "#4a2340",
+    "accent": "#4a2340",
+    "shadow": "#1f0e1b"
+   }
+  },
+  "notes": "Ground is the white cut sheet that carries the text; accent is the underlay seen through the cuts; shadow is the underlay’s darkest tone, drawn at 22% as the sheet’s 1.5 px cast shadow. On the sheet #f3f1ea: kattha-brown ink #3a120e 14.60:1; sindoor #b5281f 5.65:1 (the invocation, शुभ विवाह and the wedding underlay). Haldi: ink #3a1d0a 13.66:1; the turmeric underlay #e0a526 is 1.94:1 and never text. Mehendi: ink #2c3317 11.66:1; henna underlay #5d6b2f 5.15:1. Sangeet: ink and underlay #1f2a44 12.62:1. Reception: ink and underlay #4a2340 11.57:1. Text is always ink on the uncut sheet; the underlay is seen only through the cuts. #5e4a33 is the tone of the sheet’s laid lines (about 1%)."
+ },
+ "cards": [
+  {
+   "function": "WEDDING",
+   "file": "wedding.html",
+   "headline": "Shubh Vivah",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "names",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#3a120e",
+     "soft": "#7a4a3a",
+     "accent": "#b5281f",
+     "accent2": "#b5281f"
+    },
+    "textZone": {
+     "x": 19,
+     "y": 7,
+     "w": 62,
+     "h": 63
+    }
+   }
+  },
+  {
+   "function": "HALDI",
+   "file": "haldi.html",
+   "headline": "Haldi",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#3a1d0a",
+     "soft": "#6b4b22",
+     "accent": "#855a0a",
+     "accent2": "#e0a526"
+    },
+    "textZone": {
+     "x": 19,
+     "y": 7,
+     "w": 62,
+     "h": 63
+    }
+   }
+  },
+  {
+   "function": "MEHENDI",
+   "file": "mehendi.html",
+   "headline": "Mehendi",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#2c3317",
+     "soft": "#545a3e",
+     "accent": "#5d6b2f",
+     "accent2": "#5d6b2f"
+    },
+    "textZone": {
+     "x": 19,
+     "y": 7,
+     "w": 62,
+     "h": 63
+    }
+   }
+  },
+  {
+   "function": "SANGEET",
+   "file": "sangeet.html",
+   "headline": "Sangeet Sandhya",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#1f2a44",
+     "soft": "#4f5872",
+     "accent": "#1f2a44",
+     "accent2": "#1f2a44"
+    },
+    "textZone": {
+     "x": 19,
+     "y": 7,
+     "w": 62,
+     "h": 63
+    }
+   }
+  },
+  {
+   "function": "RECEPTION",
+   "file": "reception.html",
+   "headline": "Pritibhoj",
+   "site": {
+    "lettering": "serif",
+    "emphasis": "event",
+    "align": "center",
+    "backdrop": "none",
+    "palette": {
+     "ink": "#4a2340",
+     "soft": "#6e4a64",
+     "accent": "#4a2340",
+     "accent2": "#4a2340"
+    },
+    "textZone": {
+     "x": 19,
+     "y": 7,
+     "w": 62,
+     "h": 63
+    }
+   }
+  }
+ ],
+ "film": {
+  "preset": "bhupali-santoor",
+  "tonic": "F",
+  "seed": 61,
+  "transition": "fade",
+  "arch": null,
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "haldi": "none",
+   "mehendi": "none",
+   "sangeet": "none",
+   "reception": "none",
+   "close": "none"
+  },
+  "order": [
+   "mehendi",
+   "haldi",
+   "sangeet",
+   "wedding",
+   "reception"
+  ],
+  "paper": "#f3f1ea",
+  "parallax": 0.2,
+  "vignette": 0,
+  "shimmer": 0,
+  "grain": 0.025,
+  "treatment": "Two planes of paper: frame 0 is the poster, the whole cut sheet with the names and the date, the blessing, the Shubh Vivah headline and the details arriving group by group over its first four seconds; the underlay, the sheet’s cast shadow and the cut sheet are separate layers; a whisper of parallax (0.2, the sheet at depth 1, the underlay and the shadow at depth 0) keeps the sheet a paper’s thickness above its colour, and in each card scene after the open a raking light crosses the sheet once, so the hairline shadows of the cut edges swing and settle, while the names and the Devanagari headline ink in, the details fade up and the functions change by fades, with no petals because the flowers are cut paper.",
+  "engine_work": "Committed, built centrally: in each card scene after the open poster, a raking light crossing the sheet once, moving the top-level layer #shadow (the sheet’s 1.5 px cast shadow, drawn in the underlay’s darkest tone at 22%; its finished state is the still card)."
+ },
+ "credits": []
+}

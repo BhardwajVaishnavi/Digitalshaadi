@@ -1,0 +1,50 @@
+{
+ "title": "Kalava Knot: e-invitation",
+ "slug": "02-kalava-knot",
+ "formats": [
+  "9x16"
+ ],
+ "open_card": "wedding",
+ "close_card": "wedding",
+ "music": {
+  "preset": "bhupali-santoor",
+  "tonic": "E",
+  "seed": 7
+ },
+ "style": {
+  "transition": "fade",
+  "arch": "pointed",
+  "particles": {
+   "open": "none",
+   "wedding": "none",
+   "haldi": "none",
+   "mehendi": "none",
+   "sangeet": "none",
+   "reception": "none",
+   "close": "none"
+  },
+  "paper": "#f7efe1",
+  "gold": "#b8913a",
+  "transition_s": 0.9,
+  "vignette": 0,
+  "grain": 0.03,
+  "parallax": 0,
+  "shimmer": 0
+ },
+ "timeline": [
+  {
+   "scene": "open",
+   "bars": 3
+  },
+  {
+   "scene": "card",
+   "card": "wedding",
+   "bars": 4
+  },
+  {
+   "scene": "close",
+   "bars": 2
+  }
+ ],
+ "duration": 30.0
+}
