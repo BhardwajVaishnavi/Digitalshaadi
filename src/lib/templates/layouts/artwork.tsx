@@ -143,7 +143,8 @@ export function ArtworkLayout({
     </div>
   );
   const hashtag = c.hashtag && <div style={{ fontFamily: FONT.sans, fontSize: z(4, 2.6), letterSpacing: '0.18em', color: p.soft }}>{c.hashtag}</div>;
-  const invocation = c.invocation && <div style={{ fontFamily: FONT.indic, fontSize: z(5.2, 3.1), color: p.accent, letterSpacing: '0.04em' }}>{c.invocation}</div>;
+  // No letter-spacing: tracking breaks the headline bar of Devanagari and Gurmukhi and the joins of Arabic script.
+  const invocation = c.invocation && <div style={{ fontFamily: FONT.indic, fontSize: z(5.2, 3.1), color: p.accent }}>{c.invocation}</div>;
   const nameLength = Math.max(c.firstName.length, c.secondName.length);
 
   let text: ReactNode;

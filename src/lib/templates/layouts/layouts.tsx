@@ -3,7 +3,8 @@ import { Divider, DressCode, FloralCorner, FONT, fill, Mandala, nameSize, RoyalC
 
 function Invocation({ text, color }: { text?: string; color: string }) {
   if (!text) return null;
-  return <div style={{ fontFamily: FONT.indic, fontSize: u(3.8), color, letterSpacing: '0.04em' }}>{text}</div>;
+  // No letter-spacing: tracking breaks the headline bar of Devanagari and Gurmukhi and the joins of Arabic script.
+  return <div style={{ fontFamily: FONT.indic, fontSize: u(3.8), color }}>{text}</div>;
 }
 
 function Hashtag({ text, color }: { text?: string; color: string }) {
