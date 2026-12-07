@@ -518,3 +518,206 @@ meets them.
   becomes a warning.
 - **The fix.** V8's preferred fix (`"bpm": 84`) brings the cut to 14.43 s on both engines. Without it, the cut goes
   with D17's VP9 (central).
+
+## Art director's rulings (7 December 2026)
+
+I am the verifier for the one ruling, AD1. I changed nothing in the design or film folders except the outputs that my
+render and my two contact-sheet runs rewrite, and they came out byte for byte as before: the cards as in round 2, the
+contact sheets as the finisher's 03:47–03:48 runs. Nothing in `films-next/` was run. My scripts, logs, stills and
+measurements are in the scratch folder `work/D16/adv/`, outside the repository.
+
+### Verdict
+
+**AD1 is in, and done well. Ships: no must and no should remains in the design, and the ruling closes V8 (should) and
+V7 (could).**
+
+- **The source is the ruling and nothing else.** The film block gained `"bpm": 84` and lost `"bars": {"wedding": 3}`
+  in one change (git: one line in, three out). No card, asset or other `design.json` field changed.
+- **Both films fit the live engine.** The main film runs 28.714 s and the cut 14.429 s, inside brief 6.3's 20–30 s and
+  10–15 s, and `make-film.cjs` prints `warnings: []` for both: the ruling's "about 28.7 s" and "about 14.4 s".
+- **The score really is at 84 BPM.** The audio's own bar pulse is 2.855 s; the 84 BPM bar is 2.857 s and 76 BPM's is
+  3.158 s. It was recomposed, not relabelled.
+- **Every line is on screen long enough to read**, measured frame by frame on the live engine.
+  - The tightest is the open's venue line: 2.30 s on screen, against the 1.59 s it needs.
+  - The card scene now holds the whole card still for 7.97 s. The finisher's replay gives 7.65 s now, and gave 5.39 s
+    at 76 BPM.
+- **The cards are untouched.** The render has 0 problems and 0 warnings, and every PNG and QA file has round 2's md5.
+  Brief 6.4 and both `site` blocks stand as in round 2.
+- **What remains is central and unchanged:** V2 (should) and V3 (could). One tooling note is new (V9, could, central).
+  See "Remaining".
+
+### What I ran and looked at
+
+| Run | Time (UTC) | Result |
+|---|---|---|
+| `git diff`, read-only, on `design.json` and both `film.json` | — | `design.json`: `"bpm": 84` added, `"bars": {"wedding": 3}` deleted. The two `film.json`: the tempo, the 0.893 s fade (was 0.900), the wedding's 4 bars (was 3) and the lengths. |
+| `render-design.cjs` | 03:57 | 0 problems, 0 warnings, but the wedding card's outputs were not byte-identical to round 2 (V9). |
+| `render-card.cjs … wedding.html --out work/D16/adv/rr1`, then `rr2` | 03:59 | `wedding.full`, `.art` and `.phone` byte-identical to round 2, twice. |
+| `make-film.cjs --contact-only` | 04:02 | 28.714 s, 29 frames, `warnings: []`. The contact sheet is the finisher's, byte for byte. |
+| `make-film.cjs --cut save-the-date --contact-only` | 04:02 | 14.429 s, 15 frames, `warnings: []`. The contact sheet is the finisher's, byte for byte. |
+| `linewin.cjs` (mine) on each film's own page | 04:04–04:05 | Each text item's visibility every 1/30 s. See "Every line reads". |
+| `ffprobe`, `ffmpeg` (`astats`, `silencedetect`) and `tempo.py` (mine) on both `music.wav` | — | Length, level, tail and pulse. See "The score". |
+| `render-design.cjs` | 04:08 | **0 problems, 0 warnings.** Every PNG and QA file has round 2's md5 (the PDFs differ on every render). `out/` holds this render. |
+
+**Looked at**, each image once:
+
+- `sheet.png`, both cards at full size, as verified in round 2;
+- both contact sheets: the main film's 29 frames and the cut's 15;
+- `variance-zoom.png`: the 03:57 render's Outfit lines at 3×, beside round 2's.
+
+I did not open `sheet-phone.png` again: the cards and their phone renders have round 2's md5. The stills that my script
+saved between the sheet's seconds are in `work/D16/adv/stills/`. I measured those moments instead of looking at them.
+
+### AD1, checked
+
+| ID | ruling | in the source | in the render | judgement |
+|---|---|---|---|---|
+| AD1 | Add `"bpm": 84` and delete `"bars"` in the same change. Run both contact sheets on the live make-film: about 28.7 s and 14.4 s, and no warnings. No line left unreadable. | The block reads `"preset": "pahadi-bansuri", "tonic": "Bb", "seed": 139, "bpm": 84, "transition": "fade", "arch": null`, then particles all `none`, parallax 0, vignette 0, shimmer 0 and grain 0.02. That is `slate.json`'s D16 film block field for field, plus the ruled tempo. No `bars`. | Main film 28.714 s: open 3, wedding 4 and close 2 bars of 2.857 s, with a 0.893 s fade. Cut 14.429 s: open 2 and close 2 bars. Both print `warnings: []`. Every scene starts on a whole bar: the wedding at 8.571 s, the close at 20.000 s, and the cut's close at 5.714 s. The music ends at 25.714 s and 11.429 s, then rings out. | **Holds.** It is the ruling exactly, in one change, and on the live engine it does what the ruling expected. |
+
+Every figure I checked in the finisher's account in `D16-fixes.md` matches: the lengths, the bars, the fade, the scene
+starts, the contact sheets' frames and the transition frames' one-second shift.
+
+### Every line reads
+
+**How I measured.**
+
+- My script opens each film's own page (`index.html?render=1&fps=30`) on the live engine. It calls the renderer's
+  `seek()` every 1/30 s.
+- For each text item, it takes the line's ink: the pixels where the complete card differs from its art by more than
+  48 levels. It then measures how much of that ink is on screen (1 means complete and settled).
+- A line counts as readable at 0.9 or more. Its reading time is its characters at 17 a second (`video.md` §3.1).
+- Before about 5 s the open is still easing in from 1.03, so the measure undercounts there. The names and the date are
+  on frame 0 as the poster, though they reach 0.9 only from 3.5 s and 4.1 s.
+
+**Main film, 28.714 s** (windows at 0.9 or more):
+
+| Line | Reading time | Open | Card scene | Close |
+|---|---|---|---|---|
+| "Sonar Dunes Camp, Jaisalmer" | 1.59 s | 5.53–7.83 s (2.30 s) | 11.30–19.27 s (7.97 s) | not in the close |
+| "Dinner under the stars" | 1.29 s | 5.27–7.83 s (2.57 s) | 11.20–19.27 s (8.07 s) | not in the close |
+| "Pheras at sunset, 6:30 pm" | 1.47 s | 5.07–7.83 s (2.77 s) | 11.13–19.27 s (8.13 s) | not in the close |
+| "Saturday, 5 February 2028" | 1.47 s | poster; 0.9 from 4.07 s | 11.03–19.27 s (8.23 s) | 22.30–28.70 s (6.40 s) |
+| "Rhea & Aman" | 0.65 s | poster; 0.9 from 3.53 s | 10.70–19.27 s (8.57 s) | 21.87–28.70 s (6.83 s) |
+| The other 14: the weekend line, divider, title, the hosts and "and", the request, the four labels, JAISALMER and 2028 | 2.12 s at most | 3.30 s or more | 8.87 s or more | the labels and the cancel 6.80 s or more |
+
+- **The essentials are in the first 10 s** (brief 6.3). The names and the date are there from frame 0. The venue is
+  complete at 5.53 s and read by about 7.1 s.
+- **The open's last line is the tightest, and it still reads.** It has 2.30 s before the fade: 1.4 times its 1.59 s,
+  and over the 2.09 s that `video.md`'s half-second margin would ask. It comes back for 7.97 s in the card scene.
+- **The card scene gains most.** Its four bars hold the complete card still for 7.97 s by this measure. At three bars of
+  76 BPM, the finisher's replay gave 5.39 s.
+- **The dips are V2's.** The gaps between the windows are V2's fade, rebuild and re-strike:
+  - from 7.83 s until each line is rebuilt, between 8.97 s and 11.30 s;
+  - from 19.27 s until the close brings back its lines (the labels, the cancel, the names and the date), by
+    21.5–22.3 s. The other lines leave with the card scene, as the engine's close plans.
+
+  It is the same behaviour as in round 2. The open is shorter and the card scene longer, so the first gap comes one
+  second earlier and the second one second later.
+
+**The save-the-date cut, 14.429 s.**
+
+- Every line reaches 0.9 by 3.13 s and holds to the end.
+- There is no dip at the 4.8 s fade, because the cut's close carries the card over.
+- The shortest window is "Invitation to follow": 11.27 s, against the 1.18 s it needs.
+- The names and "Saturday / 5 February 2028" are on frame 0.
+
+### The score
+
+- **Length and level.** Both `music.wav` files are exactly the films' lengths: 28.714 s and 14.429 s, 48 kHz stereo.
+  - The peak is −3.0 dBFS. The RMS is about −18.3 dB in the main film and −17.2 dB in the cut. Nothing clips.
+  - The only stretch below −50 dB is the last 0.54 s (main) and 0.45 s (cut). That is the tail of the ring-out after
+    the music ends at 25.714 s and 11.429 s, so there is no gap and no hard stop.
+- **The tempo is in the audio, not only in the label.** An onset autocorrelation of each file peaks at 2.855 s (main)
+  and 2.860 s (cut).
+  - The 84 BPM bar is 2.857 s.
+  - At 76 BPM's bar, 3.158 s, the correlation is 0.045, against 0.397 at the peak (main film).
+  - Below 1 s, the strongest pulse falls at 0.950 s, which is a third of the 84 BPM bar (0.952 s).
+- **No music check was run.** The live `films/_music/` holds no music checker. The only `check_music.py` is in
+  `films-next/`, which the ruling says not to run.
+
+### The contact sheets
+
+- **Main film** (`films/16-postmark-edition/out/contact.png`, 29 frames). It reads.
+  - Frame 0 is the poster: the strip with its four pictures and the empty ring (V3), "Rhea & Aman" and "Saturday,
+    5 February 2028".
+  - The groups arrive from 1 s to 6 s, and the whole card shows at 7 s.
+  - V2 follows, unchanged in kind:
+    - the fade's double-exposed strip at 8 s and the rebuild at 9–10 s, one second earlier than at 76 BPM;
+    - the bare strip at 20 s and the re-strike at 21–22 s, one second later.
+  - The card is complete from 11.3 s to 19.3 s (the sheet's frames 12–19 s).
+  - The film ends held on the labelled strip, the struck cancel, the names and the date (23–28 s).
+  - Nothing is cut off.
+- **The save-the-date cut** (`films/16-postmark-edition-save-the-date/out/contact.png`, 15 frames). It reads.
+  - Frame 0 is the stamp with its empty ring (V3), the names and "Saturday / 5 February 2028".
+  - SAVE THE DATE arrives at 1 s, the cancel's words at 2 s, and "Jaisalmer, Rajasthan" and "Invitation to follow" at
+    3 s.
+  - The whole card then holds still to 14 s.
+  - Nothing is doubled or cut off.
+
+### My own hunt
+
+No card changed, so the hunt is on what AD1 touches (the films, the score and the film block) and on whether the cards
+are still what the films take.
+
+- **Slate.** The film block matches `slate.json`'s D16 film block field for field, plus the ruled `bpm`.
+  - The slate names no tempo, so 84 BPM lives in `design.json` and in these notes, as the finisher records.
+  - The slate's treatment holds in both sheets: "the stamps and the postmark are on the card at frame 0 and never move,
+    the killer-bar divider draws outward and the lines arrive by group". There are two exceptions, both central and
+    both as in round 2: V2's fade shows the strip at two scales, and the ring's words are missing on frame 0 (V3).
+- **The cards are as round 2 verified them.** Their sources, renders and art are byte-identical, and `sheet.png` shows
+  both cards as verified. Round 2's checks still stand: AI look, shaping and fallback fonts, small or cut-off text, the
+  `.art.png` files, and one hand.
+- **Nothing new at any severity in the design.** The one new item, V9, is in the shared render tools.
+
+### Brief 6.4 and the site blocks
+
+- **6.4 stands as in round 2's table**, because the cards and their QA files are byte-identical.
+  - Sizes: 120 / 60 / 40 / 36 px on the wedding card and 120 / 100 / 60 / 40 px on the save-the-date.
+  - Essential text sits in x 80–949, y 224–1581 and in x 80–955, y 616–1570. The names and the date sit inside
+    y 600–1300.
+  - Every node is `fontLoaded`, and nothing is clipped. The lowest contrast is 7.17:1 on the wedding card and 8.77:1 on
+    the save-the-date.
+- **The `site` blocks still fit the art.**
+  - The diff leaves both untouched: the wedding's `textZone` {7, 26, 86, 68}, the save-the-date's {7, 45, 86, 50}, and
+    the palettes.
+  - The art is byte-identical to round 2.
+  - My re-run of the zone contrasts gives round 2's figures. The zone means are, for the wedding, ink 12.48, soft 8.53
+    and accent 6.01; for the save-the-date, 9.16, 5.16 and 5.09. All are over 4.5:1.
+
+### Remaining (all central)
+
+None against AD1, which closes V8 (should) and V7 (could) from round 2. Nothing here holds back the cards or the films'
+design side.
+
+**1. V2 · should (central) · main film · the fade's push, the rebuild and the bare strip.**
+
+- **The problem.** It is as in round 2, moved by the tempo. The double-exposed strip (8 s) and the rebuild (9–10 s) come
+  one second earlier, and the bare strip (20 s) one second later.
+  - The rebuild also costs the card scene its first 2.7 s. That is why the main card holds still for 7.65–7.97 s, not
+    quite the 8 s hold in `video.md`.
+  - Every line has already been on screen in the open for longer than its reading time (2.30 s or more), so no line
+    is short of it.
+  - On the staged engine this block gives 9.33 s (round 2's table).
+- **The fix and the check.** As in round 2's V2.
+
+**2. V3 · could (central) · both films · the ring without its words on frame 0.** Unchanged. The fix and the check are
+as in round 2's V3.
+
+**3. V9 · could (central, the render tools; nothing for the designer) · both cards · a render of unchanged sources was
+not byte-identical.**
+
+- **The problem.** My 03:57 `render-design.cjs` of unchanged sources reported 0 problems and 0 warnings. But it wrote a
+  different `wedding.full.png`, `wedding.phone.png`, `wedding.qa.json` and both sheets.
+  - Every differing pixel was in the wedding card's Outfit lines: 17,870 px, all within 4 px of their text boxes, at most
+    90 levels.
+  - At 3× the weight, letterforms and positions are the same, so it is anti-aliasing, not a fallback face.
+  - `wedding.art.png` and every save-the-date PNG were identical.
+  - The two scratch renders at 03:59 and my 04:08 render are byte-identical to round 2 again.
+  - The likely cause is the fonts. Each card links the Google Fonts stylesheet live
+    (`family=Gloock&family=Outfit:wght@300;400;600`), so every render downloads them afresh, and only Outfit's lines
+    moved. I have not proved it.
+  - Verifiers compare renders by md5, so a wobble like this can look like an unrecorded change.
+- **The fix.** In the shared render tools, not in the design: in `tools/render-card.cjs` (which `render-design.cjs`
+  runs), serve every request to `fonts.googleapis.com` and `fonts.gstatic.com` from a pinned local cache with
+  Playwright's `page.route`. Fill the cache once, so every render uses the same font files.
+- **The check.** Render one design three times from unchanged sources. Every PNG and QA md5 is the same.

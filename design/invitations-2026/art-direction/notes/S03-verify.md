@@ -214,3 +214,220 @@ These are in the scratch folder above:
 - crops: `art-sheet.png`, `crop-paddy.png`, `crop-motifs.png`, `bn-text.png`, `bn-galada.png`, `type-wed.png`,
   `bfly-eyes.png`, `bfly-before-after.png` and `contact-half.png`;
 - the butterfly variants (V1, V2): `proto/wings-view.png`, `proto2/view2.png` and `proto2/view2-zoom.png`.
+
+## Round 2 (7 December 2026, UTC)
+
+Verifier: adversarial, independent of the designer, both reviewers and the finisher. I edited nothing in the design or
+film folders; the renderer and `make-film.cjs` rewrote only their own outputs there (`out/`, `cards/`, `film.json`,
+`beats.json`, `index.html`). My scripts and crops are in
+`/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/S03/ver2/`, and I re-ran
+the round-1 scripts in `ver/`.
+
+**Read:**
+- PRODUCTION.md and STUDIO.md again in full, the S03 entry in `slate.json` and its section in `SLATE.md`, and brief §6.4.
+- Both reviews, `S03-fixes.md` (rounds 1 and 2) and my round 1 above.
+- The five cards, `assets/lalmejhe.js` and `design.json`.
+- The round's change, as the diff against snapshot `6bbcc60` (03:42 UTC). That snapshot holds exactly the sources I
+  rendered and passed in round 1 (render 03:30, newest source then 03:22). The diff is V1 and V2 and nothing else:
+  - `FILLS.conch` and a shared `paddyLoop` in `lalmejhe.js`, with their comments;
+  - `fishOpts: { eye: false }` on the Bou Bhaat's prajapati;
+  - three comments in the two cards.
+
+**Ran:**
+- `render-design.cjs` with PDFs at 04:09 UTC: 0 problems, 0 warnings, exit 0.
+  - Every card PNG (`full`, `art`, `phone`) is byte-identical to the finisher's round-2 render: the render is
+    deterministic.
+  - The wedding's, the Gaye Holud's and the Mehendi's `.full.png` and `.phone.png` are byte-identical to their renders
+    from before this round (`fin2/before/`), the ones I passed in round 1.
+  - The Sangeet differs from its render before this round in 5,816 px, all inside x 503–733, y 656–792: its butterfly.
+  - The Bou Bhaat differs in 857 px, all inside x 564–720, y 783–910: its butterfly.
+- `make-film.cjs --contact-only` at 04:13–04:14 UTC:
+  - 63.0 s, 21 bars at 84 bpm, khamaj-bansuri;
+  - timeline open 3 / Mehendi 3 / Sangeet 3 / Gaye Holud 3 / Biye 4 / Bou Bhaat 3 / close 2;
+  - `warnings: []`.
+
+**Looked at:**
+- The sheet, the phone sheet, the five `.art.png` as one strip and the contact sheet, once each.
+- All five butterflies at 1:1 and, from the phone renders, at 2.7×.
+- The Sangeet's and the Bou Bhaat's butterflies before and after this round, at 2× and, from the phone renders, at 4×.
+- Every Bengali line magnified (Tiro Bangla at 1.4–2.4×, Galada at 0.8–1×).
+- The drawn motifs at 1:1: the paddy ears, the handful, the sheaf, the creeper, the shankhas, the fish pair and the alta
+  curl.
+
+**Measured** (the round-1 scripts, re-run on the new renders):
+- every `.tx` line against the slate, code point by code point, and the weekdays (`text.cjs`);
+- drawing inside each site `textZone` (`zone.cjs`);
+- each site text colour against its `.art.png` (`site.cjs`);
+- the text ink runs against brief §6.4 (`runs.cjs`);
+- the alpana layers' `data-step` (`hooks.cjs`);
+- the film's exported connector layers (`ver2/conn.cjs`).
+
+## Verdict: ships
+
+No must remains, and every should is fixed or declined with a reason that holds.
+
+The two shoulds I left open in round 1 are fixed exactly as tested, and fixed right:
+- the Sangeet's butterfly no longer has gold eyes (V1);
+- the Bou Bhaat's wing fish no longer have pupils (V2).
+
+C7 now holds on all five cards: no butterfly reads as a face or a mask, at 1:1, on the phone or at 25%. Nothing else on
+the cards changed, so every other finding stands as I confirmed it in round 1. My fresh hunt found no must and no should.
+
+## Round 1's findings
+
+**V1 (should, Sangeet): fixed, and right.**
+- Source: `FILLS.conch` draws the shared `paddyLoop` in each forewing, in paste. Each hindwing gets one `LM.shankhaDab`
+  (44 px, R 9) at `G(-2, 0)` on the hindwing's axis, in `o.accent`, the slate's pale gold #d9b866. That is my round-1
+  code.
+- Render: the forewings carry the Biye's paste loop. The only gold on the butterfly is two small shells low in the
+  hindwings, each spire towards the body. Nothing gold or solid sits level with the head.
+- At 1:1 and on the phone the butterfly reads as a butterfly. Before (`fin2/before/`), the same place read as slanted
+  cat's eyes (`ver2/sang-bfly-zoom.png`).
+- The film carries it: in `cards/sangeet/T2-connector.png` the gold lies at y 216–254 of a butterfly spanning
+  y 76–284, in the hindwings.
+- The butterfly has 11 paths: the body, two antennae, four wings, and on each side the loop and the shankha.
+
+**V2 (should, Bou Bhaat): fixed, and right.**
+- Source: `reception.html` passes `fishOpts: { eye: false }`. It reaches `LM.fish` through `prajapatiSVG`, then
+  `LM.prajapati`'s rest options, then `FILLS.fishPair` (`...(o.fishOpts || {})`), so the dab is not drawn.
+- Render: each wing fish keeps its body, its forked tail with pooled ends and its gill. Both still swim towards the
+  body, so the pair faces each other.
+- The bare head between the gill and the mouth reads as the fish's eye. Nothing sits where a pupil would
+  (`ver2/bou-bfly-zoom.png`, before and after).
+- The butterfly has 17 paths (19 before).
+- The Gaye Holud keeps its eye dabs. Its fish swim out, and its render is unchanged.
+
+**V3 (could, Mehendi and Sangeet, P3): recorded for the art director** (`S03-fixes.md`, point 13), as the finding asked.
+No card changed.
+
+## The reviews' findings
+
+Outside the two butterflies, the cards are pixel-identical to round 1 and their sources are unchanged. So my round-1
+verdicts stand:
+- **Must:** C1 (the Gaye Holud's haldi wash) is fixed: 13.0% of its pixels fall outside hue 20–60°.
+- **Shoulds:** these are fixed:
+  - C2 (paddy), C3 (trowel arcs), C4 (the date), C5 (air round the names) and C6 (shankhas);
+  - C8 (marble), C9 (sheaf), C10 (creeper) and C11 (film length);
+  - C7 (faces in the wings), now on all five cards (V1, V2).
+- **Coulds applied:** C12, C13, C14, C16 (through W1), C17, C19, C20, C21, C22, W1 and W2. On the Bou Bhaat, C19's
+  wing-fish eye is now off (V2).
+- **Declines:** all four hold.
+  - C15, the parents' break: the slate quotes it.
+  - C18, the prajapati on the website: an art-direction decision.
+  - C1's green stalks: the card passes without them.
+  - C16's three-line split: it would break the slate's phrase and add a thirteenth line.
+
+## Independent hunt (fresh eyes): no must, no should
+
+**AI-made, clip-art or generic: none.**
+- Every mark is a single finger stroke with a tapered entry and a pooled lift, on a flat floor with grain.
+- At 1:1:
+  - the sheaf reads as a tied paddy sheaf standing on its border;
+  - the creeper reads as a lata, with filled leaves and bare midribs;
+  - the shankhas read as conches drawn from the side;
+  - the Bou Bhaat's fish read as a facing pair.
+- There is no glow, gradient, foil, face or deity.
+
+**Facts and script: no difference.** `text.cjs` reports 0 problems.
+- Every name, honorific, host, date, time, venue and address is the slate's.
+- The weekdays are right: Wednesday 10, Thursday 11, Friday 12 and Sunday 14 February 2027.
+- All seven Bengali runs match the slate's `script_lines` code point for code point. Each is in NFC, has `lang="bn"`
+  and sits in its slate role.
+- The wedding and the Bou Bhaat hold twelve lines each.
+
+**Shaping and fonts: correct, with no fallback.** The QA reports every face loaded. Magnified again:
+- in Tiro Bangla: ওঁ with its chandrabindu, প্র and প্রী, য়ে with its nukta, the visarga in নমঃ, তু, হৃ, the split ো in ভো,
+  দ্বা, ন্ত্র, ত্রু, the reph in র্জ, and the danda;
+- in Galada: শু, বি, গায়ে, লু and the split ৌ in বৌ.
+
+**Small text: readable.**
+- The smallest lines are 40 px Latin and 44 px Bengali, about 14 and 16 px on the phone. Every line reads on the phone
+  sheet.
+- The render's QA flags no contrast problem or warning. The lowest body text is the Gaye Holud's betel green on yellow
+  oxide, at 4.9:1 on the rendered floor.
+- The Gaye Holud's red-oxide Galada headline is 3.4:1 at 130 px. That is the slate's display accent.
+
+**Culture: nothing new.**
+- The invocation appears once, at the top of the Biye.
+- The Gaye Holud is on the wedding morning, and the Bou Bhaat is on the 14th, after Kalratri.
+- The Bou Bhaat speaks in the Ghosh family's voice and ends on the courtesy line.
+- Paddy, fish, betel, shankha, alta and the prajapati are all Bengal's own.
+
+**Cut-offs: none.** No text is clipped. The only crops are the deliberate entries:
+- the wedding's line at the top;
+- the Gaye Holud's handful at the left;
+- the Mehendi's creeper at its corner;
+- the Bou Bhaat's line at the top.
+
+**The `.art.png` pieces: complete.** All five are calm, whole pieces with a clear field where the text was. The
+Sangeet's is the barest (a night floor and three gold shells), and it is whole.
+
+**One hand: yes.** One stroke family, one butterfly construction and one type system run across all five floors.
+
+## Film, brief 6.4 and design.json
+
+**The contact sheet reads.**
+- Frame 0 is the wedding poster: Srijita, the butterfly, Anirban and the date.
+- Each scene shows its own card.
+- Every transition is the rosette wipe.
+- There are no particles, doors, vignette or shimmer.
+- The close holds the names, the butterfly and the date to 63 s.
+- `make-film` printed no warnings.
+- Text layers: wedding 11, Mehendi 8, Sangeet 9, Gaye Holud 8, Bou Bhaat 12.
+
+**Engine hook.**
+- Every alpana stroke is its own `<path>` in the `#alpana` layer.
+- `data-step` runs 1 to n in drawing order, with none missing: wedding 65, Gaye Holud 92, Mehendi 55, Sangeet 11,
+  Bou Bhaat 22.
+- `S03-design.md` lists the layer.
+
+**Sizes (6.4).**
+- Details are 40 px, and the dates and Bengali lines are 44 px.
+- The names are 120 px on the wedding and 100 px elsewhere.
+- The headlines are 100–130 px.
+- No rule sits beside the text. The 2 px fillet is part of the floor, which 6.4 leaves free.
+
+**Safe areas.**
+- All text ink lies inside x 288–951 and y 156–1515.
+- Names and dates, inside y 600–1300:
+  - Biye: 622–736 and 998–1088; the date at 1249–1292.
+  - Gaye Holud: 775–869 and 959–1002.
+  - Mehendi: 885–979 and 1069–1112.
+  - Sangeet: 913–1007 and 1097–1140.
+  - Bou Bhaat: 618–692 and 1002–1096; the date at 1237–1280.
+
+**design.json is complete** for the site pack and the film.
+- The top level: slug, title, kind, concept, style, traditions, region, the three fonts, and the palette with
+  `per_function`.
+- A `site` block on each card: lettering, emphasis, align, backdrop, a palette with `accent2`, and a textZone.
+- The film block: preset, tonic, bpm 84, seed 23, mandala, `particles` "none" on all seven scenes, the order,
+  parallax 0, vignette 0, shimmer 0, grain, gold and paper.
+- `credits: []`, which is right for a design with no museum art.
+
+**Site checks.**
+- No textZone holds a drawing pixel or a faint one.
+- Each site text colour clears 4.5:1 at the worst 0.5% of its zone. The lowest are the Gaye Holud's ink #1f3a22 at
+  4.68:1 and its accent #5a1d14 at 4.87:1.
+
+## Notes (not findings)
+
+- `films/03-lal-mejhe/out/stills/` still holds frames from a full run at 01:30 UTC: the 73 s cut, before the fixes. Only
+  `films/render.cjs` writes that folder, and it is git-ignored, so the central full render replaces them.
+- The art director's list in `S03-fixes.md` (points 1–14) stands. Shipping does not wait on it, but three points change
+  the slate's own words and need a ruling:
+  - point 1: the wedding's 120 px names and its 264 × 185 px butterfly;
+  - point 3: the date in the 9 pt cut;
+  - point 7: the Sangeet's wing filling, now the Biye's paddy loop with a pale-gold shankha in each hindwing.
+- The tempo (point 10) needs the music team before the full render.
+
+## Evidence (scratch, `ver2/`)
+
+- Logs and the determinism check: `render.log` and `film.log`; `prev/` (the finisher's renders); `pxdiff.cjs` (changed
+  pixels).
+- Crops:
+  - `bfly-1to1-phone.png`: all five butterflies;
+  - `sang-bfly-zoom.png` and `bou-bfly-zoom.png`: before and after, at 2× and phone 4×;
+  - `bn-lines.png`: every Bengali line;
+  - `motifs.png`: the drawn motifs at 1:1;
+  - `art-strip.png` and `contact-2000.png`.
+- Scripts: `bfly.cjs`, `rcp.cjs`, `scp.cjs`, `bn.cjs`, `motifs.cjs` and `conn.cjs`, plus the round-1 scripts in `ver/`.
