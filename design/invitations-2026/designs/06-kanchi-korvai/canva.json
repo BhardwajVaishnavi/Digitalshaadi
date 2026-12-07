@@ -1,0 +1,29 @@
+{
+ "wedding": {
+  "design_id": "DAHdAVE0gQ0",
+  "edit_url": "https://canva.link/50ozgd3f3wihebc",
+  "asset_id": "MAHdAU3KvGg",
+  "folder": "WEDDING",
+  "title": "S06 Kanchi Korvai · Wedding",
+  "text_ok": false,
+  "notes": "Imported on 7 December 2026 from the render of 01:42 (wedding.full.png, newer than wedding.html). Text check: every English line came through as live text with its own spacing (hosts, invitation, names, parentage, date, time, venue, city). The two Tamil lines did not: Canva's layer separation reads Tamil script as Gurmukhi, erases the Tamil from the art and puts wrong live text in its place. சுப முகூர்த்தம் (Tiro Tamil 48 px, cream, 8.6:1) came back as 'ਊਲ (ਪਰੁਨੀਕੁਂਡ', and the pillaiyar suzhi உ (Tiro Tamil 64 px, zari, 4.8:1) as the Gurmukhi vowel sign 'ਾ', a small mark over a short dash on the thumbnail. A retry of the same upload (DAHdAfmSHtY, now in the Replaced folder) read them differently but still wrongly ('ਊਲ (ਮਕਾਁ਼ਡ਼ਹਾਂ' and a Latin 'o' over an underline), so it is the script, not one stray character. The card was not changed: both lines are already well over 34 px and high in contrast, so the size and contrast remedy does not apply, and nothing in the card's size or contrast makes Canva's text recognition read Tamil. This import is kept because every other line is right; the two Tamil lines must be retyped in Canva in a Tamil font (Tiro Tamil if Canva has it, otherwise a Tamil serif) before the template is used, which needs the user's approval. Seen on the thumbnail, not a text-check failure: Canva put the hosts and the invitation into one italic text box and the venue and the city into one roman text box (same style in each, so no change of style); the foil names come through as flat gold text without the foil swing and grain; the figures of the date and the time look lining at thumbnail size, but they are in Canva's nearest font, not Tiro Tamil with lnum, so check them at full size.",
+  "replaced": [
+   "DAHdAfmSHtY"
+  ],
+  "fix_in_canva": [
+   "உ (invocation, the pillaiyar suzhi, 64 px in the zari): Canva has 'ਾ' (Gurmukhi vowel sign AA, U+0A3E); retype as உ (U+0B89) in a Tamil font",
+   "சுப முகூர்த்தம் (the muhurtham label, 48 px, cream): Canva has 'ਊਲ (ਪਰੁਨੀਕੁਂਡ' in Gurmukhi; retype as சுப முகூர்த்தம் in a Tamil font"
+  ]
+ },
+ "haldi": {
+  "design_id": "DAHdAlnfnEM",
+  "edit_url": "https://canva.link/m30upwv17nl8svt",
+  "asset_id": "MAHdAiaKBvc",
+  "folder": "HALDI",
+  "title": "S06 Kanchi Korvai · Haldi",
+  "text_ok": true,
+  "notes": "The Mangala Snanam. Imported on 7 December 2026 from the render of 01:42 (haldi.full.png, newer than haldi.html); the first separation call met a quota cooldown and went through on the second, with the same upload. Text check: every line is live text with its own spacing (the title, Janani, the date, the time, the venue, the city and the two-line note). Seen on the thumbnail, not a text-check failure: Canva put the date and the time into one text box and set the time in a thinner, lighter face than the card's Tiro Tamil, so 'At 6 in the morning' reads paler on the mustard than on the card; the venue and the city share one text box in the same roman. The card was not changed for the import.",
+  "replaced": [],
+  "fix_in_canva": []
+ }
+}

@@ -31,6 +31,9 @@
     blue: '#23395b', blue55: '#838d9b', blue25: '#c3c5c6', vermilion: '#c2452d', postmark: '#3b2f4a',
   };
   PE.LW = { ring: 4, innerRing: 3, bar: 3, frame: 4, frameBig: 6 };
+  // the postmark die, one for both cards: the outer ring 272 px across, the inner 248 (6 px inside it, as the slate's
+  // 260 / 236 die, grown so that on the strip the inner ring crosses the hole columns at an angle instead of riding them)
+  PE.RING = { outer: 272, inner: 248 };
   PE.HOLE_R = 7;          // 14 px holes
   PE.PITCH = 22;          // target pitch; each side is cut into whole intervals so a hole lands on every corner
 
@@ -273,109 +276,193 @@
   };
 
   // ---------------------------------------------------------------- line engraving (the save-the-date)
-  // Variable-width lines: each centreline is sampled, each sample gets a width from the tone (0 = no ink), and every
-  // run of ink becomes a ribbon whose ends taper as a burin's cut enters and leaves the plate (unless the run is cut
-  // by the picture's edge). Lines sit on a 10 px pitch and are 3 px at the lightest, 6 px at the darkest.
-  const W_OF = (tone) => (tone < 0.18 ? 0 : 3 + 3 * clamp01((tone - 0.18) / 0.82));
-  PE.ribbons = function (pts, { taper = 10, edge = () => false } = {}) {
-    let out = '', run = [];
-    const flush = () => {
-      if (run.length >= 2) {
-        const L = [0];
-        for (let i = 1; i < run.length; i++) L.push(L[i - 1] + Math.hypot(run[i].x - run[i - 1].x, run[i].y - run[i - 1].y));
-        const tot = L[L.length - 1];
-        if (tot >= 8) {
-          const cutA = edge(run[0]), cutB = edge(run[run.length - 1]);
-          const left = [], right = [];
-          for (let i = 0; i < run.length; i++) {
-            const a = run[Math.max(0, i - 1)], b = run[Math.min(run.length - 1, i + 1)], p = run[i];
-            let tx = b.x - a.x, ty = b.y - a.y; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
-            const ka = cutA ? 1 : clamp01(L[i] / taper), kb = cutB ? 1 : clamp01((tot - L[i]) / taper);
-            const k = Math.min(ka, kb), hw = (p.w * (0.12 + 0.88 * Math.sqrt(k))) / 2;
-            left.push(`${f(p.x - ty * hw)} ${f(p.y + tx * hw)}`); right.push(`${f(p.x + ty * hw)} ${f(p.y - tx * hw)}`);
-          }
-          out += `M${left.join(' L')} L${right.reverse().join(' L')} Z `;
-        }
-      }
-      run = [];
+  // The dunes at Sam cut as a line engraver would, never finer than a 10 px pitch (a phone or the film would turn
+  // anything finer to grey or shimmer). The sun is low on the left (west), so every dune is lit on its left:
+  //   - the sky: machine-ruled lines, 3 px on a 14-16 px pitch, in the upper third only (the lower sky is paper), cut
+  //     square on the sun's disc;
+  //   - each dune a body with a drawn brink running down from its summit. Right of the brink, the slip face is in shade:
+  //     straight diagonals at 45 deg on a 10 px pitch, clipped to the face so that every line starts on the brink,
+  //     swelling from 3 px under the summit to 6 px at the foot of the face. Left of it, the lit windward side carries
+  //     contour lines that wrap the body: each is a blend of the skyline and a level line at the dune's foot, so they
+  //     bunch toward the flank and open over the crown;
+  //   - the near slope, sunlit, where the cancel lands: two form lines under its skyline that fade out into the light,
+  //     and short, staggered ripple marks (15-40 px), never long rows, so nothing reads as water.
+  // `clear` boxes (picture coordinates) take no ink, for the cancel's words and bars; a ripple mark that would touch one
+  // is left out whole rather than cut. Returns { svg }, drawn in picture coordinates (translate the group to the
+  // picture's top left and fill it with the ink), plus the geometry. Laid out on 456 x 565 and scaled to w x h.
+  const mono = (P) => {                       // monotone cubic through [x, y] points (x rising): no overshoot
+    const n = P.length, xs = P.map((p) => p[0]), ys = P.map((p) => p[1]), d = [], m = [];
+    for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+    for (let i = 0; i < n - 1; i++) {
+      if (d[i] === 0) { m[i] = m[i + 1] = 0; continue; }
+      const a = m[i] / d[i], b = m[i + 1] / d[i], s = a * a + b * b;
+      if (s > 9) { const t = 3 / Math.sqrt(s); m[i] = t * a * d[i]; m[i + 1] = t * b * d[i]; }
+    }
+    return (x) => {
+      if (x <= xs[0]) return ys[0] + m[0] * (x - xs[0]);
+      if (x >= xs[n - 1]) return ys[n - 1] + m[n - 1] * (x - xs[n - 1]);
+      let i = 0; while (x > xs[i + 1]) i++;
+      const hh = xs[i + 1] - xs[i], t = (x - xs[i]) / hh, t2 = t * t, t3 = t2 * t;
+      return (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * hh * m[i] + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * hh * m[i + 1];
     };
-    for (const p of pts) { if (p.w > 0) run.push(p); else flush(); }
-    flush();
-    return out;
   };
+  // a ribbon along a polyline of {x, y, w}: square ends, or tapered over tapA / tapB px where a burin enters or leaves
+  const rib = (pts, { tapA = 0, tapB = 0 } = {}) => {
+    if (pts.length < 2) return '';
+    const L = [0];
+    for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+    const tot = L[L.length - 1], left = [], right = [];
+    if (tot < 4) return '';
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], p = pts[i];
+      let tx = b.x - a.x, ty = b.y - a.y; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+      let k = 1;
+      if (tapA) k = Math.min(k, clamp01(L[i] / tapA));
+      if (tapB) k = Math.min(k, clamp01((tot - L[i]) / tapB));
+      const hw = (p.w * (0.2 + 0.8 * Math.sqrt(k))) / 2;
+      left.push(`${f(p.x - ty * hw)} ${f(p.y + tx * hw)}`); right.push(`${f(p.x + ty * hw)} ${f(p.y - tx * hw)}`);
+    }
+    return `M${left.join(' L')} L${right.reverse().join(' L')} Z `;
+  };
+  const polyD = (pts) => 'M' + pts.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L') + ' Z';
 
-  // The dunes at Sam, engraved (the save-the-date's picture, local coordinates w x h). A ruled sky darkening upward and a
-  // low paper sun on the left (west); two ranges of dunes behind, their slopes turned away from the sun (falling to
-  // the right) hatched along their contours with lines that swell into the shade, the steepest slip faces
-  // given a crisp brink; in front, a broad sunlit slope left as paper but for its crest lines and a few wind ripples, which is
-  // where the cancel and its bars fall. `clear` lists boxes that take no ink (under the postmark's words and bars).
-  // Returns { lines, cross } as path data (cross is empty: at a 10 px pitch the slip faces read darker with swelling
-  // lines alone, and cross-hatching cut along a soft edge looked like fir trees).
-  PE.engraving = function (w = 510, h = 630, o = {}) {
-    const sun = o.sun || { x: 116, y: 238, r: 30 };
+  PE.engraving = function (w = 456, h = 565, o = {}) {
+    const id = o.id || 'eng', kx = w / 456, ky = h / 565;
+    const S = (pts) => pts.map(([x, y]) => [x * kx, y * ky]);
+    const sun = o.sun || { x: 110 * kx, y: 120 * ky, r: 30 };
     const clear = o.clear || [];
-    const inClear = (x, y) => clear.some((z) => x >= z.x0 && x <= z.x1 && y >= z.y0 && y <= z.y1);
-    const step = 2;
-    const dune = (x, c, hgt, wl, wr, p = 1.25) => hgt * Math.exp(-Math.pow(Math.abs(x - c) / (x < c ? wl : wr), p));
-    const ridgeA = (x) => 266 - dune(x, 70, 10, 70, 44, 2) - dune(x, 330, 14, 120, 60, 2) - dune(x, 470, 9, 70, 46, 2);
-    const ridgeB = (x) => 358 - dune(x, 232, 72, 200, 54, 1.3) - dune(x, 438, 20, 84, 38, 1.4);
-    const ridgeC = (x) => 436 - dune(x, 150, 12, 170, 150, 1.6) - dune(x, 440, 8, 140, 90, 1.6);
-    const slope = (fn, x) => (fn(x + 1.5) - fn(x - 1.5)) / 3;
-    const edge = (p) => p.x <= step || p.x >= w - step || p.y <= step || p.y >= h - step;
-    const xs = []; for (let x = 0; x <= w; x += step) xs.push(x);
-    const ink = (x, y, tone) => (inClear(x, y) ? 0 : W_OF(tone));
-    const ramp = (v, a, b) => clamp01((v - a) / (b - a));
-    // shade: a slope falling to the right is turned from the sun. Each line under a crest swells where the crest above it
-    // falls away, most at the crest and less with depth, so the shade hugs the lee side of every peak (the slip face)
-    // and fades down the dune; the slope is averaged over 40 px so the shade has no hard vertical edge.
-    const lee = (crest, x, k) => { let m = 0; for (let u = -20; u <= 20; u += 4) m += slope(crest, x + u); return clamp01(k * (m / 11) - 0.04); };
-    const shadeOf = (crest, k, depth) => (x, y) => lee(crest, x, k) * Math.exp(-Math.max(0, y - crest(x)) / depth);
-    const shadeA = shadeOf(ridgeA, 2.2, 40), shadeB = shadeOf(ridgeB, 1.9, 95);
-    const edgeLand = edge;
-    let lines = '', cross = '';
+    const touchesClear = (x0, y0, x1, y1, m) => clear.some((z) => x1 > z.x0 - m && x0 < z.x1 + m && y1 > z.y0 - m && y0 < z.y1 + m);
+    const rnd = C.rng(o.seed || PE.SEED + 3);
+    const BOT = h + 14, L0 = -14, R0 = w + 14;
+    let defs = '', svg = '';
+    const clip = (name, d) => { defs += `<clipPath id="${id}-${name}"><path d="${d}"/></clipPath>`; return `clip-path="url(#${id}-${name})"`; };
+    const along = (fn, x0, x1, step = 2) => { const a = []; for (let x = x0; x < x1; x += step) a.push([x, fn(x)]); a.push([x1, fn(x1)]); return a; };
 
-    // the sky: rules 5 px at the top thinning to 3 px at the horizon, stopping clear of the sun and the far crest
-    for (let y = 6; y < 266; y += 10) {
-      const pts = xs.map((x) => {
-        const inSun = Math.hypot(x - sun.x, y - sun.y) < sun.r + 4.5;
-        const above = y < ridgeA(x) - 5;
-        const tone = 0.2 + 0.56 * Math.pow(Math.max(0, 1 - y / 250), 1.1);
-        return { x, y, w: !inSun && above ? ink(x, y, tone) : 0 };
-      });
-      lines += PE.ribbons(pts, { edge });
-    }
-    // each range: contour lines under its crest every 10 px, hidden by the range in front; the crest and the next two
-    // lines are thin form lines, and below them only the slip faces carry ink
-    const band = (crest, front, dMax, shade) => {
-      for (let d = 0; d < dMax; d += 10) {
-        const pts = xs.map((x) => {
-          const y = crest(x) + d;
-          const hidden = (front && y > front(x) - 3.5) || y > h - 2;
-          const form = Math.max(0, 0.27 - 0.035 * (d / 10));
-          return { x, y, w: hidden ? 0 : ink(x, y, Math.max(form, shade(x, y))) };
-        });
-        lines += PE.ribbons(pts, { edge: edgeLand });
-      }
+    // ---- the dunes, far to near. wind: the lit skyline up to the summit; lee: the shaded skyline down from it;
+    // brink: the crest line from the summit down the body; foot: the level the contour lines flatten toward
+    const D = (layer, wind, lee, brink, foot, contours) => {
+      const W = S(wind), Lz = S(lee), B = S(brink);
+      return { layer, W, Lz, B, wind: mono(W), lee: mono(Lz), brink: B, foot: foot * ky, contours, top: B[0] };
     };
-    band(ridgeA, ridgeB, 130, shadeA);
-    band(ridgeB, ridgeC, 150, shadeB);
-    // the sunlit slope in front: its crest and two form lines only
-    for (let d = 0; d <= 20; d += 10) {
-      const pts = xs.map((x) => { const y = ridgeC(x) + d; return { x, y, w: ink(x, y, 0.27 - 0.035 * (d / 10)) }; });
-      lines += PE.ribbons(pts, { edge });
+    const dunes = [
+      // the far range on the horizon: low dunes with small faces
+      D(0, [[-30, 241], [20, 236], [52, 226], [76, 217]], [[76, 217], [92, 227], [110, 236], [140, 242]],
+        [[76, 217], [83, 229], [90, 244]], 246, [0.45]),
+      D(0, [[90, 244], [150, 237], [205, 225], [248, 209]], [[248, 209], [266, 221], [288, 234], [318, 243]],
+        [[248, 209], [257, 224], [266, 246]], 248, [0.3, 0.62]),
+      D(0, [[296, 245], [344, 237], [382, 226], [406, 219]], [[406, 219], [424, 229], [446, 238], [490, 245]],
+        [[406, 219], [413, 232], [420, 248]], 249, [0.45]),
+      // a second dune behind the main one, on the right
+      D(1, [[236, 304], [292, 284], [346, 262], [386, 245]], [[386, 245], [410, 255], [438, 271], [490, 297]],
+        [[386, 245], [393, 266], [401, 290], [409, 318]], 318, [0.2, 0.42, 0.66]),
+      // the main dune
+      D(2, [[-30, 334], [36, 321], [92, 302], [140, 278], [178, 255]], [[178, 255], [206, 267], [244, 291], [286, 322], [334, 350], [390, 368]],
+        [[178, 255], [185, 281], [193, 309], [201, 338], [208, 372]], 376, [0.12, 0.26, 0.41, 0.57, 0.74]),
+    ];
+    // the near slope, rising to the right toward a brink beyond the picture
+    const nearPts = S([[-30, 386], [70, 379], [170, 369], [270, 358], [370, 345], [490, 326]]);
+    const near = mono(nearPts);
+    const layerTop = (k) => (x) => {
+      let y = BOT;
+      for (const d of dunes) if (d.layer === k && x >= d.W[0][0] && x <= d.Lz[d.Lz.length - 1][0]) y = Math.min(y, x <= d.top[0] ? d.wind(x) : d.lee(x));
+      return y;
+    };
+    const tops = [0, 1, 2].map(layerTop);
+    const nearerTop = (k) => (x) => Math.min(near(x), ...[0, 1, 2].filter((j) => j > k).map((j) => tops[j](x)));
+    const visD = (k) => { const t = nearerTop(k); return polyD([[L0, -20], [R0, -20], ...along(t, L0, R0, 3).reverse()]); };
+
+    // ---- the sky: ruled lines in the upper third, cut square on the sun's disc
+    const skyEnd = h / 3;
+    let rules = '';
+    for (let y = 6 * ky, i = 0; y <= skyEnd; i++) {
+      rules += `M${L0} ${f(y - 1.5)} H${R0} V${f(y + 1.5)} H${L0} Z `;
+      y += 14 + 2 * clamp01(y / skyEnd);
     }
-    // wind ripples near the foot: three long, gently wavy rows 14 px apart, each broken twice where the wind scoured it
-    const rnd = C.rng(PE.SEED + 3);
-    [588, 602, 616].forEach((y0, i) => {
-      const ph = rnd() * 6.28, g1 = 120 + rnd() * 80 + i * 26, g2 = 330 + rnd() * 70 - i * 18;
-      const pts = xs.map((x) => {
-        const y = y0 + 2.4 * Math.sin(x / 31 + ph) + 0.8 * Math.sin(x / 11 + ph * 1.7);
-        const gap = Math.abs(x - g1) < 9 + 3 * i || Math.abs(x - g2) < 12;
-        return { x, y, w: gap ? 0 : ink(x, y, 0.22) };
+    const sunD = `M${f(sun.x + sun.r)} ${f(sun.y)} A${sun.r} ${sun.r} 0 1 0 ${f(sun.x - sun.r)} ${f(sun.y)} A${sun.r} ${sun.r} 0 1 0 ${f(sun.x + sun.r)} ${f(sun.y)} Z`;
+    defs += `<clipPath id="${id}-sky"><path clip-rule="evenodd" d="M${L0} -20 H${R0} V${f(skyEnd + 4)} H${L0} Z ${sunD}"/></clipPath>`;
+    svg += `<path clip-path="url(#${id}-sky)" d="${rules}"/>`;
+
+    // ---- each dune: wrapping contours on the lit side, clipped hatching on the face, then its skyline and brink
+    const LW = { line: 3, brink: 3.5 };
+    dunes.forEach((d, n) => {
+      const vis = clip(`v${n}`, visD(d.layer));
+      const sx0 = d.W[0][0], sx1 = d.Lz[d.Lz.length - 1][0], top = d.top, bEnd = d.B[d.B.length - 1];
+      const bx = mono(d.B.map(([x, y]) => [y, x]));      // the brink as x(y)
+      // the lit side: left of the brink, under the windward skyline
+      const litPoly = [...along(d.wind, sx0, top[0]), ...d.B.slice(1), [bEnd[0], BOT], [sx0, BOT]];
+      const facePoly = [[top[0], top[1]], ...along(d.lee, top[0], sx1).slice(1), [sx1, BOT], [bEnd[0], BOT], ...d.B.slice(1).reverse()];
+      let lit = '';
+      d.contours.forEach((t, i) => {
+        const pts = [];
+        for (let x = sx0; x <= top[0] + 30; x += 2) {
+          const y = d.wind(Math.min(x, top[0])) + t * (d.foot - d.wind(Math.min(x, top[0])));
+          // swell a little toward the brink, where the body turns from the light
+          const near = clamp01(1 - (bx(y) - x) / 60);
+          pts.push({ x, y, w: LW.line + 0.9 * near });
+        }
+        lit += rib(pts, { tapA: sx0 > -10 ? 16 : 0 });
       });
-      lines += PE.ribbons(pts, { edge, taper: 14 });
+      // the face: "/" diagonals at 45 deg, 10 px apart, each swelling with its depth below the summit
+      const depth = (y) => clamp01((y - top[1]) / Math.max(30, d.foot - top[1]));
+      let face = '';
+      const c = Math.SQRT1_2;
+      const fx0 = Math.min(...facePoly.map((p) => p[0])), fx1 = Math.max(...facePoly.map((p) => p[0]));
+      const fy0 = top[1], fy1 = Math.min(BOT, d.foot + 40);
+      for (let s = fx0 + fy0 - 4; s <= fx1 + fy1 + 10; s += 10 * Math.SQRT2) {   // lines x + y = s
+        const pts = [];
+        for (let y = fy1; y >= fy0 - 2; y -= 2 * c) pts.push({ x: s - y, y, w: 3 + 3 * depth(y) });
+        face += rib(pts);
+      }
+      svg += `<g ${vis}><g ${clip(`l${n}`, polyD(litPoly))}><path d="${lit}"/></g><g ${clip(`f${n}`, polyD(facePoly))}><path d="${face}"/></g>`;
+      // skyline: the lit side tapers in from the left (unless the picture cuts it), the lee side runs on behind
+      const skyW = along(d.wind, sx0, top[0]).map(([x, y]) => ({ x, y, w: LW.line }));
+      const skyL = along(d.lee, top[0], sx1).map(([x, y]) => ({ x, y, w: LW.line }));
+      const brinkPts = []; for (let y = top[1]; y <= bEnd[1]; y += 2) brinkPts.push({ x: bx(y), y, w: LW.brink });
+      svg += `<path d="${rib(skyW, { tapA: sx0 > -10 ? 18 : 0 })}${rib(skyL)}${rib(brinkPts, { tapB: 26 })}"/></g>`;
     });
-    return { lines, cross, ridges: { A: ridgeA, B: ridgeB, C: ridgeC }, sun };
+
+    // ---- the near slope: its skyline, two form lines fading out into the light, and the ripple marks
+    let nearInk = '';
+    nearInk += rib(along(near, L0, R0).map(([x, y]) => ({ x, y, w: LW.line })));
+    [[10, 250], [21, 170]].forEach(([dy, xEnd]) => {
+      const pts = along((x) => near(x) + dy * ky + 0.012 * x, L0, xEnd * kx).map(([x, y]) => ({ x, y, w: LW.line }));
+      nearInk += rib(pts, { tapB: 60 });
+    });
+    // ripples: staggered rows following the slope, marks 15-40 px with 14-36 px gaps, sparser toward the light (right)
+    let ripples = '';
+    for (let row = 0, dy = 34 * ky; ; row++, dy += (13 + 3 * rnd()) * ky) {
+      let x = L0 + (row % 2 ? 18 : 0) + rnd() * 20;
+      let any = false;
+      while (x < R0) {
+        const len = 15 + rnd() * 25, gap = 14 + rnd() * 22;
+        const y0 = near(x) + dy, y1 = near(x + len) + dy;
+        if (y0 < BOT - 4) any = true;
+        const light = clamp01((x - 120 * kx) / (320 * kx));            // fewer marks toward the sunlit right
+        const keep = rnd() > 0.15 + 0.5 * light;
+        if (keep && y0 < h - 4 && y1 < h - 4 && !touchesClear(x, Math.min(y0, y1) - 3, x + len, Math.max(y0, y1) + 3, 8)) {
+          const sag = 2 + rnd() * 1.6, pts = [];
+          for (let t = 0; t <= 1.0001; t += 0.125) {
+            const xx = x + t * len;
+            pts.push({ x: xx, y: near(xx) + dy - sag * 4 * t * (1 - t), w: LW.line });
+          }
+          ripples += rib(pts, { tapA: 6, tapB: 6 });
+        }
+        x += len + gap;
+      }
+      if (!any) break;
+    }
+    svg += `<path d="${nearInk}${ripples}"/>`;
+
+    // the clear boxes: no ink under the cancel's words and bars
+    if (clear.length) {
+      defs += `<mask id="${id}-clear" maskUnits="userSpaceOnUse" x="${L0}" y="-20" width="${R0 - L0}" height="${BOT + 20}">` +
+        `<rect x="${L0}" y="-20" width="${R0 - L0}" height="${BOT + 20}" fill="#fff"/>` +
+        clear.map((z) => `<rect x="${f(z.x0)}" y="${f(z.y0)}" width="${f(z.x1 - z.x0)}" height="${f(z.y1 - z.y0)}" fill="#000"/>`).join('') + `</mask>`;
+      svg = `<g mask="url(#${id}-clear)">${svg}</g>`;
+    }
+    return { svg: `<defs>${defs}</defs>${svg}`, sun, near, dunes };
   };
 
   // ---------------------------------------------------------------- postmark and killer bars
@@ -391,12 +478,12 @@
     return out;
   };
 
-  // The double ring in violet-black at 85 %: outer 260 px across (4 px), inner 236 px (3 px). Starved ink is a seeded
+  // The double ring in violet-black at 85 %: outer 272 px across (4 px), inner 248 px (3 px). Starved ink is a seeded
   // speckle of voids, heavier where the strike was lighter, plus a fixed second impression 1.2 px off (the die
   // rocked as it struck). Ink lands only on paper: `clip` is the stamp paper's path (its holes stay clean).
   PE.postmark = function ({ cx, cy, id = 'pm', clip, seed = PE.SEED, bars = null, light = -2.2 }) {
     const rnd = C.rng(seed + 7);
-    const Ro = 130, Ri = 118;
+    const Ro = PE.RING.outer / 2, Ri = PE.RING.inner / 2;
     const ring = (r, wdt) => `<circle cx="${f(cx)}" cy="${f(cy)}" r="${r}" fill="none" stroke-width="${wdt}"/>`;
     let voids = '';
     const speck = (r, wdt, n) => {

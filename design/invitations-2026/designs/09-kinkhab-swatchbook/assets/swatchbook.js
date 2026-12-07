@@ -3,20 +3,24 @@
  * two linen hinge tapes and set just off square, and the text beneath it as the page's label. The brocade is the only
  * ornament; everything drawn here is paper logic, measured once for all five cards. Deterministic (Craft.rng).
  *
- *   KS.FN[fn]                 board, ink, accent, swatch box {x, y, size, angle}, src, mount, mountShadow (fn: wedding, haldi,
- *                             mehendi, sangeet, reception; colours and angles from the slate)
+ *   KS.FN[fn]                 board, ink, accent, swatch box {x, y, size, angle}, src, mount {pad}, mountShadow, tape (fn:
+ *                             wedding, haldi, mehendi, sangeet, reception; colours and angles from the slate; tape is a
+ *                             per-card override merged over KS.TAPE, its dx and dy a number or a [left, right] pair)
  *   KS.page({fn, ...})        fills #bg, #swatch and the divider for a card, places the text, resolves when the cloth
  *                             has decoded:  window.ready = KS.page({ fn: 'wedding' })   (any FN field can be overridden)
  *   KS.board(color, o)        #bg content: the board as one flat colour with a 2 % pulp grain clipped to it
- *   KS.pinked(box, o)         path d of a square swatch cut with pinking shears (14 px pitch, 7 px deep, ±1 px)
- *   KS.swatch(o)              #swatch content: contact shadow, optional ivory mount, the clipped brocade, two tapes
+ *   KS.pinked(box, o)         path d of a square swatch cut with pinking shears (14 px pitch, 7 px deep, ±1 px; the
+ *                             valley either side of a corner half as deep, so each corner is a real tooth)
+ *   KS.swatch(o)              #swatch content: optional ivory mount (square to the board), the cloth's contact shadow,
+ *                             the clipped brocade, two tapes on the cloth's top corners
  *   KS.tape(prefix, cx, cy, deg, seed)   one linen hinge tape (90 x 36 px, 4 % weave, 1 px contact shadow); the
  *                             two cross the swatch's top corners at +4 deg (left) and -4 deg (right)
  *   KS.rule(color)            the label rule, 120 x 3 px, as inline SVG for the divider text element
  *   KS.place()                .tx[data-base] -> top from the baseline; every line's ink on KS.AXIS (data-ox nudges it)
  *
  * Layers: #bg (data-depth 0) and #swatch (data-depth 1). The cloth, its shadow, its mount and its tapes are one
- * physical object, so they share one layer; nothing floats.
+ * physical object, so they share one layer; nothing floats. The cloth alone is turned: the board and the mount lie
+ * square, as a page and a card do.
  */
 (function (g) {
   const C = g.Craft;
@@ -27,25 +31,35 @@
   KS.RIGHT = 1008;               // text may run to here (a 72 px right margin)
   KS.SEED = 79;
   // the drawn paper's one family of measures
-  KS.PINK = { pitch: 14, depth: 7, jitter: 1, bite: [8, 11] };     // shears: teeth per bite 8–11
+  KS.PINK = { pitch: 14, depth: 7, jitter: 1, bite: [8, 11], corner: 0.5 };   // shears: teeth per bite 8–11; the
+                                                                     // valleys next to a corner cut to half depth
   KS.SHADOW = { dy: 2, blur: 1.5, alpha: 0.2, color: '#2b1416' };   // a contact shadow: 2 px, 1.5 px std dev, 20 % of a
                                                                      // warm dark (never the text ink: the sangeet's is light)
   // tapes: centre dx px in from the swatch's side and dy px below its top edge, so each crosses its corner with about a
-  // third of its length (33 px) on the board beside it and a quarter of its width (9 px) on the board above it
+  // third of its length (33 px) on the board beside it and a quarter of its width (9 px) on the board above it; a card
+  // may override dx and dy (KS.FN[fn].tape), each as one number or a [left, right] pair
   KS.TAPE = { w: 90, h: 36, color: '#e9e2d0', tilt: 4, weave: 0.04, dx: 12, dy: 9, shadow: 0.12 };
   KS.RULE = { w: 120, h: 3 };
-  KS.MOUNT = { pad: 14, color: '#efe9dd' };
+  KS.MOUNT = { pad: 14, color: '#efe9dd' };   // the slate's mount: 14 px larger than the swatch on every side
   KS.GRAIN = 0.02;               // the boards' pulp grain
   const FNBOX = { x: 144, y: 150, size: 600 };
   KS.FN = {
+    // the wedding's tapes have no lip above the cloth (dy = half the tape's height), so the invocation above the swatch
+    // keeps its air
     wedding:   { board: '#e3e0d8', ink: '#2b1416', accent: '#8a1832', swatch: { x: 144, y: 220, size: 460, angle: 0.8 },
-                 src: 'assets/brocade-cma-107863.jpg', seed: 79 },
+                 src: 'assets/brocade-cma-107863.jpg', seed: 79, tape: { dy: 18 } },
     haldi:     { board: '#dfe3c6', ink: '#2b1416', accent: '#a8234f', swatch: { ...FNBOX, angle: -1.0 },
                  src: 'assets/brocade-cma-108090.jpg', seed: 80 },
     mehendi:   { board: '#ecd6d0', ink: '#2b2224', accent: '#2f5a3b', swatch: { ...FNBOX, angle: 0.6 },
                  src: 'assets/brocade-met-698602.jpg', seed: 81 },
+    // the sangeet's cloth is tipped onto an ivory mount that lies square to the charcoal board; its tapes hold the cloth
+    // and stay on the mount: the cloth's 1.1 deg turn carries its top-left corner 5.7 px up and its top-right corner
+    // 5.7 px right (8.3 px from the mount's edges there), so the left tape sits lower and the right one further in, each
+    // ending about midway between the cloth's teeth and the mount's edge (left tape 4.7 px under the mount's top, right
+    // tape 3.8 px inside its right edge and about 4 px past the cloth's teeth)
     sangeet:   { board: '#262629', ink: '#efe6d6', accent: '#6c9fbf', swatch: { ...FNBOX, angle: 1.1 },
-                 src: 'assets/brocade-cma-108099.jpg', seed: 82, mount: true, mountShadow: { color: '#0b0b0c', alpha: 0.45 } },
+                 src: 'assets/brocade-cma-108099.jpg', seed: 82, mount: { pad: 14 }, mountShadow: { color: '#0b0b0c', alpha: 0.45 },
+                 tape: { dx: [34, 43], dy: [17, 9] } },
     reception: { board: '#efe9dd', ink: '#3a1420', accent: '#a0275e', swatch: { ...FNBOX, angle: -0.7 },
                  src: 'assets/brocade-cma-108171.jpg', seed: 83 },
   };
@@ -80,8 +94,11 @@
   // ------------------------------------------------------------------ the pinked edge
   // Pinking shears cut identical teeth; the hand moves the shears one bite at a time (8–11 teeth), and each new bite
   // lands up to ±jitter px in or out, with a quarter of that from tooth to tooth. Each corner is a tip: the tooth count
-  // per side is rounded so the pitch divides the side (460 px: 33 teeth of 13.94 px; 600 px: 43 of 13.95 px).
-  KS.pinked = ({ x, y, size }, { pitch = KS.PINK.pitch, depth = KS.PINK.depth, jitter = KS.PINK.jitter, seed = KS.SEED } = {}) => {
+  // per side is rounded so the pitch divides the side (460 px: 33 teeth of 13.94 px; 600 px: 43 of 13.95 px). The
+  // valley either side of a corner is cut to half depth (corner = 0.5, same jitter): at full depth the last valley of
+  // one side and the first of the next fall on one point, and the corner tooth closes into a zero-width needle that
+  // renders as a 1 px whisker; at half depth it is a real tooth, about 5 px across at its base.
+  KS.pinked = ({ x, y, size }, { pitch = KS.PINK.pitch, depth = KS.PINK.depth, jitter = KS.PINK.jitter, corner = KS.PINK.corner, seed = KS.SEED } = {}) => {
     const rnd = C.rng(seed);
     const n = Math.round(size / pitch), p = size / n;
     const [b0, b1] = KS.PINK.bite;
@@ -93,7 +110,7 @@
         left--;
         const j = () => (rnd() - 0.5) * 0.5 * jitter;
         const tip = i === 0 ? 0 : off * 0.5 + j();
-        const val = depth + off + j();
+        const val = depth * (i === 0 || i === n - 1 ? corner : 1) + off + j();
         pts.push([ax + ux * i * p + nx * tip, ay + uy * i * p + ny * tip]);
         pts.push([ax + ux * (i + 0.5) * p + nx * val, ay + uy * (i + 0.5) * p + ny * val]);
       }
@@ -132,30 +149,33 @@
   };
 
   // ------------------------------------------------------------------ the swatch
-  // The cloth, its shadow and (on the sangeet) its mount are turned together about the swatch's centre; the tapes are
-  // laid across the turned top corners of the outermost piece (left at +tilt, right at -tilt), as a hand lays them.
-  KS.swatch = ({ prefix = 'sw', src, x, y, size, angle, seed = KS.SEED, mount = false, mountShadow = null }) => {
-    const cx = x + size / 2, cy = y + size / 2, S = KS.SHADOW, T = KS.TAPE;
+  // The cloth and its contact shadow are turned together about the swatch's centre; the tapes are laid across the
+  // cloth's turned top corners (left at +tilt, right at -tilt), as a hand lays them. On the sangeet the cloth is tipped
+  // onto an ivory mount and the mount onto the board: the mount (mount: {pad}) and its own shadow lie square to the
+  // board, so only the cloth is off square and the ivory margin round it runs unevenly, as a hand leaves it; the tapes
+  // still hold the cloth, never the mount, so the page never reads as a taped photo print.
+  KS.swatch = ({ prefix = 'sw', src, x, y, size, angle, seed = KS.SEED, mount = null, mountShadow = null, tape = null }) => {
+    const cx = x + size / 2, cy = y + size / 2, S = KS.SHADOW, T = { ...KS.TAPE, ...(tape || {}) };
+    const pair = (v) => (Array.isArray(v) ? v : [v, v]);
+    const [dxL, dxR] = pair(T.dx), [dyL, dyR] = pair(T.dy);
     const d = KS.pinked({ x, y, size }, { seed });
     let s = `<defs><clipPath id="${prefix}-clip"><path d="${d}"/></clipPath>` +
       `<filter id="${prefix}-soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="${S.blur}"/></filter>` +
       KS.tapeDefs(prefix) + `</defs>`;
-    s += `<g transform="rotate(${angle} ${f(cx)} ${f(cy)})">`;
-    let hold = { x, y, size };
     if (mount) {
       // the mount's own contact shadow falls on the board; on a dark board a warm 30 % dark is the board's own value and
       // vanishes, so a card may give it a darker colour (mountShadow: {color, alpha}); same 2 px drop, same blur
-      const m = KS.MOUNT.pad, mb = { x: x - m, y: y - m, size: size + 2 * m };
+      const m = (mount && mount.pad) || KS.MOUNT.pad, mb = { x: x - m, y: y - m, size: size + 2 * m };
       const MS = { color: S.color, alpha: S.alpha + 0.1, ...(mountShadow || {}) };
       s += `<rect x="${mb.x}" y="${mb.y}" width="${mb.size}" height="${mb.size}" fill="${MS.color}" fill-opacity="${MS.alpha}" transform="translate(0 ${S.dy})" filter="url(#${prefix}-soft)"/>` +
         `<rect x="${mb.x}" y="${mb.y}" width="${mb.size}" height="${mb.size}" fill="${KS.MOUNT.color}"/>`;
-      hold = mb;
     }
-    s += `<path d="${d}" fill="${S.color}" fill-opacity="${S.alpha}" transform="translate(0 ${S.dy})" filter="url(#${prefix}-soft)"/>` +
-      `<image href="${src}" x="${x}" y="${y}" width="${size}" height="${size}" preserveAspectRatio="none" clip-path="url(#${prefix}-clip)"/>`;
-    s += `</g>`;
-    const [lx, ly] = turn(hold.x + T.dx, hold.y + T.dy, cx, cy, angle);
-    const [rx, ry] = turn(hold.x + hold.size - T.dx, hold.y + T.dy, cx, cy, angle);
+    s += `<g transform="rotate(${angle} ${f(cx)} ${f(cy)})">` +
+      `<path d="${d}" fill="${S.color}" fill-opacity="${S.alpha}" transform="translate(0 ${S.dy})" filter="url(#${prefix}-soft)"/>` +
+      `<image href="${src}" x="${x}" y="${y}" width="${size}" height="${size}" preserveAspectRatio="none" clip-path="url(#${prefix}-clip)"/>` +
+      `</g>`;
+    const [lx, ly] = turn(x + dxL, y + dyL, cx, cy, angle);
+    const [rx, ry] = turn(x + size - dxR, y + dyR, cx, cy, angle);
     // mirrored, outer ends raised ("\ /"): the inner ends stay low on the cloth, clear of a line set above the swatch
     s += KS.tape(prefix, lx, ly, T.tilt, seed + 101) + KS.tape(prefix, rx, ry, -T.tilt, seed + 202);
     return s;
@@ -208,7 +228,7 @@
     im.src = P.src;
     await im.decode();
     document.getElementById('bg').innerHTML = KS.board(P.board, { seed: P.seed });
-    document.getElementById('swatch').innerHTML = KS.swatch({ src: P.src, ...sw, seed: P.seed, mount: P.mount, mountShadow: P.mountShadow });
+    document.getElementById('swatch').innerHTML = KS.swatch({ src: P.src, ...sw, seed: P.seed, mount: P.mount, mountShadow: P.mountShadow, tape: P.tape });
     for (const d of document.querySelectorAll('.tx[data-role="divider"]')) d.innerHTML = KS.rule(P.accent);
     KS.place();
   };

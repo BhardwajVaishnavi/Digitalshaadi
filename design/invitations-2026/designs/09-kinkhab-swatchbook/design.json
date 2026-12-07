@@ -53,7 +53,7 @@
      "ink": "#2b1416",
      "soft": "#664240",
      "accent": "#8a1832",
-     "accent2": "#790825"
+     "accent2": "#d1ccc5"
     },
     "textZone": {
      "x": 13,
@@ -76,7 +76,7 @@
      "ink": "#2b1416",
      "soft": "#664240",
      "accent": "#a8234f",
-     "accent2": "#c05125"
+     "accent2": "#cdceb4"
     },
     "textZone": { "x": 13, "y": 41, "w": 80, "h": 48 }
    }
@@ -94,7 +94,7 @@
      "ink": "#2b2224",
      "soft": "#5e4a4c",
      "accent": "#2f5a3b",
-     "accent2": "#223233"
+     "accent2": "#d9c4bf"
     },
     "textZone": { "x": 13, "y": 41, "w": 80, "h": 48 }
    }
@@ -112,7 +112,7 @@
      "ink": "#efe6d6",
      "soft": "#bdb4a6",
      "accent": "#6c9fbf",
-     "accent2": "#1d405e"
+     "accent2": "#3a393a"
     },
     "textZone": { "x": 13, "y": 41, "w": 80, "h": 48 }
    }
@@ -130,7 +130,7 @@
      "ink": "#3a1420",
      "soft": "#6e4650",
      "accent": "#a0275e",
-     "accent2": "#961332"
+     "accent2": "#ddd4ca"
     },
     "textZone": { "x": 13, "y": 41, "w": 80, "h": 48 }
    }
@@ -194,7 +194,7 @@
    "license_value": "CC0",
    "url": "https://clevelandart.org/art/1925.708",
    "credit_line": "The Cleveland Museum of Art, Open Access (CC0)",
-   "use": "Square crop (770,176)-(2370,1776) of the museum’s 3400 x 1972 photograph, inside the cloth below its frayed upper edge and clear of the black backdrop; levels only (black 8, white 250, gamma 1.0, the same on every channel); stored at 1200 px and shown at 600 px (0.375 of native), turned −1.0 degrees, clipped to a pinked edge. Never redrawn, recoloured, mirrored or extended."
+   "use": "Square crop (885,176)-(2325,1616) of the museum’s 3400 x 1972 photograph, inside the cloth below its frayed upper edge and clear of the black backdrop, centred on one whole spray with part-sprays in the corners; levels only (black 8, white 250, gamma 1.0, the same on every channel); stored at 1200 px and shown at 600 px (0.417 of native), turned −1.0 degrees, clipped to a pinked edge. Never redrawn, recoloured, mirrored or extended."
   },
   {
    "asset": "assets/brocade-met-698602.jpg",

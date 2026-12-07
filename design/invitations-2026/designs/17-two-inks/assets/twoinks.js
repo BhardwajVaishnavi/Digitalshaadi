@@ -9,15 +9,21 @@
  *   TI.REG                     the indigo plate's fixed misregistration {dx: 1, dy: 1}, the same on both cards
  *   TI.paper(seed)             background layer content: the sheet, its tooth and mottle clipped to the sheet itself,
  *                              and sparse seeded fibre flecks
- *   TI.riso(id, seed, shut)    filter: ink density ±3% under a slow mottle, times a few irregular pinholes of bare
- *                              paper (2–5 px voids, about 0.1–0.2% of a solid), times a faint sand; clipped to the
- *                              shape's own alpha (no edge displacement: the shapes are exact circles, and an ink
- *                              wobble on geometry stair-steps)
+ *   TI.riso(id, seed, shut, keep)   filter: ink density ±3% under a slow mottle, times a few irregular pinholes of
+ *                              bare paper (2–5 px voids, about 0.1–0.2% of a solid), times a faint sand; clipped to
+ *                              the shape's own alpha (no edge displacement: the shapes are exact circles, and an ink
+ *                              wobble on geometry stair-steps).
+ *                              keep: boxes [x, y, w, h] in card px where no pinhole opens: the ink boxes of the type
+ *                              knocked out of this ink, padded 12 px. A void is bare paper, the colour of that type,
+ *                              so beside a letter it reads as a full stop or a chip, the voids a printer retouches
+ *                              on the proof. Only the pinholes close there: the mottle and the tooth still run.
+ *                              Re-measure the boxes from the type's ink rows if the type or the discs move.
  *   TI.SHUT                    how much less each ink opens (the dark inks a little less than vermilion)
- *   TI.discLayer(p, c, ink, seed, reg)   one disc {cx, cy, r} on its own plate (reg: plate offset, or null)
+ *   TI.discLayer(p, c, ink, seed, reg, keep)   one disc {cx, cy, r} on its own plate (reg: plate offset, or null;
+ *                              keep: the pinhole keep-out boxes, as in TI.riso)
  *   TI.lensD(A, B)             the exact lens path where circles A and B overlap (two minor arcs)
- *   TI.lensLayer(p, A, B, ink, seed)     the plum lens as its own flat spot-colour shape, printed into a knock-out
- *                              (its pinholes show paper, not the discs under it)
+ *   TI.lensLayer(p, A, B, ink, seed, keep)     the plum lens as its own flat spot-colour shape, printed into a
+ *                              knock-out (its pinholes show paper, not the discs under it; keep as in TI.riso)
  *   TI.ruleSVG()               the 3 px two-colour rule (vermilion x 420–541, indigo x 540–660 on the indigo plate)
  */
 (function (g) {
@@ -73,19 +79,27 @@
   //    (TI.SHUT lowers the noise per ink). Where the density runs thin, more voids open (the noise is raised by
   //    0.8 × (0.97 − density)), as a starving drum does.
   //  - tooth: a fine noise (0.7, 2 octaves) thins the ink by up to 5% in a sand far too faint to read as specks.
+  //  - keep-out: inside the keep boxes the pinhole mask is lifted to solid (pins = pins0 + box, clamped at 1), so no
+  //    void sits against a knocked-out letter; the density and the tooth are untouched, so the ink there mottles like
+  //    the rest of the solid. With no boxes the filter is exactly the one without a keep-out.
   // The type is never filtered: it stays live and flat for Canva.
   TI.SHUT = { vermilion: 0.01, indigo: 0.02, plum: 0.02 };
   const step = (a, b) => Array.from({ length: 101 }, (_, i) => { const x = i / 100; return x <= a ? 1 : x >= b ? 0 : +((b - x) / (b - a)).toFixed(3); }).join(' ');
   TI.PINS = step(0.78, 0.82);
   TI.TOOTH = Array.from({ length: 21 }, (_, i) => { const x = i / 20; return x <= 0.45 ? 1 : +(1 - 0.05 * Math.min(1, (x - 0.45) / 0.3)).toFixed(4); }).join(' ');
-  TI.riso = (id, seed, shut = 0) =>
+  const keepOut = (keep) => !keep.length ? '' :
+    keep.map(([x, y, w, h], i) => `<feFlood x="${x}" y="${y}" width="${w}" height="${h}" flood-color="#000" flood-opacity="1" result="k${i}"/>`).join('') +
+    `<feMerge result="keep">${keep.map((_, i) => `<feMergeNode in="k${i}"/>`).join('')}</feMerge>` +
+    `<feComposite in="pins0" in2="keep" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="pins"/>`;
+  TI.riso = (id, seed, shut = 0, keep = []) =>
     `<filter id="${id}" x="0" y="0" width="${TI.W}" height="${TI.H}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">` +
     `<feTurbulence type="fractalNoise" baseFrequency="0.007" numOctaves="2" seed="${seed}" result="lo"/>` +
     `<feColorMatrix in="lo" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.2 0 0 0 0.87" result="dens"/>` +
     `<feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="${seed + 101}" result="hi"/>` +
     `<feColorMatrix in="hi" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="hiA"/>` +
     `<feComposite in="hiA" in2="dens" operator="arithmetic" k1="0" k2="1" k3="-0.8" k4="${+(0.776 - shut).toFixed(4)}" result="hiS"/>` +
-    `<feComponentTransfer in="hiS" result="pins"><feFuncA type="table" tableValues="${TI.PINS}"/></feComponentTransfer>` +
+    `<feComponentTransfer in="hiS" result="${keep.length ? 'pins0' : 'pins'}"><feFuncA type="table" tableValues="${TI.PINS}"/></feComponentTransfer>` +
+    keepOut(keep) +
     `<feComposite in="dens" in2="pins" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="dp"/>` +
     `<feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="${seed + 202}" result="sd"/>` +
     `<feColorMatrix in="sd" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="sdA"/>` +
@@ -95,9 +109,9 @@
   const inkOf = (hex) => Object.keys(TI.INK).find((k) => TI.INK[k] === hex);
 
   // ---------------------------------------------------------------- discs and lens
-  TI.discLayer = (p, c, ink, seed, reg) => {
+  TI.discLayer = (p, c, ink, seed, reg, keep = []) => {
     const disc = `<circle cx="${f(c.cx)}" cy="${f(c.cy)}" r="${f(c.r)}" fill="${ink}"/>`;
-    return `<defs>${TI.riso(p + '-riso', seed, TI.SHUT[inkOf(ink)] || 0)}</defs><g filter="url(#${p}-riso)">${reg ? C.misregister(disc, reg.dx, reg.dy) : disc}</g>`;
+    return `<defs>${TI.riso(p + '-riso', seed, TI.SHUT[inkOf(ink)] || 0, keep)}</defs><g filter="url(#${p}-riso)">${reg ? C.misregister(disc, reg.dx, reg.dy) : disc}</g>`;
   };
   // The overlap of two circles: from the upper intersection point down A's arc (the side that faces B), then back up
   // B's arc. Both are minor arcs here (each centre lies outside the other circle's arc), so large-arc is 0.
@@ -118,9 +132,9 @@
   // meet). It is printed into a knock-out: a sheet of paper 1.2 px inside its edge sits under the ink, so the
   // lens's pinholes and thin ink show paper, as the discs' do, and not the indigo and vermilion beneath (inset so
   // that the two shapes never share an anti-aliased edge, which would leave a pale fringe).
-  TI.lensLayer = (p, A, B, ink, seed) => {
+  TI.lensLayer = (p, A, B, ink, seed, keep = []) => {
     const k = 1.2, a = { cx: A.cx, cy: A.cy, r: A.r - k }, b = { cx: B.cx, cy: B.cy, r: B.r - k };
-    return `<defs>${TI.riso(p + '-riso', seed, TI.SHUT[inkOf(ink)] || 0)}</defs><path d="${TI.lensD(a, b)}" fill="${TI.INK.paper}"/>` +
+    return `<defs>${TI.riso(p + '-riso', seed, TI.SHUT[inkOf(ink)] || 0, keep)}</defs><path d="${TI.lensD(a, b)}" fill="${TI.INK.paper}"/>` +
       `<g filter="url(#${p}-riso)"><path d="${TI.lensD(A, B)}" fill="${ink}"/></g>`;
   };
 

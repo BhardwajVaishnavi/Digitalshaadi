@@ -905,37 +905,45 @@
   };
 
   // ------------------------------------------------------------------ haldi: marigold bushes
-  // A marigold (genda) head seen from the front: a small round core, then rings of ruffled petals, each ring a band
-  // whose outer edge is scalloped into many small lobes, cut in a few long arcs split by bridges staggered from ring
-  // to ring. It reads as layers of frilled petals: not the kadamb's ball and rays, and not a spoked wheel.
-  // o: { rings, lobe (the scallops' depth), pitch (their spacing along the edge) }
+  // A marigold (genda) head seen from the front, cut as a stencil cuts a flower, the colour lying where the petals
+  // are: round a softly lobed centre stand one or two rows of fan-shaped petals with rounded tips, every petal its
+  // own cell, the petals of a row parted by straight bridges and the rows by a ring of paper. Each row is turned
+  // half a petal from the next, so the bridges never line up into spokes, and its rounded tips are the ruffle.
+  // o: { rows (1 or 2; two from a radius of 28 px) }
   SJ.marigold = function (c, r, rng, o = {}) {
-    const b = SJ.CUT.bridge;
-    const core = o.core ?? Math.max(3.4, r * 0.13);
-    const holes = [SJ.nearCircle(c, core, 9, 0.2, rng)];
-    const rings = o.rings ?? 2, A = o.lobe ?? Math.min(3, 1.8 + r * 0.025), pitch = o.pitch ?? 7.6;
-    let r0 = core + b + 0.4;
-    const gap = b + 0.6;   // the paper between two bands: a bridge, and the scissors' chords and wobble
-    const thick = (r - r0 - (rings - 1) * gap) / rings;   // band k runs from r0 to its lobes' peaks at r0 + thick
-    const a0 = rng() * TAU;
-    for (let k = 0; k < rings; k++) {
-      const r1 = r0 + thick, n = Math.max(8, Math.round((TAU * r1) / pitch)), ph = rng() * TAU;
-      // the bridges: three on the inner band, more outward, each band's set turned half a step from the last
-      const m = 3 + k, cuts = [];
-      for (let j = 0; j < m; j++) cuts.push(a0 + ((j + (k % 2 ? 0.5 : 0) + (rng() - 0.5) * 0.16) * TAU) / m + k * 0.37);
-      const edge = (t) => r1 - A + A * Math.pow(Math.abs(Math.sin((n * (t - ph)) / 2)), 0.55);
-      for (let j = 0; j < m; j++) {
-        const t0 = cuts[j], t1 = j + 1 < m ? cuts[j + 1] : cuts[0] + TAU, steps = Math.ceil(((t1 - t0) * r1) / 1.2), pts = [];
-        for (let i = 0; i <= steps; i++) { const t = t0 + ((t1 - t0) * i) / steps, rr = edge(t); pts.push([c[0] + rr * Math.cos(t), c[1] + rr * Math.sin(t)]); }
-        const si = Math.ceil(((t1 - t0) * r0) / 1.6);
-        for (let i = si; i >= 0; i--) { const t = t0 + ((t1 - t0) * i) / si; pts.push([c[0] + r0 * Math.cos(t), c[1] + r0 * Math.sin(t)]); }
+    const b = SJ.CUT.bridge, gap = b + 0.6, N = o.rows ?? (r >= 28 ? 2 : 1);
+    const cd = N === 2 ? 0.16 * r + 1 : 0.3 * r, H = r - cd - N * gap, hs = N === 2 ? [0.55 * H, 0.45 * H] : [H];
+    const lob = rng() * TAU, centre = [];
+    for (let i = 0; i < 30; i++) {
+      const t = (i * TAU) / 30, rr = cd * (0.9 + 0.1 * Math.pow(Math.abs(Math.sin((5 * (t - lob)) / 2)), 0.6));
+      centre.push([c[0] + rr * Math.cos(t), c[1] + rr * Math.sin(t)]);
+    }
+    const holes = [centre];
+    let rt = r, off = rng() * TAU;
+    for (const h of hs) {
+      const ri = rt - h, rm = (rt + ri) / 2, n = Math.max(5, Math.round((TAU * rm) / (1.1 * h + b)));
+      const share = [];
+      let sum = 0;
+      for (let j = 0; j < n; j++) { const x = 0.88 + rng() * 0.24; share.push(x); sum += x; }
+      let t0 = off;
+      for (let j = 0; j < n; j++) {
+        const t1 = t0 + (share[j] / sum) * TAU, tip = rt - rng() * 0.8;
+        const A = Math.min(0.6 * h, 0.42 * ((t1 - t0) * tip - b));   // how far the tip is rounded back
+        const so = Math.ceil(((t1 - t0) * tip) / 1.2), si = Math.max(2, Math.ceil(((t1 - t0) * ri) / 1.6)), pts = [];
+        for (let i = 0; i <= so; i++) {
+          const q = i / so, t = t0 + (t1 - t0) * q, rr = tip - A * (1 - Math.pow(Math.sin(Math.PI * q), 0.7));
+          pts.push([c[0] + rr * Math.cos(t), c[1] + rr * Math.sin(t)]);
+        }
+        for (let i = si; i >= 0; i--) { const t = t0 + ((t1 - t0) * i) / si; pts.push([c[0] + ri * Math.cos(t), c[1] + ri * Math.sin(t)]); }
         const u0 = [Math.cos(t0), Math.sin(t0)], u1 = [Math.cos(t1), Math.sin(t1)];
         let m0 = perp(u0); if (dot(m0, u1) < 0) m0 = mul(m0, -1);
         let m1 = perp(u1); if (dot(m1, u0) < 0) m1 = mul(m1, -1);
-        const cell = clip(clip(pts, keep(c, m0, b / 2)), keep(c, m1, b / 2));
-        if (cell.length >= 3 && Math.abs(area(cell)) >= 30) holes.push(dedupe(cell));
+        const cell = dedupe(clip(clip(pts, keep(c, m0, b / 2)), keep(c, m1, b / 2)));
+        if (sound(cell, 30)) holes.push(cell);
+        t0 = t1;
       }
-      r0 = r1 + gap;
+      off += (0.5 + (rng() - 0.5) * 0.2) * (TAU / n);   // the next row starts half a petal round
+      rt = ri - gap;
     }
     return holes;
   };
@@ -1129,8 +1137,10 @@
     shoots.forEach((br, k) => {
       // the spray at the tip: tiny buds on short pedicels set alternately along a drooping axis
       const tp = pointAt(br, br.L), td = tangentAt(br, br.L), a0 = add(tp, mul(td, b + 2));
-      const dr = k ? -4 : 1;   // the long shoot's spray droops; the low one, near the ground, lifts a little
-      const axis = Line([a0, add(a0, add(mul(td, 28), [0, 3 * dr])), add(a0, add(mul(td, 54), [0, 10 * dr]))], 1.5);
+      // the long shoot's spray droops; the low one, near the ground, turns up off it (10 then 20 degrees) and
+      // only its tip droops
+      const turn = k ? [10, 20] : [0, 0], sag = k ? [0, 3] : [3, 10];
+      const axis = Line([a0, add(a0, add(mul(rot(td, turn[0] * D), 28), [0, sag[0]])), add(a0, add(mul(rot(td, turn[1] * D), 54), [0, sag[1]]))], 1.5);
       const spray = [SJ.slit(axis, { w: 3.2, pointEnd: true, taper: 6 })];
       for (let j = 0; j < 6; j++) {
         const s = 5 + j * 8.5, sg = j % 2 ? -1 : 1, c = pointAt(axis, s), d = tangentAt(axis, s), dir = rot(d, sg * 64 * D);
@@ -1168,14 +1178,25 @@
     const ring = [];
     for (let k = 0; k < nb; k++) ring.push(arcCell(C, outer, inner, cuts[k], k + 1 < nb ? cuts[k + 1] : cuts[0] + TAU, b));
     SJ.putAll(G, ring, name, [], rng) || missed(G, 'the moon');
-    // its seas, cut into the paper face where they lie on the full moon seen from the north (Imbrium, Serenitatis,
-    // Tranquillitatis, Crisium, Procellarum, Nubium, Fecunditatis): irregular near-circles, each cut by hand
-    const seas = [[-22, -32, 16, 13, 20], [16, -32, 11, 10, 0], [30, 2, 12, 14, -20], [56, -16, 7, 8, 0], [-52, 14, 12, 22, 10],
-      [-12, 38, 11, 9, 0], [50, 34, 8, 11, 0]];
-    seas.forEach(([x, y, rx, ry, th], i) => {
-      const P = SJ.nearCircle([0, 0], 1, 15, 0.1, rng).map(([u, v]) => add(C, add([x, y], rot([u * rx, v * ry], th * D))));
-      SJ.putAll(G, [P], name + '-sea', [], rng) || missed(G, `moon sea ${i}`);
-    });
+    // its seas, cut into the paper face where they lie on the full moon seen from the north, each traced round its
+    // own outline (Imbrium, Procellarum, Serenitatis, Vaporum, Tranquillitatis, Crisium, Fecunditatis, Nectaris,
+    // Nubium, Humorum, and Frigoris a thin band along the top), with a bridge or more of paper between seas that
+    // on the moon run into each other, as a stencil must
+    const seas = [
+      ['Imbrium', [[-5, -35], [-8.5, -25.5], [-14.5, -16.8], [-25, -16], [-35, -17.7], [-43.2, -24.5], [-44, -35], [-42.3, -45], [-34.5, -51.5], [-25, -55], [-14.5, -53.2], [-8.5, -44.5]]],
+      ['Procellarum', [[-52, -26], [-46, -16], [-43, -2], [-41, 12], [-44, 24], [-52, 30], [-60, 26], [-66, 14], [-69, 0], [-67, -12], [-61, -22]]],
+      ['Serenitatis', [[31, -33], [29.1, -27], [24, -22.6], [17, -21], [10, -22.6], [4.9, -27], [3, -33], [4.9, -39], [10, -43.4], [17, -45], [24, -43.4], [29.1, -39]]],
+      ['Vaporum', [[5, -14], [2.5, -9.7], [-2.5, -9.7], [-5, -14], [-2.5, -18.3], [2.5, -18.3]]],
+      ['Tranquillitatis', [[21, -12], [30, -16], [41, -15], [48, -6], [46, 5], [37, 9], [27, 6], [20, -2]]],
+      ['Crisium', [[67, -22.5], [64, -16], [57.5, -14], [50.5, -17], [49, -20], [51.5, -26], [58, -28], [64.5, -26.5]]],
+      ['Fecunditatis', [[60.8, 23.8], [56.6, 31.5], [50.9, 33.6], [47, 28.9], [47.2, 20.2], [51.4, 12.5], [57.1, 10.4], [61, 15.1]]],
+      ['Nectaris', [[40, 24], [37, 29.2], [31, 29.2], [28, 24], [31, 18.8], [37, 18.8]]],
+      ['Nubium', [[0.8, 30.4], [-2.3, 38.1], [-12.3, 42.9], [-23.2, 41.8], [-28.8, 35.6], [-25.7, 27.9], [-15.7, 23.2], [-4.8, 24.2]]],
+      ['Humorum', [[-35, 42], [-38.5, 48.1], [-45.5, 48.1], [-49, 42], [-45.5, 35.9], [-38.5, 35.9]]],
+    ];
+    for (const [sea, pts] of seas) SJ.putAll(G, [loop(pts.map((p) => add(C, p)), 1.5)], name + '-sea', [name + '-sea', name], rng) || missed(G, `moon sea ${sea}`);
+    const frigoris = SJ.slit(Line([[-38, -62], [-26, -66], [-10, -69], [8, -68], [22, -64]].map((p) => add(C, p)), 2), { w: 6, pointStart: true, pointEnd: true, taper: 10 });
+    SJ.putAll(G, [frigoris], name + '-sea', [name + '-sea', name], rng) || missed(G, 'moon sea Frigoris');
     // the Yamuna: rows of slits, the far ones short, the near ones running left under the kadamb to its roots;
     // under the moon each row thins to a few short dashes, the path of its light, widening toward the near bank
     const rows = [[1772, 652, 984], [1800, 600, 1030], [1828, 410, 1030], [1856, 290, 1030]];

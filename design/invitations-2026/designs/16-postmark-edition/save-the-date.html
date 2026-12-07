@@ -5,11 +5,12 @@
 <script src="../../studio/lib/craft.js"></script>
 <script src="assets/postmark.js"></script>
 <style>
-  :root{ --ground:#efe9dd; --ink:#23395b; --cancel:#463c55; }
+  /* the cancel's words are struck in the ring's own ink: violet-black #3b2f4a at 85 % */
+  :root{ --ground:#efe9dd; --ink:#23395b; --cancel:rgba(59,47,74,.85); }
   html,body{margin:0;width:1080px;height:1920px;background:var(--ground)}
   #card{position:relative;width:1080px;height:1920px;overflow:hidden}
   .layer{position:absolute;inset:0}
-  .tx{position:absolute;left:248px;white-space:nowrap;color:var(--ink);
+  .tx{position:absolute;left:80px;white-space:nowrap;color:var(--ink);
       font-family:'Outfit',sans-serif;font-weight:400;font-size:40px;line-height:1.2;
       font-kerning:normal;font-variant-ligatures:common-ligatures}
   .semi{font-weight:600}
@@ -18,41 +19,43 @@
   .gl{font-family:'Gloock',serif;font-weight:400}
   .mid{font-size:60px}
   .big{font-size:100px;line-height:1}
-  .cancel{width:260px;text-align:center;color:var(--cancel);font-weight:600;line-height:1}
-  [data-role="date"],[data-role="day"],.cancel{font-variant-numeric:lining-nums}
+  .hero{display:block;font-size:120px;line-height:1;margin-top:7px}
+  .cancel{width:260px;text-align:center;color:var(--cancel);font-weight:600;font-size:36px;line-height:1}
+  [data-role="date"],.cancel{font-variant-numeric:lining-nums}
 </style></head><body>
 <main id="card" data-function="SAVE_THE_DATE">
   <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
   <svg class="layer" id="stamp" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
   <svg class="layer" id="postmark" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
 
-  <div class="tx cancel" data-role="note" data-group="3" style="left:520px;top:608px">JAISALMER</div>
-  <div class="tx cancel" data-role="note" data-group="3" style="left:520px;top:657px">2028</div>
-  <div class="tx gl big" data-role="names" data-group="3" style="top:888px">Rhea &amp; Aman</div>
-  <div class="tx semi caps" data-role="title" data-group="2" style="top:1044px">SAVE THE DATE</div>
-  <div class="tx gl mid" data-role="day" data-group="4" style="top:1110px">Saturday</div>
-  <div class="tx gl big" data-role="date" data-group="4" style="top:1190px">5 February 2028</div>
-  <div class="tx" data-role="venue" data-group="4" style="top:1338px">Jaisalmer, Rajasthan</div>
-  <div class="tx light" data-role="note" data-group="4" style="top:1394px">Invitation to follow</div>
+  <div class="tx cancel" data-role="note" data-group="3" style="left:287px;top:623px">JAISALMER</div>
+  <div class="tx cancel" data-role="note" data-group="3" style="left:287px;top:667px">2028</div>
+  <div class="tx gl big" data-role="names" data-group="3" style="top:871px">Rhea &amp; Aman</div>
+  <div class="tx semi caps" data-role="title" data-group="2" style="top:1026px">SAVE THE DATE</div>
+  <div class="tx gl mid" data-role="date" data-group="4" style="top:1090px">Saturday<br><span class="hero">5 February 2028</span></div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1465px">Jaisalmer, Rajasthan</div>
+  <div class="tx light" data-role="note" data-group="4" style="top:1521px">Invitation to follow</div>
 </main>
 <script>
 (function () {
-  // One large stamp of the same issue, set square on stone paper: the dunes at Sam engraved in blue inside a
-  // vermilion frame, cancelled over the sunlit sand by the Jaisalmer postmark, whose killer bars run left across the
-  // picture and are cut by the stamp's torn edge.
+  // One large stamp of the same issue, set square on stone paper on the wedding card's grid: its left perforation
+  // line on x 72, the text ranged left at x 80 under it. The dunes at Sam engraved in blue inside a vermilion frame,
+  // cancelled over the sunlit near slope by the Jaisalmer postmark, whose killer bars run left across the picture and
+  // are cut by the stamp's torn edge.
   const C = Craft, K = PE.col;
-  const S = { x: 240, y: 98, w: 600, h: 720 };                 // perforation line to perforation line
+  const S = { x: 72, y: 144, w: 546, h: 655 };                 // perforation line to perforation line (5:6)
   const perf = PE.perforated({ x: S.x, y: S.y, cols: 1, rows: 1, cw: S.w, ch: S.h, seed: PE.SEED + 1 });
   const b = perf.boxes[0];
-  const FR = { inset: 24, lw: PE.LW.frameBig }, P = { x: b.x + 38, y: b.y + 38, w: 510, h: 630 };
-  const cancel = { cx: 650, cy: 628 };
+  const FR = { inset: 24, lw: PE.LW.frameBig }, P = { x: b.x + 38, y: b.y + 38, w: b.w - 76, h: b.h - 76 };
+  const cancel = { cx: P.x + 300, cy: P.y + 452 };
+  const R = PE.RING.outer / 2;
 
   document.getElementById('bg').innerHTML = PE.paper('bg-paper', K.stone, { seed: 23, tint: '#4a3a26', strength: 0.08 });
 
   // the engraving, in the picture's own coordinates; no ink under the postmark's words or its bars
-  const E = PE.engraving(P.w, P.h, { clear: [
-    { x0: cancel.cx - 130 - P.x + 16, y0: cancel.cy - 34 - P.y, x1: cancel.cx + 130 - P.x - 16, y1: cancel.cy + 76 - P.y },
-    { x0: -80, y0: cancel.cy - 36 - P.y, x1: cancel.cx - 142 - P.x + 10, y1: cancel.cy + 36 - P.y },
+  const E = PE.engraving(P.w, P.h, { id: 'eng', clear: [
+    { x0: cancel.cx - 104 - P.x, y0: cancel.cy - 22 - P.y, x1: cancel.cx + 104 - P.x, y1: cancel.cy + 64 - P.y },
+    { x0: -80, y0: cancel.cy - 33 - P.y, x1: cancel.cx - R - 12 - P.x + 8, y1: cancel.cy + 33 - P.y },
   ] });
   const o = FR.inset + FR.lw / 2;
   const frame = `<rect x="${b.x + o}" y="${b.y + o}" width="${b.w - 2 * o}" height="${b.h - 2 * o}" fill="none" stroke="${K.vermilion}" stroke-width="${FR.lw}"/>`;
@@ -60,13 +63,13 @@
     `<defs><clipPath id="st-pic"><rect x="0" y="0" width="${P.w}" height="${P.h}"/></clipPath>` +
     `${PE.grain('st-bgrain', 33, 0.08)}${PE.grain('st-rgrain', 37, 0.14)}</defs>` +
     PE.stamp(perf, { id: 'st', shadow: '#bdb19a', off: 1.5 }) +
-    `<g filter="url(#st-bgrain)"><g transform="translate(${P.x} ${P.y})" clip-path="url(#st-pic)" fill="${K.blue}">` +
-    `<path d="${E.lines}"/><path d="${E.cross}"/></g></g>` +
+    `<g filter="url(#st-bgrain)"><g transform="translate(${P.x} ${P.y})" clip-path="url(#st-pic)" fill="${K.blue}">${E.svg}</g></g>` +
     `<g filter="url(#st-rgrain)">${C.misregister(frame, 0.8, -0.6)}</g>`;
 
-  // the cancel: ring over the lower right of the picture, five bars running left to the torn edge
+  // the cancel: ring over the lower right of the picture (its foot runs over the frame), five bars running left to the
+  // torn edge
   document.getElementById('postmark').innerHTML = PE.postmark({ cx: cancel.cx, cy: cancel.cy, id: 'pm', clip: perf.d, seed: PE.SEED + 2,
-    bars: { x: S.x - 14, y: cancel.cy, len: cancel.cx - 142 - (S.x - 14) } });
+    bars: { x: S.x - 14, y: cancel.cy, len: cancel.cx - R - 12 - (S.x - 14) } });
   window.ready = Promise.resolve();
 })();
 </script>

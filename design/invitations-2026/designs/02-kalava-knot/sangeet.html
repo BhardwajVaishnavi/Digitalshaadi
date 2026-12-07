@@ -22,20 +22,21 @@
   <svg class="layer" id="frame" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
   <svg class="layer" id="knot" data-depth="1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
 
-  <div class="tx title" lang="hi" data-role="title" data-group="1" style="top:561px">महिला संगीत</div>
-  <div class="tx it" data-role="invite" data-group="2" style="top:795px">Come and sing for Pragya</div>
-  <div class="tx" data-role="date" data-group="4" style="top:945px">Wednesday, 19 January 2028</div>
-  <div class="tx" data-role="time" data-group="4" style="top:1007px">7 pm onwards · Dinner to follow</div>
-  <div class="tx" data-role="venue" data-group="4" style="top:1113px">Sinha Niwas, the courtyard</div>
-  <div class="tx" data-role="address" data-group="4" style="top:1175px">Patliputra Colony, Patna, Bihar</div>
-  <div class="tx" data-role="note" data-group="4" style="top:1281px">Dholak and the family’s own songs</div>
+  <div class="tx title" lang="hi" data-role="title" data-group="1" style="top:440px">महिला संगीत</div>
+  <div class="tx it" data-role="invite" data-group="2" style="top:822px">Come and sing for Pragya</div>
+  <div class="tx" data-role="date" data-group="4" style="top:972px">Wednesday, 19 January 2028</div>
+  <div class="tx" data-role="time" data-group="4" style="top:1034px">7 pm onwards · Dinner to follow</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1140px">Sinha Niwas, the courtyard</div>
+  <div class="tx" data-role="address" data-group="4" style="top:1202px">Patliputra Colony, Patna, Bihar</div>
+  <div class="tx" data-role="note" data-group="4" style="top:1308px">Dholak and the family’s own songs</div>
 </main>
 <script>
 (function () {
-  // Deep teal cotton: one length run level across the card at y 470, five ghungroo hung from it at the centre.
+  // Deep teal cotton: one length run level across the card at y 673, under the title, opened at the centre into its two plies;
+  // five ghungroo strung on the saffron ply.
   const F = KK.FN.sangeet;
   document.getElementById('bg').innerHTML = KK.paper(F.ground, 24);
-  const S = KK.bells({ y: 470, cx: 540, fn: 'sangeet', prefix: 's' });
+  const S = KK.bells({ y: 673, cx: 540, fn: 'sangeet', prefix: 's' });
   document.getElementById('frame').innerHTML = S.frame;
   document.getElementById('knot').innerHTML = S.knot;
   window.ready = Promise.resolve();

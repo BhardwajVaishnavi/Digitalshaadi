@@ -1,13 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>Godhuli Bela · Save the Date</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Vesper+Libre:wght@400;500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Vesper+Libre:wght@400&display=block" rel="stylesheet">
 <script src="assets/godhuli.js"></script>
 <style>
   /* Godhuli Bela, the save-the-date: the same sheet with the evening reduced to its promise. No border, no
-     invocation, no rule; the heading, the names, the date made large, the city; the herd lifted to centre-low.
+     invocation, no rule; the heading, the names, the date made large, the city; the herd across the foot, as on
+     the wedding card, with the text block centred in the ground above it.
      Lines placed by baseline (Vesper Libre: LH/2 + 0.1875 em; Gilda Display: LH/2 + 0.304 em). */
-  :root{ --ground:#1f2a44; --cream:#f0e4c7; --soft:#e8e1d0; --ochre:#b58a55; }
+  :root{ --ground:#1f2a44; --cream:#f0e4c7; --soft:#e8e1d0; --ochre:#cfa871; }
   html,body{margin:0;width:1080px;height:1920px;background:var(--ground)}
   #card{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ground)}
   .layer{position:absolute;inset:0}
@@ -18,7 +19,7 @@
   .ochre{color:var(--ochre)}
   .s44{font-size:44px;line-height:60px}
   .deva{line-height:1.55}
-  .title{font-size:88px;font-weight:500}
+  .title{font-size:88px;font-weight:400}   /* 400, the date's weight: the long heading must not outweigh the names */
   .big{font-size:88px;line-height:110px}
   .names{font-family:'Gilda Display',serif;font-size:120px;line-height:140px}
 </style></head><body>
@@ -26,19 +27,20 @@
   <svg class="layer" id="bg" data-depth="0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
   <div class="layer" id="herd" data-depth="1"></div>
 
-  <div class="tx deva title" lang="hi" data-role="title" data-group="1" style="top:289px">शुभ विवाह की तिथि</div>
-  <div class="tx ochre" data-role="subtitle" data-group="1" style="top:436px">Save the Date</div>
-  <div class="tx names" data-role="names" data-group="3" style="top:606px">Megha &amp; Ankit</div>
-  <div class="tx s44" data-role="day" data-group="4" style="top:830px">Sunday</div>
-  <div class="tx big" data-role="date" data-group="4" style="top:896px">23 May 2027</div>
-  <div class="tx" data-role="venue" data-group="4" style="top:1028px">Bikaner, Rajasthan</div>
-  <div class="tx soft" data-role="note" data-group="4" style="top:1082px">Invitation to follow</div>
+  <div class="tx deva title" lang="hi" data-role="title" data-group="1" style="top:339px">शुभ विवाह की तिथि</div>
+  <div class="tx s44 ochre" data-role="subtitle" data-group="1" style="top:482px">Save the Date</div>
+  <div class="tx names" data-role="names" data-group="3" style="top:656px">Megha &amp; Ankit</div>
+  <div class="tx s44" data-role="day" data-group="4" style="top:880px">Sunday</div>
+  <div class="tx big" data-role="date" data-group="4" style="top:946px">23 May 2027</div>
+  <div class="tx" data-role="venue" data-group="4" style="top:1078px">Bikaner, Rajasthan</div>
+  <div class="tx soft" data-role="note" data-group="4" style="top:1132px">Invitation to follow</div>
 </main>
 <script>
 (function () {
   GB.ground(document.getElementById('bg'), { seed: 131 });
-  // the same herd crop, centre-low: it ends on its last row of whole rosettes, with the card's ground below
-  GB.plate(document.getElementById('herd'), { src: 'assets/herd-met-65576.webp', top: 1319 });
+  // the same herd crop, placed as on the wedding card: it bleeds 22 px past the foot, so the card's edge trims its
+  // last row of rosettes and the herd runs off the sheet rather than floating over a bare foot
+  GB.plate(document.getElementById('herd'), { src: 'assets/herd-met-65576.webp', top: 1505 });
   window.ready = GB.ready();
 })();
 </script>

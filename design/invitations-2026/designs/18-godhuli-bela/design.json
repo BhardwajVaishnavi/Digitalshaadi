@@ -2,7 +2,7 @@
  "slug": "godhuli-bela",
  "title": "Godhuli Bela",
  "kind": "single",
- "concept": "Godhuli bela, the cow-dust hour at dusk, is the evening muhurat many Marwari and Rajasthani Vaishnav families take for the pheras, and the card is that hour: a herd of gold-leaf and silver cows walking home across a deep pichhwai-indigo ground, cropped from a real late-eighteenth-century pichhwai painted for the festival of cows (The Metropolitan Museum of Art, 2003.177, CC0; India, Deccan, Aurangabad (?)), under the painting’s own vine border and twelve quiet lines that end on the pheras time at godhuli (cd-b-12; brief AD12). The principles, not copies: museum art used faithfully (P9: shown below its native size, one measured levels move, extended only with ground sampled beside each cut), no figures (A11: every herder and gopi of the painting stays outside both crops, checked at 100%), the gold is the painting’s own leaf and never foil (P10), and the empty indigo ground carries the evening (P2). The save-the-date is the same sheet reduced to its promise: no border and no invocation, the herd lifted to centre-low, the date set large. It does not look AI-made because nothing in it is generated or redrawn: every cow is a painter’s, whole, with its bead collar and its own wavering outline; cows cut by the crop were removed whole rather than shown halved; the herd’s top is a line traced round real backs and horns; the one drawn stroke is a flat 3 px gold rule; the type is live, with correctly shaped Devanagari; and there is no haze, glow, sparkle or floating speck, because the dusk is in the painting’s indigo and in the time line.",
+ "concept": "Godhuli bela, the cow-dust hour at dusk, is the evening muhurat many Marwari and Rajasthani Vaishnav families take for the pheras, and the card is that hour: a herd of gold-leaf and silver cows walking home across a deep pichhwai-indigo ground, cropped from a real late-eighteenth-century pichhwai painted for the festival of cows (The Metropolitan Museum of Art, 2003.177, CC0; India, Deccan, Aurangabad (?)), under the painting’s own vine border and twelve quiet lines that give the pheras time at godhuli. The principles, not copies: museum art used faithfully (shown below its native size, one measured levels move, extended only with ground sampled beside each cut), no figures (every figure in the painting, herders included, stays outside both crops, checked at 100%), the gold is the painting’s own leaf and never foil, and the empty indigo ground carries the evening. The save-the-date is the same sheet reduced to its promise: no border and no invocation, the herd walking across the foot as on the wedding card, the date set large. It does not look AI-made because nothing in it is generated or redrawn: every cow is a painter’s, whole, with its bead collar and its own wavering outline; cows cut by the crop were removed whole rather than shown halved; the herd’s top is a line traced round real backs and horns; the one drawn stroke is a flat 3 px gold rule; the type is live, with correctly shaped Devanagari; and there is no haze, glow, sparkle or floating speck, because the dusk is in the painting’s indigo and in the time line.",
  "style": "ILLUSTRATED",
  "traditions": [
   "HINDU"
@@ -18,14 +18,14 @@
   "accent": "#c99b4f",
   "others": [
    "#8e9095",
-   "#b58a55",
+   "#cfa871",
    "#e8e1d0"
   ],
   "per_function": {
    "save-the-date": {
     "ground": "#1f2a44",
     "ink": "#f0e4c7",
-    "accent": "#b58a55"
+    "accent": "#cfa871"
    }
   }
  },
@@ -65,14 +65,14 @@
     "palette": {
      "ink": "#f0e4c7",
      "soft": "#e8e1d0",
-     "accent": "#b58a55",
+     "accent": "#cfa871",
      "accent2": "#8e9095"
     },
     "textZone": {
      "x": 7,
      "y": 13,
      "w": 86,
-     "h": 50
+     "h": 60
     }
    }
   }
@@ -106,13 +106,18 @@
    "license_value": true,
    "url": "https://www.metmuseum.org/art/collection/search/65576",
    "credit_line": "The Metropolitan Museum of Art, Open Access (CC0)",
-   "use": "The vine border: x 600–3250, y 270 to the lower gold rule’s own bottom edge (y 487–499), shown at 0.4075× across the top of the wedding card; the same levels move."
+   "use": "The vine border: x 600–3250, y 285 (just below the upper gold rule, so the vine runs off the card’s top edge) to the lower gold rule’s own bottom edge (y 487–499), shown at 0.4075× across the top of the wedding card; the same levels move."
   }
  ],
  "film": {
   "preset": "pahadi-bansuri",
   "tonic": "A",
   "seed": 131,
+  "order": [],
+  "bars": {
+   "open": 5,
+   "close": 2
+  },
   "transition": "fade",
   "arch": null,
   "particles": {

@@ -18,7 +18,7 @@
  */
 (function (global) {
   const GB = {};
-  GB.P = { ground: '#1f2a44', cream: '#f0e4c7', soft: '#e8e1d0', gold: '#c99b4f', ochre: '#b58a55', silver: '#8e9095' };
+  GB.P = { ground: '#1f2a44', cream: '#f0e4c7', soft: '#e8e1d0', gold: '#c99b4f', ochre: '#cfa871', silver: '#8e9095' };
   const W = 1080, H = 1920;
   const plates = [];
 

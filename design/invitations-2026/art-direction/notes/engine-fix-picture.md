@@ -3,15 +3,21 @@
 The shared film engine's picture, fixed once for all 20 designs in the staging copy
 `design/invitations-2026/films-next/` (git-excluded; the live `films/` is replaced from it once the fixes are
 verified). The sound is fixed separately, in `films-next/_music/` and the rest of `render.cjs`. The decisions
-(P1–P8) answer `S01-engine-findings.md` (F1, F2, F4, F6, F7, F8, F10, FX1). The pilot, S01 Rajwada Dusk, is the
-test film: `films-next/01-rajwada-dusk/`, written by make-film.
+(P1–P8) answer `S01-engine-findings.md` (F1, F2, F4, F6, F7, F8, F10, FX1); round 2 answers
+`engine-verify-picture.md` (VP1–VP9). The pilot, S01 Rajwada Dusk, is the test film: `films-next/01-rajwada-dusk/`,
+written by make-film.
 
 Files changed in this area:
 
-- `films-next/_engine/invite.js`: the text plan (new, exported), the drawing, the transitions, the header.
-- `films-next/make-film.cjs`: timing from the engine's plan, film.json, warnings, the header and film-block docs.
-- `films-next/render.cjs`: line 201 only (the poster's time).
-- `designs/01-rajwada-dusk/design.json`: the film block, `bars.open` 3 → 2.
+- `films-next/_engine/invite.js`: the text plan (new, exported), the drawing, the transitions, the header; in round 2
+  also each line's landing (`still`) and `window.keyframes`.
+- `films-next/make-film.cjs`: timing from the engine's plan, film.json, warnings, the header and film-block docs; in
+  round 2 also the length rule, the cut's timing and the hold warnings.
+- `films-next/render.cjs`: the poster's time (round 1). In round 2 also its encode settings for VP1: the header's
+  first six lines, the keyframe list and the x264 options of the master and the WhatsApp copy. That is outside the
+  poster line this area owns; the render owner should review it (round 2, open question 7).
+- `designs/01-rajwada-dusk/design.json`: the film block: `bars.open` 3 → 2 (round 1); `bars.wedding` 4 → 5 and
+  `parallax` removed (round 2).
 
 ## Round 1 (6 December 2026)
 

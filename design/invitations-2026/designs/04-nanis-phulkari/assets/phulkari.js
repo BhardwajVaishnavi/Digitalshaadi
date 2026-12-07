@@ -214,62 +214,65 @@
     const F = typeof which === 'string' ? NP.FN[which] : (o.fn ? NP.FN[o.fn] : NP.FN.wedding);
     const thread = o.thread || F.thread;
     const rnd = C.rng(o.seed ?? NP.SEED);
-    const erng = C.rng((o.seed ?? NP.SEED) + 5);   // the edges' own stream, so the stitch keeps its draw
+    const erng = C.rng((o.seed ?? NP.SEED) + 5);   // the edges' own stream
     const { x, y, w, h } = p;
-    const E = p.edge || {};                        // {crest, crestA, fold, foldA, shadow: [ambient, cast]}
-    const crestW = E.crest ?? 1, crestA = E.crestA ?? 0.15, foldA = E.foldA ?? 0.12, fold = E.fold ?? 5;
-    const [shA, shB] = E.shadow ?? [0.25, 0.28];
+    const E = p.edge || {};
+    const crestW = E.crest ?? 1, crestA = E.crestA ?? 0.15, foldA = E.foldA ?? 0.12, foldIn = E.fold ?? 5;
+    const [shA, shB] = E.shadow ?? [0.25, 0.28], blur = E.blur ?? 1;
     const ext = 24;   // runs that leave the card start or end this far past the trim
-    const IN = 12;    // the corner inset, where two tacked runs meet
+    const IN = 12;    // the stitch's inset, and the corner hole where two tacked runs meet
     const ends = p.ends || {};
-    // the four edge lines, clockwise, with their inward normals
+    const unit = (s, t) => { const l = Math.hypot(t[0] - s[0], t[1] - s[1]); return [(t[0] - s[0]) / l, (t[1] - s[1]) / l]; };
+    // the image box, and the cloth's edge lines (the box, except where the shawl's own hem ends it)
+    const box = { top: [[x, y], [x + w, y]], right: [[x + w, y], [x + w, y + h]], bottom: [[x + w, y + h], [x, y + h]], left: [[x, y + h], [x, y]] };
     const TL = [x, ends.top ? ends.top[0] : y], TR = [x + w, ends.top ? ends.top[1] : y];
     const BR = [x + w, ends.bottom ? ends.bottom[1] : y + h], BL = [x, ends.bottom ? ends.bottom[0] : y + h];
-    const line = { top: [TL, TR], right: [TR, BR], bottom: [BR, BL], left: [BL, TL] };
-    const unit = (s, t) => { const l = Math.hypot(t[0] - s[0], t[1] - s[1]); return [(t[0] - s[0]) / l, (t[1] - s[1]) / l]; };
-    const onCard = (e) => (e === 'top' && Math.min(TL[1], TR[1]) > 0) || (e === 'bottom' && Math.max(BL[1], BR[1]) < NP.H) ||
-      (e === 'left' && x > 0) || (e === 'right' && x + w < NP.W);
-    // the cut-out: on-card straight edges wander 0–1 px inward (seeded), off-card edges and real hems are left alone
-    const local = [];   // clip polygon in the image's own px
-    const crest = [], folds = [];
+    const edge = { top: [TL, TR], right: [TR, BR], bottom: [BR, BL], left: [BL, TL] };
+    const dir = (e) => unit(edge[e][0], edge[e][1]);
+    const nrm = (e) => { const u = dir(e); return [-u[1], u[0]]; };
+    const offLine = (e, d) => { const s = edge[e][0], n = nrm(e); return { p: [s[0] + n[0] * d, s[1] + n[1] * d], u: dir(e) }; };
+    const meet = (e1, d1, e2, d2) => { const A = offLine(e1, d1), B = offLine(e2, d2); return hit(A.p, A.u, B.p, B.u); };
+    const onCard = (e) => (e === 'top' && y > 0) || (e === 'bottom' && y + h < NP.H) || (e === 'left' && x > 0) || (e === 'right' && x + w < NP.W);
+    const cut = (e) => onCard(e) && !ends[e];
+    const nb = (e, k) => EDGES[(EDGES.indexOf(e) + k + 4) % 4];
+    // the cut-out (on the box): straight on-card edges wander 0–1 px inward, everything else is left as it is
+    const poly = [], crest = [], folds = [];
     for (const e of EDGES) {
-      const [s, t] = line[e], u = unit(s, t), nrm = [-u[1], u[0]];
-      const cut = onCard(e) && !ends[e];
-      const L = Math.hypot(t[0] - s[0], t[1] - s[1]), step = 7;
+      const [s, t] = box[e], u = unit(s, t), n = [-u[1], u[0]], L = Math.hypot(t[0] - s[0], t[1] - s[1]);
+      if (!cut(e)) { poly.push(s); continue; }
+      const [ls, lt] = edge[e];
+      const a0 = (ls[0] - s[0]) * u[0] + (ls[1] - s[1]) * u[1], a1 = (lt[0] - s[0]) * u[0] + (lt[1] - s[1]) * u[1];
       const pts = [];
-      if (!cut) pts.push(s);
-      else for (let d = 0; d < L; d += step) {
-        const q = erng() * 1.0;
-        pts.push([s[0] + u[0] * d + nrm[0] * q, s[1] + u[1] * d + nrm[1] * q]);
-      }
-      for (const q of pts) local.push([q[0] - x, q[1] - y]);
-      if (cut) {
-        crest.push(pts.concat([t]).map((q, i) => (i === pts.length ? [q[0] + nrm[0] * 0.5, q[1] + nrm[1] * 0.5] : q))
-          .map((q) => [q[0] + nrm[0] * crestW / 2, q[1] + nrm[1] * crestW / 2]));
-        folds.push([[s[0] + nrm[0] * (fold + 0.5) - u[0] * 30, s[1] + nrm[1] * (fold + 0.5) - u[1] * 30],
-                    [t[0] + nrm[0] * (fold + 0.5) + u[0] * 30, t[1] + nrm[1] * (fold + 0.5) + u[1] * 30]]);
-      }
+      for (let d = 0; d < L - 0.5; d += 7) { const q = erng(); pts.push({ d, p: [s[0] + u[0] * d + n[0] * q, s[1] + u[1] * d + n[1] * q] }); }
+      pts.push({ d: L, p: [t[0] + n[0] * 0.5, t[1] + n[1] * 0.5] });
+      for (const q of pts.slice(0, -1)) poly.push(q.p);
+      const k = crestW / 2;
+      crest.push(pts.filter((q) => q.d >= a0 - 0.01 && q.d <= a1 + 0.01).map((q) => [q.p[0] + n[0] * k, q.p[1] + n[1] * k]));
+      // the turned-under allowance: a fold line foldIn px inside, mitred where it meets another fold, stopped short of a hem
+      const F0 = offLine(e, foldIn + 0.5), pv = nb(e, -1), nx = nb(e, 1);
+      const at = (other, sign) => cut(other) ? meet(e, foldIn + 0.5, other, foldIn + 0.5)
+        : ends[other] ? meet(e, foldIn + 0.5, other, 4)
+        : null;
+      const q0 = at(pv) || [F0.p[0] - F0.u[0] * 30, F0.p[1] - F0.u[1] * 30];
+      const tt = edge[e][1], q1 = at(nx) || [tt[0] + n[0] * (foldIn + 0.5) + u[0] * 30, tt[1] + n[1] * (foldIn + 0.5) + u[1] * 30];
+      folds.push([q0, q1]);
     }
-    const clipD = 'M' + local.map((q) => `${f(q[0])} ${f(q[1])}`).join(' L') + ' Z';
-    const cardD = 'M' + local.map((q) => `${f(q[0] + x)} ${f(q[1] + y)}`).join(' L') + ' Z';
-    // the stitch runs, 12 px inside each tacked edge; corners meet on one hole
-    const inset = (e) => { const [s, t] = line[e], u = unit(s, t), nrm = [-u[1], u[0]]; return { s, t, u, nrm, p: [s[0] + nrm[0] * IN, s[1] + nrm[1] * IN] }; };
+    const clipD = 'M' + poly.map((q) => `${f(q[0] - x)} ${f(q[1] - y)}`).join(' L') + ' Z';
+    const cardD = 'M' + poly.map((q) => `${f(q[0])} ${f(q[1])}`).join(' L') + ' Z';
+    // the stitch, 12 px inside each tacked edge (following a hem's slope); corners meet on one hole
     let runs = '';
     for (const e of EDGES) {
       if (!p.tack.includes(e)) continue;
-      const i = EDGES.indexOf(e), prev = EDGES[(i + 3) % 4], next = EDGES[(i + 1) % 4];
-      const fixA = p.tack.includes(prev), fixB = p.tack.includes(next);
-      const me = inset(e);
-      const a = fixA ? (() => { const q = inset(prev); return hit(me.p, me.u, q.p, q.u); })()
-        : [me.s[0] + me.nrm[0] * IN - me.u[0] * ext, me.s[1] + me.nrm[1] * IN - me.u[1] * ext];
-      const b = fixB ? (() => { const q = inset(next); return hit(me.p, me.u, q.p, q.u); })()
-        : [me.t[0] + me.nrm[0] * IN + me.u[0] * ext, me.t[1] + me.nrm[1] * IN + me.u[1] * ext];
-      runs += NP.stitchRun(a, b, unit(a, b).reverse().map((v, k) => (k === 0 ? -v : v)), { rnd, fixA, fixB, thread });
+      const pv = nb(e, -1), nx = nb(e, 1), fixA = p.tack.includes(pv), fixB = p.tack.includes(nx);
+      const u = dir(e), n = nrm(e), t = edge[e][1], me = offLine(e, IN);
+      const a = fixA ? meet(e, IN, pv, IN) : [me.p[0] - u[0] * ext, me.p[1] - u[1] * ext];
+      const b = fixB ? meet(e, IN, nx, IN) : [t[0] + n[0] * IN + u[0] * ext, t[1] + n[1] * IN + u[1] * ext];
+      runs += NP.stitchRun(a, b, n, { rnd, fixA, fixB, thread });
     }
     const id = 'np-' + (p.id || (typeof which === 'string' ? which : 'panel'));
-    const crestSvg = crest.map((pl) => `<polyline points="${pl.map((q) => `${f(q[0])},${f(q[1])}`).join(' ')}"/>`).join('');
+    const crestSvg = crest.filter((pl) => pl.length > 1).map((pl) => `<polyline points="${pl.map((q) => `${f(q[0])},${f(q[1])}`).join(' ')}"/>`).join('');
     const foldSvg = folds.map(([q0, q1]) => `<line x1="${f(q0[0])}" y1="${f(q0[1])}" x2="${f(q1[0])}" y2="${f(q1[1])}"/>`).join('');
-    const shadow = `drop-shadow(0 0 ${E.blur ?? 1}px rgba(16,8,4,${shA})) drop-shadow(1px 1px ${E.blur ?? 1}px rgba(16,8,4,${shB}))`;
+    const shadow = `drop-shadow(0 0 ${blur}px rgba(16,8,4,${shA})) drop-shadow(1px 1px ${blur}px rgba(16,8,4,${shB}))`;
     div.innerHTML =
       `<div style="position:absolute;left:0;top:0;width:${NP.W}px;height:${NP.H}px;filter:${shadow}">` +
       `<img src="${p.src}" alt="" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:block;clip-path:path('${clipD}')"></div>` +
@@ -277,7 +280,7 @@
       `<defs><clipPath id="${id}-cloth"><path d="${cardD}"/></clipPath></defs>` +
       `<g clip-path="url(#${id}-cloth)" fill="none">` +
       `<g stroke="#fffaf0" stroke-opacity="${foldA}" stroke-width="1">${foldSvg}</g>` +
-      `<g stroke="#fffaf0" stroke-opacity="${crestA}" stroke-width="${crestW}" stroke-linejoin="round">${crestSvg}</g></g>` +
+      `<g stroke="#fffaf0" stroke-opacity="${crestA}" stroke-width="${crestW}" stroke-linejoin="round" stroke-linecap="butt">${crestSvg}</g></g>` +
       `${runs}</svg>`;
     const img = div.querySelector('img');
     return img.decode ? img.decode().catch(() => {}) : Promise.resolve();

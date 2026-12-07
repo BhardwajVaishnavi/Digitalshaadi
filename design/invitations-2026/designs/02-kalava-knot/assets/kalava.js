@@ -444,36 +444,40 @@
 
   // ---------------------------------------------------------------- stage-2 pieces (flat, two tones, no highlight)
   // A ghungroo hung from its eye at (x, y): a small ring on the crown of a 26 px brass dome, a darker crescent
-  // along the dome's lower edge and the 1 px slit across it. It tilts a few degrees on its eye.
+  // along the dome's lower edge and the 1 px slit straight across it below the middle. It tilts a few degrees on
+  // its eye. eye: false leaves the ring off (the bell is threaded on a ply and its ring is drawn round that).
   KK.ghungroo = (x, y, o = {}) => {
     const c = KK.C, r = (o.d ?? 26) / 2, rnd = C.rng(o.seed ?? 3), tilt = o.tilt ?? (rnd() - 0.5) * 8, cy = 3.2 + r;
+    const sy = cy + r * 0.3, sx = r * 0.6;
     return `<g transform="translate(${f2(x)} ${f2(y)}) rotate(${f2(tilt)})">` +
       `<circle cx="0" cy="${f2(cy)}" r="${r}" fill="${c.brass}"/>` +
       `<path d="M${-r} ${f2(cy)}A${r} ${r} 0 0 0 ${r} ${f2(cy)}A${r} ${f2(r * 0.62)} 0 0 1 ${-r} ${f2(cy)}Z" fill="${c.brassDark}"/>` +
-      `<path d="M${f2(-r * 0.62)} ${f2(cy + r * 0.32)}Q0 ${f2(cy + r * 0.5)} ${f2(r * 0.62)} ${f2(cy + r * 0.32)}" fill="none" stroke="#3b2a10" stroke-width="1"/>` +
-      `<ellipse cx="0" cy="0" rx="2.9" ry="3.3" fill="none" stroke="${c.brassDark}" stroke-width="1.6"/></g>`;
+      `<path d="M${f2(-sx)} ${f2(sy)}L${f2(sx)} ${f2(sy)}" fill="none" stroke="#3b2a10" stroke-width="${o.slit ?? 1}" stroke-linecap="round"/>` +
+      (o.eye === false ? '' : `<ellipse cx="0" cy="0" rx="2.9" ry="3.3" fill="none" stroke="${c.brassDark}" stroke-width="1.6"/>`) + `</g>`;
   };
 
-  // A brass kalash standing on (x, y = its base), 320 x 433 px at scale 1: a foot ring, a round belly, a neck
-  // 88 px tall (room for five turns of the cord at an 18 px pitch) and a flared lip seen a little from above.
-  // Flat brass, with the darker tone under the lip, inside the mouth and along the lower curve of the belly, and
-  // a fine dark line on the lip's front edge. A turned vessel is symmetric, so the left half is the right half
+  // A brass kalash standing on (x, y = its base), 336 x 433 px at scale 1: a turned foot ring, a round belly, a
+  // neck 84 px tall (room for five turns of the cord at an 18 px pitch) and a flared lip seen a little from above,
+  // wide enough to show past the leaves tucked under the cord. Flat brass, with the darker tone under the lip,
+  // inside the mouth and over the lower curve of the belly down to the foot's joint, a fine dark line on the lip's
+  // front edge, and two pairs of turned rings cut into the shoulder and the belly (seen from the same height as
+  // the lip, so they bow down at the front). A turned vessel is symmetric, so the left half is the right half
   // turned over. Returns {svg, neck: {x, y0, r}}: y0 is the first wrap's centre, r the wraps' half span.
   KK.kalash = (x, y, o = {}) => {
     const c = KK.C, s = o.scale ?? 1, id = o.id || 'kalash';
     const pt = (px, py) => `${f2(x + px * s)} ${f2(y + py * s)}`;
     // right half, from the middle of the base up to the middle of the lip's far edge: [c1, c2, end] or [end]
     const half = [
-      [[56, 0]],
-      [[60, 0], [61, -5], [59, -9]],
-      [[57, -13], [53, -15], [52, -17]],
-      [[98, -24], [160, -78], [160, -150]],
+      [[74, 0]],
+      [[79, 0], [81, -4], [79.5, -9]],
+      [[77, -17], [68, -22], [60, -24]],
+      [[104, -34], [160, -86], [160, -152]],
       [[160, -222], [108, -270], [64, -284]],
       [[52, -288], [46, -294], [46, -302]],
-      [[46, -390]],
-      [[48, -403], [74, -409], [94, -412]],
-      [[100, -413], [100, -423], [95, -425]],
-      [[95, -430], [52, -433], [0, -433]],
+      [[46, -388]],
+      [[48, -401], [84, -409], [106, -412]],
+      [[112, -413], [112, -423], [107, -425]],
+      [[107, -430], [58, -433], [0, -433]],
     ];
     let d = `M${pt(0, 0)}`;
     for (const seg of half) d += seg.length === 1 ? `L${pt(...seg[0])}` : `C${pt(...seg[0])} ${pt(...seg[1])} ${pt(...seg[2])}`;
@@ -486,20 +490,37 @@
       else d += `C${pt(-seg[1][0], seg[1][1])} ${pt(-seg[0][0], seg[0][1])} ${pt(-from[0], from[1])}`;
     }
     d += 'Z';
+    // the profile's half width at a height, from the two belly curves (for the turned rings)
+    const bez = (a, b, cc, e, t) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * cc + t * t * t * e; };
+    const R = (py) => {
+      for (const [p0, seg] of [[[60, -24], half[3]], [[160, -152], half[4]]]) {
+        let best = null;
+        for (let i = 0; i <= 400; i++) {
+          const t = i / 400, yy = bez(p0[1], seg[0][1], seg[1][1], seg[2][1], t);
+          if (!best || Math.abs(yy - py) < best.e) best = { e: Math.abs(yy - py), x: bez(p0[0], seg[0][0], seg[1][0], seg[2][0], t) };
+        }
+        if (best.e < 1) return best.x;
+      }
+      return 0;
+    };
+    const ring = (py) => { const r = R(py) + 2, b = r * 0.113; return `M${pt(-r, py)}C${pt(-r, py + b * 1.33)} ${pt(r, py + b * 1.33)} ${pt(r, py)}`; };
+    const rings = [-262, -253, -122, -113].map(ring).join('');
     const clip = `${id}-clip`;
     // under the lip: the flare from the neck up to the lip's lower edge
-    const flare = `M${pt(-60, -386)}L${pt(60, -386)}L${pt(104, -414)}C${pt(60, -404)} ${pt(-60, -404)} ${pt(-104, -414)}Z`;
-    // along the lower curve: thickest under the belly, running out at the sides
+    const flare = `M${pt(-60, -384)}L${pt(60, -384)}L${pt(110, -414)}C${pt(62, -404)} ${pt(-62, -404)} ${pt(-110, -414)}Z`;
+    // over the lower curve of the belly: thickest at the front, running out at the sides, down to the foot's joint
     const lower = `M${pt(-170, -104)}C${pt(-120, -70)} ${pt(-56, -60)} ${pt(0, -59)}C${pt(56, -60)} ${pt(120, -70)} ${pt(170, -104)}` +
-      `L${pt(170, 10)}L${pt(-170, 10)}Z`;
-    const joint = `M${pt(-60, -18.5)}L${pt(60, -18.5)}L${pt(60, -15.5)}L${pt(-60, -15.5)}Z`;
-    // the lip seen a little from above: its top is an ellipse 95 x 8, the mouth inside it 80 x 6
-    const mouth = `M${pt(-80, -425)}C${pt(-80, -433)} ${pt(80, -433)} ${pt(80, -425)}C${pt(80, -417)} ${pt(-80, -417)} ${pt(-80, -425)}Z`;
-    const front = `M${pt(-95, -425)}C${pt(-95, -414.3)} ${pt(95, -414.3)} ${pt(95, -425)}`;
+      `L${pt(170, -24)}L${pt(-170, -24)}Z`;
+    const joint = `M${pt(-90, -26.5)}L${pt(90, -26.5)}L${pt(90, -22.5)}L${pt(-90, -22.5)}Z`;
+    const footLine = `M${pt(-90, -5.5)}L${pt(90, -5.5)}L${pt(90, -3.5)}L${pt(-90, -3.5)}Z`;
+    // the lip seen a little from above: its top is an ellipse 107 x 8, the mouth inside it 90 x 6
+    const mouth = `M${pt(-90, -425)}C${pt(-90, -433)} ${pt(90, -433)} ${pt(90, -425)}C${pt(90, -417)} ${pt(-90, -417)} ${pt(-90, -425)}Z`;
+    const front = `M${pt(-107, -425)}C${pt(-107, -413)} ${pt(107, -413)} ${pt(107, -425)}`;
     return {
       svg: `<g><defs><clipPath id="${clip}"><path d="${d}"/></clipPath></defs>` +
         `<path d="${d}" fill="${c.brass}"/>` +
-        `<g clip-path="url(#${clip})" fill="${c.brassDark}"><path d="${flare}"/><path d="${lower}"/><path d="${joint}"/></g>` +
+        `<g clip-path="url(#${clip})" fill="${c.brassDark}"><path d="${flare}"/><path d="${lower}"/><path d="${joint}"/><path d="${footLine}"/>` +
+        `<path d="${rings}" fill="none" stroke="${c.brassDark}" stroke-width="${f2(1.5 * s)}"/></g>` +
         `<path d="${mouth}" fill="${c.brassDark}"/>` +
         `<path d="${front}" fill="none" stroke="${c.brassDark}" stroke-width="${f2(1.6 * s)}" stroke-linecap="round"/></g>`,
       neck: { x, y0: y - 381 * s, r: 54 * s, halfWidth: 46 * s },
@@ -563,15 +584,29 @@
     };
     let pts = [];
     for (let i = 0; i <= 30; i++) pts.push(stem(i / 30));
-    let s = `<path d="M${pts.map((p) => `${f2(p[0])} ${f2(p[1])}`).join('L')}" fill="none" stroke="${c.leaf}" stroke-width="1.9" stroke-linecap="round"/>`;
+    let s = `<path d="M${pts.map((p) => `${f2(p[0])} ${f2(p[1])}`).join('L')}" fill="none" stroke="${c.leaf}" stroke-width="2.5" stroke-linecap="round"/>`;
     let g = '';
     [0.3, 0.52, 0.72].forEach((t, i) => {
       const [px, py] = stem(t), sd = i % 2 ? 1 : -1;
-      g += blade(px, py, (sd * (24 + rnd() * 10)) * D2R, 30 + rnd() * 14, 2.1);
+      g += blade(px, py, (sd * (24 + rnd() * 10)) * D2R, 32 + rnd() * 14, 2.8);
     });
     const [ex, ey] = stem(1);
-    [-22, 2, 20].forEach((a, i) => { g += blade(ex - 2, ey, (a + (rnd() - 0.5) * 6) * D2R, [30, 38, 27][i] + rnd() * 6, 2.0); });
+    [-22, 2, 20].forEach((a, i) => { g += blade(ex - 2, ey, (a + (rnd() - 0.5) * 6) * D2R, [32, 40, 29][i] + rnd() * 6, 2.7); });
     return `<g transform="translate(${f2(x)} ${f2(y)}) rotate(${f2(angle)})">${s}<g fill="${c.leaf}">${g}</g></g>`;
+  };
+
+  // A whipping: three turns of red thread bound round a cord's end at (x, y), the cord arriving along `angle`
+  // (degrees), so the end can open into a tassel without unravelling. Each turn runs "\" like the wraps.
+  KK.whip = (x, y, angle = 90, o = {}) => {
+    const c = KK.C, rnd = C.rng(o.seed ?? 17), n = o.turns ?? 3, tw = o.width ?? 3.4, hw = KK.G.cord / 2 + 1.1;
+    let s = '';
+    for (let i = 0; i < n; i++) {
+      const v0 = -2 - (n - i) * tw, v1 = v0 + tw - 0.3, sl = 1.4, j = (rnd() - 0.5) * 0.5;
+      // local: u across the cord (left to right), v along it (toward the end); a slanted band, its sides bowed
+      s += `<path d="M${f2(-hw)} ${f2(v0 - sl + j)}Q0 ${f2(v0 + 0.9)} ${f2(hw)} ${f2(v0 + sl + j)}L${f2(hw)} ${f2(v1 + sl + j)}` +
+        `Q0 ${f2(v1 + 0.9)} ${f2(-hw)} ${f2(v1 - sl + j)}Z" fill="${mix(c.red, '#2a0a04', 0.06 * i)}" stroke="${c.redEdge}" stroke-width="0.8" stroke-linejoin="round"/>`;
+    }
+    return `<g transform="translate(${f2(x)} ${f2(y)}) rotate(${f2(angle - 90)})">${s}</g>`;
   };
 
   // A latkan on the end of a cord at (x, y), the cord arriving along `angle` (degrees): a brass cap the cord runs
@@ -591,6 +626,42 @@
     const tas = KK.tassel(0, y1 - 1.5, { seed: o.seed ?? 13, n: o.n ?? 48, length: o.length ?? 92, spread: o.spread ?? 12, width: wBot - 3 });
     return `<g transform="translate(${f2(x)} ${f2(y)}) rotate(${f2(tilt)})">${tas}` +
       `<path d="${bell}" fill="${c.brass}"/><path d="${rim}" fill="${c.brassDark}"/><path d="${collar}" fill="${c.brassDark}"/></g>`;
+  };
+
+  // One ply of the cord on its own, where the cord is opened, along `pts` ([x, y]; ply 0 red, 1 saffron): the
+  // cord's own lens drawing at half size (lenses 11 x 5.5 px, one every 9 px), in the ply's one colour with the
+  // alternate lenses a shade apart, and slanted the other way ("/" where the cord's run "\"), since a ply is
+  // twisted against the cord. It keeps the kink the twist left in it: an uneven wave of about `wave` px. A ply
+  // carrying weight is drawn straighter (a smaller wave). The chain runs a lens past each end of `pts`; the ends
+  // belong under the cord's last lenses.
+  KK.ply = (pts, ply, o = {}) => {
+    const c = KK.C, base = ply ? c.saffron : c.red, edge = ply ? c.saffronEdge : c.redEdge;
+    const body = o.body ?? 6.6, e = o.bump ?? 1, d = o.step ?? 9, al = 38 * D2R, rnd = C.rng(o.seed ?? 3);
+    const st0 = prep({ pts: P.resample(pts.map((p) => [p[0], p[1], 0]), 1), closed: false });
+    const amp = o.wave ?? 1, ph1 = rnd() * TAU, ph2 = rnd() * TAU, line = [];
+    for (let s = 0; s <= st0.L + 0.01; s += 1) {
+      const p = at(st0, s), th = angleAt(st0, s);
+      const v = amp * (0.72 * Math.sin(TAU * s / 35.8 + ph1) + 0.43 * Math.sin(TAU * s / 61.3 + ph2));
+      line.push([p[0] - Math.sin(th) * v, p[1] + Math.cos(th) * v, 0]);
+    }
+    const st = prep({ pts: line, closed: false });
+    const h = body / 2, k = h / Math.tan(al), sa = Math.sin(al), ca = Math.cos(al), ob = 0.3;
+    const lerp = (A, B, t, nn) => [A[0] + (B[0] - A[0]) * t + nn[0], A[1] + (B[1] - A[1]) * t + nn[1]];
+    let out = '';
+    for (let i = 0, s = -d; s <= st.L + d; i++, s += d) {
+      const jx = (rnd() * 2 - 1) * 0.3, jy = (rnd() * 2 - 1) * 0.3, tone = (i % 2 ? 0.05 : -0.03) + (rnd() * 2 - 1) * 0.02;
+      // v is turned over (-v), which mirrors the lens and so its slant
+      const M = (uv) => { const p = frame(st, s, uv[0], -uv[1]); return `${f2(p[0] + jx)} ${f2(p[1] + jy)}`; };
+      const A = [-d / 2 - k, -h], B = [d / 2 - k, -h], Cc = [d / 2 + k, h], Dd = [-d / 2 + k, h];
+      const outR = [sa * ob, -ca * ob], outL = [-sa * ob, ca * ob];
+      const dPath = `M${M(A)}C${M([A[0] + 0.45 * d, -h - 1.35 * e])} ${M([B[0] - 0.06 * d, -h - 1.25 * e])} ${M(B)}` +
+        `C${M(lerp(B, Cc, 1 / 3, outR))} ${M(lerp(B, Cc, 2 / 3, outR))} ${M(Cc)}` +
+        `C${M([Cc[0] - 0.45 * d, h + 1.35 * e])} ${M([Dd[0] + 0.06 * d, h + 1.25 * e])} ${M(Dd)}` +
+        `C${M(lerp(Dd, A, 1 / 3, outL))} ${M(lerp(Dd, A, 2 / 3, outL))} ${M(A)}Z`;
+      const fill = tone >= 0 ? mix(base, '#fff6e8', tone) : mix(base, '#2a0a04', -tone);
+      out += `<path d="${dPath}" fill="${fill}" stroke="${edge}" stroke-width="0.8" stroke-linejoin="round"/>`;
+    }
+    return `<g>${out}</g>`;
   };
 
   // ---------------------------------------------------------------- strands used on every card
@@ -701,8 +772,8 @@
     const e2 = end(cx + 8, [[0, -4], [2, 24], [15, 52], [17, 74]]);
     const lv = o.leaves || {};
     const art = K.svg +
-      KK.leaf(cx + 7, y0 + 50, -63, { length: 345, width: 88, seed: 23, ...(lv.right || {}) }) +
-      KK.leaf(cx - 5, y0 + 58, -117, { length: 380, width: 96, seed: 19, ...(lv.left || {}) }) +
+      KK.leaf(cx + 8, y0 + 50, -69, { length: 352, width: 90, seed: 23, ...(lv.right || {}) }) +
+      KK.leaf(cx - 6, y0 + 58, -112, { length: 386, width: 98, seed: 19, ...(lv.left || {}) }) +
       KK.doob(cx + 1, y0 + 42, -95, { length: 168, bend: 9, seed: 5, ...(lv.doob || {}) });
     const strands = [
       KK.border(),
@@ -720,10 +791,11 @@
   // Three lengths come out from under the top border cord a little apart and are plaited down the axis: the
   // outer strand crosses over the middle one, from the right and the left in turn (the front of a plait), so p1
   // lies over p0, p2 over p1 and p0 over p2 wherever they meet. A three-turn binding gathers them; below it the
-  // three ends part and open into three tassels of unequal length. Returns {frame, knot}.
+  // three ends part, each is whipped with three turns of red thread, and opens into a tassel; the three tassels
+  // are of unequal length (a paranda's tassels). Returns {frame, knot}.
   KK.braid = (o = {}) => {
     const G = KK.G, cx = o.cx ?? 540, fn = o.fn || 'mehendi', prefix = o.prefix || 'm';
-    const d = o.spacing ?? 19, m = o.steps ?? 18, yTop = o.yTop ?? 112, a0 = o.amp ?? 15, aBind = o.ampBind ?? 8;
+    const d = o.spacing ?? 19, m = o.steps ?? 22, yTop = o.yTop ?? 112, a0 = o.amp ?? 15, aBind = o.ampBind ?? 8;
     const Zp = 8, k = d / (Math.PI / 3), pitch = 18;
     const yS = yTop + m * d;                       // the plait stops between two crossings, above the binding
     const yBind = yS + 12;                         // first binding wrap's centre (left end)
@@ -735,7 +807,7 @@
     const byX = (y) => [0, 1, 2].sort((p, q) => X(p, y) - X(q, y));
     const top = byX(yTop), out = byX(yS), spread = o.spread ?? 24;
     const tails = o.tails || [
-      { dx: -24, dy: 34, ang: 103, len: 94 }, { dx: 1, dy: 42, ang: 91, len: 106 }, { dx: 23, dy: 30, ang: 78, len: 86 }];
+      { dx: -25, dy: 36, ang: 103, len: 128 }, { dx: 1, dy: 46, ang: 91, len: 146 }, { dx: 24, dy: 32, ang: 78, len: 118 }];
     const strands = [KK.border()];
     let tassels = '';
     for (let i = 0; i < 3; i++) {
@@ -749,7 +821,7 @@
       const tail = P.cubic([xe, yS, ze], [xe, yOut, ze], [tip[0] - Math.cos(ta) * 16, tip[1] - Math.sin(ta) * 16, ze], [tip[0], tip[1], ze]);
       strands.push({ id: 'p' + i, layer: 'knot', seed: 81 + 4 * i, phase: i % 2, pts: P.join(head, plait, tail), caps: ['cut', 'cut'] });
       tassels += KK.tassel(tip[0] - Math.cos(ta) * 3, tip[1] - Math.sin(ta) * 3,
-        { seed: 141 + 6 * i, n: 46, length: t.len, spread: 9, width: 15, angle: t.ang });
+        { seed: 141 + 6 * i, n: 62, length: t.len, spread: 9, width: 15, angle: t.ang }) + KK.whip(tip[0], tip[1], t.ang, { seed: 161 + i });
     }
     const bind = KK.wind({ x: cx, y: yBind, r: o.bindR ?? 22, turns: 3, pitch, first: 'behind', id: 'bd', z: 16 });
     strands.push(...bind.wraps.map((w, i) => ({ ...w, layer: 'knot', seed: 97 + i, phase: i % 2 })));
@@ -761,30 +833,44 @@
     return res;
   };
 
-  // ---- Mahila Sangeet: five ghungroo on a level cord
+  // ---- Mahila Sangeet: five ghungroo strung on the saffron ply
   // One length run level across the card at y: its left end wound twice round the left border cord (behind
-  // first), its right end twice round the right (front first), as the wedding's two lengths are. Five ghungroo
-  // hang at the centre, 40 px apart, each on its own small loop of saffron thread through its eye.
-  // Returns {frame, knot}.
+  // first), its right end twice round the right (front first), as the wedding's two lengths are. Over the middle
+  // `open` px each side of the axis the cord is opened into its two plies: the red ply runs on level, still kinked
+  // from the twist; the saffron ply carries the five ghungroo, threaded on it through their rings, and the weight
+  // has drawn it straighter and down into a shallow curve (the kink the red ply keeps is the length the saffron
+  // ply has given to the sag). The cord closes again on the far side. The bells are 38 px across (the slate's 26 px
+  // read as beads at phone width; 38 px is still smaller than a real ghungroo against a kalava). Returns {frame, knot}.
   KK.bells = (o = {}) => {
-    const G = KK.G, y = o.y ?? 470, cx = o.cx ?? 540, fn = o.fn || 'sangeet', prefix = o.prefix || 's';
+    const y = o.y ?? 440, cx = o.cx ?? 540, fn = o.fn || 'sangeet', prefix = o.prefix || 's';
     const c = KK.C, E = levelEnds(y, 'L', 'R'), rnd = C.rng(o.seed ?? 29);
-    const S = { id: 'S', layer: 'knot', seed: 91, phase: 0, pts: P.join(E.left(cx).reverse(), E.right(cx)), caps: ['cut', 'round'] };
-    let loops = '', bells = '';
-    const n = o.n ?? 5, gap = o.gap ?? 40;
+    const half = o.open ?? 215, sag = o.sag ?? 46, n = o.n ?? 5, gap = o.gap ?? 58, bd = o.d ?? 38, off = 3.6;
+    const xa = cx - half, xb = cx + half;
+    const SL = { id: 'S', layer: 'knot', seed: 91, phase: 0, pts: E.left(xa).reverse(), caps: ['cut', 'split'] };
+    const SR = { id: 'S2', layer: 'knot', seed: 92, phase: 1, pts: E.right(xb), caps: ['split', 'round'] };
+    // the saffron ply's line: half a parabola and half a cosine, level where it leaves the cord
+    const ys = (x) => {
+      const t = Math.min(1, Math.abs(x - cx) / half);
+      return y + off + (sag - off) * (0.5 * (1 - t * t) + 0.25 * (1 + Math.cos(Math.PI * t)));
+    };
+    const red = [], saf = [];
+    for (let x = xa - 12; x <= xb + 12.01; x += 1) { red.push([x, y - off]); saf.push([x, ys(x)]); }
+    let rings = '', fronts = '', bells = '';
     for (let j = 0; j < n; j++) {
-      const x = cx + (j - (n - 1) / 2) * gap, ey = y + G.cord / 2 + 8.2 + (rnd() - 0.5) * 1.6, top = y + 2;
-      const w = 3 + (rnd() - 0.5) * 0.6;
-      const d = `M${f2(x - w)} ${f2(top)}C${f2(x - w)} ${f2(ey - 4)} ${f2(x - 1.5)} ${f2(ey + 1.4)} ${f2(x)} ${f2(ey + 1.4)}` +
-        `C${f2(x + 1.5)} ${f2(ey + 1.4)} ${f2(x + w)} ${f2(ey - 4)} ${f2(x + w)} ${f2(top)}`;
-      loops += `<path d="${d}" fill="none" stroke="${c.saffronEdge}" stroke-width="3.4" stroke-linecap="round"/>` +
-        `<path d="${d}" fill="none" stroke="${c.saffron}" stroke-width="2.1" stroke-linecap="round"/>`;
-      bells += KK.ghungroo(x, ey, { seed: 101 + j });
+      const x = cx + (j - (n - 1) / 2) * gap + (rnd() - 0.5) * 1.2, yc = ys(x) + 0.4, rx = 3, ry = 8;
+      rings += `<ellipse cx="${f2(x)}" cy="${f2(yc)}" rx="${rx}" ry="${ry}" fill="none" stroke="${c.brassDark}" stroke-width="2"/>`;
+      const a0 = -55 * D2R, a1 = 55 * D2R;
+      fronts += `<path d="M${f2(x + rx * Math.cos(a0))} ${f2(yc + ry * Math.sin(a0))}A${rx} ${ry} 0 0 1 ${f2(x + rx * Math.cos(a1))} ${f2(yc + ry * Math.sin(a1))}" ` +
+        `fill="none" stroke="${c.brassDark}" stroke-width="2" stroke-linecap="round"/>`;
+      bells += KK.ghungroo(x, yc + ry - 2.6, { seed: 101 + j, eye: false, tilt: (rnd() - 0.5) * 5, d: bd, slit: 1.3 });
     }
-    const strands = [KK.border(), S,
+    const plies = KK.ply(red, 0, { wave: 1.3, seed: 5 }) + rings + KK.ply(saf, 1, { wave: 0.35, seed: 6 });
+    const strands = [KK.border(), SL, SR,
       ...E.wl.map((w, i) => ({ ...w, layer: 'knot', seed: 93 + i, phase: i })),
       ...E.wr.map((w, i) => ({ ...w, layer: 'knot', seed: 95 + i, phase: i + 1 }))];
-    return KK.scene({ prefix, fn, strands, cross: [], beneath: { knot: loops }, extras: { knot: bells } });
+    const res = KK.scene({ prefix, fn, strands, cross: [], beneath: { knot: plies }, extras: { knot: fronts + bells } });
+    res.geom = { xa, xb, bottom: ys(cx) + 0.4 + 8 - 2.6 + 3.2 + bd };
+    return res;
   };
 
   // ---- Aashirwad Samaroh: the bow
