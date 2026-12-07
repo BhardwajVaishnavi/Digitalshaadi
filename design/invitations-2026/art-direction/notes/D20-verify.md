@@ -152,3 +152,162 @@ It is complete for the website pack and the film:
 - **Engine.** C14 (one card built three times) and C15 (a 1-bar close for cuts under 80 BPM).
 
 Memory: the session's memory held no notes, and none was used.
+
+## Round 2 (7 December 2026)
+
+Verifier, independent of the designer, the reviewers and the finisher. I changed nothing in the design or the film
+folders except the outputs that my render and my two contact-sheet runs rewrite. Crops and measurements are in the
+scratch folder `work/D20/verify2/` (outside the repository).
+
+### Verdict
+
+**Ships. No must or should remains.**
+
+V1, round 1's one should, is fixed in the source, in the card render and in the film's tiles layer, and the fix is
+right. Every other must and should from both reviews still holds, and every decline still holds. My own hunt found
+nothing new. What stays open is a list of coulds for the art director, the import and the engine (below).
+
+### What I ran and looked at
+
+- `render-design.cjs` with PDFs: **0 problems, 0 warnings**, no design problems or warnings.
+- `make-film.cjs --contact-only`: 29.667 s (open 3, wedding 3, close 2 bars at 72 BPM), `warnings: []`.
+- `make-film.cjs --cut save-the-date --contact-only`: 16.333 s (2 + 2 bars), `warnings: []`.
+- I looked once at each of:
+  - `sheet.png` and `sheet-phone.png`;
+  - both `.art.png`, side by side;
+  - both contact sheets.
+- Crops:
+  - the cross tile at 1:1 with the blessing, at 3×, and from the phone render at 4×;
+  - the wedding from the blessing to the nameplate at 100%;
+  - the lower text group at 100%, and the plinth at 63%;
+  - the save-the-date lockup at 75%, and the big tile's top-left corner at 300%.
+- Measured:
+  - every line's code points against the slate;
+  - the ink extents of the names and the dates;
+  - the luminance of the date tile's field, in 40 px cells;
+  - the line-ink pixels in the cross tile, on the card and in the film's `L2-tiles.png`;
+  - a pixel diff of the nameplate against my round-1 crop.
+
+### What changed since round 1
+
+- **One file.** Only `assets/azulejo.js` changed, and in it only `AZ.crossTile` and two comments. I diffed it against
+  my round-1 copy of the script:
+  - the statements that built the line are gone, with their set-up and the `<g … filter="…ink">` group;
+  - nothing else in the file differs.
+- **The rest is older.** `wedding.html` (01:14), `save-the-date.html` (01:15) and `design.json` (01:31) are older than
+  my round-1 notes (01:47).
+- **The nameplate is unchanged.** Its crop (x 160–920, y 580–972) is pixel-identical to round 1: the mean and maximum
+  difference are 0.
+- **The save-the-date is unchanged.** It calls none of the changed code.
+
+### V1 · should · wedding · the painter's line on the cross tile: fixed, and right
+
+- **Source.** `AZ.crossTile` paints the pale wash and the brushed cobalt bars only, and its header says why. The line
+  was not moved to the other edges (an outline) or to the bars' centres (a rib).
+- **Render.** I counted pixels in x 480–600, y 150–270.
+  - The darkest pixel is L 76.5, which is the cobalt itself.
+  - No pixel is as dark as the line ink (L < 60: 0). The plate's corner-tile vine in the same image has 897.
+  - The film's `cards/wedding/L2-tiles.png` gives the same counts.
+- **By eye.** I looked at 1:1 under the blessing, at 3× and on the phone render.
+  - At every scale the cross reads as a plain Latin cross painted flat in the nameplate's washes.
+  - There is no dark edge, no light direction, no bevel and no outline.
+  - The pale wash shows only at 3×, as an uneven brush edge 1–2 px wide, not as a halo.
+- **C2 still holds.**
+  - The bars' edges wander, their widths swell, and the wash density is mottled.
+  - The field has no inner square.
+  - It reads as a painted tile, not an icon. On the phone it is a small cross tile set in grout.
+
+### The other findings, rechecked
+
+**Fixed (C1, C3–C9, C11, C12, W1, W3).** Their sources have not changed since round 1, and the fixes hold in this render:
+- **C3.** The date tile's field is flat at L 242.9 in every 40 px cell over x 360–720, y 880–1240. Only the corner
+  pool (243.6) and the run along the lower edge (243.2) are lighter, and nothing light sits behind the date.
+- **C4, C5.** The names are 140 px, the date 56 px (ink y 1158–1208) and the details 40 px. The column ends at y 1420.
+- **C9.** The main film runs 29.667 s.
+- **W1.** "son of" sits over "Mr. Savio & Mrs. Conceição Menezes" (583 px).
+
+**Declined (C2's sprigs, C10, C13, C14, C15, W2, AD-P5, C8-import).** Every reason holds:
+- **C15.** I rechecked `make-film.cjs`. `cutBars()` sets at least 2 + 2 bars and never reads `design.json` `bars`.
+  At the slate's 72 BPM preset the cut cannot get under brief 6.3's 15 s, so the fix is central.
+- **C14.** The plate still empties at 10 s and 20 s. The fix is central (`films/_engine`).
+- **C8-import, C13.** Both need the site registry and the dev server, or Canva. Both are import-time checks.
+- **AD-P5, C10.** Both are the art director's decisions.
+
+### Independent hunt: nothing new
+
+- **Facts.** Every wedding line and every save-the-date element equals the slate, character for character.
+  - "Conceição" is U+00E7 U+00E3, in NFC.
+  - 8 January 2028 is a Saturday.
+  - Neither page has a character beyond Latin Extended-B. `script_lines` is empty, and both pages are `lang="en"`.
+- **Type.**
+  - Both families loaded on every line.
+  - Nothing is tracked, and there are no small caps or faux caps.
+  - The figures are lining: "8", "2028", "4", "7:30". The colon in "7:30" sits on the figures.
+  - The smallest line is 40 px (about 14 px on the phone), and contrast is 6.3–12.0:1.
+- **Nothing is cut off.** The plinth is cropped by the card's foot by design. The grout cut through the names is the
+  concept.
+- **No AI tells.** At 100% and 300% there is no glow, gloss, sparkle or melted ornament.
+  - The border turns its corners on rosettes.
+  - The crazing reads as old glaze.
+  - The plinth reads as a quiet laterite course.
+- **Text-free art.** Both `.art.png` files are complete, calm pieces: the wall, the empty nameplate (or the empty date
+  tile) and the plinth. The cross tile stays in the art, above the wedding's zone, which starts at y 396.
+- **One hand.** Both cards share the wall, the plinth, the tile module, the washes, the brush and the two type
+  families.
+
+### Brief 6.4: sizes and safe areas
+
+- **Wedding.**
+  - Sizes: details 40 px, date 56 px, names 140 px.
+  - Every text box lies inside x 247–832 and y 289–1421.
+  - The names' ink (y 664–892) and the date's ink (y 1158–1208) are inside y 600–1300.
+  - The plate's inner rule is 3 px and its filete 8 px.
+- **Save-the-date.**
+  - Sizes: names 150 px; the title, the village and the note 40 px.
+  - The names' ink is at y 600–744, the top of the band.
+  - The date element's ink is at y 919–1203.
+  - Every text box lies inside x 221–859 and y 570–1439.
+  - The tile's rule is 4 px.
+
+### The films
+
+- **Main (29.667 s).**
+  - Frame 0 holds the cross tile, the names and the 56 px date.
+  - The blessing arrives at 1 s, the hosts at 2 s, the request and "son of" at 3 s, the parents at 4 s, and the
+    details by 5 s.
+  - The names ink again at 12 s, and the close holds the names and the date.
+  - The cross reads the same in every frame.
+- **Cut (16.333 s).**
+  - Frame 0 holds the names and the date tile.
+  - "Save the date" arrives at 1 s, "Siolim, Goa" at 2 s and "Invitation to follow" at 3 s, and the end is held.
+- **`film.json`.** Both carry the slate's block:
+  - `bilawal-chimes` in F, seed 163, a round arch;
+  - particles none on all four scenes;
+  - parallax 0, vignette 0, shimmer 0, text_blur 4, grain 0.02;
+  - the gold set to #2051a3.
+
+### design.json
+
+Complete, as in round 1, and I checked it against the slate again:
+- **Top level.** slug, title, kind, the concept (curly quotes, no hyphenated ranges), style MINIMAL, traditions
+  CHRISTIAN, region, the two fonts, and a palette whose paper, ink and accent equal the slate's.
+- **Both cards.**
+  - The headlines are as the slate gives them.
+  - The `site` blocks set ink #1b2d5a, soft #2051a3, accent #1b2d5a and accent2 #d5d1c8. The site uses `accent` for
+    the couple's names, so they get the card's own line ink.
+  - The textZones are 56 × 52 and 64 × 56, both over the 55 × 45 minimum.
+- **The film block** is complete, and `credits` is `[]`.
+
+### Open, not blocking (coulds)
+
+- **Art director.** Two decisions:
+  - the 3 × 3 date panel (C1's preferred fix, AD-P5) or the slate's single 480 px tile;
+  - the save-the-date's order and its bare top (C10).
+- **Import.**
+  - Run `npm run render:sample -- goan-azulejo` with the CHRISTIAN sample. If the invite line sits on the plate's
+    filete, lower the wedding zone's `y` by 0.5–1%.
+  - Run `canva-textcheck.cjs` on the grout-cut names (C13).
+  - Confirm that Crimson Pro is in Canva's font menu (the slate's note).
+- **Engine.** C14 (the card built three times) and C15 (a 1-bar close for cuts under 80 BPM).
+
+Memory: the session's memory held no notes, and none was used.
