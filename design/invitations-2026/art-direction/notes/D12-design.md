@@ -226,8 +226,9 @@ the kasavu has its own layer for it.
 - A11 figures: pass W/E. A12 mash-up: pass W/E (both motifs are Kerala Syrian Christian). A13 Western stand-ins:
   pass W/E (no doves, lilies, rings, bells). A14 pseudo-text: pass W/E (the Malayalam is live text).
 - A15 background blank: pass W/E (no arch, no four-sided ornament).
-- A16 wrong facts: pass W/E (16 October 2027 and 11 September 2027 are Saturdays, computed; "at 11 am", "at 10.30 am";
-  no numeric dates, no "onwards").
+- A16 wrong facts: pass W/E (16 October 2027 and 18 September 2027 are Saturdays, computed; "at 11 am", "at 10.30 am";
+  no numeric dates, no "onwards"). The Manasammatham's date is 18 September 2027 by the art director's ruling AD1 of
+  7 December 2026 (`D12-fixes.md`); the card was built with 11 September 2027.
 - A17 boilerplate: pass W/E. A18 template furniture: pass W/E.
 - A19 type effects: pass W/E (no shadow, outline or glow; the sandal plate is opaque, square, full-bleed and carries the
   paper's tooth: a printed plate, not a translucent rounded box).

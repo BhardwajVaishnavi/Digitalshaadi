@@ -180,3 +180,181 @@ all five names lines**
 - **Fix.** At import, record both in each affected card's canva.json `notes`, as `tools/CANVA.md` asks for spacing
   differences. Keep `fix_in_canva` for misread characters only, and check there that the visarga in नमः comes through as
   U+0903, not as a colon. Correct the two gaps in the Canva design only with the user's approval.
+
+## Art director's rulings (7 December 2026)
+
+Verifier of the ruling (adversarial, independent of the finisher), 7 December 2026, 04:24–04:36 UTC. I changed nothing in the
+design or film folders except the renders and film files that the two tools regenerate. Scratch scripts, crops and measurements
+are in `work/S09/adv/` in the scratch folder: `geom.cjs`, `pdiff.cjs`, `edge.cjs`, `air.cjs`, `words.cjs`, `ink.cjs`, `crops.cjs`
+and the crops they wrote. `old0218/` holds the pre-ruling `swatchbook.js` (git 93ac487), and `fin0414/` holds the finisher's renders.
+
+### Verdict: PASS. AD1 is in and done well, and no must remains.
+
+- **In the source, exactly as ruled.** `KS.FN.wedding.tape = { dy: 12 }` and `KS.FN.sangeet.tape = { dx: [34, 43], dy: [15, 9] }`,
+  and the two comments above them now state the new measures.
+  - It is the only change in the design folder since the verified snapshot. From git 93ac487 to HEAD only `assets/swatchbook.js`
+    changed, and the working tree is clean.
+- **In the render:**
+  - no tooth tip shows above any of the ten tapes;
+  - the cloth's corners stay covered;
+  - the invocation keeps 29.0 px of air above the left tape;
+  - the haldi, mehendi and reception tapes are unchanged.
+- **Render.** `render-design.cjs` with PDFs ran 04:24–04:26:51.
+  - 0 problems. The only warnings are the four box-only "title and invite/hosts overlap … × 25 px" warnings, as before.
+  - `check.json` is identical to the 02:18 one.
+  - All 15 PNGs are pixel-identical to the finisher's 04:14 render.
+- **Film.** `make-film.cjs --contact-only` finished at 04:32:58: 63.0 s and 21 bars, with `warnings: []` and no warning line in the log.
+- **What remains** is two coulds carried over from section 4: V2 for the art director and V3 for the Canva importer. AD1 adds nothing.
+
+### AD1, checked
+
+**Geometry, from the design's own code** (`geom.cjs`).
+- The script loads `craft.js` and `swatchbook.js` in node and rebuilds:
+  - each card's seeded pinked outline, turned about the swatch centre as the SVG `rotate` turns it;
+  - both tape polygons, with their seeded end cuts, at ±4°.
+- "Cover" is the least distance from a tape's top edge down to the cloth, over the edge's whole span. A negative cover means
+  cloth shows above the tape.
+- The script also rasterises the cloth and the tape at 16× around each tape. Any exposed cloth that is not joined to the rest of
+  the cloth counts as a detached speck.
+- It was run on the pre-ruling script and on today's:
+
+| Tape | dy | Least cover | Tips above the tape | Detached cloth (16×) | Tape's highest point | Corner: under the top edge / above the bottom edge |
+|---|---|---|---|---|---|---|
+| wedding, left | 18 → 12 | −2.04 → **3.95 px** | 3 → 0 | 3 → 0 | y 213.98 → 207.98 | 0.69 → 6.69 px / 29.31 px |
+| wedding, right | 18 → 12 | −3.39 → **2.57 px** | 4 → 0 | 3 → 0 | y 219.99 → 214.00 | 1.07 → 7.04 px / 28.96 px |
+| sangeet, left | 17 → 15 | −0.24 → **1.75 px** | 1 → 0 | 2 → 0 | y 140.76 → 138.76 | 2.74 → 4.74 px / 31.26 px |
+| the other seven | 9 (unchanged) | 5.08–7.33 px, unchanged | 0 | 0 | unchanged | 9.6–12.9 px under the top edge |
+
+- These numbers agree with the finisher's table to 0.01 px.
+- The sangeet's left tape now lies 2.76 px inside the mount's top edge (the ruling says "about 2.9 px") and 8.47 px inside its
+  left edge. Both sangeet tapes stay on the ivory.
+
+**In the render.**
+- **Pixel diff against the 02:18 renders** (the finisher's copies in `work/S09/ad/before/`):
+  - The wedding differs only inside x 110–205, y 207–256 and x 546–642, y 214–262.
+  - The sangeet differs only inside x 137–230, y 138–183.
+  - Those are the three changed tapes.
+  - The haldi, mehendi and reception `.art.png` are pixel-identical, and so are the mehendi and reception `.full.png`.
+  - The haldi `.full.png` differs only on the edges of its three Eczar lines, as the finisher recorded. Its art is identical,
+    and today's render reproduces the 04:14 render exactly.
+- **The band along each tape's top edge** (`edge.cjs`):
+  - The band runs from 3.5 px above the edge to 0.5 px below it, over the edge's span.
+  - Each pixel is compared with the line between the page colour above (the board, or the sangeet's mount) and the linen.
+  - Before: crimson pixels up to 292 and 299 from that line above the two wedding tapes (13 and 36 pixels over 20), and a pink
+    pixel at 45 at (219, 146) on the sangeet.
+  - Now: the worst pixel on all ten tapes is 9.7 on the light boards and 4.5 on the mount. That is board grain and weave, and no
+    pixel is over 20.
+- **8× crops of the inner ends of all ten tapes**, with before and after for the three changed ones (`c1-inner-ends-8x.png`):
+  - no tip shows above any tape;
+  - beside each inner end the teeth are whole and joined to the cloth.
+- **4× crops of the three changed tapes, whole** (`c3-changed-tapes-4x.png`): each crosses its corner with linen above the cloth,
+  and no cloth shows at a corner.
+- **The PDF proofs**, rasterised at 768 dpi (8×) at the three changed inner ends (`c4-pdf-inner-ends-8x.png`): the same result,
+  so the print proof is clean too.
+
+**The wedding's invocation.**
+- Its ink (the full render minus the art) is rows 145–178, x 144–395.
+- The left tape's highest point is its raised outer corner, y 207.98 at x 116.7. The render's first linen row is 208.
+- So the air is 29.0 px, as the ruling asks. Directly under the ink (column 146) it is 31.1 px.
+- The right tape's top is at y 214, to the right of the invocation's last glyph.
+- At 2× in context (`c2-wedding-top-2x.png`), the line has clear air, and the tapes cross the corners with a small lip, as on the
+  other pages.
+
+### Must hunt on the changed cards (wedding, sangeet)
+
+What I looked at:
+- both full cards (`full-wedding-sangeet-50.png`);
+- both phone renders at 390 px (`phone-wedding-sangeet.png`);
+- both `.art.png` (`art-wedding-sangeet-40.png`);
+- the Devanagari at 2× (`c5-deva-2x.png`);
+- the top strip of all five pages at 1:1 (`c6-five-tops-1.5x.png`);
+- the crops above.
+
+Findings:
+- **Words.** `words.cjs` compares the QA text of all five cards with `slate.json` S09.
+  - Every date, time, venue and address line is the slate's, verbatim, with U+00B7 and U+2019 where the slate has them.
+  - The weekdays are recomputed: Thursday 9 December to Monday 13 December 2027.
+  - The hosts and both parents' lines are the words in the slate's `people` block.
+  - The sangeet's dress line is the slate's note.
+  - All eight Devanagari lines match `script_lines` code point for code point. For example:
+    - the invocation: 0965 0020 0936 094D 0930 0940 0020 0917 0923 0947 0936 093E 092F 0020 0928 092E 0903 0020 0965;
+    - संगीत संध्या: 0938 0902 0917 0940 0924 0020 0938 0902 0927 094D 092F 093E.
+- **Fonts.**
+  - Every line is Eczar or EB Garamond, with `fontLoaded: true`. No line is tracked.
+  - The invocation is `lang="sa"`, and the other Devanagari lines are `lang="hi"`.
+  - The two PDFs embed only Eczar, EB Garamond Regular and EB Garamond Italic.
+- **Shaping.** At 2× all of these are correct, with no dotted circle: श्री, नमः (two-dot visarga), ॥, शुभ विवाह, दर्शनाभिलाषी
+  (reph), समस्त (स्त), राय परिवार and संगीत संध्या (anusvara, ध्य).
+  - pdftotext splits संगीत संध्या at the anusvara. That is an extraction quirk of the PDF's Type 3 Eczar. The card's text and
+    its shaping are right.
+- **Phone.**
+  - Every line reads at 390 px, including the 34 px lines (about 12 px on the phone).
+  - The tapes read as two small linen strips over the corners.
+- **Nothing is cut off.** The QA reports `clipped: false` on every line.
+- **Art.** Each `.art.png` is the board with its tipped-on swatch (on the sangeet, the mount) and clear board where the text was:
+  complete and calm.
+- **One hand.**
+  - At 1:1 the five pages carry the same tape, laid the same way at ±4° across each top corner.
+  - The wedding's 6 px lip, against 9 px on the other pages, does not read as a difference.
+- **AI look.** Nothing looks generated.
+  - The change moves two strips of drawn linen, by 6 px and 2 px.
+  - The specks it removes were the only detached marks on the pages.
+
+### Film, brief 6.4 and the site block
+
+**Contact sheet** (63 frames, looked at).
+- Frame 0 is the wedding poster: the swatch, Ishita & Utkarsh, and Sunday, 12 December 2027.
+- The invocation is in at 1 s.
+- The pages change by fades, in the slate's order: mehendi, sangeet, haldi, wedding, reception.
+- The close holds the names and the date to 62 s.
+- Nothing is cut off outside the fades.
+- My run's files match the finisher's 04:20 run, which came after the 04:14 source change:
+  - `film.json`, `beats.json`, `index.html`, every `layers.json` and every layer PNG are byte-identical;
+  - the contact sheet is pixel-identical.
+- The film's swatch layers carry the new tapes:
+  - on the wedding, the swatch layer starts at row 208 over the left tape and row 214 over the right;
+  - the board and swatch layers recompose to each card's `.art.png` within 3 levels.
+
+**§6.4 on the changed cards.** Measured from the film's own text layers, placed by `layers.json` (`ink.cjs`):
+
+| Card | Date | Time / venue | Names | Rule | All text ink | Names / date inside y 600–1300 |
+|---|---|---|---|---|---|---|
+| wedding | Eczar 44 px | EB Garamond 44 px | 104 px | 3 px | x 143–933, y 145–1697 | 991–1072 / 1254–1297 |
+| sangeet | Eczar 44 px | EB Garamond 44 px | 80 px (the hero is the 104 px title) | 3 px | x 144–754, y 802–1420 | 1056–1119 / 1203–1246 |
+
+- All text is inside x 72–1008 and y 144–1700, unchanged by AD1.
+- The wedding's invocation (at y 145) and family line (at y 1697) are tight but inside.
+
+**design.json.** The site blocks still fit the art.
+- The art changed only at y 207–262 on the wedding and y 138–183 on the sangeet.
+- That is far above the text zones:
+  - the wedding's zone (`{13, 36, 80, 53}`) starts at y 691;
+  - the sangeet's zone (`{13, 41, 80, 48}`) starts at y 787.
+- Inside both zones the `.art.png` is clear board. The worst pixels are 12 and 13 from the board colour, which is pulp grain.
+- The art above each zone ends at row 685 on the wedding and row 764 on the sangeet (its mount).
+- The site palettes are measured against the board, and the board did not change.
+- The film block is untouched.
+
+### What remains
+
+AD1 leaves nothing to fix. Two coulds from section 4 are still open, and neither blocks shipping:
+
+**V2 · could · art director (`slate.json` and `SLATE.md` §S09).**
+- The S09 entry has not changed in either file since the slate was verified (commit 5e47375, 23:39), so it still differs from
+  the build in the five places V2 lists:
+  1. the invocation at 44 px;
+  2. the catalogue voice at 40 px;
+  3. the haldi crop at 0.375×;
+  4. the sangeet's mount;
+  5. "Ishita & Utkarsh" on every function card.
+- It also differs in a sixth place, which the finisher found. The concept breaks the groom's parents as "son of Smt. Archana & /
+  Shri Devendra Tripathi". The card reads "son of" over "Smt. Archana & Shri Devendra Tripathi".
+- AD1 itself needs no slate change.
+- **Fix.** As in V2: the art director confirms or overrules each point, and brings the S09 text in `slate.json` and `SLATE.md`
+  up to date.
+
+**V3 · could · Canva importer (`canva.json`, written at import).** Unchanged.
+- **Fix.** At import:
+  - record the `.vis` margin (−0.18em) in the wedding's `notes`;
+  - record the `.amp` margins in the `notes` of all five names lines;
+  - check that the visarga in नमः arrives as U+0903, not as a colon.

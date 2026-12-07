@@ -11,7 +11,8 @@ Outcome:
   - C6 is fixed except its height target, which is declined (a reef knot cannot be that shallow; see Declined).
   - C7 is measured and goes to the AD. Its first step (the copper) is done through C3. The five leaves wait for the
     AD, because the slate says two.
-- The coulds C16, C17, W3 and W5 are applied. W4 is a slate fact, so nothing changes until the AD rules.
+- The coulds C16, C17, W3 and W5 are applied (C16 was withdrawn in round 2: see V1). W4 is a slate fact, so nothing
+  changes until the AD rules.
 - The renders, the PDFs and the film contact sheet are current (see Checks).
 
 Files changed:
@@ -44,6 +45,9 @@ The invocation's characters are the slate's: ॥ श्री गणेशाय
 - The space before the closing ॥ is now U+200A (a hair space).
 - A hair space also follows the opening ॥'s word space.
 - नमः still ends in U+0903, the visarga.
+
+**Round 2 correction (V1).** That was wrong: a hair space is a character, so the line was no longer the slate's string.
+Round 2 restores the slate's characters and keeps the same spacing in CSS.
 
 ### Fixed
 
@@ -298,6 +302,10 @@ It is still "a bow with two latkans", as the slate words it. Crop: `fin/f-rec-1.
 - The space before the closing ॥ is a hair space, and a hair space follows the opening ॥'s word space. At 300% the
   two sides balance (`fin/f-wed-inv.png`).
 - No inline margin is left for Canva to drop. नमः keeps U+0903.
+- **Round 2: withdrawn (V1).** The hair spaces broke ground rule 2 (the slate's characters, one for one), and they could
+  not reach Canva anyway: Canva re-sets the line from `full.png`'s pixels. The line is the slate's string again, with
+  the same spacing set by a span's margins. C16's first option, a check after import, is now in the Canva hand-off
+  (Round 2, For other roles).
 
 **C17 (could): the parents' line break.** The line now reads "son of Smt. Anita" / "& Shri Pramod Srivastava".
 
@@ -427,3 +435,157 @@ five, the fan is W1's (−150°, −120°, −90°, −60° and −30°, the upr
    - a 30% contact shadow on the haldi.
 
    `palette.notes` names only #3f6b2a for the leaves; the underside #6f8f4a is new.
+
+## Round 2 (7 December 2026, UTC)
+
+Inputs: `S02-verify.md`, round 1 (V1-V3).
+
+Outcome:
+- V1 (must) is fixed. The invocation is the slate's string again, character for character, and it looks exactly as
+  before.
+- V2 (should) is fixed with the verifier's preferred call. The doob leans in at the base of the left leaf, and no
+  central stem stands up.
+- V3 (could) is applied. The mehendi site accent is #f6c46e.
+- Nothing is declined. The render ends with 0 problems, and the film contact sheet is current (see Checks).
+
+Files changed:
+- `wedding.html`: the invocation line (V1), and an HTML comment above it that says why its span carries margins.
+- `assets/kalava.js`: the `KK.doob` call in `KK.kalashWind` (V2), and the function's comment.
+- `haldi.html`: its script comment (V2).
+- `design.json`: `cards[2].site.palette.accent` (V3).
+- In the film folder, `make-film.cjs --contact-only` rewrote the exported cards and `out/contact.png`. `film.json` is
+  unchanged.
+
+No slate fact or script line changed. Round 1's C16 entry and its note on the invocation are updated above.
+
+### Fixed
+
+**V1 (must): the wedding invocation.**
+- The line is now the verifier's markup: `॥ <span style="margin:0 -.1978em 0 .0625em">श्री गणेशाय नमः</span> ॥`.
+  Its text is the slate's string, and the spacing lives in the span's margins:
+  - the left margin (.0625em, 2.75 px, Tiro's hair space) adds a hair after the opening ॥'s word space;
+  - the right margin (−.1978em, −8.70 px) takes the word space before the closing ॥ (.2603em, 11.45 px) down to a
+    hair.
+- The code points, read from the live DOM by `fin2/domtext.cjs`, which does not collapse white space:
+  - slate: `0965 0020 0936 094D 0930 0940 0020 0917 0923 0947 0936 093E 092F 0020 0928 092E 0903 0020 0965`;
+  - card: the same.
+  - No U+200A, and no other invisible or format character, is left on any of the five cards.
+- The glyph positions in the page (the verifier's `invgap.cjs`, run before and after the change):
+
+  | Position | Round 1 (hair spaces) | Now |
+  |---|---|---|
+  | The opening ॥ ends | x 405.39 | 405.39 |
+  | श्री starts | 419.56 | 419.58 |
+  | The visarga ends | 671.88 | 671.88 |
+  | The closing ॥ starts | 674.61 | 674.61 |
+  | The line | 374.41-705.59 | 374.41-705.59 |
+
+- The render confirms it:
+  - `wedding.full.png`, `.art.png` and `.phone.png` are pixel-identical to round 1 (0 pixels differ);
+  - so the balance approved at 300% is kept: 19 px of clear paper after the opening ॥, 20 px before the closing ॥.
+- The film carries it unchanged. Every wedding frame of the new contact sheet is pixel-identical to the verifier's: the
+  poster (0-9 s), the wedding scene (36-45 s) and the close (54-63 s).
+- The wedding PDF embeds only Tiro Devanagari Sanskrit and Bodoni Moda, and its text layer gives the slate's code
+  points.
+- The HTML comment above the line says why the margins are there, and not to put hair spaces back.
+- C16's first option, a check after import, is in the Canva hand-off below.
+
+**V2 (should): the doob in the haldi kalash.**
+- `KK.kalashWind` now calls `KK.doob(cx - 1, ys, -118, { length: 75, bend: 8, seed: 5, ...(lv.doob || {}) })`. It was
+  `KK.doob(cx + 3, ys, -95, { length: 150, ... })`.
+- The sprig is half as long and leans 28° off upright, toward the left leaf:
+  - its blades show above the left leaf's upper edge, near the mouth;
+  - nothing stands straight up between the two leaves;
+  - the old upright stem (up to y 1152, at x 514-558) is gone. The render changed only inside x 477-555, y 1150-1336.
+- It is exactly what the verifier tested: `haldi.full.png`, `.art.png` and `.phone.png` are pixel-identical to
+  `verify/v2test/haldiB.*`.
+- I looked at the mouth before and after at 1:1, the whole kalash on the phone render, and the sprig at 200%
+  (`fin2/f2-check1.png`):
+  - At 1:1 the blades read as grass tucked in at the leaf's base, not as a jagged leaf edge.
+  - On the phone render two mango leaves fan from the mouth, with no central shoot. The seedling silhouette is gone.
+  - The film's haldi frames (27-35 s, `fin2/f2-film-haldi.png`) read the same way.
+- The comments in `kalava.js` and `haldi.html` now say where the doob is, and why no stem stands up between the leaves.
+- The site zone is unaffected, because it ends at y 998. The hue shares barely move (see Checks).
+- Five leaves (pancha pallava) remain the AD's fuller answer (point 9).
+
+**V3 (could): the mehendi site accent.**
+- `cards[2].site.palette.accent` is now #f6c46e (it was #f2b65a): the same saffron (hue 38° against 36°), a little
+  lighter.
+- Against the art inside its zone, at text scale (a 6 px blur):
+
+  | Colour | Median | p99 | Brightest patch |
+  |---|---|---|---|
+  | #f2b65a (before) | 4.71 | 4.56 | 4.49 |
+  | #f6c46e (now) | 5.28 | 5.12 | 5.04 |
+
+- Every site colour on the five cards is now 4.81:1 or more on its brightest patch.
+- The site pack carries the new accent, and the import dry run passes (see Checks).
+
+### Declined
+
+None.
+
+### Checks
+
+**Renders.**
+- `render-design.cjs` with PDFs gives **0 problems and 12 warnings** (exit 0). The warnings are the same 12 line-box
+  overlaps as in round 1, which C9 accepts.
+- Every wedding output is pixel-identical to the verifier's render. So is the art of the mehendi, the sangeet and the
+  reception.
+- The haldi changed only inside x 477-555, y 1150-1336 (the doob).
+
+**Text.** `fin2/domtext.cjs` reads every `.tx` from the live DOM and compares it code point by code point.
+- The five script lines equal the slate, with `lang` sa and hi as the slate gives. The reception's line break stands
+  for the slate's space, as before.
+- All 20 event facts (date, time, venue and address on five cards) and both host lines equal the slate.
+- No card carries an invisible or format character (U+00A0, U+200A-U+200F, U+2060, U+FEFF and the like).
+- The weekdays are right: 18-22 January 2028 run Tuesday to Saturday.
+
+**Film.**
+- `make-film.cjs --contact-only` gives **63.0 s**, 20 bars at 80 bpm, and `"warnings": []`. `film.json` is unchanged.
+- Against the verifier's contact sheet, only the frames at 27-35 s (the haldi scene) differ. Every other frame is
+  pixel-identical.
+
+**Site.**
+- The zones hold only paper grain, at most 74 summed over the three channels (on the wedding's ivory). No cord or art
+  lies inside any zone.
+- I built the site pack for S02 alone in scratch and ran `npm run templates:import -- <pack> --dry-run`: 1 added, 0
+  errors, 0 warnings. The mehendi scene carries #f6c46e.
+
+**The haldi's hue shares** (the verifier's `measure.cjs`): 8.43% outside 20-60° (it was 8.46%) and 1.05% green (it was
+1.08%), because the doob is smaller.
+
+**What I looked at.**
+- `out/sheet.png` and `out/sheet-phone.png`.
+- `fin2/f2-check1.png`:
+  - the haldi's mouth, before and after, at 1:1;
+  - the kalash on the phone render, before and after;
+  - the new sprig at 200%;
+  - the invocation at 300%.
+- `fin2/f2-film-haldi.png`: the film's haldi frames, 27-35 s.
+- The scratch folder is `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/S02/fin2/`.
+
+**Noticed, not changed.** The invocation's ink sits 6 px right of the card's centre (ink x 389-702, centre 545.5).
+- The cause is the ॥ glyph, which carries its ink at the right of its advance: about 14.5 px of side-bearing on its
+  left, about 3 px on its right.
+- The other lines are centred within 1.5 px, and the italic names within 4.5 px.
+- It is pixel-identical to what round 1 and the verifier approved, and it is not a finding, so I left it.
+- If the verifier wants it changed, `padding-right:12px` on the invocation's div centres the ink at 539.5 without
+  touching a character.
+
+### For the art director (round 2)
+
+Round 1's points 1-8 and the verifier's points 9 and 10 stand, with two updates:
+- **Point 2, the slate's wording for the haldi.** The doob no longer stands between the leaves: it leans in among the
+  base of the left leaf. If the AD keeps two leaves, the wording would be "two mango leaves standing in the kalash’s
+  mouth, with a doob sprig among them".
+- **Point 4, the haldi hue guard.** The figures are now 8.43% outside 20-60° and 1.05% green.
+
+### For other roles
+
+- **Canva import.** This is C16's first option, moved here from the source by V1. Canva re-sets the invocation from
+  `full.png`'s pixels. After import:
+  - check that नमः ends in the visarga (U+0903), not a colon;
+  - check the gap before the closing ॥. On the card the two gaps are equal: 19 and 20 px of clear paper beside the
+    ink. Set with plain word spaces, the closing gap opens to about 29 px against about 16 px for the opening one, so
+    tighten it to match.

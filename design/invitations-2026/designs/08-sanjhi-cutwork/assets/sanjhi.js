@@ -21,7 +21,7 @@
  * haldi's SJ.marigolds (two compact bushes of frilled genda heads and pinnate leaves); the mehendi's SJ.parrots
  * (two rose-ringed parakeets on a henna shrub); the sangeet's SJ.moon (the full moon, its paper face held in a cut
  * ring of 22-sided near-circles, +-1.5 px, with two linked maria, risen over the Yamuna and its column of light);
- * and the reception's SJ.diyas (five diyas, three and two, on the stone steps of a ghat under its chhatri), all
+ * and the reception's SJ.diyas (five diyas, three and two, on the stone steps of a ghat beside its chhatri), all
  * cut from the same primitives. An object that cannot fit a piece leaves it out and names it in SJ_CHECK.missed.
  *
  * Primitives (each returns hole polygons, arrays of [x, y]): SJ.leaf, SJ.slit, SJ.sunburst, SJ.flower5,
@@ -1231,7 +1231,7 @@
     G.forbid = null;
   };
 
-  // ------------------------------------------------------------------ mehendi: two parrots on a henna sprig
+  // ------------------------------------------------------------------ mehendi: two parrots on a henna shrub
   // A rose-ringed parakeet (tota) in profile, drawn facing right with its body upright over the perch at (0, 0), then
   // turned and set: a round head with a keyhole eye (the paper eye joined by a channel to the bridge behind the
   // beak), the big hooked beak, the breast, the folded wing in two cells (coverts and flight feathers) and the long
@@ -1359,7 +1359,7 @@
 
   // ------------------------------------------------------------------ sangeet: the full moon over the Yamuna
   // The moon rising over the Yamuna: the moon is the sheet itself, a paper disc held inside a cut ring (both its
-  // edges 22-sided near-circles, +-1.5 px) by six bridges, with its seas cut in its upper left as three linked
+  // edges 22-sided near-circles, +-1.5 px) by six bridges, with its seas cut in its upper left as two linked
   // irregular maria (the hare of शशांक) and the rest of its face left whole; under it the river, rows of wavy slits
   // that give way below the moon to a broken column of short straight slits, the path of its light.
   // one cell of a ring between bridges centred on angles t0 and t1 (t1 > t0, less than half a turn apart)

@@ -448,3 +448,126 @@ timeline open 3 / Mehendi 3 / Sangeet 3 / Gaye Holud 3 / Biye 4 / Bou Bhaat 3 / 
     - To keep the dab, the tested alternative is to turn the fish to swim out, as on the Gaye Holud (in `fishPair`,
       `F(4, 0)` and `deg: PJ.fieldFore.deg`: the verifier's cell B4).
     - The wing fish would then no longer face each other.
+
+## Art director's rulings (7 December 2026)
+
+Input: one ruling, AD1 (S03 verify C15, a could, now a ruling). The art director has updated the slate to match:
+`slate.json` (S03, `concept`) and `SLATE.md` now quote the line as “son of Smt. Sharmila / & Sri Tapas Ghosh”.
+
+Outcome:
+- AD1 is applied as written, in one line of `wedding.html`.
+- One of the ruling's checks could not be applied as written. It asks the two lines to centre on x 540 ± 2.5 px, but this
+  card's text axis is x 618. They were checked on x 618 ± 2.5 px instead, and they pass (see below).
+- Nothing else changed: no other element, size, position, colour or drawing, no `design.json` field, and no slate fact or
+  script line.
+- The render ends with 0 problems and 0 warnings, and the contact sheet is current, with no warnings (see Checks).
+
+Files changed:
+- `wedding.html` line 37, the only source change.
+- `out/`, re-rendered with PDFs.
+- `films/03-lal-mejhe/`, rewritten by `make-film.cjs --contact-only`. Only `cards/wedding/T7-parents.png`,
+  `cards/wedding/layers.json` and `out/contact.png` changed; everything else came out byte-identical.
+
+### AD1: the groom's parents break before the ampersand (applied)
+
+- Before: `son of Smt. Sharmila &amp;<br>Sri Tapas Ghosh`, which read “son of Smt. Sharmila & / Sri Tapas Ghosh”.
+- After: `son of Smt. Sharmila<br>&amp; Sri Tapas Ghosh`, which reads “son of Smt. Sharmila / & Sri Tapas Ghosh”.
+  - That is the slate's new quote, character for character.
+  - Joined, the two lines are still “son of” followed by `people.groom_parents`.
+- The element is unchanged: class `tx it` (Fraunces 9pt Soft italic, 40 px, line-height 1.2), `data-role="parents"`,
+  `data-group="3"` and `top:1112px`.
+
+The two lines, measured by a DOM probe (advance boxes) and on the render (ink is `full.png` minus `art.png`):
+
+| | Before | After |
+|---|---|---|
+| Line 1 | “son of Smt. Sharmila &”: box 406.7 px wide, ink x 415–822, ink centre 619.0 | “son of Smt. Sharmila”: box 370.6 px, ink x 433–801, ink centre 617.5 |
+| Line 2 | “Sri Tapas Ghosh”: box 289.5 px, ink x 474–760, ink centre 617.5 | “& Sri Tapas Ghosh”: box 325.5 px, ink x 455–778, ink centre 617.0 |
+
+- **Inside the text column.** Both lines lie in the bare floor's column (x 228–1008), at least 205 px clear of either
+  side. They also lie inside the card's widest line, the invitation (ink x 301–935).
+- **Centred.** The box centres are 618.0, and the ink centres 617.5 and 617.0: inside x 618 ± 2.5. The card's other
+  lines measure 617.0–620.0 by ink.
+- **The line count is unchanged.**
+  - There are still two lines. The element is 96 px tall (y 1112–1208), with line boxes at y 1111–1160 and 1159–1208.
+  - The ink still runs y 1121–1157 and 1167–1207. That keeps 32 px of clear floor below Anirban (whose ink ends at
+    1088) and 41 px above the date (whose ink starts at 1249).
+  - The date, time and venue pixels are unchanged.
+- **Shape.**
+  - The first line (369 px of ink) no longer runs wider than “Anirban” (380 px); before, it ran to 408 px.
+  - The two lines now differ by 45 px, not 121.
+  - The second line opens on the same italic ampersand as the hosts' line, “Smt. Mitali & Sri Prabir Basu”.
+
+### The check on x 540: run on the card's axis, x 618 (could not be applied as written)
+
+- The ruling asks that both lines centre on x 540 ± 2.5 px. x 540 is the middle of the card, but S03 centres its text in
+  the bare floor to the right of the alpana: `.tx{left:156px; right:0}`, so the axis is x 618 (`S03-design.md` §1.1).
+- Every line on the wedding card centres on x 618: box centres 617.99–618.00, ink centres 617.0–620.0. The QA boxes
+  agree (the hosts: 357 + 522/2 = 618).
+- Measured from x 540, the two lines sit at +77.5 and +77.0 px, like every other line on the card (+77 to +80).
+- Centring them on x 540 would mean changing the element's own style (`left`, `right`), which the ruling keeps
+  unchanged. They would then sit 78 px left of the lines above and below them.
+- So the check was run on x 618 ± 2.5 px, the closest version that keeps the element and the card's axis. It passes
+  (above).
+
+### Checks
+
+**Renders**
+- `render-design.cjs` with PDFs (04:24 UTC): 0 problems and 0 warnings on all five cards, exit 0.
+- The QA reads the parents element as two lines, `son of Smt. Sharmila\n& Sri Tapas Ghosh`:
+  - box x 433, y 1111, 371 × 97 (was x 415, 407 × 97);
+  - the font loaded, contrast 7.39:1 (6.98:1 at the worst pixel), nothing clipped.
+- The measured text zones are unchanged on all five cards (the wedding's is 26/6/63/68).
+- These are byte-identical to the round-2 renders: `wedding.art.png`, and the `full`, `art` and `phone` PNGs of the Gaye
+  Holud, the Mehendi, the Sangeet and the Bou Bhaat.
+- `wedding.full.png` differs in 11,925 px, all inside x 415–822, y 1121–1207: the parents' two lines. `wedding.phone.png`
+  differs in 3,697 px, all in the same lines (card x 407–831, y 1113–1216).
+- The PDF's text layer reads “son of Smt. Sharmila” over “& Sri Tapas Ghosh”.
+- **The site block stands.**
+  - The measured text zone did not move, and `wedding.art.png` is unchanged.
+  - The wedding's textZone in `design.json` (x 27, y 9.5, w 68, h 68: x 292–1026, y 182–1488) holds the new lines and
+    no drawing.
+  - `design.json` is unchanged.
+
+**What I looked at**
+- The whole wedding card and its phone render, once each.
+- `crops-parents.png`, before and after:
+  - the parents' lines at 2×;
+  - the block from Anirban to the venue at 1:1;
+  - the phone render's pixels of that block at 3×.
+- `film-parents.png`:
+  - the contact frames at 3, 4, 5, 8, 36, 37, 40 and 44 s, at 4×;
+  - the film's parents layer on the floor at 1:1, before and after.
+
+**Film**: the live `films/make-film.cjs --contact-only` ran at 04:26–04:27 UTC. Nothing was run in `films-next/`.
+- It gives 63.0 s, 21 bars at 84 bpm and khamaj-bansuri, with the timeline open 3 / Mehendi 3 / Sangeet 3 / Gaye Holud 3
+  / Biye 4 / Bou Bhaat 3 / close 2, and `warnings: []`.
+- Text layers per card are unchanged: wedding 11, Mehendi 8, Sangeet 9, Gaye Holud 8, Bou Bhaat 12.
+- The wedding still holds for 8 s (214 characters: the break moves no character).
+- `film.json`, `beats.json` and `index.html` are byte-identical, and so is every wedding layer but one:
+  - `T7-parents.png` now carries the new break;
+  - it sits at x 399, y 1077, 439 × 165 (was x 381, 475 × 165), with the same top, height and centre (x 618.5).
+- 16 of the 63 contact frames changed, 3–8 s and 36–45 s, and only in the parents' block. Frame 0 (Srijita, the
+  butterfly, Anirban and the date) and the close are byte-identical.
+- What the frames show:
+  - on the open poster (3–7 s) and in the wedding scene (37–45 s), the line reads “son of Smt. Sharmila / & Sri Tapas
+    Ghosh” under Anirban, whole, with nothing doubled or cut off;
+  - at 36 s it is fading in;
+  - at 8 s the rosette wipe opens onto the Mehendi over it, as before.
+
+**Scratch**: `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/S03/ad/` holds:
+- `before/`: the round-2 renders, `wedding.html`, `design.json` and the film outputs;
+- the scripts `probe.cjs` (line boxes), `ink.cjs` (ink per line), `crops.cjs` and `filmcrops.cjs`;
+- the sheets `crops-parents.png` and `film-parents.png`, and `film.log`.
+
+### For the art director
+
+- AD1 closes C15 and settles point 9 of the round-1 list. Neither `slate.json` nor `SLATE.md` quotes the old break any
+  more.
+- The x 540 in AD1's check does not fit this card (see above). Moving the parents' lines, or the card's whole text
+  block, onto x 540 would need a new ruling.
+- AD1 did not change these, and they are still open from the earlier list:
+  - the slate's `concept` still sets the wedding's names at 130 px with a 300 px prajapati; the card has 120 px and
+    264 × 185 (point 1);
+  - `fonts.notes` still puts the date in the 144pt cut; the card uses the 9pt cut at 44 px (point 3);
+  - the craft system still speaks of trowel arcs at 2%, a black skirting band and conch spirals (points 4, 5 and 7).
