@@ -98,12 +98,18 @@ Malayalam, Telugu and Gujarati are not read: see "Limits").
   500, 34 px) came back on both sides as ‘II’ (two U+0049), with the Devanagari between them right, its
   visarga included; on the D18 wedding (Vesper Libre 40 px) as ‘||’ (two U+007C), and there the visarga of
   नमः came back as a colon too (7 December 2026). The same marks came through as U+0965 in Tiro Devanagari
-  Hindi at 34 px (S01) and in Tiro Devanagari Marathi at 44 px (D13), so it depends on the face. The text
+  Hindi at 34 px (S01), in Tiro Devanagari Marathi at 44 px (D13) and in Anek Devanagari at 44 px (the end
+  of Kabir's line on the D17 wedding), so it depends on the face. The text
   check reports the line; record it under `fix_in_canva` rather than retry, and read every ॥ code point by
   code point.
 - **Dropped lines.** A separation can drop a line it read correctly before (the S01 wedding's parents
   line, once, after an unrelated change at the top of the card). That is why every import is checked.
   The visarga came through correctly on the S01 wedding's 6 December import, so it is not a fixed rule.
+- **Marks kept in the art.** A lone mark can stay in the art instead of becoming text: the S04 wedding's
+  invocation ੴ (Tiro Gurmukhi 56 px, saffron), and the plum middle dot between शुभ विवाह and Wedding in the
+  D17 wedding's title (Anek Devanagari 56 px), whose line came back as two text boxes, one on each side of
+  the dot. The text check reports such a line as missing. Look at the thumbnail before taking it for a dropped
+  line: where the mark is drawn in place, nothing needs doing, so record it in `notes`, not `fix_in_canva`.
 - **Typography is Canva's nearest match.** The words come through exactly, but Canva sets them in its own
   font settings. Small caps from an SC cut (Cormorant SC) come back in roman or as tracked upper and lower
   case; lining figures come back old-style; a short line set under another (a city under a venue) can be
