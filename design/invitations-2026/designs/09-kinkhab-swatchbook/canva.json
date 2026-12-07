@@ -1,0 +1,15 @@
+{
+  "wedding": {
+    "design_id": "DAHdDRSkrXU",
+    "edit_url": "https://canva.link/xhfppue1zf9fahy",
+    "asset_id": "MAHdDJ0tHVA",
+    "folder": "WEDDING",
+    "title": "S09 Kinkhab Swatchbook · Wedding",
+    "text_ok": false,
+    "notes": "Imported 7 December 2026 at 13:44 UTC (first call of the window) from an upload at 12:46 UTC of out/wedding.full.png as rendered at 04:26 (a scratch render made before the upload came out byte-identical). canva-textcheck: every line is live text with its own spacing except the invocation, whose two double dandas came back as Latin capitals; see fix_in_canva and CANVA.md, ‘The double danda read as two capital I's’. Read code point by code point, the Devanagari came back with the card's own characters: श्री गणेशाय नमः between the marks, with the visarga of नमः as U+0903 and not a colon; the title शुभ विवाह (U+0936 U+0941 U+092D U+0020 U+0935 U+093F U+0935 U+093E U+0939); and the family's two lines दर्शनाभिलाषी and समस्त राय परिवार. The curly apostrophe of daughter’s came through as U+2019. Two spacing tweaks are CSS and do not travel: the -0.18em right margin on नमः, which closes the gap before the closing ॥, and the ampersand's margins in the names (0 .03em 0 -.03em). Seen on the thumbnail, not a text-check failure (CANVA.md, ‘Typography is Canva's nearest match’): the names Ishita & Utkarsh (Eczar 600, 104 px) come back in a similar heavy serif, with a plain roman & where Eczar's ampersand is the looped et form; EB Garamond (the hosts, the groom's parents, the time and the venue) comes back as a similar old-style serif, its italics (the request and ‘son of’) still italic; the Devanagari is set in a face close to Eczar. The brocade swatch, its pinked edges, the two tapes and the short crimson rule above the date are as on the card. Changes in Canva need the user's approval.",
+    "replaced": [],
+    "fix_in_canva": [
+      "॥ श्री गणेशाय नमः ॥ (the invocation, the first line, above the swatch: Eczar 500, 34 px, ink #2b1416, flush left at x 137, line box x 137–400 and y 138–199): Canva has ‘II श्री गणेशाय नमः II’, its text recognition having read each double danda ॥ (U+0965) as two Latin capital I's (U+0049 U+0049). Replace both with ॥ (U+0965), with the user's approval, and check they arrive in the Devanagari face rather than the Latin one; the words between them came through right."
+    ]
+  }
+}
