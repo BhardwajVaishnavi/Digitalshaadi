@@ -1,0 +1,13 @@
+{
+  "wedding": {
+    "design_id": "DAHdCiDQ1Mw",
+    "edit_url": "https://canva.link/8tkw5ht0gtknot8",
+    "asset_id": "MAHdCcrfIhQ",
+    "folder": "WEDDING",
+    "title": "D13 Paithani Shot Silk · Wedding",
+    "text_ok": true,
+    "notes": "Imported 7 December 2026 at 10:41 UTC (first call of the window) from an upload at 09:45 UTC of out/wedding.full.png as rendered at 03:42 (the collection critique left the card unchanged). canva-textcheck: every line is live text with its own spacing. Read code point by code point, the Devanagari came back with the card's own characters: the invocation ॥ श्री गणेश प्रसन्न ॥ (U+0965 … U+0965, with the conjuncts श्र, प्र and न्न) and the title शुभविवाह (U+0936 U+0941 U+092D U+0935 U+093F U+0935 U+093E U+0939), both in a Devanagari face close to the card's Tiro Devanagari Marathi. Seen on the thumbnail, not a text-check failure (CANVA.md, ‘Typography is Canva's nearest match’): the five italic lines (the hosts, the two lines of the request and the two lines of the groom's parents; Tiro Devanagari Marathi italic 36 px) come back upright; the names Ketaki & Omkar keep Yeseva One's shapes; the date, time and venue are set in a similar serif. Three spacing tweaks are CSS and do not travel: the -0.16em right margin on प्रसन्न (closes the gap before the closing ॥), the .08em before Joshi and the -0.04em kern after the O of Omkar. The paithani border, its peacocks and the short gold rule above it are as on the card. Changes in Canva need the user's approval.",
+    "replaced": [],
+    "fix_in_canva": []
+  }
+}
