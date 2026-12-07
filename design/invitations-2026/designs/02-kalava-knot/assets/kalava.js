@@ -464,9 +464,11 @@
   };
 
   // ---------------------------------------------------------------- a scene of strands
-  // Optional art per layer name: `under` is drawn before the cord and casts no shadow (the printed kalash and
-  // its leaves); `beneath` lies under the cord, inside its shadow and grain (the opened plies of a split cord);
-  // `extras` lies on top, inside the shadow (tassels, latkan caps, ghungroo). Without them the output is unchanged.
+  // Optional art per layer name: `under` is drawn before the cord and casts no shadow, but takes the cord's grain
+  // (the printed kalash and its leaves); `beneath` lies under the cord, inside its shadow and grain (the opened plies
+  // of a split cord); `extras` lies on top, inside the shadow and the grain (tassels, latkan caps, ghungroo). All of
+  // them share the cord's one grain filter (its seed and strength), so no fill on the card is left dead flat (A22:
+  // one paper, one grain; V4). Without them the output is unchanged.
   // Every under-crossing keeps the slate's 3 px gap each side of the over-strand, filled (inside the under-strand's
   // own outline) with the function's shade tone rather than the bare ground, so no over-strand wears a sticker
   // outline. A segment of the under-strand left with less than a quarter of its area showing is drawn in that shade
@@ -598,6 +600,7 @@
     const hs = G.hairs;
     for (const [name, L] of Object.entries(layers)) {
       const pre = `${prefix}-${name}-`;
+      const grained = (svg) => (svg ? `<g filter="url(#${pre}grain)">${svg}</g>` : '');
       L.runs.sort((a, b) => a.zc - b.zc || a.order - b.order);
       const body = L.runs.map((r) => {
         const hairs = [0, 1].map((p) => r.hairs[p] ? `<path d="${r.hairs[p]}" fill="none" stroke="${p ? col.saffronEdge : col.redEdge}" ` +
@@ -610,8 +613,8 @@
           (strays ? wrap(`<g fill="none" stroke-width="0.5" stroke-linecap="round" stroke-opacity="0.85">${strays}</g>`) : '');
       }).join('');
       out[name] = `<defs>${C.defs({ prefix: pre, grain: { seed: 31 + 10 * li++, strength: grain } })}` +
-        `${shadowFilter(pre + 'shadow', fn)}${(defs[name] || []).join('')}</defs>${under[name] || ''}` +
-        `<g filter="url(#${pre}shadow)"><g filter="url(#${pre}grain)">${(shades[name] || []).join('')}${beneath[name] || ''}${body}</g>${L.ends}${extras[name] || ''}</g>`;
+        `${shadowFilter(pre + 'shadow', fn)}${(defs[name] || []).join('')}</defs>${grained(under[name])}` +
+        `<g filter="url(#${pre}shadow)"><g filter="url(#${pre}grain)">${(shades[name] || []).join('')}${beneath[name] || ''}${body}</g>${L.ends}${grained(extras[name])}</g>`;
     }
     return out;
   };

@@ -589,3 +589,190 @@ Round 1's points 1-8 and the verifier's points 9 and 10 stand, with two updates:
   - check the gap before the closing ॥. On the card the two gaps are equal: 19 and 20 px of clear paper beside the
     ink. Set with plain word spaces, the closing gap opens to about 29 px against about 16 px for the opening one, so
     tighten it to match.
+
+## Round 3 (7 December 2026, UTC)
+
+Inputs: `S02-verify.md`, round 2 (V4).
+
+Outcome:
+- V4 (must) is fixed with the verifier's change, exactly as tested.
+- Nothing is declined.
+- The render ends with 0 problems, and the film contact sheet and the site pack are current (see Checks).
+- No flat area is left on any card.
+
+Files changed:
+- `assets/kalava.js`, in `KK.scene` only:
+  - the `grained` helper;
+  - the two replacements;
+  - the comment above the function.
+- In the film folder, `make-film.cjs --contact-only` rewrote the exported cards and `out/contact.png`. `film.json` is
+  unchanged.
+- The five HTML files and `design.json` are unchanged. No slate fact or script line changed.
+
+### Fixed
+
+**V4 (must): the drawn devices were dead-flat fills (A22).**
+- In `KK.scene`, after ``const pre = `${prefix}-${name}-`;``:
+
+  ```js
+  const grained = (svg) => (svg ? `<g filter="url(#${pre}grain)">${svg}</g>` : '');
+  ```
+
+  - `${under[name] || ''}` is now `${grained(under[name])}`.
+  - `${extras[name] || ''}` is now `${grained(extras[name])}`.
+  - This is the cord's own filter in the same layer, with the same seed and strength (0.12), and no new parameter. So
+    each layer still has one grain.
+- The comment above `KK.scene` now says that `under` casts no shadow but takes the cord's grain, and that `extras` lies
+  inside both the shadow and the grain.
+- What now takes the grain:
+  - haldi: the kalash, its two leaves, the doob and the lip (`under`, from `KK.kalashWind`);
+  - sangeet: the five ghungroo and their ring fronts (`extras`, from `KK.bells`);
+  - reception: the two latkans (`extras`, from `KK.bow`);
+  - mehendi: the three tassels and their whippings (`extras`, from `KK.braid`).
+- None of these builders applies a filter of its own, so nothing is grained twice.
+- The code equals the verifier's patched copy (`verify2/gtest/kalava-g.js`) line for line. Only the comment differs.
+  All 15 card renders (art, full and phone for each of the five cards) are byte-identical to the verifier's test
+  renders, so what ships is exactly what was tested.
+
+**What changed on the cards** (`.art.png` against round 2; `fin3/diff.cjs`):
+
+| Card | Pixels changed | Where | Largest change (summed) | Inside the site zone |
+|---|---|---|---|---|
+| Wedding | 0 | – | – | 0 |
+| Haldi | 80,977 | x 295–780, y 1157–1755 | 83 | 0 (zone y 211–998) |
+| Mehendi | 10,674 | x 421–647, y 613–791 | 30 | 0 (zone y 883–1728) |
+| Sangeet | 4,608 | x 405–676, y 695–766 | 32 | 0 (zone y 826–1786) |
+| Reception | 5,385 | x 472–597, y 1651–1810 | 34 | 0 (zone y 154–1478) |
+
+**The flat area** (the verifier's `flatinv` measure: 4 × 4 tiles with luminance sd under 0.05; `fin3/flat.cjs`). I
+also counted with no floor, that is every flat tile, not only colours with 8 or more:
+
+| Card | Round 2 | Now (with the floor) | Now (no floor) |
+|---|---|---|---|
+| Haldi | 78,320 px | 0 | 0 tiles |
+| Sangeet | 2,864 px | 0 | 0 tiles |
+| Reception | 656 px | 0 | 0 tiles |
+| Wedding, mehendi | 0 | 0 | 0 tiles |
+
+**The texture now.** I took the tiles that were dead flat in round 2 and measured the same tiles after
+(`fin3/tiles.cjs`). I compared them with the paper on the same card.
+
+| Card | Fill (round 2 colour) | Median tile sd now | Paper on the card | Mean colour now |
+|---|---|---|---|---|
+| Haldi | Copper body #9a4a26 | 2.45 | 1.99 | #9d4d27 |
+| Haldi | Shade #6e3218 | 3.19 | 1.99 | #723619 |
+| Haldi | Mouth band #4f200f | 3.70 | 1.99 | #542411 |
+| Haldi | Leaf #3f6b2a | 2.54 | 1.99 | #446d2b |
+| Haldi | Leaf underside #6f8f4a | 1.69 | 1.99 | #73914a |
+| Sangeet | Ghungroo #b8913a | 2.72 | 1.71 | #b38e3a |
+| Sangeet | Ghungroo dark #8a6a2a | 1.97 | 1.71 | #86682a |
+| Reception | Latkan cap #b8913a | 2.91 | 1.73 | #b38e39 |
+| Reception | Latkan cap dark #8a6a2a | 1.25 | 1.73 | #8a6929 |
+
+- None of the 5,115 formerly flat tiles (4,895 on the haldi, 179 on the sangeet, 41 on the reception) is still flat.
+- The fills now carry the same order of speck as the paper's tooth: felt, not seen. Their colours move by 5 or less
+  per channel, so `palette.others` still names them.
+- The cord and the paper measure exactly as before.
+
+**Edges.**
+- On the haldi, 238 changed pixels moved further than a grain speck can (0.29% of the changed pixels; a speck removes
+  at most about 16% of the ink). They lie:
+  - on the belly's outer edge at its widest;
+  - round the lip;
+  - on the turned rings;
+  - on the leaf and doob edges near the mouth;
+  - on the foot's bottom edge.
+- 134 went lighter and 104 darker. When a group is drawn through a filter, Chromium anti-aliases its edges a fraction
+  of a pixel differently. Nothing is clipped:
+  - no stroke is cut at the edge of the filtered area;
+  - the two such pixels nearest that edge are on the foot's bottom edge, at y 1754, and each went slightly darker (15
+    and 17 summed).
+- The mehendi, sangeet and reception have no such pixels. At 300% the edges look as they did.
+
+**What I looked at** (scratch `fin3/`):
+- `v4-haldi-300.png`, before and after at 300%:
+  - the lip, the neck and the wind: the speck now shows in the copper, the dark mouth and the band, and the wind's
+    contact with the neck is unchanged;
+  - both sides of the belly: same silhouette, now with tooth;
+  - the left leaf: the veins and midrib are unchanged, with a fine speck in the green.
+- `v4-devices-300.png`:
+  - at 300%, the ghungroo, which are no longer flat discs: the brass is specked like the cord beside it, and the slots,
+    crescents and ring fronts stay crisp, with nothing at the top of the rings clipped;
+  - at 300%, the latkan caps;
+  - at 200%, the mehendi tassels, unchanged to the eye.
+- `v4-phone-200.png`: the kalash, the ghungroo and the latkans on the phone renders look as before, with no moiré and
+  no colour shift.
+- `out/sheet.png`: the whole set reads as before.
+- The scratch folder is `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/S02/fin3/`.
+  Round 2's renders, `contact.png` and `film.json` are kept there in `before/` for the diffs.
+
+**S02-design.md no longer holds at A22.**
+- Its stage-2 self-review (line 658: "One cotton paper (seeds 22–25), and grain on the cord only") no longer describes
+  the suite. The kalash, its leaves and doob, the ghungroo, the latkans and the tassels now take the cord's grain too.
+  It is the same filter in the same layer, so it is still one paper, one grain.
+- The stage-1 line (line 308, the wedding alone: "one grain on the cord") still holds, because the wedding has no
+  `under` or `extras` and is unchanged.
+
+**Left as it is.** The frays at the cut ends (`L.ends`) stay outside the grain group, as V4 leaves them:
+- they are 0.8 px fibre strokes with no fill;
+- the flat check finds no flat tile on any card.
+
+### Declined
+
+None.
+
+### Checks
+
+**Renders.**
+- `render-design.cjs` with PDFs: **0 problems and 12 warnings**, exit 0.
+  - The warnings are the same 12 line-box overlaps as in rounds 1 and 2 (C9).
+  - Each card's QA content in `check.json` (problems, warnings and measured text zone) is identical to round 2.
+  - The five PDFs were rendered again.
+- The wedding's outputs are byte-identical to round 2.
+
+**Flat area.** 0 px on every card, with the verifier's floor and without it (see above).
+
+**Film.**
+- `make-film.cjs --contact-only`: **63.0 s**, 20 bars at 80 bpm, `bhupali-santoor`, `"warnings": []`. `film.json` is
+  unchanged.
+- The timeline is unchanged: open 0–9 s, mehendi 9–18, sangeet 18–27, haldi 27–36, wedding 36–45, reception 45–54,
+  close 54–63.
+- Frame by frame against round 2 (`fin3/cdiff.cjs`):
+  - the poster (0–8 s), the wedding scene (36–44 s) and the close (54–62 s) are pixel-identical;
+  - each function scene differs only inside its device's box, by at most 21 (summed) at contact-sheet scale:
+
+    | Scene | Device |
+    |---|---|
+    | 9–17 s | the tassels |
+    | 18–26 s | the ghungroo |
+    | 27–35 s | the kalash |
+    | 45–53 s | the latkans |
+
+- The contact sheet reads as before:
+  - frame 0 is the poster, with the names and the date;
+  - each scene's art is whole from its first frame;
+  - the text builds by group;
+  - the close holds on the names and the date.
+
+**Site.**
+- I built the site pack for S02 alone in scratch (`fin3/sitepack`). Its `manifest.json` is identical to round 2's,
+  and it carries the new art.
+- `npm run templates:import -- <pack> --dry-run`: **1 added, 0 errors, 0 warnings**.
+- Nothing changed inside any site zone, so round 2's contrast figures for the site colours stand.
+
+**Text.** The HTML files and `design.json` are unchanged, so every fact and script line stands as round 2 checked it
+code point by code point.
+
+### For the art director (round 3)
+
+Points 1–10 stand as written (round 1's 1–8, and the verifier's 9 and 10). V4 needs no ruling.
+
+### For other roles
+
+- **Canva import.** Import from the renders made in this round. The art of the haldi, mehendi, sangeet and reception
+  changed (outside every text zone).
+- Round 2's checks stand:
+  - नमः ends in the visarga (U+0903);
+  - the gap before the closing ॥ matches the opening one;
+  - the four titles arrive as live text runs;
+  - the figures are lining.

@@ -341,14 +341,17 @@ AD1 leaves nothing to fix. Two coulds from section 4 are still open, and neither
 
 **V2 · could · art director (`slate.json` and `SLATE.md` §S09).**
 - The S09 entry has not changed in either file since the slate was verified (commit 5e47375, 23:39), so it still differs from
-  the build in the five places V2 lists:
-  1. the invocation at 44 px;
-  2. the catalogue voice at 40 px;
-  3. the haldi crop at 0.375×;
-  4. the sangeet's mount;
-  5. "Ishita & Utkarsh" on every function card.
-- It also differs in a sixth place, which the finisher found. The concept breaks the groom's parents as "son of Smt. Archana & /
-  Shri Devendra Tripathi". The card reads "son of" over "Smt. Archana & Shri Devendra Tripathi".
+  the build in the five places V2 lists. In V2's order, the slate's words against the build:
+  1. the invocation "in Eczar at 44 px (y 150–200)"; the build sets it at 34 px, ink y 145–178;
+  2. the haldi crop (770,176)–(2370,1776), "shown at 600 px (0.375×)"; the build crops (885,176)–(2325,1616), at 0.417×;
+  3. the ladder "104 / 80 / 44 / 40 px", with EB Garamond "the catalogue voice at 40 px"; the build's catalogue voice is
+     34 px, with the time and place at 44 px;
+  4. the sangeet's swatch "tipped onto an ivory #efe9dd mount … and the mount onto the board". It never says the mount lies
+     square to the board while only the cloth turns 1.1°, as built;
+  5. "Ishita & Utkarsh at 80 px" on every function card; the reception reads "Utkarsh & Ishita".
+- The Devanagari sizes are otherwise as the slate says: दर्शनाभिलाषी and समस्त राय परिवार are at 44 px.
+- It also differs in a sixth place, which the finisher found. The slate breaks the groom's parents as "son of Smt. Archana & /
+  Shri Devendra Tripathi", on two lines. The card reads "son of" over "Smt. Archana & Shri Devendra Tripathi".
 - AD1 itself needs no slate change.
 - **Fix.** As in V2: the art director confirms or overrules each point, and brings the S09 text in `slate.json` and `SLATE.md`
   up to date.

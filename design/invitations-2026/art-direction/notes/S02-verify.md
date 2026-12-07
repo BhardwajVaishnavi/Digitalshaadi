@@ -302,3 +302,261 @@ V1 needs no ruling. It is a fix.
   - The four titles, आशीर्वाद / समारोह among them, must arrive as live text runs (`tools/canva-textcheck.cjs`).
   - The dates and times set `lining-nums`, so check the figures in the Canva copy.
 - **Before release.** The family's purohit confirms the pheras muhurat, which the slate's event note marks as a draft.
+
+## Round 2 (7 December 2026, UTC)
+
+I verified the finisher's round 2 (S02-fixes.md, "Round 2") independently, against the source and the render, and
+hunted the suite again with fresh eyes. I edited nothing in the design or film folders. My renders went through the
+tools, and every output they rewrote is byte-identical to the finisher's: the 17 PNGs in `out/` by MD5, and
+`contact.png` and `film.json`. My test of the fix below is in scratch only.
+
+### Verdict
+
+**Does not ship yet.** V1, V2 and V3 are fixed, and fixed right. One new must remains (V4). It was there in round 1,
+and I missed it then.
+
+- **V4 (must): the drawn devices are dead-flat fills (A22).**
+  - These fills carry no grain at all:
+    - the haldi's copper kalash and its two leaves;
+    - the sangeet's ghungroo;
+    - the reception's latkan caps.
+  - Their luminance sd is 0.00. Around them:
+    - the paper's tooth is 1.6–2.7;
+    - the cord's grain is about 4 on the red ply and 7 on the saffron ply.
+  - At the brief's 300% look at the ornament, they read as vector shapes laid on cotton card.
+  - The cause: `KK.scene` draws its `under` and `extras` art outside the cord's grain group.
+  - The fix is three lines in `kalava.js`. I have tested it.
+- **V1 (fixed).** The invocation is the slate's string again, character for character, and its spacing lives in CSS.
+- **V2 (fixed).** The doob leans out of the kalash's mouth, and the central shoot is gone.
+- **V3 (fixed).** The mehendi site accent is #f6c46e: 5.28:1 at the median of its zone and 5.04:1 on its brightest
+  patch.
+
+Everything else from round 1 stands:
+- C1–C5 are fixed.
+- C6's decline is sound.
+- C7 and W4 are with the AD.
+
+The render, the film contact sheet and the site import are clean.
+
+### What I ran and looked at
+
+- `render-design.cjs designs/02-kalava-knot` (with PDFs): **0 problems, 12 warnings**, exit 0.
+  - The warnings are the same 7–11 px line-box overlaps as in round 1 (C9).
+  - The 17 PNGs are byte-identical to the finisher's round-2 render.
+- My own text check (`verify2/v2text.cjs`): **0 mismatches.**
+  - It reads the live DOM of every `.tx`.
+  - It records the fonts Chromium really painted with (CDP `CSS.getPlatformFontsForNode`).
+  - It compares the text with `slate.json`, code point by code point.
+- `pdffonts` and `pdftotext` on the five PDFs.
+- `invgap.cjs`: round 1's measure of the invocation's glyph positions.
+- `make-film.cjs --contact-only films/02-kalava-knot`: 63.0 s, 20 bars, `"warnings": []`.
+- `make-site-pack.cjs`, then `npm run templates:import -- <pack> --dry-run`: 1 added, 0 errors, 0 warnings.
+- `ink64.cjs` (brief 6.4 sizes and safe areas): 0 fails.
+- `zoneart.cjs` and `zonecr.cjs`: every site colour against the art in its zone.
+- I looked at:
+  - `sheet.png` and `sheet-phone.png`;
+  - every card at phone size;
+  - the five `.art.png`;
+  - crops at 100–400% of the invocation, the kalash's mouth and doob, the ghungroo, the latkans, the bow's centre, the
+    braid's tassels, the cord ends and the corners.
+- New this round:
+  - `verify2/grain.cjs`: the texture of every colour family on the five `.art.png`, as the luminance sd of 4 × 4
+    tiles, binned by colour.
+  - `verify2/flatinv.cjs`: the area of tiles that are perfectly flat.
+  - A scratch render of V4's fix in `verify2/gtest/`.
+
+### V1–V3, checked in the source and in the render
+
+- **V1 (fixed).**
+  - `wedding.html` sets the line below. Its comment keeps hair spaces out of the line.
+
+    ```html
+    ॥ <span style="margin:0 -.1978em 0 .0625em">श्री गणेशाय नमः</span> ॥
+    ```
+
+  - In the DOM the line is U+0965 0020 0936 094D 0930 0940 0020 0917 0923 0947 0936 093E 092F 0020 0928 092E 0903
+    0020 0965. That is the slate's string.
+  - Its `lang` is `sa`.
+  - `pdftotext` returns the same string.
+  - Chromium paints it in Tiro Devanagari Sanskrit only.
+  - The glyphs sit where V1 asked:
+    - a gap of 14.19 px after the opening ॥;
+    - a gap of 2.73 px before the closing ॥;
+    - the line at x 374.41–705.59.
+
+    That is round 1's look, to 0.00 px.
+  - The film's `cards/wedding/layers.json` carries the same string in `T0-invocation`.
+- **V2 (fixed).**
+  - `KK.kalashWind` now sets `KK.doob(cx - 1, ys, -118, { length: 75, bend: 8, seed: 5, ... })`.
+  - The haldi art changed only inside x 477–555, y 1150–1336.
+  - The other four cards' art is byte-identical to round 1.
+  - On the phone the vessel reads as a kalash, with two leaves fanned from its mouth and a sprig at the rim. Nothing
+    stands up the centre any more.
+  - Two leaves or five stays with the AD (points 3 and 9).
+- **V3 (fixed).**
+  - `cards[2].site.palette.accent` is #f6c46e. At text scale that gives 5.28:1 at the median of the zone and 5.04:1
+    on its brightest patch.
+  - Every other site colour on the five cards is at least 4.81:1 on its own brightest patch.
+  - The zones still hold only paper grain.
+- **Nothing else changed.**
+  - `haldi.html` gained a comment only.
+  - `mehendi.html`, `sangeet.html` and `reception.html` are as they were in round 1.
+
+### Independent hunt
+
+#### V4 (must): the drawn devices are dead-flat fills (A22)
+
+- **Where, in the source.** `assets/kalava.js`, `KK.scene`, lines 612–614.
+  - `under` is drawn outside the cord's `grain` group. It holds the kalash, its leaves and the doob, from
+    `KK.kalashWind` (line 1057).
+  - `extras` sits inside the shadow group but outside the grain. It holds:
+    - the ghungroo and the wind's front passes, from `KK.bells` (line 1155);
+    - the latkans, from `KK.bow` (line 1202);
+    - the tassels, from `KK.braid` (line 1115).
+- **Where, on the cards.**
+  - The haldi's kalash and leaves: x 316–748, y 1176–1756.
+  - The sangeet's ghungroo: x 408–672, y 712–764.
+  - The reception's latkan caps: x 492–576, y 1652–1720.
+- **Measure.** On `.art.png`, I took the luminance sd of 4 × 4 tiles, and the area of tiles in which every pixel is
+  the same colour (flat).
+
+  | Card | Element | Colour | Tile sd (median) | Flat area |
+  |---|---|---|---|---|
+  | Haldi | kalash body | #9a4a26 | 0.00 | 56,192 px |
+  | Haldi | kalash shade, mouth band | #6e3218, #4f200f | 0.00 | 9,600 px |
+  | Haldi | leaves | #3f6b2a, #6f8f4a | 0.00 | 12,528 px |
+  | Sangeet | ghungroo | #b8913a, #8a6a2a | 0.00 | 2,864 px |
+  | Reception | latkan caps | #b8913a, #8a6a2a | not binned (small) | 656 px |
+  | All five | paper | | 1.6–2.7 | 0 |
+  | All five | cord, red ply | | 3.2–4.9 | 0 |
+  | All five | cord, saffron ply | | 7.3–13.2 | 0 |
+
+  - The haldi's flat area is 78,320 px, 3.8% of the card. All of it is the kalash and its leaves.
+  - The wedding and the mehendi have no flat area.
+- **What it looks like.**
+  - At 300%, the kalash and its leaves are smooth vector shapes with machine-clean edges. They lie on a toothed
+    turmeric paper, beside a cord with fibre and grain.
+  - The ghungroo are flat discs, each with a flat crescent and a slot.
+  - It does not show on the phone or at 100%. But the brief's look includes 300% crops of the ornament, and the kalash
+    is the haldi's hero object.
+- **Why it is a must.**
+  - A22 fails on "plastic smooth fills, or grain that changes from element to element. One paper, one grain". Brief
+    §2 makes any A-item a must.
+  - STUDIO.md gives flat ink colours `grain` ("tiny speckle inside the shape"). `craft.js` says what the grain is
+    for: so that "flat ink stops looking vector".
+  - The slate's craft system is "a real thread lying on uncoated cotton card, photographed flat". No ink on uncoated
+    cotton prints as a field without a single grain.
+  - The same finding was a must in S01. C10 there was ink fields that "read as smooth vector fills laid on textured
+    paper" at 400%.
+  - V4 is what remains of round 1's C3 ("stock flat-vector clip art"). C3's fix redrew the shape, the colour and the
+    shading, but not the material.
+  - I missed it in round 1. I wrote that the paper is felt, not seen, without measuring the ink.
+- **The fix.** In `KK.scene`, give `under` and `extras` the cord's own grain: the same filter, seed and strength
+  (0.12), and no new parameter.
+  1. After line 600 (``const pre = `${prefix}-${name}-`;``), add:
+
+     ```js
+     const grained = (svg) => (svg ? `<g filter="url(#${pre}grain)">${svg}</g>` : '');
+     ```
+
+  2. In lines 613–614, make two replacements:
+     - `${under[name] || ''}` becomes `${grained(under[name])}`;
+     - `${extras[name] || ''}` becomes `${grained(extras[name])}`.
+  3. Bring the comment above `KK.scene` (lines 467–469) into line:
+     - `under` casts no shadow, but takes the cord's grain;
+     - `extras` lies on top, inside the shadow and the grain.
+- **Tested.** In scratch (`verify2/gtest/`), I rendered the five cards against a patched copy of `kalava.js`.
+
+  | Card | Pixels changed | Where | After |
+  |---|---|---|---|
+  | Haldi | 80,977 | x 295–780, y 1157–1755: the kalash, leaves and doob | Body sd 0.00 → 2.40 (paper 2.01). Shade 0.00 → 3.96. Mean #9a4a26 → #9d4d27. |
+  | Sangeet | 4,608 | x 405–676, y 695–766: the ghungroo and the wind's fronts | No flat area left. |
+  | Reception | 5,385 | x 472–597, y 1651–1810: the latkans | No flat area left. |
+  | Mehendi | 10,674 | x 421–647, y 613–791: the tassels | At most 30, summed over the channels. |
+  | Wedding | 0 | – | Unchanged. |
+
+  - No flat area is left on any card.
+  - QA gives 0 problems, with the same warnings as now.
+  - Nothing changes inside any site zone. The zones are haldi y 211–998, mehendi y 883–1728, sangeet y 826–1786 and
+    reception y 154–1478.
+  - At 300%, the copper, the leaves and the ghungroo now carry the same fine speckle as the paper and the cord: felt,
+    not seen. The edges and colours are unchanged.
+- **After the fix:**
+  - run `render-design.cjs` (0 problems);
+  - run `make-film.cjs --contact-only`, since four cards' art changes;
+  - make the site pack and run its dry-run import;
+  - run the flat-area check, which should give 0 px on every card;
+  - record it in S02-fixes.md, noting that S02-design.md's A22 lines ("grain on the cord only") no longer describe
+    the suite.
+
+#### No other must found
+
+- **Facts and script lines.**
+  - All 20 facts, the date, time, venue and address of each event, equal the slate. So do both host lines.
+  - The weekdays are right.
+  - The five script lines equal the slate code point for code point, with the right `lang`.
+  - The reception's `<br>` stands for the slate's space.
+- **Fonts.**
+  - Chromium paints every line in its intended face: Tiro Devanagari Sanskrit, Rozha One or Bodoni Moda 11pt.
+  - No system font is used anywhere.
+  - The PDFs embed only those faces.
+- **Phone legibility, cut-off and safe areas.** As in round 1:
+  - the smallest text is 40 px, and the dates are 44 px;
+  - QA clips nothing;
+  - `ink64` fails 0.
+- **Website art.** Each `.art.png` is whole, with no text left in it. Inside every zone there is only paper grain.
+- **AI look.**
+  - Apart from V4, A1–A25 pass as in round 1. A4 on the haldi is C7, with the AD.
+  - The crops of the corners, winds, ghungroo, latkans, bow centre and cord ends hold.
+- **Culture.** It is unchanged and right. The doob now sits at the rim, as the slate words it: "a doob sprig tucked
+  under it at the rim".
+- **One hand.** Yes: one script, one cord, one type system and one ink per card.
+
+### Film and design.json
+
+- **Brief 6.4.** Unchanged since round 1.
+  - Sizes:
+    - Latin details are 40 px and the dates 44 px.
+    - The invocation is 44 px.
+    - The titles are 150 px and 120 px.
+    - The names are 140 px.
+  - Essential text lies inside x 72–1008 and y 144–1700.
+  - On the wedding card, the names and the date sit inside y 600–1300.
+- **The contact sheet.**
+  - The re-run gives 63.0 s and 20 bars at 80 bpm, preset `bhupali-santoor`, with `"warnings": []`.
+  - `contact.png` and `film.json` are byte-identical to the finisher's.
+  - It reads as in round 1:
+    - the poster is at frame 0;
+    - each scene's art is whole from its first frame;
+    - the text builds by group;
+    - there is one transition type;
+    - the close holds on the names and the date.
+- **design.json.** Complete.
+  - The five `site` blocks are there, now with V3's accent.
+  - The film block has `bars` {wedding: 3}.
+  - `credits` is `[]`.
+  - The site pack imports with no warning.
+- **After V4.** Re-run the film contact sheet and the site pack, because the art of four cards changes (outside
+  every zone).
+
+### Remaining
+
+1. **V4 (must): the haldi, the sangeet and the reception.** The mehendi's tassels change with it.
+   - In `KK.scene`, wrap `under` and `extras` in the cord's grain filter, as above.
+   - Then render (0 problems), re-run the film contact sheet and the site pack, and check that no flat area is left.
+
+### For the art director
+
+Points 1–10 stand as written: the finisher's 1–8 in S02-fixes.md, and my 9 and 10 in round 1 above. V4 needs no
+ruling, because it is a fix.
+
+### For other roles
+
+- **Canva import.** Round 1's checks stand:
+  - नमः ends in the visarga (U+0903);
+  - the gap before the closing ॥ matches the opening one;
+  - the four titles arrive as live text runs;
+  - the figures are lining.
+
+  Import from the renders made after V4.
+- **Before release.** The family's purohit confirms the pheras muhurat.

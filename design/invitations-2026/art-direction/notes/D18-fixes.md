@@ -611,3 +611,212 @@ In `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/
 
 Nothing new. No slate fact or script line changed. Round 1's three "slate statements that measure differently" still stand
 as written.
+
+## Art director's rulings (7 December 2026)
+
+AD1 (from the verifier's round-3 V6) is applied as written, in the shared asset `assets/herd-met-65576.webp`. The sweep
+it asks for found one more leg lost to a bay in the same way: calf 13's far hind leg. It is restored the same way.
+Nothing was declined.
+
+**No slate fact or script line changed, and no HTML, design.json or credit.** The only file changed is
+`designs/18-godhuli-bela/assets/herd-met-65576.webp` (still 1840 × 745; 491,790 → 492,222 bytes), plus the render
+outputs and the two contact-sheet runs.
+
+### How the asset was patched
+
+`patch_ad1.py` (scratch) starts from round 3's lossless result and mask (`r3fix/frieze-src-r3.png`,
+`r3fix/frieze-debug-r3.npz`) and applies `patch_r3.py`'s rules:
+
+- one levels move (R ×1.032 −8, G ×0.968 +8, B ×0.763 +40.5);
+- a kept piece comes back whole, with 3 px of the master's own levelled ground;
+- removed leaf, with its painted rim, never shows: inside the new margin it becomes ring-median ground plus the matched
+  grain (`frieze.py`'s noise, same seed);
+- holes in the mask are filled, and the 3 px just outside a changed edge is backed by the local ground plus the same
+  grain;
+- alpha is recomputed over the whole crop with the mask's 0.8 px gaussian feather.
+
+The encode is `enc.cjs` (sharp WebP, quality 90, alphaQuality 100, effort 6) at 1840 × 745:
+- the WebP's alpha equals the lossless alpha on all 1,370,800 px. Its error against its own lossless source is 2.897
+  levels per channel, as in rounds 1–3;
+- outside the two patched zones (grown by 8 px), alpha is identical to round 3's. The colour moves by WebP's block noise
+  only: mean 0.81 levels per channel, p99 6, max 16.
+
+**If `frieze.py` is ever re-run, re-apply `patch_r2.py`, `patch_r3.py` and then `patch_ad1.py` to its output, or these
+fixes are lost.**
+
+### AD1 · must · both cards · calf 18's two hind legs: fixed
+
+- **Before.** Calf 18 (cows.json x 2472–2558, y 2260–2328; card x ≈ 864–924, y ≈ 1611–1663) stood on its forelegs and
+  a stump. Its hind legs had fallen into removed cow 23's bay:
+  - leg A (x 2544–2560, y 2318–2347): 179 px at luminance ≥ 45, of which 120 showed. 59 of the 61 from y 2332 down
+    were hidden, so the leg stopped at y ≈ 2333;
+  - leg B (x 2564–2572, y 2325–2344): 89 px, of which 4 showed.
+  - In the verifier's box (x 2548–2574, y 2321–2348, bounds included), 144 of 253 leaf pixels were transparent. The
+    verifier's "143 of 243" is the same box with its last column and row left out.
+- **Restored**, from the master through the one levels move:
+  - both legs with their hooves, each as one whole connected piece at luminance ≥ 45 (268 px, all now showing the
+    master);
+  - seg.npz's stars 297, 299 and 308 (35, 8 and 5 px), which lie wholly inside the legs and come back with them;
+  - 3 px of the master's own levelled ground round them.
+  The mask gains 365 px (x 2549–2575, y 2326–2350), including 3 hole pixels (x 2549–2550, y 2341–2343). 364 px take
+  the master.
+- **Kept out.** Inside the new margin the only removed leaf was one stray pixel at x 2574, y 2336. It became
+  ring-median ground (#20263d, from a 164 px ring) plus grain. No pixel of cow 23 or of a removed star-flower shows.
+- **Left alone.** Star 263 and the star-flower at x 2544–2547, y 2338–2345 keep their pixels. One of star 263's pixels
+  (x 2569, y 2328) falls inside the new mask: its alpha goes from 252 to 255, and its colour stays the master's.
+- **After.** In the verifier's box, 0 leaf pixels are transparent, 252 show the master and 1 is the ground fill above.
+- **Checked:**
+  - at 300%, 400% and 800% in the asset against the master, normal and stretched ×4;
+  - at 8× on both card renders, beside the master at card scale and round 3, normal and stretched ×4.
+  The calf stands on four legs. Both hind legs run from the belly to their hooves as painted. No gold of cow 23 and no
+  speck of star-flower shows round them.
+
+### The ruling's sweep: kept animals that touch a removed animal's bay
+
+I looked for any limb, hoof, tail, ear or horn of a kept animal lost to a removed animal's bay. The scans:
+
+- the verifier's `verify3/unassigned.py` (luminance 45) and `verify3/loose.py`, run from copies
+  (`ad1/rescan_*.py`);
+- a bay sweep (`baysweep.py`). It covers the 8 kept animals whose shown outline touches a side bay (13, 14, 20, 24, 30,
+  31, 35, 41) and the 6 that touch the removed top row (11, 12, 13, 14, 41, 42). Every hidden piece of leaf within
+  12 px of their outline is sorted into removed animal, star-flower dropped whole, or candidate. I looked at the
+  candidates in tiles (master | asset);
+- a label-free sweep of the bays (`baycands.py`): every hidden piece at luminance ≥ 40 within 5 px of shown leaf,
+  whatever the labels call it, looked at in tiles;
+- every place where a kept animal's shown leaf lies within 6 px of hidden leaf that the labels give to a removed animal
+  or to none (17 places). Also every piece of removed-labelled leaf within 4 px of any shown leaf, whatever its label
+  (24). I looked at each in ghost tiles: the master, the asset, and the asset with the master dimmed where hidden and
+  hidden leaf in magenta;
+- every hidden pixel that the labels give to a kept animal (`keptlost.py`).
+
+Each kind of scan alone misses one kind of loss:
+- the label-based scans miss limbs the segmentation never labelled. Calf 18's legs were unlabelled, and only the
+  label-free scans listed them;
+- the label-free scans miss a limb that joins a removed body at luminance ≥ 45.
+
+The ghost tiles of the interfaces catch both. That is how the next find showed up.
+
+### Found by the sweep · both cards · calf 13's far hind leg: fixed
+
+- **Before.** Calf 13 is the small silver calf at the herd's top left (cows.json x 1191–1304, y 2127–2219; card
+  x ≈ 112–178, y ≈ 1533–1587). Its hind legs were one whole leg and a stump. The segmentation gave most of the lower
+  half of the far hind leg, with its hoof (y 2199 down to 2222), to removed cow 15, and cow 15's bay took it.
+  - The leg is 143 px at luminance ≥ 45 (x 1205–1216, y 2194–2222). 47 of them showed and 96 were hidden: every pixel
+    from y 2199 down but 10.
+  - The segmentation gave 60 of the 96 to cow 15, 4 to calf 13 and none to the other 32.
+  - On the card the leg is at x ≈ 120–127, y ≈ 1575–1588. The round-3 verifier's `unassigned.py` list already held
+    its lower piece (x 1209–1216, y 2208–2223), but V6 named only calf 18.
+- **The closest version of one step, and why.** The hoof touches cow 15's gold at luminance ≥ 45, so "the whole
+  connected piece at L ≥ 45" would bring cow 15 with it. Instead, the leg is the connected piece at L ≥ 45 whose red
+  minus blue is under 35. That is the calf's silver, not cow 15's gold or its red-brown outline. On the pixels touching
+  that outline, which are half outline, the limit is 25. The piece is seeded on the shin and stopped at x 1216, so the
+  near hind leg (already whole) is untouched. This follows the painter's own seam between calf and cow.
+- **Restored**, by AD1's rules:
+  - the leg with its hoof: 143 px, all showing the master, 96 of them newly;
+  - 3 px of the master's levelled ground round it.
+  The mask gains 217 px (x 1202–1217, y 2199–2225), with no holes, and 174 px take the master. They include 16 px of
+  earlier ground fill between the two hind legs, which get the master's dark ground back.
+- **Kept out.** Cow 15's gold and outline inside the new margin (59 px, x 1202–1215, y 2207–2225; 26 of them gold)
+  became ring-median ground (#242d46, from a 214 px ring) plus grain. None of the newly shown master pixels has red
+  minus blue of 35 or more. The hoof keeps the slight warmth of the master's own hooves: up to 31 on this hoof's core,
+  and up to 42 on the near hoof, which has shown since round 1.
+- **Checked:**
+  - at 300% and 800% in the asset against the master, normal and stretched ×4;
+  - at 8× on both card renders.
+  A first pass took the leg at red minus blue under 35 alone. At 8× it left a reddish line of cow 15's outline along the
+  hoof, which the half-outline rule removed. Both hind legs now reach the ground as painted, and no gold or red-brown
+  edge of cow 15 shows.
+
+### What else the sweep looked at, and passed
+
+- **Unassigned pieces (luminance 45): 32 → 29.**
+  - Gone: calf 18's legs (x 2553–2557, y 2332–2336 and x 2564–2573, y 2327–2338) and calf 13's leg
+    (x 1209–1216, y 2208–2223).
+  - The V5 piece at x 2803–2816, y 2706–2719 now counts 27 px instead of 28. One pixel's colour crossed the scan's
+    30-level test with the re-encode.
+  - The 29 left were each looked at in a tile, and the doubtful ones in context. They are ground grain at luminance
+    45–55, parts of removed cows (cow 3's leg, cow 7's hoof and leg), fringes of removed or dropped star-flowers, and
+    specks on cow 11's hand-cut back. None belongs to a kept animal.
+  - The two closest calls: x 2551–2554, y 2123–2129 is ground grain beside a kept star-flower's bud, which is whole;
+    x 1490–1497, y 2125–2137 is joined at luminance ≥ 45 to removed cow 3's leg, 5 px from cow 12.
+- **Loose pieces:** the same 5 (within 3 px) and 29 (within 8 px) as round 3.
+- **Hidden pixels that the labels give to kept animals.** All are accounted for:
+  - cows 11, 13 and 14: the designer's hand cuts, where legs and hooves of the removed row above rest on their backs.
+    Cow 13's is cow 3's foreleg and hoof, at x 1218–1245, y 2127–2148;
+  - cow 31: cow 23's foreleg above calf 31, removed in round 2 (V2);
+  - cow 42: the stub of cow 2's leg above its head;
+  - cows 20, 24 and 35: specks of 1–5 px, either petal tips of dropped star-flowers (star 333 under cow 20, the
+    star-flower cut by the crop's left side at cow 24) or the seam where a kept star-flower touches a dropped one.
+  Calf 13's 5 px at x 1208–1212, y 2199–2202 left this list with the fix.
+- **Interfaces.** I looked at all 17 places and all 24 removed pieces. Each is one of two things:
+  - the removed animal's own leg, hoof or body;
+  - a star-flower dropped whole beside a kept one, which is whole too (among them cow 20's flower pair and cow 35's F5
+    pair).
+
+  The one exception is cow 15's gold beside calf 13's leg, which is the fix above. Cow 12's tail, which passes under
+  removed cow 3's legs, runs to its tip as painted.
+
+The sweep found no other limb, hoof, tail, ear or horn of a kept animal lost to a removed one's bay.
+
+### Check
+
+- `render-design.cjs`: **0 problems**, and the same 6 warnings as rounds 1–3 (overlapping text boxes from Vesper
+  Libre's tall content box; no ink touches). Apart from timing, the log matches round 3's line for line. The renders
+  (04:45 UTC) are newer than the asset (04:45).
+- Both QA files and `check.json` are byte-identical to round 3's. So no text box or text zone moved, and the site blocks
+  in design.json still hold: wedding {7, 8, 86, 64}, save-the-date {7, 13, 86, 60}. design.json is unchanged.
+- Rows 1490–1919 of the two `.art.png` are identical (0 differing pixels). Nothing above card y 1560 changed, so the
+  herd's highest leaf is still at y 1507.
+- Against round 3's renders, on both cards:
+  - every pixel that moves by more than 13 levels lies at the two legs (card x 112–134, y 1568–1596 and x 900–932,
+    y 1640–1670). The largest moves, up to 96 levels, are where leg replaces ground (x 121–123, y 1576–1580 and
+    x 912–921, y 1655–1658);
+  - elsewhere the herd moves by the re-encode's block noise only: at most 13 levels, mean 1.9 over the pixels that
+    move;
+  - on the phone renders, the only pixels that move by more than 20 levels are the same two spots.
+- Looked at, once each: `out/sheet.png` and `out/sheet-phone.png`. Nothing else on either card moved. At phone size
+  the change cannot be seen, as the ruling says.
+- Zoomed crops of both changes, as listed above.
+
+### Films (contact sheets only)
+
+- **Main** (`films/18-godhuli-bela/out/contact.png`):
+  - 25.105 s, 26 frames, `"warnings": []`; 3 layers and 11 text images, with no rest layer;
+  - the herd layer was re-cut from the new asset;
+  - frame 0 shows the names and "Sunday, 23 May 2027" over the herd. Nothing is doubled or cut off;
+  - the log matches round 3's.
+- **Save-the-date cut** (`films/18-godhuli-bela-save-the-date/out/contact.png`):
+  - 15.632 s, 16 frames, `"warnings": []`; 2 layers and 7 text images;
+  - frame 0 shows the names and "23 May 2027" over the herd. Nothing is doubled or cut off;
+  - the log matches round 3's.
+- Against round 3's contact sheets, the only pixels that changed are in each frame's herd band (rows 311–383 of each
+  tile).
+
+### Scratch
+
+In `/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/D18/ad1/`:
+
+- the patch:
+  - `patch_ad1.py`, with its report `patch_ad1-report.json`;
+  - the lossless result `frieze-src-ad1.png`, and the mask `frieze-debug-ad1.npz`;
+  - step 1 (calf 18 alone): `patch_ad1-step1.py`, `patch_ad1-report-step1.json`, `frieze-src-ad1-step1.png`,
+    `frieze-debug-ad1-step1.npz` and `herd-met-65576.ad1-step1.webp`;
+- the assets: `herd-met-65576.ad1.webp` (installed) and `herd-met-65576.before.webp` (round 3's), with `webpchk.cjs`;
+- crops:
+  - `ad1-src-4x.png` and `ad1-src-8x.png` (calf 18);
+  - `calf13-src-3x.png`, `calf13-src-8x.png` and `calf13-front-2x.png` (calf 13);
+  - `final-both-3x.png` (master | round 3 | installed WebP);
+  - `cards-ad1-8x.png` (master at card scale | round 3 | wedding | save-the-date);
+- the sweep:
+  - scripts: `baysweep.py`, `baycands.py`, `pairs.py`, `pairs_any.py`, `ghost.py`, `tiles.py`, `keptlost.py`,
+    `unatiles.py`, `ctx.py`, `probe*.py`, `rescan_unassigned.py` and `rescan_loose.py`;
+  - `rescan/`: lists, logs, tiles and context views;
+- round 3's renders and contact sheets, for the comparison: `before-out/` and `contact-*.before.png`;
+- logs: `render.log`, `film-main.log` and `film-std.log`.
+
+### Slate
+
+- No slate fact or script line changed.
+- The slate's "every animal is whole", and the concept's "every cow is a painter’s, whole", hold now that calf 18 and
+  calf 13 stand on four legs.
+- Round 1's three "slate statements that measure differently" still stand as written.
