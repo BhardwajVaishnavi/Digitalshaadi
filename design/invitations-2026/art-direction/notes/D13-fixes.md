@@ -310,3 +310,11 @@ These live in the session's scratch folder, `work/D13/`:
 - `fx/crops.cjs`: crop sheets.
 
 The originals are kept in `work/D13/before/`.
+
+## Art director, after the verify (7 December 2026)
+
+- **V1 applied.** The trailing `{ pick: 'rani' }` is gone from the bands list in wedding.html and engagement.html (each
+  asked for one pick more than the grid holds, and PS.pallu dropped it). `render-design.cjs --no-pdf`: 0 problems,
+  0 warnings, and both full renders are pixel-identical to the verified ones.
+- **C10 (the film's length) moves to the film lead.** The film is re-timed when every film is rendered on the fixed
+  engine, whose length rule changed; 84 bpm (34.4 s) is the verifier's recommendation and is checked then.

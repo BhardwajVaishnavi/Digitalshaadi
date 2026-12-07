@@ -381,3 +381,116 @@ None.
   - The site accent is now #e6a94f.
   - The card keeps #e4a03c for its thread only, as the slate uses it.
 - The round-1 departures still need sign-off. Clearing the 84 bpm tempo with the music team is still open.
+
+## Round 3 (7 December 2026, UTC)
+
+Input: `S04-verify.md` round 2, findings V4 (should) and V5 (could). My scripts, simulations and crops are in
+`/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/S04/fin3/`.
+
+Outcome:
+- V4 is fixed as proposed: the wedding's site `textZone` is now {12, 20, 76, 54}.
+- V5 is applied as worded. I also made one follow-on change in the same sentence (below), so that the type sentence is
+  true on all five cards.
+- Nothing is declined.
+- No slate fact or script line changed. No card moved a pixel: all 17 PNGs, the five `.qa.json` files and `check.json`
+  are byte-identical to the verifier's 03:05 render.
+
+Files changed:
+- `design.json`: `cards[WEDDING].site.textZone` (`y` 19 → 20, `h` 59 → 54) and the type sentence of `concept`.
+- This file (this section).
+
+### Fixed
+
+**V4 (should): the website's text block ends clear of the bagh.**
+- `design.json` `cards[WEDDING].site.textZone` is now `{"x": 12, "y": 20, "w": 76, "h": 54}`: x 129.6–950.4, y
+  384–1420.8 px. It was {12, 19, 76, 59} (y 364.8–1497.6).
+- **Checked in the site's code first.** `src/lib/templates/layouts/artwork.tsx` sets a names card in a box at the
+  zone's exact percentages (`data-text-zone`). With backdrop `none`, the content box is `inset: 0`, and the layout uses
+  `justifyContent: 'space-between'`.
+  - So block c (divider, title, date and time, venue, Maps pill, dress line, hashtag) ends on the zone's bottom edge,
+    whatever the content.
+  - Every size is `min(w cqw, h cqh)`. In both zones the height term is the smaller, so the site's type scales with the
+    zone's height: 54/59, 8.5% smaller.
+- **Measured on `wedding.art.png`.**
+  - The band and its turned hem end at y 341, and the hem's shadow is gone by y 346.
+  - The bagh's top point is at y 1502.
+  - Between them, across the full width, no pixel is more than 40 levels off the surmai stock.
+  - The new zone is 43 px under the band's last row and 81 px above the bagh. That is the frame of the card's own text,
+    whose line boxes run y 380–1428: 39 px under the band and 74 px above the bagh.
+- **Simulated.** I set the site's own Sikh sample (`SIKH_SAMPLE` in `src/lib/templates/content.ts`) over the art in
+  Chromium, in both zones, and measured each line's ink.
+  - The layout used the serif lettering: names in caps at 0.72 scale, "and" in the script face.
+  - Every field was filled: invocation, hosts, invitation, both names, "Anand Karaj", date, time, venue with its Maps
+    pill, and the hashtag. That is the worst case for the bottom edge.
+  - In the old zone, the hashtag's ink ends 9 px above the bagh's point (about 3 CSS px on a 390 px phone). The
+    invocation's ink starts 27 px under the band.
+  - In the new zone, the hashtag ends 86 px above the bagh and the invocation starts 46 px under the band. No line
+    touches the art, with the art mask dilated by 6 px.
+  - Sizes at card scale: names 85.8 px (were 93.8), date 41.5 (45.3), hashtag 27 (29.5).
+  - **Looked at** both side by side, and at 1:1 crops of the head and the foot. In the old zone the hashtag stands on
+    the diamond's point. In the new zone the bagh is again a closing mark under the text, in the card's own rhythm.
+- **Contrast, re-measured inside the new zone** on the fresh render, against the zone's mean luminance and then its
+  lightest 0.5%:
+  - ink #f3ead7: 10.26:1 (9.78);
+  - soft #cdbfa6: 6.78 (6.46);
+  - accent #e4a03c: 5.49 (5.23).
+
+  Even against the zone's single lightest pixel, the accent is 4.85:1.
+- **The importer takes the zone as set.** `tools/make-site-pack.cjs`, run into scratch, reports "text zone set by
+  design.json: 76x54% at 12,20", with no widening. 76 × 54 clears the 55 × 45 minimum for a names card.
+- No card pixel changes, and the film does not read `textZone` (see Checks).
+
+**V5 (could): the concept names every use of the small-caps cut.**
+- The phrase now reads "Alegreya in its true small-caps cut for the names, the Reception’s head and the Milni and
+  Anand Karaj labels, Alegreya italic and roman for everything else", as worded. The parenthesis after it is unchanged.
+- **Checked in the source.** The cut is set only through three classes in `assets/phulkari.css`:
+  - `.np-hero`: the names, on the wedding and the Reception;
+  - `.np-head`: “Reception”, Alegreya SC 500 at 56 px;
+  - `.np-lab`: “Milni” and “Anand Karaj” in the wedding's time line, Alegreya SC 400 at 40 px.
+
+  No card or script sets the cut anywhere else. The parenthesis holds: every italic or roman line is 32 or 40 px.
+- **One follow-on in the same sentence.**
+  - Its last clause said "Tiro Gurmukhi for ੴ and the function names". Once the sentence names the Reception's head as
+    small caps, that clause contradicts it. The Anand Karaj card sets no Gurmukhi function name either.
+  - It now reads "Tiro Gurmukhi for ੴ and the Maiyan, Mehndi and Jaggo headlines", which is what the cards do (the three
+    Gurmukhi headlines at 160 px).
+  - No other word of the concept changed.
+
+### Declined
+
+None.
+
+### Checks
+
+- **Render.** `render-design.cjs` with PDFs, 03:28:54–03:29:25 UTC: 0 problems, 0 warnings, exit 0.
+  - These files are byte-identical (sha1) to the verifier's 03:05 render: all 17 PNGs (five cards × full, art and
+    phone, and both sheets), the five `.qa.json` files and `check.json`. Only the PDFs were rewritten.
+  - **Looked at** the sheet once. The set is as the verifier passed it. It also shows what V5 now says: “Reception” is
+    the small-caps head, and “Milni” and “Anand Karaj” are small-caps labels in the wedding's time line.
+- **Film.** Not re-run, because this round changes nothing the film reads.
+  - `make-film.cjs` reads design.json's `film` block and each card's `file` and `function`. Its warnings come from the
+    film block alone.
+  - The engine (`films/_engine/invite.js`) reads only the exported layers.
+  - Nothing in the film reads `site`, `textZone` or `concept`.
+  - Against git HEAD, which holds round 2, this round's diff is the concept line and the zone's `y` and `h`. No card,
+    asset, film-block, `file` or `function` line changed.
+  - So the verifier's round-2 contact sheet is current: 03:09:57 UTC, 63.0 s, 21 bars at 84 bpm, timeline
+    3/3/3/3/4/3/2, `warnings: []`. It is newer than every card and asset (the newest is `wedding.html`, 02:53:38).
+- The design folder holds only the cards, `design.json`, `assets/` and `out/`. `git status` shows `design.json` alone as
+  modified.
+
+### Slate observations (no card change)
+
+- The weekdays are right, recomputed: Thursday 18, Friday 19, Saturday 20, Sunday 21 and Monday 22 November 2027.
+- Still open from round 1: the slate calls the Anand Karaj card "thirteen lines", but its own list counts fourteen. It
+  is thirteen only if the "and" between the names is not counted. The card follows the list.
+- Unchanged for the art director:
+  - the slate's Mehndi accent #e4a03c is not text-grade on the textured green, and the site accent stays #e6a94f;
+  - the round-1 departures still need sign-off;
+  - clearing the 84 bpm tempo with the music team is still open.
+
+## Art director, after the round 3 verify (7 December 2026)
+
+- **V6 applied.** design.json's concept now says the documented textile is shown "at native size or smaller, never
+  enlarged" (three of the five crops are reduced: the Anand Karaj band 0.5×, the Reception band 0.49×, the Mehndi
+  panel 0.86×). Text only; no card pixel moves.
