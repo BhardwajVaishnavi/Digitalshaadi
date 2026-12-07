@@ -20,7 +20,8 @@
  * together or not at all. The wedding's is SJ.lotusPond (a side-view lotus cup, a bud and notched pads); the
  * haldi's SJ.marigolds (two compact bushes of frilled genda heads and pinnate leaves); the mehendi's SJ.parrots
  * (two rose-ringed parakeets on a henna shrub); the sangeet's SJ.moon (the full moon, its paper face held in a cut
- * ring of 22-sided near-circles, +-1.5 px, with two linked maria, risen over the Yamuna and its column of light);
+ * ring of 22-sided near-circles, +-1.5 px, with two linked maria and, apart from them near the east limb, the small
+ * oval of Mare Crisium, risen over the Yamuna and its column of light);
  * and the reception's SJ.diyas (five diyas, three and two, on the stone steps of a ghat beside its chhatri), all
  * cut from the same primitives. An object that cannot fit a piece leaves it out and names it in SJ_CHECK.missed.
  *
@@ -1360,7 +1361,8 @@
   // ------------------------------------------------------------------ sangeet: the full moon over the Yamuna
   // The moon rising over the Yamuna: the moon is the sheet itself, a paper disc held inside a cut ring (both its
   // edges 22-sided near-circles, +-1.5 px) by six bridges, with its seas cut in its upper left as two linked
-  // irregular maria (the hare of शशांक) and the rest of its face left whole; under it the river, rows of wavy slits
+  // irregular maria (the hare of शशांक), Mare Crisium apart near the east limb, and the rest of its face left whole;
+  // under it the river, rows of wavy slits
   // that give way below the moon to a broken column of short straight slits, the path of its light.
   // one cell of a ring between bridges centred on angles t0 and t1 (t1 > t0, less than half a turn apart)
   function arcCell(C, outer, inner, t0, t1, b) {
@@ -1384,13 +1386,16 @@
     const ring = [];
     for (let k = 0; k < nb; k++) ring.push(arcCell(C, outer, inner, cuts[k], k + 1 < nb ? cuts[k + 1] : cuts[0] + TAU, b));
     SJ.putAll(G, ring, name, [], rng) || missed(G, 'the moon');
-    // its seas, in the upper left of the face as the full moon shows them from the north: a great western mass
+    // its seas, as the full moon shows them from the north: in the upper left of the face a great western mass
     // (Procellarum running into Imbrium and down into Nubium) and, beside it across a bridge, Serenitatis with
-    // Tranquillitatis, so that the two read as one linked figure, about 30% of the face; their shores are ragged
+    // Tranquillitatis, so that the two read as one linked figure, about 30% of the face; and, apart from them near
+    // the east limb, Mare Crisium, a small oval sea (about 17 x 25 px, foreshortened as it is seen from the earth)
+    // with paper all round it, the third landmark of the full moon's face; their shores are ragged
     const seas = [
       ['Procellarum, Imbrium and Nubium', [[-92, -6], [-88, -26], [-80, -44], [-70, -58], [-56, -66], [-40, -74], [-22, -78], [-6, -74], [2, -62], [-4, -50],
         [-16, -46], [-26, -38], [-28, -26], [-20, -16], [-10, -10], [-4, 2], [-10, 14], [-24, 22], [-40, 22], [-52, 30], [-62, 40], [-76, 38], [-86, 26], [-92, 10]]],
       ['Serenitatis and Tranquillitatis', [[12, -66], [28, -72], [44, -66], [54, -52], [52, -38], [60, -26], [58, -10], [46, 2], [30, 4], [16, -4], [10, -18], [8, -34], [8, -52]]],
+      ['Crisium', [[82.2, -42.6], [86.5, -41], [89.8, -35.5], [90.6, -29], [89, -23], [85.8, -18.8], [81.5, -17.4], [77.2, -19.6], [74.4, -24.5], [73.6, -30.5], [74.9, -36.6], [78, -41.2]]],
     ];
     const rough = (P) => {
       const n = P.length, f1 = rng() * TAU, f2 = rng() * TAU, out = [];
@@ -1402,10 +1407,9 @@
       }
       return out;
     };
-    for (const [sea, pts] of seas) {
-      const P = rough(loop(pts.map((q) => add(C, q)), 1.5));
-      SJ.putAll(G, [P], name + '-sea', [name + '-sea', name], rng) || missed(G, `moon sea ${sea}`);
-    }
+    const cutSea = ([sea, pts]) => SJ.putAll(G, [rough(loop(pts.map((q) => add(C, q)), 1.5))], name + '-sea', [name + '-sea', name], rng) ||
+      missed(G, `moon sea ${sea}`);
+    seas.slice(0, 2).forEach(cutSea);   // Crisium is cut after the river (below)
     // the Yamuna: rows of wavy slits, the far ones short, the near ones running left under the kadamb; under the
     // moon each row gives way to a few short straight slits, the column of its light, widening toward the near bank
     const rows = [[1712, 640, 960], [1740, 600, 1000], [1768, 556, 1030], [1796, 470, 1030], [1824, 360, 1030], [1852, 280, 1030]];
@@ -1427,6 +1431,8 @@
         if (!inPath && x >= L0 && x < L0 + 6) x = L0 + 2 + rng() * 6;
       }
     });
+    // Mare Crisium, cut last from the moon's stream so that the river keeps the cuts it had before this third sea
+    cutSea(seas[2]);
     G.forbid = null;
   };
 

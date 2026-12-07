@@ -55,7 +55,13 @@
      "ink": "#f6e9d6",
      "soft": "#e2c27a",
      "accent": "#e2c27a",
-     "accent2": "#8e1b2c"
+     "accent2": "#c7c9cc"
+    },
+    "textZone": {
+     "x": 11,
+     "y": 7,
+     "w": 77,
+     "h": 58
     }
    }
   },
@@ -72,7 +78,7 @@
      "ink": "#f6e9d6",
      "soft": "#f5d9a8",
      "accent": "#f5d9a8",
-     "accent2": "#8f4a5e"
+     "accent2": "#c7c9cc"
     }
    }
   }
@@ -132,7 +138,7 @@
    "date_line": "Sunday, 9 May 2027",
    "time_line": "Baraat at 5 pm · Pheras at 6:45 pm",
    "venue": "Kachnar Greens Farmhouse",
-   "address": "Chhattarpur, New Delhi",
+   "address": "Chhatarpur, New Delhi",
    "notes": "Pheras inside 9 May’s window, which closes at about 7:40 pm (Mrigashira gives way to Ardra at about 8 pm in Delhi). 9 May 2027 is on the north muhurat lists; the time stays the family’s draft until their pandit confirms it."
   },
   {

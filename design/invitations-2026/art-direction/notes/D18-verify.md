@@ -705,3 +705,188 @@ starts at y 1507.
 - **Logs.** `render.log`, `film-main.log`, `film-std.log`.
 - **Results.** `scan.json`, `scan-55.json`, `scan-45.json`, `detached.json`, `orphan-55.json`, `contact-45.json`,
   `cut45.json`, `perkept.json`, `unassigned-45.json`.
+
+## Art director's rulings (7 December 2026)
+
+Verifier, adversarial, after the finisher's work on AD1 (`D18-fixes.md`, "Art director's rulings"). I changed nothing in
+the design or film folders except the outputs that my render and my two contact-sheet runs rewrite, and they came out as
+the finisher's, byte for byte (the PDFs differ only in CreationDate and ModDate). My scripts, crops and measurements are in
+the scratch folder `work/D18/verify4/`, outside the repository.
+
+### Verdict
+
+**Ships. AD1 is in, in the asset and on both cards, and it is done well. The sweep's own find, calf 13's far hind leg,
+is fixed right too. No must, should or could remains.**
+
+- **Calf 18 stands on four legs.** Both hind legs reach their hooves as painted, shown as the master through the one
+  levels move. There is no step at the old cut (y ≈ 2333), no straight edge and no leaf of cow 23, and the neighbours are
+  as they were.
+- **The encode is the ruled one.** Re-encoding the finisher's lossless source (`ad1/frieze-src-ad1.png`) with
+  `r2fix/enc.cjs` at quality 90, alphaQuality 100 and effort 6 gives the installed asset byte for byte (1840 × 745,
+  492,222 bytes).
+- **Only the two legs changed on the cards.** On both cards' full, art and phone renders, every pixel that moves by
+  more than 13 levels against round 3 lies at the two legs: card x 117–129, y 1572–1591 and x 908–925, y 1647–1664.
+  Above the herd nothing moved at all.
+  - Elsewhere the re-encode shifts the herd by at most 13 levels (1.1 on average in the asset).
+  - Its error against the lossless source is the same as round 3's: 2.916 levels against 2.915 on average.
+- **My own sweep, built differently from the finisher's, finds no other lost limb, hoof, tail, ear or horn.**
+- **Everything else holds:**
+  - the facts and the three Devanagari lines, code point for code point;
+  - the check: 0 problems and the same 6 warnings;
+  - both films, with `"warnings": []`;
+  - brief 6.4 and both site blocks.
+
+### What I ran and looked at
+
+- `render-design.cjs` with PDFs: **0 problems**, and the same 6 warnings as every round (overlapping text boxes from
+  Vesper Libre's tall content box). Renders at 05:00 UTC, newer than every source (herd asset 04:45).
+  - Every PNG, both QA files and `check.json` are byte-identical to the finisher's 04:45 render.
+  - Apart from the file paths, both QA files equal round 3's.
+- `make-film.cjs --contact-only`: 25.105 s, 26 frames, `"warnings": []`.
+- `make-film.cjs --cut save-the-date --contact-only`: 15.632 s, 16 frames, `"warnings": []`.
+- Both contact sheets (05:15 UTC) are pixel-identical to the finisher's 04:48 runs. The engine (`make-film.cjs`,
+  `_engine/invite.js`) is unchanged since 6 December.
+- Looked at, once each: `out/sheet.png`, `out/sheet-phone.png` and both contact sheets.
+- Zoomed crops:
+  - **calf 18** in the asset, master | round 3 | now: at 6×, and the legs at 10× stretched ×4;
+  - **calf 13** the same way: at 5×, and the leg at 12× stretched ×4;
+  - **both legs on the cards** at 8×, normal and stretched ×4, as the master at card scale | round 3 | wedding |
+    save-the-date;
+  - **both legs on the cards at 300%**: round 3 | wedding | save-the-date;
+  - **the whole herd** in eight ghost tiles at 2× (master | asset, with hidden leaf in magenta);
+  - **close-ups at 4–8×** of every place my scans flagged, and of calf 12, calf 13's rear, cow 35's rear, calf 31 and
+    cow 42's head.
+- Measured:
+  - **`ad1check.py`:** both legs row by row, their margin, the neighbours and calf 13's box, against the master and
+    round 3;
+  - **the lossless source against round 3's** (`r3fix/frieze-src-r3.png`): it changed in two places only, x 1197–1222,
+    y 2195–2230 and x 2544–2580, y 2322–2355;
+  - **the re-encode** above;
+  - **pixel diffs** of all six renders against the finisher's pre-ruling copies (`ad1/before-out/`);
+  - **the finisher's two re-sweeps**, run again from copies on round 3's asset and on today's;
+  - **three sweeps of my own** (see "The sweep");
+  - **facts and code points** (`verify/cp.cjs`).
+- Git, read-only:
+  - the AD1 asset was committed in `575fd3e` (05:05 UTC). HEAD holds it, byte-identical to the working file, and the
+    parent commit holds round 3's (491,790 bytes);
+  - wedding.html, save-the-date.html, design.json, godhuli.js and the vine strip last changed in `425f209` (02:12 UTC),
+    before round 1.
+
+### The ruling, checked
+
+| Part of AD1 | Status | Checked in the asset and on the cards |
+|---|---|---|
+| Leg A (x 2544–2560, y 2318–2347; the 59 px from y 2332 down missing) | **in, right** | The piece at luminance ≥ 45 that holds leg A runs from the thigh to the hoof at y 2347 (309 px, x 2540–2560, y 2312–2347). It is opaque in every row; in round 3, 59 of its pixels were transparent. It deviates from the levelled master by 3.7 levels on average (max 12.7, codec). At 10× stretched ×4 there is no break, step or straight edge at the old cut. |
+| Leg B (x 2564–2572, y 2325–2344, 89 px) | **in, right** | All 89 px are opaque (84 were transparent), down to the hoof at y 2344. Deviation 4.7 levels on average, max 15.3. |
+| Star pieces 297, 299 and 308 | **in** | 35, 8 and 5 px, all inside the legs (297 in leg B; 299 and 308 in leg A), and all shown. |
+| 3 px of the master's levelled ground | **in** | The 420 px margin is 302 px opaque and 118 in the feather, with none transparent. The opaque pixels deviate from the levelled master by 3.5 levels on average (max 9.6), so the legs keep their own dark outline. |
+| Cow 23 and the removed star-flowers kept out; the stray pixel becomes ground | **in** | Besides the legs, one leaf pixel became opaque: x 2574, y 2336. It is filled with ground and does not show the master's leaf. No leaf of cow 23 shows, and the bay's edge is unchanged elsewhere. |
+| Star 263 and the star-flower at x 2544–2547, y 2338–2345 left alone | **in** | In the lossless source neither changes colour. One pixel of star 263 gains 3 levels of alpha. The star-flower's right-hand rim (x 2546–2547) gains 1–6 levels of alpha where the legs' new feather meets its own. Neither shows at any zoom. |
+| Alpha recomputed with the 0.8 px feather | **in** | The changed alpha carries intermediate values all round both patches (330 px at calf 18, 175 at calf 13), with no hard edge at 10× ×4. |
+| Checked at 300% and 8× on both cards, normal and stretched ×4 | **done, and it holds** | Both cards are identical across the herd band (y 1505 down), pixel for pixel. Calf 18 stands on four legs, both hind legs reaching the ground as painted. The restored edge shows only under ×4, as the rest of the bay's edge does. |
+| Re-sweep with `unassigned.py` and `loose.py` | **done; the counts hold** | Unassigned pieces 32 → 29. Gone: calf 18's two leg pieces and calf 13's leg piece. The V5 piece is 27 px instead of 28 (one pixel, the codec). Loose pieces: 5 within 3 px and 29 within 8 px, the same before and after. |
+| Sweep of kept animals at removed animals' bays | **done; one more find, fixed right** | Calf 13's far hind leg; see the next row. |
+| Calf 13's far hind leg (found by the sweep) | **fixed, right** | The 143 px leg with its hoof (x 1205–1216, y 2194–2222) shows as the master. At 4×, calf 13's tail and both hind legs run to their ends as painted. Cow 15's gold shown as the master is 4 px, the same 4 as in round 3 (x 1219–1220, y 2208–2209). Its 59 px fill reads as ground at 8× and ×4. Under ×4 the hoof keeps a faint warmth: it is the master's own, as on the near hoof, which has shown since round 1. |
+| Re-encoded at 1840 × 745, WebP quality 90, alphaQuality 100, effort 6 | **in** | My re-encode of the lossless source reproduces the asset byte for byte (sha1 `43689050…`). |
+| Render with 0 problems, both contact sheets, recorded in `D18-fixes.md` | **in** | 0 problems; both films print `"warnings": []`; the record is under "Art director's rulings" in `D18-fixes.md`. |
+
+A correction to my round-3 record: I called calf 18 "the small gold calf". It is silver: the median red minus blue of
+its leaf is 13, like calf 13's 18. The coordinates were right, so the ruling and the fix are unaffected.
+
+### The sweep: what I looked for, and what passed
+
+My sweep looks for the same losses as the finisher's, by different means.
+
+- **Ghost map** (`ghostmap.py`). It marks every master pixel of leaf (luminance ≥ 42) that the asset does not show
+  (alpha under 128, or a fill 30 or more levels darker), counting runs of 4 px or more. That is 180,303 px, almost all
+  of them removed animals and dropped star-flowers.
+  - I looked along every hidden edge of every kept animal, in eight 2× tiles of master | asset with the hidden leaf in
+    magenta.
+  - Close-ups at 4–8× of the doubtful places:
+    - calf 12's tail runs to its tip under removed cow 3's legs;
+    - calf 13's tail and both hind legs are whole;
+    - cow 35 has no tail in the master by its rump;
+    - calf 31 and the V2 star-flower are whole.
+- **Mislabelled leaf** (`mislabel.py`), calf 13's kind of loss: hidden leaf that the labels give to a removed animal,
+  or to none, whose colour (gold or silver) is not that animal's own, within 4 px of a shown kept animal of the same
+  colour. It finds 7 pieces, and none belongs to a kept animal:
+  - three gold star-flowers dropped whole:
+    - in cow 32's label, cut by the crop's right edge (x 2815–2839, y 2602–2632);
+    - in cow 7's label, above cow 11's back (x 1897–1925, y 2102–2129);
+    - in cow 23's bay (x 2540–2570, y 2396–2419);
+  - the foreleg and hoof of the removed cow above calf 13. It ends above the calf's back, at the designer's hand cut;
+  - the stub's rim and grain beside cow 42's head;
+  - a grain speck above cow 24's back.
+- **Star labels partly shown** (`partstars.py`), calf 18's kind of loss: a star label with both shown and hidden leaf,
+  as 297, 299 and 308 were inside its legs. There are three, and each is right:
+  - **star 333** covers cow 20's tail, shown whole, and a star-flower dropped whole;
+  - **star 183** is a star-flower above cow 11's back, dropped whole. Its 15 "shown" pixels are dark rim pixels
+    painted as ground;
+  - **star 257** is a kept star-flower whose right petal tip touches a dropped one. 4 rim pixels sit in the feather,
+    under 1 px on the card.
+- **Cow 42's head.** The stubs above it stay as documented: the designer's hornless cut (`D18-design.md`), passed by the
+  craft review at 4× and by rounds 1–3. AD1 did not touch them, and nothing above y 2079 can be restored.
+
+### Facts, type, the art and the pair
+
+- `verify/cp.cjs` again:
+  - every English line is verbatim from the slate, and 23 May 2027 is a Sunday;
+  - ॥ श्री गणेशाय नमः ॥, शुभ विवाह and शुभ विवाह की तिथि are identical to `script_lines`, code point by code point, with
+    `lang` sa, hi and hi.
+- Above the herd every render (full, art and phone, on both cards) is pixel-identical to round 3's. So the fonts, the
+  shaping, the sizes and the margins are as verified then: no fallback and nothing cut off.
+- Both `.art.png` are complete pieces. Their herd bands equal the full renders', and they differ from round 3 only at the
+  two legs.
+- The pair has the same herd, pixel for pixel, the same ground and the same type system: still one hand.
+
+### Film
+
+- **Main film.** 25.105 s, open 5 bars and close 2, 3 layers, 11 text images, `"warnings": []`. It reads as in round 3:
+  - the poster at frame 0, and the build to the rule by 5 s;
+  - the hold, one fade, then the close with the names and date.
+
+  The herd layer is now cut from the AD1 asset.
+- **Save-the-date cut.** 15.632 s, 2 layers, 7 text images, `"warnings": []`. The names and the date are over the herd
+  at frame 0, and the card is complete by 3 s.
+- **Central and unchanged.** The close drops every line for about a second at 16 s, as already reported.
+
+### Brief 6.4 and the site block
+
+The text is unchanged and both QA files equal round 3's, so round 3's measurements stand.
+- **Sizes.** Latin date, time and venue at 40 px or more:
+  - on the wedding, 56, 40, 40 and 40 px;
+  - on the save-the-date, the date at 88 px (Sunday at 44) and the venue at 40.
+
+  The names are at 120 px, and the rule is 3 px.
+- **Safe areas.**
+  - All text lies inside x 129–951. Its boxes run from y 177 to 1355 on the wedding and from y 323 to 1197 on the
+    save-the-date.
+  - The names and date sit inside y 600–1300: on the wedding, names 661–802 and date 955–1061; on the save-the-date,
+    names 655–796 and date 917–1084.
+- **Site blocks.** design.json is unchanged. The text zones {7, 8, 86, 64} and {7, 13, 86, 60} (card y 154–1382 and
+  250–1402) sit on clear ground. The vine band ends at y 87, and the herd starts at y 1507 on both cards, as before.
+
+### Remaining
+
+Nothing. The concept's "every cow is a painter’s, whole" now holds for calf 18 and calf 13.
+
+### Scratch
+
+`/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/D18/verify4/`:
+- **Scripts.**
+  - `ad1check.py`: the ruling, part by part.
+  - `ghostmap.py`, `mislabel.py`, `partstars.py`: the sweep. `sites.py` was a first try at it, superseded by
+    `ghostmap.py`.
+  - `panels.py` (source: master, round 3 and now), `cardpanels.py` (the cards at 8×), `mg.py` and `cands.py`
+    (master | ghost close-ups).
+  - `rescan_unassigned.py` and `rescan_loose.py`: the finisher's, copied.
+- **Evidence.**
+  - AD1 in the asset: `calf18-6x.png`, `calf18-legs-10x-stretch.png`, `calf13-5x.png`, `calf13-leg-12x-stretch.png`.
+  - AD1 on the cards: `card-calf18-8x.png`, `card-calf18-8x-stretch.png`, `card-calf13-8x.png`,
+    `card-calf13-8x-stretch.png`, `cards-300.png`.
+  - The sweep: `ghost-2x-r0c0.png` to `ghost-2x-r1c3.png`, `z-*.png`, `cand-m1.png`, `cand-m2.png`, `cand-stars.png`.
+- **Data and logs.**
+  - Results: `ad1check.json`, `mislabel.json`, `una-head.json` and `una-now.json` (with their logs), `hidden.npy`.
+  - Runs: `render.log`, `film-main.log`, `film-std.log`.
+  - Copies: `herd-head.webp` (round 3's asset), `reenc-e6.webp` (my re-encode), `prev-out/` (the finisher's renders) and
+    `contact-*.prev.png` (the finisher's contact sheets).

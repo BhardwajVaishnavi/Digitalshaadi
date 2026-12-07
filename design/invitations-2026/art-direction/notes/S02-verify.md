@@ -560,3 +560,219 @@ ruling, because it is a fix.
 
   Import from the renders made after V4.
 - **Before release.** The family's purohit confirms the pheras muhurat.
+
+## Round 3 (7 December 2026, UTC)
+
+I verified the finisher's round 3 (S02-fixes.md, "Round 3") independently, against the source and the render, and
+hunted the suite again with fresh eyes. I edited nothing in the design or film folders. My renders went through the
+tools, and every output they rewrote is byte-identical to the finisher's: the 17 PNGs in `out/` by MD5, and
+`contact.png` and `film.json`. My scripts and crops are in scratch only
+(`/tmp/claude-0/-home-user-Digitalshaadi/bd83a5ae-b6d9-5d02-93ec-056d4040904d/scratchpad/work/S02/verify3/`).
+
+### Verdict
+
+**Ships.** V4 is fixed, and fixed right. It is the change I tested in round 2, and the render is that test, pixel for
+pixel. No must remains, and I found no new must or should.
+
+- **V4 (fixed).** The kalash, its leaves and doob, the ghungroo, the latkans and the tassels now take the cord's one
+  grain. No flat area is left on any card, and the grain filter clips nothing.
+- Everything else from rounds 1 and 2 stands:
+  - C1–C5 (the musts), C8–C17, W1–W3, W5 and V1–V3 are fixed;
+  - C6's decline is sound;
+  - C7 and W4 are with the AD, for a sound reason (points 1–10).
+- The render, the text, the film contact sheet and the site import are clean.
+
+### What I ran and looked at
+
+- `git diff 9f0143b` (read only): since round 2, the only source change in the design and film folders is
+  `assets/kalava.js`, and snapshot 575fd3e holds it.
+- `render-design.cjs designs/02-kalava-knot` (with PDFs): **0 problems, 12 warnings**, exit 0.
+  - The warnings are the same line-box overlaps as in rounds 1 and 2 (C9):
+    - the date over the time by 11 px, and the venue over the address by 7 px, on every card;
+    - the hosts over the invitation line by 7 px on the wedding and the reception.
+  - The 17 PNGs are byte-identical to the finisher's round-3 render.
+  - All 15 card renders (full, art and phone) are byte-identical to my round-2 test of the fix (`verify2/gtest/`).
+- My own text check (`verify3/v3text.cjs`, round 2's check run again): **0 mismatches.**
+- `pdffonts` and `pdftotext` on the five PDFs.
+- `verify3/clip.cjs` (new). For every grain-filtered group on the five cards, it:
+  - paints the group alone, without its filter;
+  - counts the painted pixels outside the filter's region.
+- `verify2/flatinv.cjs` on the new `.art.png`: the flat area.
+- `verify/measure.cjs` and `verify3/hue.cjs`: the haldi's hue shares.
+- `make-film.cjs --contact-only films/02-kalava-knot`: 63.0 s, 20 bars, `"warnings": []`.
+- `make-site-pack.cjs`, then `npm run templates:import -- <pack> --dry-run`: 1 added, 0 errors, 0 warnings.
+- `ink64.cjs` (brief 6.4 sizes and safe areas): 0 fails.
+- `zoneart.cjs`, `zonecr.cjs` and `measure.cjs`: every site colour against the art in its zone.
+- I looked at:
+  - `sheet.png` and `sheet-phone.png`;
+  - every card at phone size;
+  - the five `.art.png` side by side;
+  - crops at 300% of the kalash, its leaves, the ghungroo, the latkans and the tassels;
+  - crops of the five titles;
+  - crops of the knots: the lark's head and the plait, the sangeet's winds and plies, the wedding's knot and the bow.
+
+### V4, checked in the source and in the render
+
+- **The source.** `assets/kalava.js`, `KK.scene`:
+  - line 603 adds `grained`, which wraps its argument in the layer's own `grain` filter;
+  - lines 616–617 wrap `under` and `extras` in it;
+  - the comment at lines 466–471 says what each slot takes.
+
+  This is my round-2 prescription to the character.
+- **One grain per layer.** There are 14 grain groups on the five cards:
+  - each card has one for the frame and one for the knot layer's cord;
+  - the haldi adds the `under` group;
+  - the mehendi, sangeet and reception add an `extras` group.
+
+  Every group uses its own layer's filter. None is nested in another grain group, and none of the builders behind
+  `under` and `extras` sets a filter of its own. The haldi's `under` group stays outside the shadow, as the comment
+  says.
+- **Nothing is clipped.** Craft's grain filter region is the group's geometry box plus 2% on each side, and that box
+  leaves out stroke widths. I painted each of the 14 groups alone, without its filter. On all five cards, no painted
+  pixel lies outside its filter's region.
+- **No flat area is left.** On every card it is 0 px. In round 2 it was 78,320 px on the haldi, 2,864 px on the
+  sangeet and 656 px on the reception.
+- **The look.**
+  - At 300%, the copper, the leaves, the ghungroo, the latkan caps and the tassels carry the same fine speck as the
+    paper and the cord.
+  - The silhouettes, the slots and crescents, and the ring fronts stay crisp.
+  - On the phone nothing changes to the eye.
+- **The records.** S02-fixes.md records the fix. It also notes that S02-design.md's stage-2 A22 line ("grain on the
+  cord only") no longer describes the suite, as I asked.
+
+### Independent hunt
+
+I found no must and no should.
+
+- **Facts and script lines.**
+  - All 20 facts, the date, time, venue and address of each event, equal the slate. So do both host lines.
+  - The weekdays are right: 18 to 22 January 2028 run Tuesday to Saturday.
+  - The five script lines equal the slate code point for code point.
+    - The invocation's `lang` is `sa`.
+    - The four titles' `lang` is `hi`.
+  - `pdftotext` on `wedding.pdf` returns the invocation's code points as the slate has them.
+- **Shaping and fonts.**
+  - At 300% every line shapes right:
+    - the श्र conjunct in श्री;
+    - नमः ending in the visarga;
+    - the balanced dandas;
+    - the ल्द conjunct in हल्दी;
+    - the anusvara in मेहंदी;
+    - महिला संगीत;
+    - the reph in आशीर्वाद;
+    - समारोह.
+  - Chromium paints every line in its intended face: Tiro Devanagari Sanskrit, Rozha One or Bodoni Moda 11pt. No
+    system font is used.
+  - The PDFs are one page each, 810 × 1440 pt, and embed only those faces.
+- **Phone legibility, cut-off and safe areas.**
+  - Sizes:
+    - the smallest text is 40 px;
+    - the dates and the invocation are 44 px;
+    - the titles are 150 px (120 px on the reception);
+    - the names are 140 px.
+  - QA clips nothing.
+  - `ink64` fails 0.
+- **Website art.** Each `.art.png` is whole, with its cord and device complete and no text left in it. Inside every
+  zone there is only paper grain.
+- **Site colours.** On the worst 6 px-blurred patch of each zone, every colour reads at 4.81:1 or more. On the
+  strictest measure, the 0.1st or 99.9th percentile pixel with no blur, the lowest is 4.61:1 (the haldi's accent).
+
+  | Card | Ink | Soft | Accent |
+  |---|---|---|---|
+  | Wedding | 10.06 | 5.67 | 5.14 |
+  | Haldi | 6.95 | 4.92 | 4.81 |
+  | Mehendi | 7.03 | 5.62 | 5.04 |
+  | Sangeet | 8.04 | 6.03 | 5.68 |
+  | Reception | 8.66 | 6.38 | 6.59 |
+
+- **AI look (A1–A25).** All pass.
+  - A22 now passes: one paper and one grain on every card.
+  - On the haldi, 92.65% of the pixels lie in hue 20–60°. That is short of A4's AI haldi wash (about 95–97% in one
+    warm hue). The slate's own, stricter guard is AD point 4; its figure has moved (see below).
+- **Construction.**
+  - The mehendi's plait is a true three-strand braid. In `KK.braid` the outer strands cross over the middle in turn
+    (p1 over p0, p2 over p1, p0 over p2), and the crop shows the same.
+  - The lark's head's bight lies in front of the top cord.
+  - The sangeet's length is wound twice round each border cord and opens cleanly into its red and saffron plies.
+  - The wedding's knot and the reception's dori bow hold at 300%.
+- **Culture.** It is unchanged and right.
+- **One hand.** Yes. The suite has:
+  - one cord;
+  - one script;
+  - one type system;
+  - one paper and grain;
+  - one ink per card.
+- **Looked at and left** (not findings):
+  - The wedding's site zone sits below the knot, because the art forces it.
+  - The three-strand lark's head is a stylised drawing, as the slate draws it.
+  - The invocation's ink sits 6 px right of the card's axis, but its line is centred (x 374.41–705.59). It is round
+    1's approved look, unchanged.
+
+### Film and design.json
+
+- **Brief 6.4.** As above, and unchanged since round 1:
+  - essential text lies inside x 72–1008 and y 144–1700;
+  - on the wedding, the names (y 603–961) and the date (y 1245–1290) sit inside y 600–1300.
+- **The contact sheet.**
+  - The re-run gives 63.0 s and 20 bars at 80 bpm, preset `bhupali-santoor`, with `"warnings": []`.
+  - The timeline:
+
+    | Scene | Time |
+    |---|---|
+    | Open | 0–9 s |
+    | Mehendi | 9–18 s |
+    | Sangeet | 18–27 s |
+    | Haldi | 27–36 s |
+    | Wedding | 36–45 s |
+    | Reception | 45–54 s |
+    | Close | 54–63 s |
+
+  - `contact.png` and `film.json` are byte-identical to the finisher's.
+  - It reads:
+    - the poster is at frame 0;
+    - each scene's art is whole from its first frame;
+    - the text arrives by group;
+    - there is one transition type, the fade;
+    - the close holds on the names and the date.
+- **design.json.** Complete, and unchanged since round 2:
+  - five `site` blocks, each with its text zone and palette (the mehendi's accent is #f6c46e);
+  - the film block: `bhupali-santoor`, tonic E, seed 7, `bars` {wedding: 3}, a fade on every scene and no particles;
+  - `credits` is `[]`;
+  - the site pack (5 scenes) imports with no warning.
+
+### Remaining
+
+None.
+
+### For the art director
+
+Points 1–10 stand as written: the finisher's 1–8 in S02-fixes.md, and my 9 and 10 in round 1. V4 needed no ruling.
+
+One figure in **point 4** (the haldi hue guard) has moved.
+- V4's grain lifts part of the copper over 20°. The copper is #9a4a26, at hue 18.6°.
+- The haldi now measures **7.35%** of its pixels outside hue 20–60°:
+  - 6.26% under 20° or at 300° and up;
+  - 1.08% at 60–300°.
+- The same measure gives 8.43% on round 2's render (the finisher's saved copy in `fin3/before/`). The leaf green is
+  still 1.05%.
+- Outside the kalash's box the hues are unchanged. Inside it, the pixels at hue 20–25° went from 0.13% to 1.19% of the
+  card. Nothing changes to the eye.
+- The slate's guard (15% outside, 4% leaves) is further out of reach than point 4 says. The restated guard should use
+  these figures.
+
+### For other roles
+
+- **Canva import.** Import from this round's renders. The art of the haldi, mehendi, sangeet and reception changed,
+  outside every zone. Round 1's checks stand:
+  - नमः ends in the visarga (U+0903);
+  - the gap before the closing ॥ matches the opening one;
+  - the four titles arrive as live text runs;
+  - the figures are lining.
+- **Central snapshot.** Snapshot d436cde (05:07:44) took `films/02-kalava-knot/film.json` midway through my
+  contact-sheet run.
+  - `make-film.cjs` writes the file first (line 142), and `_music/score.py` then adds `"duration": 63.0` (line 449).
+    The snapshot came between the two writes, so it holds the file without `"duration"`.
+  - The working-tree copy is complete. It is byte-identical to the finisher's and to snapshots 6bbcc60, 9f0143b and
+    575fd3e (MD5 19d0b54f…).
+  - Commit the working tree as it is. Do not restore d436cde's copy.
+- **Before release.** The family's purohit confirms the pheras muhurat.
