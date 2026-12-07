@@ -187,3 +187,90 @@ When the slate changes, follow W2's steps:
   - "every point moved ±0.6 px" now also has a ±1.4 px drift on long cuts;
   - leaf green #7fa36b is no longer used;
   - the Roka thaal now also holds chhuhare.
+
+## Art director's rulings (7 December 2026)
+
+Three rulings, on `D11-verify.md` W1, V1 and V2, all applied as written. Files changed: `wedding.html` (AD1) and
+`design.json` (AD1, AD2, AD3); the renders in `out/` (both cards, with PDFs), the film's exported layers in
+`films/11-shagun-thaal/cards/` and its contact sheet were regenerated. `engagement.html` and `assets/thaal.js` are
+untouched. Scratch files are in the scratchpad `work/D11/ad/` (outside the repository).
+
+**Result.**
+- `render-design.cjs` (both cards, with PDFs): **0 problems**, 6 warnings. They are the same six empty-box "text boxes
+  overlap" warnings as before (C4's 52 px pitch). The wedding's venue/address overlap is now 413 px wide (it was 427),
+  because the address is one letter shorter.
+- Pixel diff against the renders made before the rulings:
+  - `wedding.full.png` differs only inside x 329–751, y 1223–1262, the address line;
+  - `wedding.art.png` (the website's art) and `engagement.full.png` are identical.
+- Site-pack dry run (`make-site-pack.cjs` for D11 alone, to scratch, then `npm run templates:import -- <pack>
+  --dry-run`): 1 added, 0 skipped with errors, 0 imported with warnings. Nothing was written to `public/` or `src/`.
+- Film contact sheet: `"warnings": []` (details below).
+
+### AD1 · wedding, the address line: applied
+
+- **Card.** `wedding.html`, `data-role="address"` (top 1210.5 px): "Chhattarpur, New Delhi" → "Chhatarpur, New Delhi".
+  Only the text changed. It is the same element, class and style: Spectral 400 at 40 px, ivory #f6e9d6, centred,
+  lining figures. Nothing else on the card moved.
+- **design.json.** `events[0].address` is now the same text. `people`, `events`, `script_lines` and `hashtag` are again
+  identical to the slate (compared in code), and every line on both cards matches the slate character for character.
+- **Measured.**
+  - The address ink is x 336–744 (409 px wide; it was 329–751, 423 px). It is still centred on x 540, on the same rows
+    (y 1223–1262).
+  - Its nearest point to the thaal is 107.9 px away (it was 106.5; the slate asks 96). Contrast is 7.58:1.
+  - The PDF proof carries the new spelling as vector text.
+  - The film's `T9-address` layer reads "Chhatarpur, New Delhi", with 22–33 px of padding round its ink.
+- **Looked at:** the whole card, the phone render, and a 2× crop of the venue and address lines before and after. The
+  "ta" join spaces naturally, and the line sits centred under the venue.
+- This closes W1.
+
+### AD2 · wedding, the site text zone: applied
+
+- **design.json.** `cards[0].site.textZone` is `{"x": 11, "y": 7, "w": 77, "h": 58}`, placed after `palette` as in
+  the pilot. Before, there was no `textZone`, and the pack used the measured zone {11, 7, 77, 62}.
+- **Site pack.** It reports "text zone set by design.json: 77x58% at 11,7 (the render measured 77x62% at 11,7)". The
+  zone is not widened: 77 × 58% is above the 55 × 45% minimum.
+- **Measured** on `wedding.art.png`, cut the way the importer cuts it (x 119–951, y 134–1248):
+  - The zone ends at y 1248, **97 px above the thaal's top** (y 1345 at x 848). With the measured zone it was 21 px.
+  - Under a centred Maps pill (x 280–800) the rim is 103 px below the zone; it was 27 px.
+  - No art pixel lies inside the zone. Its busyness is 1.2 (the importer's limit is 38).
+  - On the zone, the site ink #f6e9d6 is 7.58:1 and the soft/accent gold #e2c27a 5.28:1 (both unchanged).
+- The card's own text runs to y 1262, below the zone's bottom. That is expected: the website hides the card's text and
+  sets its own inside the zone.
+- The Roka's zone is unchanged: the measured {22, 13, 56, 48}, event-led, 174 px clear of its tray, ink 5.38:1.
+
+### AD3 · both, the site accent2: applied
+
+- **design.json.** `cards[0].site.palette.accent2` "#8e1b2c" → "#c7c9cc", and `cards[1].site.palette.accent2`
+  "#8f4a5e" → "#c7c9cc": the thaal's silver on both cards.
+- **What it changes.** In the artwork layout (`src/lib/templates/layouts/artwork.tsx`) `accent2` is used only for the
+  couple-photo placeholder.
+  - The placeholder now shows as a silver panel inside its gold border: 5.40:1 against the bridal red and 3.82:1
+    against the rose. Before, its fill was the ground itself (1.00:1).
+  - Its "Your photo here" label resolves to the site's dark #22160c (`readableOn`).
+  - The pack still sets `photoZone: null`, so nothing is drawn with it today.
+- **Dry run:** no warnings. `accent2` is not a text colour; the importer checks ink and accent only.
+
+### Film (contact sheet re-run)
+
+- `make-film.cjs --contact-only`: `"warnings": []`. 33.0 s, 13 bars at 104 bpm (open 3, Roka 4, wedding 4, close 2),
+  as before.
+- Frame 0 is the poster: "Mehak with Sahil" and "Sunday, 9 May 2027" over the tray.
+- Compared tile by tile with the contact sheet made before the rulings:
+  - only the frames that show the address differ (4–6 s in the open, 18–25 s in the wedding and its fade), and only in
+    the address line's band;
+  - frame 0, the Roka scene and the close are identical.
+- At 6 s and 22 s "Chhatarpur, New Delhi" reads once, whole, and centred. Nothing is doubled or cut off.
+- C2's ghost at 25 s is unchanged (central film pass).
+
+### For the art director (the slate)
+
+- **No slate fact looks wrong now.** Every line on both cards matches the slate. 9 May 2027 is a Sunday and 3 February
+  2027 a Wednesday (computed). Both dates are on the research calendar: 9 May on the north lists, 3 February as the
+  engagement consensus.
+- **W1** is closed by AD1.
+- **Still open, unchanged by this round:**
+  - W2: the Roka is still filed as ENGAGEMENT;
+  - the craft and film text updates listed above;
+  - the departures in `D11-design.md` (a slid stack for each chooda set, two kalire where the slate says three);
+  - the slate's concept still breaks the groom's parents as "son of Mrs. Monika & / Mr. Ashwani Bhatia". The card breaks
+    before the ampersand (C10), with the same characters.
