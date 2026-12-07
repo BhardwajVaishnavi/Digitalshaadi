@@ -1,4 +1,15 @@
 {
+ "wedding": {
+  "design_id": "DAHdB6weiOE",
+  "edit_url": "https://canva.link/qg1ml9vaey0qy7f",
+  "asset_id": "MAHdBLbO6fA",
+  "folder": "WEDDING",
+  "title": "S10 Marine Drive Deco · Wedding",
+  "text_ok": true,
+  "notes": "Imported on 7 December 2026 at 07:33 UTC from upload MAHdBLbO6fA, a render of the card as delivered (wedding.html and marine.js are unchanged since 01:33). The separation went through at the first call of the window. Every line came through as text (canva-textcheck: nothing missing, no spacing problems): The Wedding, both parents' lines with the 'and' between them, the two Jost Light invitation lines, Zenobia & Neil in Limelight, the date, the time with its middle dot U+00B7, the venue (stored as 'The Seaface Lawns' under the uppercase setting) and Marine Drive, Mumbai. The thumbnail shows every line in its place on the card. The art is unchanged: the brass ship-rail, the pink wall and the terrazzo plinth with its brass strips. As on the Haldi import, check the venue's tracking in Canva against the card (0.12em on the card); any change in Canva needs the user's approval.",
+  "replaced": [],
+  "fix_in_canva": []
+ },
  "haldi": {
   "design_id": "DAHdBUBMXNs",
   "edit_url": "https://canva.link/0cr0p4blotmhf8o",

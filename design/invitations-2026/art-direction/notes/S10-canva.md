@@ -72,3 +72,12 @@ which the cards not yet in Canva need more. So:
 
 The other four cards also set their invitations in Jost Light, so their separations may drop those lines in the same
 way. If that happens, record each one under `fix_in_canva` in the same way; do not change the cards.
+
+## The wedding, 7 December 2026, 07:33 UTC
+
+The next separation window opened as forecast, about 66 minutes after the haldi's success, and the first call went
+through. The wedding (upload MAHdBLbO6fA, a render of the card as delivered: wedding.html and marine.js are unchanged
+since 01:33) is design DAHdB6weiOE, filed in the Wedding folder. Every line came through as text, the two Jost Light
+invitation lines included (canva-textcheck: nothing missing, no spacing problems), and the thumbnail shows each line in
+its place. The mehendi (upload MAHdBubVDdg), the sangeet and the reception wait for later windows; the wedding cards
+of the other designs come first (canva-queue priority).
