@@ -41,7 +41,9 @@ Malayalam are not read: see "Limits").
   allowance (it resets on the subscription renewal date). Once the allowance is used up it keeps working
   with short pauses: `separate-image-layers` then answers `{"status":"failed","failure":{"code":
   "quota_cooldown"}}`. Wait a minute or two and call it again with the same asset id (no new upload).
-  Run imports one at a time, never in parallel.
+  Run imports one at a time, never in parallel. On 7 December 2026 the allowance ran out: cards then went
+  through after 1 to 16 cooldowns of 90 s each, so allow up to half an hour a card, and do not retry a
+  separation for anything this file says retrying cannot fix.
 - **Wide tracking.** Short lines tracked wider than about 0.16em are read letter by letter
   ("U d a i p u r", once with a dotless "ı"), which leaves stray spaces in the editable text. Keep
   tracking at 0.16em or less on lines that must import as text.
@@ -49,15 +51,28 @@ Malayalam are not read: see "Limits").
   it as missing. Retrying gives the same result, and small changes to the line only shuffle which
   characters are misread. Keep the import if every other line is right, and record the character in
   canva.json under `fix_in_canva`: it is put right in Canva only with the user's approval.
-- **Scripts the separation cannot read.** It reads Latin, Devanagari, Gurmukhi and Urdu, but not Tamil or
-  Malayalam (7 December 2026, S06 and D15). A Tamil or Malayalam line is erased from the art and comes back
-  as live text in another script, different on each try: Gurmukhi, Cyrillic, Odia, Thai. Round Thai letters
-  can pass for Malayalam at a glance, so check those lines by reading, not by eye. Retrying does not help,
+- **Scripts the separation cannot read.** It reads Latin, Devanagari, Gurmukhi and Urdu, but not Tamil,
+  Malayalam or Telugu (7 December 2026: S06 and D15 for Tamil and Malayalam, D14 for Telugu). Such a line is
+  erased from the art and comes back as live text in another script, different on each try: Gurmukhi,
+  Cyrillic, Odia, Thai, Bengali, Devanagari. Round Thai letters can pass for Malayalam, and a Bengali line
+  for Telugu, at a glance, so check those lines by reading (code point by code point), not by eye. A short
+  line can also be erased and dropped outright, with no text box at all (D14's 44 px చి॥ at 9.2:1), so the
+  dropped-line remedy below (enlarge, strengthen) does not apply to these scripts. Retrying does not help,
   and no change to the card (size, contrast, tracking) does either. Do not retry for such a line: keep the
   import if every other line is right, and record each such line under `fix_in_canva` with the exact string,
   its font, size, colour and place, to be retyped in Canva (with the user's approval). Where the erased
-  line touched other art (a rule under a word), the art layer is left paler there; note it. Telugu, Bengali,
+  line touched other art (a rule under a word), the art layer is left paler there; note it. Bengali,
   Gujarati and Kannada are untested: treat a wrong-script result the same way.
+- **Quranic spelling in Arabic.** The Bismillah set in Amiri with its Quranic marks (بِسْمِ ٱللَّٰهِ
+  ٱلرَّحْمَٰنِ ٱلرَّحِيمِ) comes back joined and right to left but respelt in the common print form: plain alef
+  U+0627 for each alef wasla U+0671, no fatha before the dagger alef, and a sukun added on the ya of
+  ٱلرَّحِيمِ (S05, identical in four imports). Retrying does not help: record it under `fix_in_canva`.
+  Urdu in Noto Nastaliq comes through with its code points, though a single zer (kasra U+0650) can be
+  dropped (S05's رسمِ حنا).
+- **Curly apostrophes.** A right single quotation mark U+2019 (Insha’Allah, ladies’) can come back as a
+  straight U+0027, on some cards and not others (S05). The text check reports the line; record the
+  character under `fix_in_canva`. A retry can fix it but has also misread other lines (a name lost a
+  letter), so keep the first import unless a retry is right in every line.
 - **Dropped lines.** A separation can drop a line it read correctly before (the S01 wedding's parents
   line, once, after an unrelated change at the top of the card). That is why every import is checked.
   The visarga came through correctly on the S01 wedding's 6 December import, so it is not a fixed rule.
