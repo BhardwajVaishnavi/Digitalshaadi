@@ -1,0 +1,19 @@
+{
+  "wedding": {
+    "design_id": "DAHdC1pb6Pc",
+    "edit_url": "https://canva.link/hyduxf6cdaug36c",
+    "asset_id": "MAHdCvExT3A",
+    "folder": "WEDDING",
+    "title": "S07 Panetar & Gharchola · Wedding",
+    "text_ok": false,
+    "notes": "Imported 7 December 2026 at 11:42 UTC (first call of the window) from an upload at 10:42 UTC of out/wedding.full.png as rendered at 03:57 (the collection critique left the card unchanged). This is the first Gujarati card through the separation, and it does not read Gujarati: all five Gujarati lines were erased from the art and came back as live text in Devanagari, as look-alike letters (CANVA.md, ‘Scripts the separation cannot read’). Read code point by code point: the invocation came back as ‘॥ श्री गड़ोशाय तमः ॥’, the title as ‘शुद्ध पृभ्त’, and the three rite labels as ‘ष्ठात ग्यागमत’, ‘७स्तमेणाप’ (with the Devanagari digit seven U+096D) and ‘पोष्ठत समारंध’. Each is listed under fix_in_canva, and the import was kept rather than retried. Every Latin line is live text with its own spacing, and the curly apostrophe of daughter’s came through as U+2019. The art under the erased lines is plain paper, so nothing is left paler. Seen on the thumbnail, not a text-check failure (CANVA.md, ‘Typography is Canva's nearest match’): the names are one text box, ‘Nirali & Maulik’, with both lines centred, where the card staggers them (& Maulik is set 97 px left of centre by a padding that does not travel); the italic ‘son of’ comes back roman with the rest of its line; the hosts and the request keep their italic. The bandhani grid, the frame and its dotted edge are as on the card. Changes in Canva need the user's approval.",
+    "replaced": [],
+    "fix_in_canva": [
+      "॥ શ્રી ગણેશાય નમઃ ॥ (the invocation, the first line in the frame: Rasa 500, 44 px, red #b21f1f, centred on x 540, box x 394–686 and y 304–348): Canva has ‘॥ श्री गड़ोशाय तमः ॥’ in Devanagari. Retype it in Gujarati in Rasa (or another Gujarati face from Canva's menu or the Brand Kit), with the user's approval, and check that શ્રી takes its ra-conjunct and that the visarga is the Gujarati ઃ (U+0A83), not a colon or the Devanagari ः.",
+      "શુભ લગ્ન (the title, under the invocation: Shrikhand 88 px, red #b21f1f, centred on x 540, box x 364–716 and y 354–482): Canva has ‘शुद्ध पृभ्त’ in Devanagari. Retype it in Gujarati in Shrikhand, with the user's approval, and check that ગ્ન arrives as a conjunct.",
+      "જાન આગમન (the first rite label, left of ‘at 5 pm’: Rasa 500, 44 px, ink #3b0e0f, set flush right to x 526 in the row y 1241–1309): Canva has ‘ष्ठात ग्यागमत’ in Devanagari. Retype it in Gujarati in Rasa, with the user's approval.",
+      "હસ્તમેળાપ (the second rite label, left of ‘at 7:21 pm’: Rasa 500, 44 px, ink #3b0e0f, flush right to x 526 in the row y 1309–1377): Canva has ‘७स्तमेणाप’ in Devanagari. Retype it in Gujarati in Rasa, with the user's approval, and check that સ્ત arrives as a conjunct.",
+      "ભોજન સમારંભ (the third rite label, left of ‘from 8:30 pm’: Rasa 500, 44 px, ink #3b0e0f, flush right to x 526 in the row y 1377–1445): Canva has ‘पोष्ठत समारंध’ in Devanagari. Retype it in Gujarati in Rasa, with the user's approval."
+    ]
+  }
+}
