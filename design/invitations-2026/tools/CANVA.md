@@ -137,8 +137,10 @@ Malayalam, Telugu and Gujarati are not read: see "Limits").
   case; lining figures come back old-style; a line typed in capitals can be stored in title case under
   Canva's uppercase setting, so it still shows in capitals and passes the text check, which ignores case
   (S10's SEA BREEZE COURT came back as ‘Sea Breeze Court’, D16's cancel JAISALMER as ‘Jaisalmer’), its
-  tracking kept on the S10 Mehendi but lost on the S10 Haldi (about 18 % narrower); a short line set under
-  another (a city under a venue) can be
+  tracking kept on the S10 Mehendi but lost on the S10 Haldi (about 18 % narrower); a medium weight can come
+  back as the regular one (the S10 Reception's date and venue, Jost Medium 500, kept about 70 % of their ink
+  on the thumbnail where its other lines kept about 90 %, while the S10 Mehendi and Sangeet kept the medium
+  weight); a short line set under another (a city under a venue) can be
   merged into one text box in the first line's style, though on the D12 wedding the merged 36 px house lines
   kept their smaller size. The other way round, a line with a word set in another size (D12's names line
   Aleena with Abin, ‘with’ smaller) comes back as one text box per run, placed as on the card. Upright
