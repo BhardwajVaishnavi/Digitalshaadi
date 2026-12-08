@@ -11,5 +11,16 @@
     "fix_in_canva": [
       "Bring the names text box (Leanne / & Craig) to the front, above the tile panel's layers, or delete the separated layer that covers the right half of the names."
     ]
+  },
+  "save-the-date": {
+    "design_id": "DAHdGSLCnnw",
+    "edit_url": "https://canva.link/4r4m4ubtkab1tvr",
+    "asset_id": "MAHdGdFiLlg",
+    "folder": "SAVE_THE_DATE",
+    "title": "D20 Goan Azulejo · Save the Date",
+    "text_ok": true,
+    "notes": "Imported on 8 December 2026 at 02:01 UTC from upload MAHdGdFiLlg (01:05 UTC 8 December), which is out/save-the-date.full.png as rendered at 03:01 on 7 December, the card as delivered (a scratch re-render at 01:00 on 8 December matched it byte for byte). The separation went through at the first call of the window. Every line came through as text (canva-textcheck: nothing missing, no spacing problems), each read letter by letter: Save the date, Leanne & Craig, Saturday, 8, January 2028, Siolim, Goa and Invitation to follow. The date, one text box of three runs on the card, came back as three text boxes, one per run, each in its row of the 3 x 3 tile panel and above the tile layers; the 8 stays cobalt but comes back a little smaller than the card’s 200 px figure (about 6 % shorter and 16 % narrower). The italics stay italic (Save the date, Saturday, January 2028, Invitation to follow) and Siolim, Goa stays roman. Canva has no Corinthia: the names come back in another script from its library, with other forms for the L, the C and the g and a shorter tail on the g, at the same width as on the card and a little lighter (about 85 % of the card’s ink, where the other lines keep about 100 %); the D20 wedding’s names came back in the same script. No layer covers the names here: they sit on the plain wall above the panel. Measured on the thumbnail, the kicker, the names, Saturday and January 2028 keep their widths within 2 %, while Siolim, Goa comes back about 11 % wider and Invitation to follow about 7 % wider; every line’s top is within about 6 px of the card’s (January 2028 about 10 px higher) and its centre within about 6 px of the card’s centre line. The art is unchanged but for one tile: the middle tile of the panel’s right column, beside the 8, came back with a faint, even grey cast, about 3 % darker than its neighbours and than on the card. The cross tile, the panel’s cobalt frame and grout, the white lime wall and the terracotta floor are unchanged; a difference map against the card shows no smudge, halo or cut where the text was lifted, and outside the type and that tile it differs only by the thumbnail’s softening of fine detail. Changing the names’ face or that tile is an edit in Canva and needs the user’s approval.",
+    "replaced": [],
+    "fix_in_canva": []
   }
 }

@@ -132,6 +132,10 @@ Malayalam, Telugu and Gujarati are not read: see "Limits").
   D17 wedding's title (Anek Devanagari 56 px), whose line came back as two text boxes, one on each side of
   the dot. The text check reports such a line as missing. Look at the thumbnail before taking it for a dropped
   line: where the mark is drawn in place, nothing needs doing, so record it in `notes`, not `fix_in_canva`.
+- **The art can change a little.** Outside the type, a separation can alter the art itself: on the D20
+  save-the-date the middle tile of the date panel's right column, beside the 8, came back with a faint, even
+  grey cast, about 3 % darker than its neighbours and than on the card, the only change in its art (8 December
+  2026). The thumbnail barely shows it; the difference map against the card does. Record it in `notes`.
 - **Typography is Canva's nearest match.** The words come through exactly, but Canva sets them in its own
   font settings. Small caps from an SC cut (Cormorant SC) come back in roman or as tracked upper and lower
   case; lining figures come back old-style; a line typed in capitals can be stored in title case under
@@ -147,7 +151,10 @@ Malayalam, Telugu and Gujarati are not read: see "Limits").
   cursives such as Cormorant Upright come back as an upright roman: the single-storey a becomes double-storey
   and the f no longer drops below the line. A true italic can come back upright too: every Bodoni Moda
   italic line on the S02 wedding (the hosts, the invitation, the 140 px names, the parents) came back in an
-  upright roman didone, while the S08 wedding's italics stayed italic. None of this fails the text check. Write it in the
+  upright roman didone, while the S08 wedding's and the D20 save-the-date's italics stayed italic. A script face
+  Canva lacks is replaced by one of its own: D20's Corinthia names came back, on the wedding and the
+  save-the-date, in another script with other forms for the L, the C and the g and a shorter tail on the g, at
+  the same width. None of this fails the text check. Write it in the
   card's canva.json `notes` (not `fix_in_canva`, which is for misread characters); a family editing the
   template sees correct words in a slightly plainer setting. Changing it means editing the Canva design,
   which needs the user's approval.
