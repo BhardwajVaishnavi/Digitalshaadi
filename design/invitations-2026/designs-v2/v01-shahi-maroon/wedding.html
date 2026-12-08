@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Shahi Maroon · Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=block" rel="stylesheet">
+<script src="../lib/orn.js"></script>
+<style>
+  html,body{margin:0;width:1080px;height:1920px;background:#4a0811}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:#f6dc97;
+      font-family:'Cormorant Garamond',serif;font-weight:500;font-size:38px;line-height:1.25;
+      text-shadow:0 2px 3px rgba(30,0,4,.55)}
+  .deva{font-family:'Tiro Devanagari Hindi',serif;font-size:40px;line-height:1.5;color:#f8d98a}
+  .cap{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.08em;font-variant-numeric:lining-nums}
+  .it{font-style:italic}
+  .script{font-family:'Great Vibes',cursive;font-size:150px;line-height:1.1;color:#fbe3a4;
+          text-shadow:0 3px 4px rgba(30,0,4,.6)}
+</style></head><body>
+<main id="card" data-function="WEDDING">
+  <svg class="layer" id="bg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="art" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx deva" lang="sa" data-role="invocation" style="top:590px">॥ श्री गणेशाय नमः ॥</div>
+  <div class="tx" data-role="hosts" style="top:678px">Mrs. Kavita &amp; Mr. Suresh Agarwal</div>
+  <div class="tx it" data-role="invite" style="top:730px">request the pleasure of your company</div>
+  <div class="tx it" data-role="invite" style="top:778px">at the wedding of their daughter</div>
+  <div class="tx script" data-role="bride" style="top:836px">Aditi</div>
+  <div class="tx cap" data-role="connector" style="top:1012px;font-size:34px">weds</div>
+  <div class="tx script" data-role="groom" style="top:1060px">Rohan</div>
+  <div class="tx it" data-role="parents" style="top:1244px">son of Mrs. Neelam &amp; Mr. Vikas Malhotra</div>
+  <div class="tx cap" data-role="date" style="top:1368px;font-size:42px">Sunday, 21 February 2027</div>
+  <div class="tx" data-role="time" style="top:1438px;font-size:40px">Pheras at 8 in the evening</div>
+  <div class="tx cap" data-role="venue" style="top:1508px;font-size:36px">The Leela Palace, Jaipur</div>
+</main>
+<script>
+(function () {
+  const O = Orn;
+  const bg = O.velvet('vel', '#8c1424', '#3c050b', 5);
+  document.getElementById('bg').innerHTML = `<defs>${bg.defs}</defs>${bg.body}`;
+
+  const G = 'url(#gold)';
+  let d = O.foil('gold', 'gold', { x: 0, y: 0, w: 1080, h: 1920 }, 55) +
+    O.foil('goldm', 'gold', { x: 300, y: 120, w: 480, h: 480 }, 30) +
+    O.foilFilter('ff', { seed: 4, shadow: 0.55 }) + O.marigoldDefs('mg') + O.glow('gl', '#ffcf6a', 10, 0.35);
+  let a = '';
+  // faint damask lace behind everything
+  a += `<g opacity="0.10">${O.laceMandala(540, 1080, 620, '#f3d27a', 1.2)}</g>`;
+  // gold frame + corners
+  a += `<g filter="url(#ff)">${O.frame(48, 48, 984, 1824, G, { gap: 16, sw: 4, sw2: 1.6 })}</g>`;
+  // top mandala rising behind the kalash
+  a += `<g filter="url(#ff)" opacity="0.95">${O.mandala(540, 330, 220, { fill: 'url(#goldm)', stroke: 'url(#goldm)', sw: 2, inner: '#5a0a1488', accent: '#fff0b8' })}</g>`;
+  a += `<g>${O.kalash(540, 470, 230, 'url(#goldm)', 'mg')}</g>`;
+  // marigold swags across the top and hanging strings
+  a += O.garland(-20, 18, 545, 30, 150, 26, 'mg', 3) + O.garland(535, 30, 1100, 18, 150, 26, 'mg', 4);
+  a += O.hangingString(110, 40, 380, 20, 'mg', 11, 'bell') + O.hangingString(970, 40, 380, 20, 'mg', 12, 'bell');
+  a += O.hangingString(220, 90, 200, 17, 'mg', 13, 'bell') + O.hangingString(860, 90, 200, 17, 'mg', 14, 'bell');
+  // ornamental dividers
+  a += `<g filter="url(#ff)">${O.divider(540, 1340, 420, G)}${O.divider(540, 1604, 300, G)}</g>`;
+  // bottom: half mandala and paisley band
+  a += `<g filter="url(#ff)" opacity="0.9">${O.mandala(540, 1872, 240, { fill: G, stroke: G, sw: 1.8, inner: '#5a0a1488', accent: '#fff0b8' })}</g>`;
+  // quarter mandalas in the two lower corners, clipped to the frame
+  d += `<clipPath id="fr"><rect x="66" y="66" width="948" height="1788"/></clipPath>`;
+  a += `<g clip-path="url(#fr)" filter="url(#ff)" opacity="0.85">${O.mandala(66, 1854, 170, { fill: G, stroke: G, sw: 1.6, inner: '#5a0a1488', accent: '#fff0b8' })}${O.mandala(1014, 1854, 170, { fill: G, stroke: G, sw: 1.6, inner: '#5a0a1488', accent: '#fff0b8' })}</g>`;
+  // small lotus pair flanking the names
+  a += `<g filter="url(#ff)">${O.lotus(170, 1090, 90, 'url(#gold)', '#c9963a')}${O.lotus(910, 1090, 90, 'url(#gold)', '#c9963a')}</g>`;
+  document.getElementById('art').innerHTML = `<defs>${d}</defs>${a}`;
+})();
+</script></body></html>

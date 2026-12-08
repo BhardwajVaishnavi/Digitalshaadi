@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Mughal Emerald · Nikah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Parisienne&display=block" rel="stylesheet">
+<script src="../lib/orn.js"></script>
+<style>
+  html,body{margin:0;width:1080px;height:1920px;background:#06372c}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:#174d40;
+      font-family:'Cormorant Garamond',serif;font-weight:500;font-size:36px;line-height:1.25}
+  .cap{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.1em;font-variant-numeric:lining-nums;color:#0f4436}
+  .it{font-style:italic}
+  .script{font-family:'Parisienne',cursive;font-size:128px;line-height:1.15;color:#9a7330}
+</style></head><body>
+<main id="card" data-function="WEDDING">
+  <svg class="layer" id="bg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="art" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx cap" data-role="title" style="top:690px;font-size:30px;letter-spacing:.3em">Nikah</div>
+  <div class="tx" data-role="hosts" style="top:752px">Mr. &amp; Mrs. Imran Siddiqui</div>
+  <div class="tx it" data-role="invite" style="top:800px">request the honour of your presence at the Nikah of</div>
+  <div class="tx script" data-role="bride" style="top:858px">Zoya</div>
+  <div class="tx it" data-role="connector" style="top:1020px;font-size:40px">with</div>
+  <div class="tx script" data-role="groom" style="top:1060px">Faraz</div>
+  <div class="tx it" data-role="parents" style="top:1222px">son of Mr. &amp; Mrs. Salim Qureshi</div>
+  <div class="tx cap" data-role="date" style="top:1320px;font-size:40px">Friday, 5 March 2027</div>
+  <div class="tx" data-role="time" style="top:1384px">after Isha, at 8:30 in the evening</div>
+  <div class="tx cap" data-role="venue" style="top:1452px;font-size:32px">Taj Falaknuma Palace</div>
+  <div class="tx it" data-role="address" style="top:1500px">Engine Bowli, Hyderabad</div>
+</main>
+<script>
+(function () {
+  const O = Orn;
+  const vel = O.velvet('vel', '#11604f', '#03261e', 9);
+  document.getElementById('bg').innerHTML = `<defs>${vel.defs}</defs>${vel.body}`;
+  const G = 'url(#gold)';
+  const pp = O.paper('ivp', '#fffaf0', '#f1e3c4', 23);
+  let d = O.foil('gold', 'gold', { x: 0, y: 0, w: 1080, h: 1920 }, 50) + O.foilFilter('ff', { seed: 6, shadow: 0.5 }) +
+    O.jaliPattern('jali', 64, '#d7ad55', 1.6) + O.glow('lg', '#ffc65a', 22, 0.85) + pp.defs + O.flowerDefs('fl', {
+      rose: ['#ffffff', '#fbf3ea', '#ead9c4', '#c9ad88'], peony: ['#ffffff', '#f8efe4', '#e7d3bb', '#c3a47e'],
+      leaf: ['#8fb59a', '#4d8a6e', '#245a46'] }) + O.watercolorFilter('wc', 41, 5);
+  const archD = O.cuspedArch(130, 250, 820, 1570, 600, 9);
+  const archIn = O.cuspedArch(152, 272, 776, 1548, 578, 9);
+  d += `<clipPath id="ac"><path d="${archIn}"/></clipPath><mask id="out"><rect width="1080" height="1920" fill="#fff"/><path d="${archD}" fill="#000"/></mask>`;
+  let a = '';
+  // jali outside the arch
+  a += `<rect width="1080" height="1920" fill="url(#jali)" mask="url(#out)" opacity="0.32"/>`;
+  // ivory panel inside the arch with paper tooth
+  a += `<g clip-path="url(#ac)"><rect width="1080" height="1920" fill="url(#ivp-g)" filter="url(#ivp-t)"/>` +
+       `<g opacity="0.08">${O.laceMandala(540, 1180, 520, '#0f4436', 1.2)}</g></g>`;
+  // arch outlines
+  a += `<g fill="none" stroke="${G}" filter="url(#ff)"><path d="${archD}" stroke-width="7"/><path d="${archIn}" stroke-width="2"/></g>`;
+  // finial and mandala at the apex
+  a += `<g filter="url(#ff)">${O.mandala(540, 450, 120, { fill: G, stroke: G, sw: 1.4, inner: '#ffffff66', accent: '#0f4436' })}</g>`;
+  a += `<g filter="url(#ff)" fill="${G}"><path d="M540,150 C556,190 556,215 540,232 C524,215 524,190 540,150Z"/><circle cx="540" cy="140" r="8"/><rect x="536" y="232" width="8" height="22"/></g>`;
+  // lanterns in the spandrels
+  a += O.lantern(150, 150, 120, G, 'lg', 150) + O.lantern(930, 150, 120, G, 'lg', 150) + O.lantern(70, 520, 80, G, 'lg', 520) + O.lantern(1010, 520, 80, G, 'lg', 520);
+  // ivory flower sprays at the base of the arch
+  a += `<g clip-path="url(#ac)"><g filter="url(#wc)">${O.bouquet(190, 1800, 0.95, 20, 'fl', 61)}${O.bouquet(890, 1800, 0.95, -20, 'fl', 63)}</g></g>`;
+  a += `<g filter="url(#ff)">${O.divider(540, 1295, 360, G)}${O.divider(540, 660, 240, G)}</g>`;
+  // gold columns either side of the arch base
+  a += `<g filter="url(#ff)" fill="${G}"><rect x="112" y="1790" width="56" height="20" rx="3"/><rect x="912" y="1790" width="56" height="20" rx="3"/></g>`;
+  document.getElementById('art').innerHTML = `<defs>${d}</defs>${a}`;
+})();
+</script></body></html>

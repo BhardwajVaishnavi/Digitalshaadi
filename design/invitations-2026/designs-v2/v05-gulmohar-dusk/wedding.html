@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Gulmohar Dusk · Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Allura&family=Marcellus&family=Tiro+Devanagari+Hindi&display=block" rel="stylesheet">
+<script src="../lib/orn.js"></script>
+<style>
+  html,body{margin:0;width:1080px;height:1920px;background:#f7d2b8}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:#6b1f2e;
+      font-family:'Cormorant Garamond',serif;font-weight:600;font-size:37px;line-height:1.25}
+  .deva{font-family:'Tiro Devanagari Hindi',serif;font-weight:400;font-size:38px;line-height:1.5;color:#8e2a2a}
+  .cap{font-family:'Marcellus',serif;font-weight:400;letter-spacing:.14em;font-variant-numeric:lining-nums}
+  .it{font-style:italic;font-weight:500}
+  .script{font-family:'Allura',cursive;font-weight:400;font-size:160px;line-height:1.05;color:#8e2238}
+</style></head><body>
+<main id="card" data-function="WEDDING">
+  <svg class="layer" id="bg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="art" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx deva" lang="sa" data-role="invocation" style="top:420px">॥ श्री गणेशाय नमः ॥</div>
+  <div class="tx" data-role="hosts" style="top:500px">Mrs. Rekha &amp; Mr. Mahendra Singh Rathore</div>
+  <div class="tx it" data-role="invite" style="top:548px">invite you to the wedding celebrations of</div>
+  <div class="tx script" data-role="bride" style="top:606px">Riya</div>
+  <div class="tx cap" data-role="connector" style="top:784px;font-size:30px">weds</div>
+  <div class="tx script" data-role="groom" style="top:824px">Kunal</div>
+  <div class="tx it" data-role="parents" style="top:1010px">son of Mrs. Sunita &amp; Mr. Devendra Shekhawat</div>
+  <div class="tx cap" data-role="date" style="top:1102px;font-size:40px">Saturday · 4 December 2027</div>
+  <div class="tx" data-role="time" style="top:1162px">Baraat at 6, Pheras at 9 in the evening</div>
+  <div class="tx cap" data-role="venue" style="top:1226px;font-size:32px">Samode Palace, Jaipur</div>
+</main>
+<script>
+(function () {
+  const O = Orn;
+  let d = `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe6cf"/><stop offset="0.45" stop-color="#f8cdb4"/><stop offset="0.75" stop-color="#f1a99a"/><stop offset="1" stop-color="#d9849a"/></linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3d6"/><stop offset="0.6" stop-color="#ffd7a8" stop-opacity="0.8"/><stop offset="1" stop-color="#ffd7a8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="pal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b85a6b"/><stop offset="1" stop-color="#7d2a40"/></linearGradient>
+    <linearGradient id="pal2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a8f"/><stop offset="1" stop-color="#b0606f"/></linearGradient>`;
+  const pp = O.paper('pp', '#000', '#000', 29);
+  d += pp.defs.replace(/<radialGradient[\s\S]*?<\/radialGradient>/, '');
+  document.getElementById('bg').innerHTML = `<defs>${d}</defs><rect width="1080" height="1920" fill="url(#sky)" filter="url(#pp-t)"/><circle cx="540" cy="1420" r="360" fill="url(#sun)"/>`;
+  const G = 'url(#gold)';
+  let e = O.foil('gold', 'gold', { x: 0, y: 0, w: 1080, h: 1920 }, 60) + O.foilFilter('ff', { seed: 9, shadow: 0.3, dy: 1.5 }) + O.marigoldDefs('mg') +
+    O.flowerDefs('fl', { rose: ['#fff0e8', '#f7a98f', '#e05a54', '#a3242f'], peony: ['#fff2ea', '#f9b9a2', '#ea7a6c', '#b53b44'] }) + O.watercolorFilter('wc', 51, 5) +
+    `<linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset="1" stop-color="#f5b45e"/></linearGradient>`;
+  let a = '';
+  // far palace (lighter) and near palace
+  a += `<g opacity="0.55">${O.palaceSkyline(-60, 520, 1720, 0.9, 'url(#pal2)')}${O.palaceSkyline(560, 1140, 1740, 0.85, 'url(#pal2)')}</g>`;
+  a += O.palaceSkyline(130, 950, 1920, 1.35, 'url(#pal)');
+  // facade detail on the near palace: cornices, cusped jharokha windows, glowing gateway, fairy lights
+  let fac = '';
+  [1690, 1768, 1846].forEach((y) => { fac += `<rect x="211" y="${y}" width="658" height="7" fill="#c9768a" opacity="0.55"/><rect x="211" y="${y + 7}" width="658" height="3" fill="#5e1a30" opacity="0.35"/>`; });
+  const cusp = (x, y, w, h) => { const r = w / 2; return `M${x},${y + h} L${x},${y + r * 1.1} Q${x},${y + r * 0.55} ${x + r * 0.35},${y + r * 0.5} Q${x + r * 0.45},${y + r * 0.1} ${x + r},${y} Q${x + r * 1.55},${y + r * 0.1} ${x + r * 1.65},${y + r * 0.5} Q${x + w},${y + r * 0.55} ${x + w},${y + r * 1.1} L${x + w},${y + h}Z`; };
+  let win = '', frm = '';
+  [[1708, 1], [1786, 1], [1864, 0]].forEach(([y, full]) => {
+    for (let c = 0; c < 10; c++) {
+      const x = 236 + c * 62; if (!full && c >= 4 && c <= 5) continue;
+      frm += `<path d="${cusp(x - 5, y - 5, 34, 54)}"/>`;
+      win += `<path d="${cusp(x, y, 24, 44)}"/>`;
+    }
+  });
+  a += `<g fill="#5e1a30" opacity="0.55">${frm}</g><g fill="url(#win)">${win}</g>`;
+  a += `<g>${O.glow('gg', '#ffd27a', 14, 0.9)}</g><path d="${cusp(488, 1838, 104, 82)}" fill="#ffd98c" filter="url(#gg)"/><path d="${cusp(498, 1850, 84, 70)}" fill="#fff1c9"/>`;
+  // fairy lights in two swags across the palace
+  let fl = '';
+  [[200, 1640, 540, 1570, 60], [540, 1570, 880, 1640, 60], [150, 1730, 930, 1730, 70]].forEach(([x1, y1, x2, y2, sag]) => {
+    for (let t = 0; t <= 1.0001; t += 1 / 26) { const x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t + sag * 4 * t * (1 - t); fl += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6"/>`; }
+  });
+  a += `<g fill="#fff3c4" filter="url(#gg)">${fl}</g>`;
+  // birds
+  a += `<g fill="none" stroke="#7d2a40" stroke-width="2.4" stroke-linecap="round">${[[220, 1280], [260, 1250], [300, 1300], [800, 1270], [840, 1300]].map((b) => `<path d="M${b[0] - 14},${b[1]} q7,-8 14,0 q7,-8 14,0"/>`).join('')}</g>`;
+  // marigold toran: swags + many hanging strings
+  a += O.garland(-20, 10, 360, 20, 110, 24, 'mg', 21) + O.garland(350, 20, 730, 20, 110, 24, 'mg', 22) + O.garland(720, 20, 1100, 10, 110, 24, 'mg', 23);
+  [70, 150, 930, 1010].forEach((x, i) => { a += O.hangingString(x, 30, i % 3 ? 260 : 380, 19, 'mg', 30 + i, 'bell'); });
+  // gulmohar flower sprays in the upper corners under the toran
+  a += `<g filter="url(#wc)">${O.bouquet(-30, 240, 0.7, 120, 'fl', 71)}${O.bouquet(1110, 240, 0.7, -120, 'fl', 73)}</g>`;
+  a += `<g filter="url(#ff)">${O.divider(540, 1080, 380, G)}${O.divider(540, 400, 260, G)}</g>`;
+  document.getElementById('art').innerHTML = `<defs>${e}</defs>${a}`;
+})();
+</script></body></html>

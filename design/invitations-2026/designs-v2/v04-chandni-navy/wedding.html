@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Chandni Navy · Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Cinzel:wght@500&family=Tiro+Devanagari+Hindi&display=block" rel="stylesheet">
+<script src="../lib/orn.js"></script>
+<style>
+  html,body{margin:0;width:1080px;height:1920px;background:#0b1636}
+  #card{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:#efd9a2;
+      font-family:'Cormorant Garamond',serif;font-weight:500;font-size:38px;line-height:1.25;text-shadow:0 2px 3px rgba(0,0,20,.5)}
+  .deva{font-family:'Tiro Devanagari Hindi',serif;font-size:40px;line-height:1.5}
+  .cap{font-family:'Cinzel',serif;letter-spacing:.1em;font-variant-numeric:lining-nums}
+  .it{font-style:italic}
+  .script{font-family:'Great Vibes',cursive;font-size:150px;line-height:1.1;color:#f6dc97}
+</style></head><body>
+<main id="card" data-function="WEDDING">
+  <svg class="layer" id="bg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <svg class="layer" id="art" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="tx deva" lang="hi" data-role="invocation" style="top:360px">शुभ विवाह</div>
+  <div class="tx" data-role="hosts" style="top:450px">With the blessings of our elders</div>
+  <div class="tx it" data-role="invite" style="top:498px">Mrs. Anjali &amp; Mr. Prakash Iyer invite you to celebrate</div>
+  <div class="tx script" data-role="bride" style="top:560px">Kavya</div>
+  <div class="tx cap" data-role="connector" style="top:738px;font-size:32px">&amp;</div>
+  <div class="tx script" data-role="groom" style="top:780px">Nikhil</div>
+  <div class="tx it" data-role="parents" style="top:962px">son of Mrs. Revathi &amp; Mr. Ganesh Menon</div>
+  <div class="tx cap" data-role="date" style="top:1068px;font-size:40px">Thursday, 11 November 2027</div>
+  <div class="tx" data-role="time" style="top:1132px">Muhurtham at 10:30 in the morning</div>
+  <div class="tx cap" data-role="venue" style="top:1200px;font-size:32px">Sree Kalyana Mandapam</div>
+  <div class="tx it" data-role="address" style="top:1248px">T. Nagar, Chennai</div>
+</main>
+<script>
+(function () {
+  const O = Orn;
+  const vel = O.velvet('vel', '#1d2d66', '#070d24', 13);
+  document.getElementById('bg').innerHTML = `<defs>${vel.defs}</defs>${vel.body}`;
+  const G = 'url(#gold)';
+  let d = O.foil('gold', 'gold', { x: 0, y: 0, w: 1080, h: 1920 }, 40) + O.foilFilter('ff', { seed: 3, shadow: 0.6 }) + O.glow('mg', '#fff1c0', 18, 0.6) +
+    `<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16285c"/><stop offset="1" stop-color="#0a1433"/></linearGradient>
+     <radialGradient id="lp" cx="50%" cy="100%" r="100%"><stop offset="0" stop-color="#fff2f3"/><stop offset="0.5" stop-color="#f4a6bb"/><stop offset="1" stop-color="#c84f78"/></radialGradient>
+     <radialGradient id="lp2" cx="50%" cy="100%" r="100%"><stop offset="0" stop-color="#ffe6ec"/><stop offset="0.6" stop-color="#e57c9c"/><stop offset="1" stop-color="#a73560"/></radialGradient>
+     <linearGradient id="pad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8a62"/><stop offset="1" stop-color="#22503a"/></linearGradient>`;
+  let a = '';
+  a += O.stars({ x: 60, y: 60, w: 960, h: 1200 }, 120, '#f8e7b5', 5, 2.6);
+  // crescent moon
+  a += `<g filter="url(#mg)"><path d="M860,170 A90,90 0 1 0 950,300 A72,72 0 1 1 860,170Z" fill="#fff3c9"/></g>`;
+  // frame with rounded corners and bead line
+  a += `<g filter="url(#ff)">${O.frame(44, 44, 992, 1832, G, { gap: 14, sw: 3.5, sw2: 1.4, r: 28 })}</g>`;
+  // hanging bells from the top edge
+  a += `<g filter="url(#ff)">${[150, 260, 820, 930].map((x, i) => `<line x1="${x}" y1="58" x2="${x}" y2="${140 + (i % 2) * 60}" stroke="${G}" stroke-width="1.6"/>` + O.bell(x, 140 + (i % 2) * 60, 30, G)).join('')}</g>`;
+  // mandala halo behind the title
+  a += `<g opacity="0.9" filter="url(#ff)">${O.mandala(540, 250, 120, { fill: G, stroke: G, sw: 1.4, inner: '#0b163688', accent: '#fff0b8' })}</g>`;
+  a += `<g filter="url(#ff)">${O.divider(540, 1046, 380, G)}${O.divider(540, 1326, 260, G)}</g>`;
+  // lotus pond
+  a += `<path d="M44,1420 Q540,1380 1036,1420 L1036,1876 L44,1876Z" fill="url(#water)" opacity="0.85"/>`;
+  for (let i = 0; i < 9; i++) { const y = 1460 + i * 46; a += `<path d="M${80 + (i % 3) * 40},${y} q60,-10 120,0 t120,0 t120,0" fill="none" stroke="#d6b46a" stroke-width="1.4" opacity="${0.35 - i * 0.02}"/><path d="M${600 + (i % 2) * 50},${y + 18} q60,-10 120,0 t120,0 t120,0" fill="none" stroke="#d6b46a" stroke-width="1.4" opacity="${0.3 - i * 0.02}"/>`; }
+  const pads = [[160, 1640, 120], [420, 1760, 100], [700, 1690, 130], [930, 1790, 110], [290, 1540, 80], [840, 1520, 80]];
+  pads.forEach((p) => { a += O.lotusPad(p[0], p[1], p[2], 'url(#pad)', '#8ec39a'); });
+  const lots = [[220, 1620, 200, 'url(#lp)', 'url(#lp2)'], [560, 1700, 260, 'url(#lp)', 'url(#lp2)'], [880, 1640, 190, 'url(#lp)', 'url(#lp2)'], [380, 1520, 120, 'url(#lp)', 'url(#lp2)']];
+  lots.forEach((l) => { a += `<g filter="url(#ff)">${O.lotus(l[0], l[1], l[2], l[3], l[4], '#7a2448')}</g>`; });
+  // buds on stalks
+  a += `<g><path d="M720,1600 Q735,1520 712,1450" stroke="#3f7a52" stroke-width="5" fill="none"/><path d="${O.petal(22, 64, 0.5)}" transform="translate(712,1452)" fill="url(#lp2)"/></g>`;
+  a += `<g><path d="M120,1560 Q110,1500 130,1440" stroke="#3f7a52" stroke-width="5" fill="none"/><path d="${O.petal(18, 54, 0.5)}" transform="translate(130,1442)" fill="url(#lp2)"/></g>`;
+  document.getElementById('art').innerHTML = `<defs>${d}</defs>${a}`;
+})();
+</script></body></html>
